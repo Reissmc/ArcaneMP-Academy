@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Actions</title>
+<style>
+*{box-sizing:border-box;cursor:none!important}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Georgia,'Times New Roman',serif;user-select:none}
+#list{position:fixed;left:calc(50% + 70px);top:50%;transform:translateY(-50%);display:none;min-width:240px;color:#fff;
+  text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.9)}
+#list.on{display:block}
+.who{font-size:22px;font-weight:bold;margin-bottom:2px}
+.sub{font-size:14px;opacity:.75;margin-bottom:10px;font-style:italic}
+.opt{font-size:19px;line-height:1.55;opacity:.62;padding-left:20px;position:relative;transition:opacity .08s}
+.opt.sel{opacity:1;font-weight:bold}
+.opt.sel::before{content:"▸";position:absolute;left:2px}
+.opt.off{opacity:.3}
+.hint{margin-top:10px;font-size:13px;opacity:.6}
+</style>
+</head>
+<body>
+<div id="list"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+function send(name, p) { if (typeof callEvent === "function") callEvent(name, JSON.stringify(p || {})); }
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let d = null, menu = "main", sel = 0, opts = [], openedAt = 0;
+
+function build() {
+  if (!d) return [];
+  const t = d.target;
+  if (menu === "act") return d.activities.map(a => ({ label: a.label, act: { action: "activity", value: a.id } })).concat([{ label: "‹ Back", menu: "main" }]);
+  if (menu === "staff") return [
+    { label: "Open in Admin Menu", act: { action: "admin", target: t ? t.account : "" } },
+    t && { label: "Go to them", act: { action: "goto", target: t.account } },
+    t && { label: "Bring them here", act: { action: "bring", target: t.account } },
+    t && { label: "Revive", act: { action: "revive", target: t.account } },
+    { label: d.seeAll ? "Names: showing everyone" : "Names: only people I've met", act: { action: "seeall" } },
+    { label: "‹ Back", menu: "main" }].filter(Boolean);
+  const list = [];
+  if (t) {
+    list.push({ label: t.knowsMe ? "Remind them of your name" : "Introduce yourself", act: { action: "introduce", target: t.account } });
+    list.push({ label: "Inspect", act: { action: "inspect", target: t.account } });
+  } else {
+    list.push({ label: "Introduce yourself to everyone nearby", act: { action: "introduce-all" }, off: !d.nearCount });
+  }
+  list.push({ label: "Activities ›", menu: "act" });
+  list.push({ label: "Stop what I'm doing", act: { action: "stop" } });
+  list.push({ label: "Satchel", act: { action: "satchel" } });
+  if (d.staff) list.push({ label: "Staff ›", menu: "staff" });
+  return list;
+}
+function render() {
+  opts = build();
+  if (sel >= opts.length) sel = opts.length - 1; if (sel < 0) sel = 0;
+  const t = d && d.target;
+  const head = !d ? `<div class="who">…</div>` : t
+    ? `<div class="who">${esc(t.name)}</div><div class="sub">${esc([t.house, t.known ? "you know them" : "you haven't met"].filter(Boolean).join(" · "))}</div>`
+    : `<div class="who">Nobody in front of you</div><div class="sub">Look at someone to interact with them</div>`;
+  $("list").innerHTML = head + opts.map((o, i) => `<div class="opt${i === sel ? " sel" : ""}${o.off ? " off" : ""}">${esc(o.label)}</div>`).join("") +
+    `<div class="hint">Scroll to choose · F to select · let go of Alt to close</div>`;
+}
+function choose() {
+  const o = opts[sel]; if (!o || o.off) return;
+  if (o.menu) { menu = o.menu; sel = 0; render(); return; }
+  send("academy:actions:do", o.act);
+}
+document.addEventListener("wheel", e => { e.preventDefault(); if (!opts.length) return; sel = (sel + (e.deltaY > 0 ? 1 : -1) + opts.length) % opts.length; render(); }, { passive: false });
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (k === "alt") { e.preventDefault(); if (!e.repeat && Date.now() - openedAt > 400) send("academy:actions:close"); return; }
+  if (k === "f" || k === "enter") { e.preventDefault(); if (!e.repeat) choose(); return; }
+  if (k === "escape") { send("academy:actions:close"); return; }
+  if (k === "arrowdown" || k === "s") { sel = (sel + 1) % opts.length; render(); }
+  if (k === "arrowup" || k === "w") { sel = (sel - 1 + opts.length) % opts.length; render(); }
+  if (k === "backspace" && menu !== "main") { menu = "main"; sel = 0; render(); }
+});
+document.addEventListener("keyup", e => { if (e.key === "Alt") { e.preventDefault(); if (Date.now() - openedAt > 120) send("academy:actions:close"); } });
+window.addEventListener("academy:actions:visibility", e => {
+  const v = !!(e.detail || {}).visible;
+  $("list").classList.toggle("on", v);
+  if (v) { openedAt = Date.now(); d = null; menu = "main"; sel = 0; render(); }
+});
+window.addEventListener("academy:actions:list", e => { d = Object.assign({ activities: [] }, e.detail || {}); render(); });
+</script>
+</body>
+</html>

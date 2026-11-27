@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap');
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+#pl {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(880px, 94vw); height: min(810px, 92vh);
+    display: none; flex-direction: column;
+    background: linear-gradient(180deg, rgba(14,34,40,.97), rgba(9,22,27,.97) 60%, rgba(8,18,22,.98));
+    border: 1px solid rgba(140,180,180,.14); border-radius: 6px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.04);
+    color: #e9ecea; font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+#pl.open { display: flex; }
+
+.pl-head { display: flex; align-items: center; padding: 14px 26px 6px 6px; }
+.pl-title { font: 600 25px 'Cinzel', Georgia, serif; letter-spacing: 5px; color: #e8c77a; text-shadow: 0 0 14px rgba(232,199,122,.25); margin-right: auto; }
+.pl-counts { display: flex; align-items: center; gap: 14px; }
+.pl-count { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #dfe3e1; }
+.pl-count img, .pl-count svg { width: 22px; height: 22px; object-fit: contain; }
+.pl-online { margin-left: 8px; padding: 5px 13px; border-radius: 14px; background: #ecd497; color: #1b1608; font: 500 14px Georgia, serif; }
+
+.pl-cols, .pl-row { display: grid; grid-template-columns: 80px 1.35fr 92px 1.55fr 112px 104px 104px; align-items: center; }
+.pl-cols { padding: 4px 16px 6px 0; }
+.pl-cols div { text-align: center; font: 600 11px 'Cinzel', Georgia, serif; letter-spacing: 2px; color: #c9a75e; }
+
+.pl-list { flex: 1; overflow-y: auto; padding: 0 10px 8px 0; }
+.pl-list::-webkit-scrollbar { width: 6px; }
+.pl-list::-webkit-scrollbar-thumb { background: rgba(200,190,160,.25); border-radius: 3px; }
+.pl-row {
+    position: relative; height: 58px; margin-bottom: 6px; border-radius: 4px;
+    border-left: 3px solid var(--hc);
+    background: linear-gradient(90deg, var(--ht), rgba(255,255,255,.015) 75%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+}
+.pl-row > div { text-align: center; }
+.pl-crest { display: flex; justify-content: center; }
+.pl-crest img, .pl-crest svg { width: 30px; height: 32px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.pl-name b { display: block; font: 700 18px 'Cormorant Garamond', Georgia, serif; color: #f4f1ea; letter-spacing: .3px; line-height: 1.15; }
+.pl-name small { display: block; font-size: 12.5px; color: #a7b0ae; margin-top: 2px; }
+.pl-lv { display: inline-block; padding: 2px 7px; border: 1px solid rgba(230,230,225,.55); border-radius: 3px; font: 13px Georgia, serif; color: #e6e6e2; background: rgba(0,0,0,.18); }
+.pl-lv.max { border-color: #d9b46a; color: #ecd497; background: rgba(217,180,106,.12); }
+.pl-lv.new { border-color: #c9703c; color: #e79a6a; background: rgba(201,112,60,.10); }
+.pl-role { font-size: 15px; color: #dfe3e1; }
+.pl-row.me .pl-role { color: #e8c77a; }
+.pl-rank { display: inline-block; padding: 3px 11px; border: 1px solid rgba(200,205,205,.28); border-radius: 12px; font-size: 12.5px; color: #aab3b2; letter-spacing: .5px; }
+.pl-rank.staff { border-color: rgba(232,199,122,.6); color: #e8c77a; }
+.pl-time { font-size: 15px; color: #dfe3e1; }
+.pl-status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 12px; font-size: 13px; background: rgba(70,150,85,.20); color: #a6dcae; }
+.pl-status i { width: 7px; height: 7px; border-radius: 50%; background: #5fd36f; box-shadow: 0 0 6px #5fd36f; }
+.pl-status.away { background: rgba(200,150,60,.18); color: #e9c88a; }
+.pl-status.away i { background: #e0a440; box-shadow: 0 0 6px #e0a440; }
+.pl-empty { padding: 40px; text-align: center; color: #a7b0ae; font: italic 17px Georgia, serif; }
+
+.pl-foot { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 10px 22px 14px; font-size: 13px; color: #b9c0bf; border-top: 1px solid rgba(255,255,255,.04); }
+.pl-foot kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid rgba(232,199,122,.55); border-radius: 3px; font: 12px 'Segoe UI', Arial, sans-serif; color: #ecd497; text-align: center; }
+</style>
+</head>
+<body>
+<div id="pl">
+  <div class="pl-head">
+    <div class="pl-title">PLAYERS</div>
+    <div class="pl-counts" id="plCounts"></div>
+  </div>
+  <div class="pl-cols"><div>HOUSE</div><div>NAME</div><div>LEVEL</div><div>ROLE</div><div>RANK</div><div>PLAYTIME</div><div>STATUS</div></div>
+  <div class="pl-list" id="plList"><div class="pl-empty">Gathering the register…</div></div>
+  <div class="pl-foot"><kbd>P</kbd> or <kbd>Esc</kbd> to close</div>
+</div>
+<script>
+(() => {
+  const HOUSES = {
+    Gryffindor: { c: "#b8362c", t: "rgba(150,40,30,.30)" },
+    Hufflepuff: { c: "#d6a72c", t: "rgba(190,150,40,.28)" },
+    Ravenclaw:  { c: "#2f63a8", t: "rgba(40,80,140,.30)" },
+    Slytherin:  { c: "#2c8a50", t: "rgba(30,110,60,.28)" },
+    Unsorted:   { c: "#8b8f8e", t: "rgba(120,125,125,.16)" }
+  };
+  const ORDER = ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin", "Unsorted"];
+  const SHIELD = '<svg viewBox="0 0 24 26"><path d="M3 3h18v9c0 6-4.2 10-9 12-4.8-2-9-6-9-12z" fill="#3a3f44" stroke="#c9c2ae" stroke-width="1.4"/><path d="M8 17V10l1.5-1.5L11 10v7M13 17v-7l1.5-1.5L16 10v7M7 17h10" fill="none" stroke="#d8cfb4" stroke-width="1.1"/></svg>';
+  const $ = (id) => document.getElementById(id);
+  const send = (n, p) => { if (typeof callEvent === "function") callEvent(n, p == null ? null : JSON.stringify(p)); };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const parse = (d) => { if (d && typeof d === "object") return d; try { return JSON.parse(d); } catch (_) { return {}; } };
+
+  function crest(house) {
+    if (house === "Unsorted") { const s = el("span"); s.innerHTML = SHIELD; return s.firstChild; }
+    const img = new Image();
+    img.src = "crests/" + house.toLowerCase() + ".png";
+    img.onerror = () => { img.replaceWith(crest("Unsorted")); };
+    return img;
+  }
+  const hours = (m) => m >= 60 ? Math.floor(m / 60) + "h" : (m || 0) + "m";
+
+  function render(data) {
+    const counts = data.counts || {};
+    const box = $("plCounts");
+    box.replaceChildren();
+    for (const h of ORDER) {
+      const c = el("div", "pl-count");
+      c.append(crest(h), el("span", null, String(counts[h] || 0)));
+      c.title = h;
+      box.append(c);
+    }
+    box.append(el("div", "pl-online", (data.total || 0) + " online"));
+
+    const list = $("plList");
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+    if (!rows.length) { list.replaceChildren(el("div", "pl-empty", "Nobody else is about.")); return; }
+    list.replaceChildren(...rows.map(r => {
+      const hs = HOUSES[r.house] || HOUSES.Unsorted;
+      const row = el("div", "pl-row" + (r.me ? " me" : ""));
+      row.style.setProperty("--hc", hs.c);
+      row.style.setProperty("--ht", hs.t);
+      const c = el("div", "pl-crest"); c.append(crest(r.house));
+      const n = el("div", "pl-name"); n.append(el("b", null, r.name), el("small", null, r.account));
+      const lv = el("div"); lv.append(el("span", "pl-lv" + (r.level >= 30 ? " max" : r.level < 10 ? " new" : ""), "Lv " + r.level));
+      const rk = el("div"); rk.append(el("span", "pl-rank" + (r.rank !== "Player" ? " staff" : ""), r.rank));
+      const st = el("div"); const s = el("span", "pl-status" + (r.away ? " away" : "")); s.append(el("i"), document.createTextNode(r.away ? "Away" : "Active")); st.append(s);
+      row.append(c, n, lv, el("div", "pl-role", r.role), rk, el("div", "pl-time", hours(r.minutes)), st);
+      return row;
+    }));
+  }
+
+  window.addEventListener("players:visibility", (e) => {
+    const d = parse(e.detail);
+    $("pl").classList.toggle("open", !!d.visible);
+  });
+  window.addEventListener("players:data", (e) => render(parse(e.detail)));
+  document.addEventListener("keydown", (e) => {
+    if (!$("pl").classList.contains("open")) return;
+    if (e.key === "Escape" || e.key === "p" || e.key === "P") { e.preventDefault(); send("academy:players:close"); }
+  });
+})();
+</script>
+</body>
+</html>

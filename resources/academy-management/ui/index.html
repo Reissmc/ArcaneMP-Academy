@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academy Management</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root {
+    --bg0: #0d0915; --bg1: #150f20; --bg2: #1d1529; --bg3: #271c37;
+    --gold: #c6a45e; --gold-l: #ead49b; --gold-d: #8e7044;
+    --text: #efe2c2; --muted: #b3a37f; --dim: #7f7090;
+    --edge: rgba(198,164,94,.28); --edge2: rgba(198,164,94,.5);
+    --red: #d0605a; --green: #6cc28a; --purple: #b58ae6; --blue: #6f9fe8;
+    --cinzel: 'Cinzel', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; color: var(--text); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(198,164,94,.3); border-radius: 4px; }
+
+#management {
+    display: none; position: fixed; inset: 0; flex-direction: column;
+    background: radial-gradient(ellipse at 30% -10%, rgba(88,52,128,.55), transparent 55%),
+                linear-gradient(160deg, var(--bg1), var(--bg0) 70%);
+}
+#management.visible { display: flex; }
+
+/* top bar */
+.top { display: flex; align-items: center; gap: 24px; padding: 16px 28px; border-bottom: 1px solid var(--edge); background: rgba(10,7,16,.45); }
+.brand small { display: block; font-family: var(--cinzel); font-size: 10px; letter-spacing: 3.5px; color: var(--gold); }
+.brand b { font-family: var(--cinzel); font-size: 22px; letter-spacing: 4px; color: var(--gold-l); }
+.top-clock { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+.top-clock .t { font-family: var(--cinzel); font-size: 24px; font-weight: 600; }
+.top-clock .d { font-size: 15px; color: var(--muted); line-height: 1.15; text-align: right; }
+.badge { font-family: var(--cinzel); font-size: 10px; font-weight: 700; letter-spacing: 1.8px; padding: 5px 10px; border-radius: 3px; text-transform: uppercase; white-space: nowrap; }
+.role-admin { background: rgba(208,96,90,.2); color: #f0a39d; }
+.role-headprofessor { background: rgba(181,138,230,.2); color: #d9c0f5; }
+.role-professor { background: rgba(198,164,94,.2); color: var(--gold-l); }
+.role-student { background: rgba(255,255,255,.08); color: var(--muted); }
+.icon-btn { width: 40px; height: 40px; border-radius: 6px; border: 1px solid var(--edge2); background: rgba(198,164,94,.08); cursor: pointer; font-size: 18px; color: var(--gold-l); }
+.icon-btn:hover { background: rgba(198,164,94,.2); }
+
+.layout { flex: 1; display: flex; min-height: 0; }
+nav { width: 230px; flex-shrink: 0; padding: 22px 14px; border-right: 1px solid var(--edge); background: rgba(8,5,13,.35); display: flex; flex-direction: column; gap: 4px; }
+.nav-btn { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 6px; border: 1px solid transparent; background: none; cursor: pointer; color: var(--muted); font-family: var(--cinzel); font-size: 12px; font-weight: 600; letter-spacing: 1.6px; }
+.nav-btn i { font-style: normal; width: 18px; text-align: center; color: var(--gold-d); font-size: 15px; }
+.nav-btn:hover { color: var(--text); background: rgba(255,255,255,.03); }
+.nav-btn.active { color: var(--gold-l); border-color: var(--edge); background: linear-gradient(90deg, rgba(198,164,94,.14), transparent); }
+.nav-btn.active i { color: var(--gold); }
+.nav-foot { margin-top: auto; font-size: 13px; color: var(--dim); line-height: 1.6; padding: 0 10px; }
+.nav-foot b { color: var(--gold); font-family: var(--cinzel); font-size: 11px; }
+
+main { flex: 1; min-width: 0; overflow-y: auto; padding: 26px 32px 40px; }
+.page { display: none; }
+.page.active { display: block; }
+.page-head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.page-head h1 { margin: 0; font-family: var(--cinzel); font-size: 26px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold-l); }
+.page-head p { margin: 4px 0 0; color: var(--muted); font-style: italic; }
+.page-head .actions { margin-left: auto; display: flex; gap: 10px; }
+
+.card { background: linear-gradient(160deg, rgba(39,28,55,.75), rgba(18,13,26,.85)); border: 1px solid var(--edge); border-radius: 8px; padding: 18px 20px; min-width: 0; }
+.card h3 { margin: 0 0 14px; font-family: var(--cinzel); font-size: 12px; font-weight: 700; letter-spacing: 2.2px; color: var(--gold); display: flex; align-items: center; gap: 10px; }
+.card h3 .count { margin-left: auto; font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 14px; margin-bottom: 14px; }
+.stat .k { font-family: var(--cinzel); font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--gold); }
+.stat .v { font-size: 30px; font-weight: 700; margin-top: 6px; line-height: 1.1; }
+.stat .s { color: var(--muted); font-style: italic; margin-top: 4px; }
+.mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.mini { padding: 12px 14px; border-radius: 6px; background: rgba(0,0,0,.25); border: 1px solid rgba(198,164,94,.15); }
+.mini b { display: block; font-size: 26px; }
+.mini span { font-family: var(--cinzel); font-size: 10px; letter-spacing: 1.6px; color: var(--muted); }
+
+.btn { padding: 10px 18px; border-radius: 5px; border: 1px solid var(--edge2); background: rgba(198,164,94,.08); cursor: pointer; font-family: var(--cinzel); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold-l); white-space: nowrap; }
+.btn:hover { background: rgba(198,164,94,.2); }
+.btn.primary { background: linear-gradient(160deg, #c6a45e, #8e7044); color: #1a1208; border-color: #c6a45e; }
+.btn.primary:hover { filter: brightness(1.1); }
+.btn.danger { border-color: rgba(208,96,90,.6); color: #f0a39d; background: rgba(208,96,90,.08); }
+.btn.small { padding: 6px 12px; font-size: 10.5px; }
+.btn:disabled { opacity: .4; cursor: default; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 5px; border: 1px solid rgba(198,164,94,.25); background: rgba(5,3,9,.55); outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+textarea { resize: vertical; min-height: 70px; }
+label.f { display: block; font-family: var(--cinzel); font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: var(--gold); margin-bottom: 6px; }
+.field { margin-bottom: 14px; }
+.hint { color: var(--dim); font-size: 14px; font-style: italic; }
+.empty { color: var(--muted); font-style: italic; padding: 18px 4px; text-align: center; }
+
+/* lesson rows (dashboard / lists) */
+.lrow { display: grid; grid-template-columns: 110px 6px 1fr auto; gap: 14px; align-items: center; padding: 12px 6px; border-bottom: 1px solid rgba(255,255,255,.05); }
+.lrow:last-child { border-bottom: 0; }
+.lrow .tm { font-family: var(--cinzel); font-size: 13px; font-weight: 600; color: var(--gold-l); }
+.lrow .bar { height: 36px; border-radius: 3px; background: var(--c, var(--gold)); }
+.lrow .nm { font-size: 19px; font-weight: 700; }
+.lrow .mt { color: var(--muted); font-style: italic; font-size: 15px; }
+.lrow.now { background: rgba(198,164,94,.08); border-radius: 6px; }
+.lrow.done { opacity: .45; }
+.tag-now { background: var(--gold); color: #1a1208; }
+
+/* week grid */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 10px; }
+.day-col { background: rgba(10,7,16,.45); border: 1px solid rgba(198,164,94,.14); border-radius: 8px; min-height: 420px; display: flex; flex-direction: column; }
+.day-col.today { border-color: var(--edge2); box-shadow: 0 0 0 1px rgba(198,164,94,.2) inset; }
+.day-col header { padding: 12px; border-bottom: 1px solid rgba(198,164,94,.14); font-family: var(--cinzel); font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: var(--muted); display: flex; justify-content: space-between; }
+.day-col.today header { color: var(--gold-l); }
+.day-col .items { padding: 8px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.lcard { text-align: left; width: 100%; padding: 9px 10px 10px 13px; border-radius: 6px; border: 1px solid rgba(255,255,255,.06); background: rgba(39,28,55,.85); cursor: pointer; position: relative; overflow: hidden; }
+.lcard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, var(--gold)); }
+.lcard:hover { border-color: var(--edge2); }
+.lcard .tm { font-family: var(--cinzel); font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
+.lcard .nm { font-size: 17px; font-weight: 700; line-height: 1.15; margin: 2px 0; }
+.lcard .mt { font-size: 13.5px; color: var(--muted); font-style: italic; line-height: 1.2; }
+.lcard.mine::after { content: "YOURS"; position: absolute; top: 8px; right: 8px; font-family: var(--cinzel); font-size: 8px; font-weight: 700; letter-spacing: 1px; color: var(--gold); }
+.seg { display: inline-flex; border: 1px solid var(--edge2); border-radius: 5px; overflow: hidden; }
+.seg button { padding: 8px 14px; border: 0; background: none; cursor: pointer; font-family: var(--cinzel); font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: var(--muted); }
+.seg button.on { background: rgba(198,164,94,.22); color: var(--gold-l); }
+
+/* teaching */
+.teach { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 14px; }
+.lesson-pick { display: flex; flex-direction: column; gap: 6px; max-height: 70vh; overflow-y: auto; }
+.lp { text-align: left; padding: 11px 12px 11px 15px; border-radius: 6px; border: 1px solid rgba(255,255,255,.06); background: rgba(10,7,16,.45); cursor: pointer; position: relative; }
+.lp::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--c, var(--gold)); }
+.lp.on { border-color: var(--edge2); background: rgba(198,164,94,.1); }
+.lp b { display: block; font-size: 17px; }
+.lp span { color: var(--muted); font-size: 14px; font-style: italic; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border-radius: 20px; background: rgba(255,255,255,.05); border: 1px solid rgba(198,164,94,.2); font-size: 15.5px; }
+.chip button { width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); cursor: pointer; color: var(--muted); font-size: 12px; line-height: 1; }
+.chip button:hover { background: rgba(208,96,90,.35); color: #fff; }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--gold)); }
+
+.spell-picker .search { margin-bottom: 10px; }
+.spell-groups { display: flex; flex-direction: column; gap: 12px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+.spell-group h4 { margin: 0 0 6px; font-family: var(--cinzel); font-size: 10px; letter-spacing: 1.8px; color: var(--c); }
+.spell-btn { padding: 7px 12px; border-radius: 5px; border: 1px solid rgba(255,255,255,.08); background: rgba(10,7,16,.5); cursor: pointer; font-size: 15.5px; }
+.spell-btn:hover { border-color: var(--c); }
+.spell-btn.on { background: var(--c); color: #120c18; font-weight: 700; border-color: var(--c); }
+.spell-btn:disabled { opacity: .35; cursor: default; }
+.cat-damage { --c: #e0675b; } .cat-control { --c: #e9c75a; } .cat-force { --c: #b07be0; }
+.cat-unforgivable { --c: #4fc27a; } .cat-transfiguration { --c: #5fc3d6; } .cat-essential { --c: #ead49b; }
+
+.hist { display: flex; flex-direction: column; }
+.hrow { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; padding: 9px 2px; border-bottom: 1px solid rgba(255,255,255,.05); }
+.hrow:last-child { border-bottom: 0; }
+.hrow .ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: rgba(108,194,138,.18); color: var(--green); }
+.hrow.rev .ic { background: rgba(208,96,90,.18); color: var(--red); }
+.hrow .tx { font-size: 16px; }
+.hrow .tx em { color: var(--muted); }
+.hrow .when { color: var(--dim); font-size: 13.5px; font-style: italic; white-space: nowrap; }
+
+/* students */
+.toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
+.toolbar input { max-width: 360px; }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.scard { display: flex; gap: 14px; align-items: center; padding: 14px; text-align: left; cursor: pointer; border-radius: 8px; border: 1px solid var(--edge); background: linear-gradient(160deg, rgba(39,28,55,.75), rgba(18,13,26,.85)); }
+.scard:hover { border-color: var(--edge2); }
+.crest { width: 40px; height: 46px; flex-shrink: 0; display: grid; place-items: center; font-family: var(--cinzel); font-weight: 700; font-size: 17px; clip-path: polygon(0 0,100% 0,100% 74%,50% 100%,0 74%); background: #5b5068; color: #e9e1f3; }
+.crest.Gryffindor { background: linear-gradient(#c9443a,#7a1d1c); color: #f2c96a; }
+.crest.Hufflepuff { background: linear-gradient(#ecc94f,#a3801f); color: #1c1608; }
+.crest.Ravenclaw { background: linear-gradient(#4f7fd0,#1d3566); color: #d8b97a; }
+.crest.Slytherin { background: linear-gradient(#3e9b5c,#1a4d2c); color: #d0d6dc; }
+.scard b { display: block; font-size: 19px; }
+.scard span { color: var(--muted); font-size: 14.5px; font-style: italic; }
+
+/* staff table */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-family: var(--cinzel); font-size: 10px; letter-spacing: 1.8px; color: var(--gold); padding: 10px 10px; border-bottom: 1px solid var(--edge); }
+td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: middle; }
+td .acct { color: var(--dim); font-size: 14px; }
+.online-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4d4458; margin-right: 8px; }
+.online-dot.on { background: var(--green); box-shadow: 0 0 6px var(--green); }
+td select, td input { padding: 7px 10px; font-size: 15px; }
+
+/* modal + toast */
+.modal-bg { position: fixed; inset: 0; background: rgba(5,3,9,.72); display: none; align-items: center; justify-content: center; z-index: 50; padding: 30px; }
+.modal-bg.open { display: flex; }
+.modal { width: min(640px, 100%); max-height: 90vh; overflow-y: auto; background: linear-gradient(160deg, #241a33, #130e1c); border: 1px solid var(--edge2); border-radius: 10px; padding: 24px 26px; box-shadow: 0 20px 60px #000; }
+.modal.wide { width: min(860px, 100%); }
+.modal h2 { margin: 0 0 4px; font-family: var(--cinzel); font-size: 20px; letter-spacing: 1.5px; color: var(--gold-l); }
+.modal .sub { color: var(--muted); font-style: italic; margin-bottom: 18px; }
+.modal .foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.daypick { display: flex; gap: 6px; flex-wrap: wrap; }
+.daypick button, .durpick button { padding: 8px 12px; border-radius: 5px; border: 1px solid rgba(198,164,94,.25); background: rgba(5,3,9,.5); cursor: pointer; font-family: var(--cinzel); font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); }
+.daypick button.on, .durpick button.on { background: rgba(198,164,94,.22); color: var(--gold-l); border-color: var(--gold); }
+.durpick { display: flex; gap: 6px; margin-bottom: 8px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.detail-grid div { padding: 10px 12px; border-radius: 6px; background: rgba(0,0,0,.25); }
+.detail-grid small { display: block; font-family: var(--cinzel); font-size: 9.5px; letter-spacing: 1.6px; color: var(--gold); }
+.toasts { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; z-index: 60; pointer-events: none; }
+.toast { padding: 12px 22px; border-radius: 6px; background: #241a33; border: 1px solid var(--gold); box-shadow: 0 10px 30px #000a; font-size: 17px; animation: tin .25s ease; }
+@keyframes tin { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 1300px) { .grid4 { grid-template-columns: 1fr 1fr; } .grid2, .teach { grid-template-columns: 1fr; } .week { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<div id="management">
+  <div class="top">
+    <div class="brand"><small>MAGICAL ACADEMY · STAFF OFFICE</small><b>THE ACADEMY</b></div>
+    <div class="top-clock">
+      <div class="d"><span id="tc-day">—</span><br><em id="tc-period">—</em></div>
+      <div class="t" id="tc-time">--:--</div>
+      <span class="badge role-student" id="tc-role">—</span>
+      <button class="icon-btn" id="close" title="Close (F7 / Esc)">✕</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav>
+      <button class="nav-btn active" data-page="dashboard"><i>✧</i>DASHBOARD</button>
+      <button class="nav-btn staff-only" data-page="timetable"><i>▦</i>TIMETABLE</button>
+      <button class="nav-btn staff-only" data-page="teaching"><i>✦</i>CLASSES &amp; SPELLS</button>
+      <button class="nav-btn staff-only" data-page="students"><i>☉</i>STUDENTS</button>
+      <button class="nav-btn staff-only" data-page="points"><i>★</i>HOUSE POINTS</button>
+      <button class="nav-btn manager-only" data-page="staff"><i>♜</i>STAFF &amp; ROLES</button>
+      <div class="nav-foot"><b>F7</b> or <b>ESC</b> to close<br>Changes save instantly.</div>
+    </nav>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-head"><div><h1>Dashboard</h1><p id="dash-greet">Welcome to the staff office.</p></div></div>
+        <div class="grid4">
+          <div class="card stat"><div class="k">Time</div><div class="v" id="d-time">--:--</div><div class="s" id="d-day">—</div></div>
+          <div class="card stat"><div class="k">Happening now</div><div class="v" id="d-now">—</div><div class="s" id="d-detail">—</div></div>
+          <div class="card stat"><div class="k">Up next</div><div class="v" id="d-next">—</div><div class="s" id="d-next-time">—</div></div>
+          <div class="card stat"><div class="k">Curfew</div><div class="v" id="d-curfew">21:00</div><div class="s" id="d-curfew-in">—</div></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3>TODAY'S LESSONS <span class="count" id="d-today-count"></span></h3><div id="d-today"></div></div>
+          <div class="stack">
+            <div class="card staff-only">
+              <h3>AT A GLANCE</h3>
+              <div class="mini-stats">
+                <div class="mini"><b id="g-students">0</b><span>STUDENTS ONLINE</span></div>
+                <div class="mini"><b id="g-lessons">0</b><span>LESSONS THIS WEEK</span></div>
+                <div class="mini"><b id="g-mine">0</b><span>YOUR LESSONS</span></div>
+                <div class="mini"><b id="g-taught">0</b><span>SPELLS TAUGHT</span></div>
+              </div>
+              <div class="row">
+                <button class="btn primary" data-action="new-lesson">＋ NEW LESSON</button>
+                <button class="btn" data-goto="teaching">TEACH A CLASS</button>
+                <button class="btn manager-only" data-goto="staff">STAFF</button>
+              </div>
+            </div>
+            <div class="card staff-only"><h3>RECENT TEACHING</h3><div class="hist" id="d-history"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMETABLE -->
+      <section class="page" id="page-timetable">
+        <div class="page-head">
+          <div><h1>Timetable</h1><p>The full week of lessons. Click a lesson for details, editing and its register.</p></div>
+          <div class="actions">
+            <div class="seg"><button class="on" data-filter="all">ALL LESSONS</button><button data-filter="mine">MY LESSONS</button></div>
+            <button class="btn primary" data-action="new-lesson">＋ NEW LESSON</button>
+          </div>
+        </div>
+        <div class="week" id="week"></div>
+      </section>
+
+      <!-- TEACHING -->
+      <section class="page" id="page-teaching">
+        <div class="page-head"><div><h1>Classes &amp; Spells</h1><p>Pick one of your lessons to manage its register and teach the whole class a spell.</p></div></div>
+        <div class="teach">
+          <div class="card"><h3>YOUR LESSONS</h3><div class="lesson-pick" id="t-lessons"></div></div>
+          <div class="stack" id="t-detail"></div>
+        </div>
+        <div class="card" style="margin-top:14px"><h3>TEACHING HISTORY <span class="count" id="t-hist-count"></span></h3><div class="hist" id="t-history"></div></div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section class="page" id="page-students">
+        <div class="page-head"><div><h1>Students</h1><p>Everyone online with a student role. Click a student to teach or remove spells<span class="manager-only">, or change their year and occupation</span>.</p></div></div>
+        <div class="toolbar"><input id="s-search" placeholder="Search by name, account or house…"></div>
+        <div class="sgrid" id="s-grid"></div>
+      </section>
+
+      <!-- HOUSE POINTS -->
+      <section class="page" id="page-points">
+        <div class="page-head"><div><h1>House Points</h1><p>Award or take points from a house, or for a particular student. Everyone sees the standings in their Academy menu.</p></div></div>
+        <div class="hp-houses" id="hp-houses"></div>
+        <div class="grid2">
+          <div class="card"><h3>AWARD OR TAKE POINTS</h3><div id="hp-form"></div></div>
+          <div class="card"><h3>RECENT POINTS <span class="count" id="hp-count"></span></h3><div class="hist" id="hp-log"></div></div>
+        </div>
+      </section>
+
+      <!-- STAFF -->
+      <section class="page" id="page-staff">
+        <div class="page-head"><div><h1>Staff &amp; Roles</h1><p>Permission levels control the staff office. Occupation is what players see in their Academy menu.</p></div></div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>ASSIGN A ROLE BY ACCOUNT NAME</h3>
+          <div class="row">
+            <input id="r-name" placeholder="Account name, e.g. viking0355" style="max-width:320px">
+            <select id="r-role" style="max-width:220px">
+              <option value="student">Student</option><option value="professor">Professor</option>
+              <option value="headprofessor">Head Professor</option><option value="admin">Administrator</option>
+            </select>
+            <button class="btn primary" id="r-set">SET ROLE</button>
+          </div>
+          <div class="hint" style="margin-top:10px">Works for offline players too. The server protects the owner's administrator account.</div>
+        </div>
+        <div class="card">
+          <h3>ROSTER <span class="count" id="st-count"></span></h3>
+          <table><thead><tr><th>Character</th><th>Permission</th><th>Occupation</th><th>Year</th><th></th></tr></thead><tbody id="st-body"></tbody></table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<datalist id="dl-subjects"></datalist>
+<datalist id="dl-rooms">
+  <option value="Charms Classroom"><option value="Transfiguration Courtyard Classroom"><option value="Defence Against the Dark Arts Tower">
+  <option value="Potions Classroom"><option value="Herbology Greenhouses"><option value="History of Magic Classroom">
+  <option value="Astronomy Tower"><option value="Great Hall"><option value="Library"><option value="Flying Field">
+  <option value="Beasts Classroom"><option value="Divination Classroom"><option value="Room of Requirement"><option value="Clock Tower Courtyard">
+</datalist>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const WEEK = [1,2,3,4,5,6,0];
+const ROLE_NAMES = { student: "Student", professor: "Professor", headprofessor: "Head Professor", admin: "Administrator" };
+const CATS = [["damage","Damage"],["control","Control"],["force","Force"],["transfiguration","Transfiguration"],["essential","Essential"],["unforgivable","Unforgivable"]];
+const SPELL_CAT = {
+  Spell_Confringo:"damage", Spell_Diffindo:"damage", Spell_Expulso:"damage", Spell_Incendio:"damage", Spell_FiendFyre:"damage",
+  Spell_Levioso:"control", Spell_ArrestoMomentum:"control", Spell_Glacius:"control", Spell_Transformation:"transfiguration",
+  Spell_Accio:"force", Spell_Depulso:"force", Spell_Descendo:"force", Spell_Flipendo:"force",
+  Spell_AvadaKedavra:"unforgivable", Spell_Crucio:"unforgivable", Spell_Imperius:"unforgivable",
+  Spell_Wingardium:"transfiguration", Spell_Conjuration:"transfiguration", Spell_Vanishment:"transfiguration", Spell_TransformationOverland:"transfiguration"
+};
+const catOf = (id) => SPELL_CAT[id] || "essential";
+
+let sched = {}, T = { lessons: [], students: [], spells: [], history: [], staff: [], subjects: [] };
+let filter = "all", selLesson = "", search = "";
+
+function emit(name, data) { if (typeof callEvent === "function") callEvent(name, JSON.stringify(data ?? {})); else toast("Game bridge unavailable."); }
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function hhmm(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); }
+function toMin(t) { const p = String(t||"").split(":").map(Number); return p.length > 1 && !isNaN(p[0]) ? p[0]*60 + p[1] : null; }
+function colour(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h},55%,62%)`; }
+function ago(iso) { const d = (Date.now() - new Date(iso).getTime()) / 60000; if (!(d >= 0)) return ""; if (d < 1) return "just now"; if (d < 60) return Math.round(d) + "m ago"; if (d < 1440) return Math.round(d/60) + "h ago"; return Math.round(d/1440) + "d ago"; }
+const isStaff = () => ["admin","headprofessor","professor"].includes(sched.role || T.role);
+const isManager = () => ["admin","headprofessor"].includes(sched.role || T.role);
+const todayIdx = () => DAYS.indexOf(sched.day);
+const nowMin = () => toMin(sched.time) ?? 0;
+const spellById = (id) => (T.spells || []).find(s => s.id === id) || { id, name: String(id).replace(/^Spell_/, "") };
+
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  $("toasts").appendChild(t); setTimeout(() => t.remove(), 3800);
+  while ($("toasts").children.length > 3) $("toasts").firstChild.remove();
+}
+
+/* ---------- modal ---------- */
+function openModal(html, wide) { $("modal").className = "modal" + (wide ? " wide" : ""); $("modal").innerHTML = html; $("modal-bg").classList.add("open"); }
+function closeModal() { $("modal-bg").classList.remove("open"); $("modal").innerHTML = ""; }
+$("modal-bg").addEventListener("mousedown", e => { if (e.target === $("modal-bg")) closeModal(); });
+function confirmBox(title, message, okLabel, danger) {
+  return new Promise(resolve => {
+    openModal(`<h2>${esc(title)}</h2><div class="sub">${esc(message)}</div><div class="foot"><button class="btn" id="cb-no">GO BACK</button><button class="btn ${danger ? "danger" : "primary"}" id="cb-yes">${esc(okLabel)}</button></div>`);
+    $("cb-no").onclick = () => { closeModal(); resolve(false); };
+    $("cb-yes").onclick = () => { closeModal(); resolve(true); };
+  });
+}
+
+/* ---------- navigation ---------- */
+function go(page) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
+  renderAll();
+}
+document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => go(b.dataset.page));
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-goto]"); if (g) go(g.dataset.goto);
+  const a = e.target.closest("[data-action='new-lesson']"); if (a) lessonForm(null);
+});
+document.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => {
+  filter = b.dataset.filter; document.querySelectorAll("[data-filter]").forEach(x => x.classList.toggle("on", x === b)); renderWeek();
+});
+$("close").onclick = () => emit("academy:management:close");
+window.addEventListener("keydown", e => {
+  if (!$("management").classList.contains("visible")) return;
+  if (e.key === "Escape" || e.key === "F7") {
+    e.preventDefault();
+    if ($("modal-bg").classList.contains("open")) closeModal(); else emit("academy:management:close");
+  }
+}, true);
+
+function applyRole() {
+  const staff = isStaff(), manager = isManager();
+  document.querySelectorAll(".staff-only").forEach(el => el.style.display = staff ? "" : "none");
+  document.querySelectorAll(".manager-only").forEach(el => el.style.display = manager ? "" : "none");
+  const r = sched.role || T.role || "student";
+  $("tc-role").className = "badge role-" + r; $("tc-role").textContent = ROLE_NAMES[r] || r;
+  const active = document.querySelector(".page.active");
+  if (active && ((!staff && active.id !== "page-dashboard") || (!manager && active.id === "page-staff"))) go("dashboard");
+}
+
+/* ---------- dashboard ---------- */
+function renderDashboard() {
+  const d = sched;
+  $("tc-time").textContent = d.time || "--:--"; $("tc-day").textContent = d.day || "—"; $("tc-period").textContent = d.period || "—";
+  $("d-time").textContent = d.time || "--:--"; $("d-day").textContent = d.day || "—";
+  $("d-now").textContent = d.current || "—"; $("d-detail").textContent = d.detail || "";
+  $("d-next").textContent = d.next || "—"; $("d-next-time").textContent = d.nextTime && d.nextTime !== "--:--" ? "at " + d.nextTime : "";
+  $("d-curfew").textContent = d.curfew || "21:00";
+  const cm = toMin(d.curfew), n = nowMin();
+  $("d-curfew-in").textContent = cm == null ? "" : (cm > n && n >= 360 ? "in " + (Math.floor((cm-n)/60) ? Math.floor((cm-n)/60) + "h " : "") + ((cm-n)%60) + "m" : "In effect");
+
+  const today = (T.lessons.length ? T.lessons.filter(l => l.days.includes(todayIdx())) :
+    (d.lessons || []).map(l => ({ ...l, startMinute: toMin(l.start) }))).sort((a,b) => a.startMinute - b.startMinute);
+  $("d-today-count").textContent = today.length ? today.length + " SCHEDULED" : "";
+  $("d-today").innerHTML = today.length ? today.map(l => {
+    const end = l.startMinute + Number(l.duration), now = n >= l.startMinute && n < end, done = n >= end;
+    return `<div class="lrow ${now ? "now" : ""} ${done ? "done" : ""}" style="--c:${colour(l.subject)}">
+      <div class="tm">${hhmm(l.startMinute)} – ${hhmm(end)}</div><div class="bar"></div>
+      <div><div class="nm">${esc(l.subject)}</div><div class="mt">${esc([l.professor, l.room].filter(Boolean).join(" · "))}</div></div>
+      <div>${now ? '<span class="badge tag-now">NOW</span>' : done ? '<span class="badge role-student">DONE</span>' : ""}</div></div>`;
+  }).join("") : '<div class="empty">No lessons scheduled for today.</div>';
+
+  $("g-students").textContent = (T.students || []).length;
+  $("g-lessons").textContent = T.lessons.reduce((n, l) => n + l.days.length, 0);
+  $("g-mine").textContent = T.lessons.filter(l => l.canEdit).length;
+  $("g-taught").textContent = (T.history || []).filter(h => !h.revoked).length;
+  $("d-history").innerHTML = historyHtml((T.history || []).slice(0, 5));
+}
+
+function historyHtml(list) {
+  if (!list.length) return '<div class="empty">No spells taught yet.</div>';
+  return list.map(h => `<div class="hrow ${h.revoked ? "rev" : ""}"><div class="ic">${h.revoked ? "✕" : "✦"}</div>
+    <div class="tx"><b>${esc(h.spellName || h.spell)}</b> ${h.revoked ? "removed from" : "taught to"} <b>${esc(h.studentName || h.student)}</b> <em>by ${esc(h.teacher)}${h.lesson && !h.revoked ? " · " + esc(h.lesson) : ""}</em></div>
+    <div class="when">${ago(h.time)}</div></div>`).join("");
+}
+
+/* ---------- timetable ---------- */
+function renderWeek() {
+  const ti = todayIdx();
+  $("week").innerHTML = WEEK.map(d => {
+    const items = T.lessons.filter(l => l.days.includes(d) && (filter === "all" || l.canEdit)).sort((a,b) => a.startMinute - b.startMinute);
+    return `<div class="day-col ${d === ti ? "today" : ""}"><header><span>${DAYS[d].toUpperCase()}</span><span>${d === ti ? "TODAY" : items.length || ""}</span></header>
+      <div class="items">${items.map(l => `<button class="lcard ${l.canEdit ? "mine" : ""}" data-lesson="${esc(l.id)}" style="--c:${colour(l.subject)}">
+        <div class="tm">${hhmm(l.startMinute)} – ${hhmm(l.startMinute + l.duration)}</div><div class="nm">${esc(l.subject)}</div>
+        <div class="mt">${esc(l.room)}<br>${esc(l.professor || "")}</div></button>`).join("") || '<div class="hint" style="padding:6px 4px">No lessons</div>'}</div></div>`;
+  }).join("");
+  $("week").querySelectorAll("[data-lesson]").forEach(b => b.onclick = () => lessonDetail(b.dataset.lesson));
+}
+
+function lessonDetail(id) {
+  const l = T.lessons.find(x => x.id === id); if (!l) return;
+  openModal(`<h2>${esc(l.subject)}</h2><div class="sub">${esc(l.description || "No description.")}</div>
+    <div class="detail-grid">
+      <div><small>WHEN</small>${l.days.map(d => SHORT[d]).join(", ")} · ${hhmm(l.startMinute)} – ${hhmm(l.startMinute + l.duration)}</div>
+      <div><small>WHERE</small>${esc(l.room)}</div>
+      <div><small>PROFESSOR</small>${esc(l.professor || "Unassigned")}</div>
+      <div><small>REGISTER</small>${l.students.length} student${l.students.length === 1 ? "" : "s"}</div>
+    </div>
+    ${l.students.length ? `<div class="chips">${l.students.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>` : ""}
+    <div class="foot">
+      ${l.canEdit ? `<button class="btn danger" id="ld-cancel">CANCEL LESSON</button><span style="flex:1"></span>
+      <button class="btn" id="ld-class">REGISTER &amp; TEACH</button><button class="btn primary" id="ld-edit">EDIT</button>` :
+      `<span class="hint" style="margin-right:auto">Only the lesson's professor or a head professor can change this lesson.</span><button class="btn" id="ld-close">CLOSE</button>`}
+    </div>`);
+  if (l.canEdit) {
+    $("ld-edit").onclick = () => lessonForm(l);
+    $("ld-class").onclick = () => { closeModal(); selLesson = l.id; go("teaching"); };
+    $("ld-cancel").onclick = async () => {
+      if (await confirmBox("Cancel " + l.subject + "?", "This removes it from the timetable and deletes its Discord announcement. Students' learned spells are kept.", "CANCEL LESSON", true))
+        emit("academy:management:lesson:delete", { id: l.id });
+    };
+  } else $("ld-close").onclick = closeModal;
+}
+
+function lessonForm(l) {
+  const days = new Set(l ? l.days : []);
+  let dur = l ? l.duration : 60;
+  openModal(`<h2>${l ? "Edit lesson" : "New lesson"}</h2><div class="sub">${l ? "Changes apply immediately for everyone." : "It will appear on everyone's timetable and be announced on Discord."}</div>
+    <div class="form2">
+      <div class="field"><label class="f">SUBJECT</label><input id="lf-subject" list="dl-subjects" maxlength="60" placeholder="e.g. Charms" value="${esc(l ? l.subject : "")}"></div>
+      <div class="field"><label class="f">CLASSROOM</label><input id="lf-room" list="dl-rooms" maxlength="60" placeholder="e.g. Charms Classroom" value="${esc(l ? l.room : "")}"></div>
+      <div class="field"><label class="f">START TIME (GAME CLOCK)</label><input id="lf-start" type="time" value="${l ? hhmm(l.startMinute) : "09:00"}"></div>
+      <div class="field"><label class="f">DURATION</label>
+        <div class="durpick">${[30,45,60,90,120].map(m => `<button data-dur="${m}">${m}m</button>`).join("")}</div>
+        <input id="lf-dur" type="number" min="15" max="180" value="${dur}"></div>
+    </div>
+    <div class="field"><label class="f">DAYS</label><div class="daypick">${WEEK.map(d => `<button data-day="${d}">${SHORT[d].toUpperCase()}</button>`).join("")}</div></div>
+    <div class="field"><label class="f">DESCRIPTION <span id="lf-count" style="float:right;color:var(--dim)"></span></label><textarea id="lf-desc" maxlength="160" placeholder="What will students learn?">${esc(l ? l.description : "")}</textarea></div>
+    <div class="foot"><button class="btn" id="lf-cancel">CANCEL</button><button class="btn primary" id="lf-save">${l ? "SAVE CHANGES" : "CREATE LESSON"}</button></div>`);
+  const syncDur = () => document.querySelectorAll("[data-dur]").forEach(b => b.classList.toggle("on", Number(b.dataset.dur) === Number($("lf-dur").value)));
+  const syncDays = () => document.querySelectorAll("[data-day]").forEach(b => b.classList.toggle("on", days.has(Number(b.dataset.day))));
+  const syncCount = () => $("lf-count").textContent = $("lf-desc").value.length + " / 160";
+  document.querySelectorAll("[data-dur]").forEach(b => b.onclick = () => { $("lf-dur").value = b.dataset.dur; syncDur(); });
+  document.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { const d = Number(b.dataset.day); days.has(d) ? days.delete(d) : days.add(d); syncDays(); });
+  $("lf-dur").oninput = syncDur; $("lf-desc").oninput = syncCount; syncDur(); syncDays(); syncCount();
+  $("lf-cancel").onclick = closeModal;
+  $("lf-save").onclick = () => {
+    const data = { id: l ? l.id : "", subject: $("lf-subject").value.trim(), room: $("lf-room").value.trim(), start: $("lf-start").value,
+      duration: Number($("lf-dur").value), days: [...days], description: $("lf-desc").value };
+    if (!data.subject || !data.room) return toast("Add a subject and a classroom.");
+    if (!/^\d\d:\d\d$/.test(data.start)) return toast("Choose a start time.");
+    if (!(data.duration >= 15 && data.duration <= 180)) return toast("Duration must be between 15 and 180 minutes.");
+    if (!data.days.length) return toast("Pick at least one day.");
+    emit(l ? "academy:management:lesson:edit" : "academy:management:lesson:create", data);
+    closeModal();
+  };
+  setTimeout(() => $("lf-subject").focus(), 30);
+}
+
+/* ---------- spell picker ---------- */
+function spellPicker(container, { known = [], selected = "", onPick }) {
+  let q = "";
+  const draw = () => {
+    const groups = CATS.map(([c, label]) => {
+      const list = (T.spells || []).filter(s => catOf(s.id) === c && s.name.toLowerCase().includes(q));
+      if (!list.length) return "";
+      return `<div class="spell-group cat-${c}"><h4>${label.toUpperCase()}</h4><div class="chips">${list.map(s =>
+        `<button class="spell-btn cat-${c} ${s.id === selected ? "on" : ""}" data-spell="${s.id}" ${known.includes(s.id) ? "disabled title='Already known'" : ""}>${esc(s.name)}</button>`).join("")}</div></div>`;
+    }).join("");
+    container.querySelector(".spell-groups").innerHTML = groups || '<div class="empty">No spells match.</div>';
+    container.querySelectorAll("[data-spell]").forEach(b => b.onclick = () => { selected = b.dataset.spell; draw(); onPick(selected); });
+  };
+  container.innerHTML = `<div class="spell-picker"><input class="search" placeholder="Search spells…"><div class="spell-groups"></div></div>`;
+  container.querySelector(".search").oninput = e => { q = e.target.value.toLowerCase(); draw(); };
+  draw();
+}
+
+/* ---------- classes & spells ---------- */
+function renderTeaching() {
+  const mine = T.lessons.filter(l => l.canEdit).sort((a,b) => a.subject.localeCompare(b.subject));
+  if (!mine.some(l => l.id === selLesson)) selLesson = mine[0] ? mine[0].id : "";
+  $("t-lessons").innerHTML = mine.length ? mine.map(l => `<button class="lp ${l.id === selLesson ? "on" : ""}" data-lp="${esc(l.id)}" style="--c:${colour(l.subject)}">
+      <b>${esc(l.subject)}</b><span>${l.days.map(d => SHORT[d]).join(", ")} · ${hhmm(l.startMinute)} · ${l.students.length} registered</span></button>`).join("")
+    : '<div class="empty">You have no lessons yet.<br><br><button class="btn primary" data-action="new-lesson">＋ NEW LESSON</button></div>';
+  $("t-lessons").querySelectorAll("[data-lp]").forEach(b => b.onclick = () => { selLesson = b.dataset.lp; renderTeaching(); });
+  $("t-history").innerHTML = historyHtml((T.history || []).slice(0, 20));
+  $("t-hist-count").textContent = (T.history || []).length ? (T.history.length + " ENTRIES") : "";
+
+  const l = mine.find(x => x.id === selLesson);
+  if (!l) { $("t-detail").innerHTML = '<div class="card"><div class="empty">Create a lesson to start registering students.</div></div>'; return; }
+  const available = (T.students || []).filter(s => !l.students.some(n => n.toLowerCase() === s.account.toLowerCase()));
+  $("t-detail").innerHTML = `
+    <div class="card"><h3>CLASS REGISTER · ${esc(l.subject).toUpperCase()} <span class="count">${l.students.length} STUDENTS</span></h3>
+      <div class="chips" style="margin-bottom:14px">${l.students.length ? l.students.map(n => {
+        const s = (T.students || []).find(x => x.account.toLowerCase() === n.toLowerCase());
+        return `<span class="chip">${esc(s ? s.name : n)}<button data-remove="${esc(n)}" title="Remove from register">✕</button></span>`; }).join("") : '<span class="hint">No students registered yet.</span>'}</div>
+      <div class="row"><select id="t-add" style="max-width:340px"><option value="">${available.length ? "Add an online student…" : "No other students online"}</option>
+        ${available.map(s => `<option value="${esc(s.account)}">${esc(s.name)} (${esc(s.account)})</option>`).join("")}</select>
+        <button class="btn" id="t-add-btn" ${available.length ? "" : "disabled"}>ADD TO REGISTER</button></div>
+    </div>
+    <div class="card"><h3>TEACH THE CLASS A SPELL</h3><div id="t-picker"></div>
+      <div class="row" style="margin-top:14px"><span class="hint" id="t-pick-label">Pick a spell above.</span><span style="flex:1"></span>
+      <button class="btn primary" id="t-teach" disabled>TEACH CLASS</button></div></div>`;
+  let spell = "";
+  spellPicker($("t-picker"), { onPick: id => { spell = id; $("t-pick-label").textContent = spellById(id).name + " → all " + l.students.length + " registered students"; $("t-teach").disabled = !l.students.length; } });
+  $("t-detail").querySelectorAll("[data-remove]").forEach(b => b.onclick = () => emit("academy:management:teaching:roster:remove", { lessonId: l.id, nickname: b.dataset.remove }));
+  $("t-add-btn").onclick = () => { const n = $("t-add").value; if (!n) return toast("Choose a student."); emit("academy:management:teaching:roster:add", { lessonId: l.id, nickname: n }); };
+  $("t-teach").onclick = async () => {
+    if (!spell) return;
+    if (await confirmBox("Teach " + spellById(spell).name + "?", "Every student on the " + l.subject + " register (" + l.students.length + ") will learn it. Offline students get it next time they join.", "TEACH CLASS"))
+      emit("academy:management:teaching:grant:class", { lessonId: l.id, spellId: spell });
+  };
+}
+
+/* ---------- students ---------- */
+$("s-search").oninput = e => { search = e.target.value.toLowerCase(); renderStudents(); };
+function renderStudents() {
+  const list = (T.students || []).filter(s => !search || [s.name, s.account, s.house].join(" ").toLowerCase().includes(search));
+  $("s-grid").innerHTML = list.length ? list.map(s => `<button class="scard" data-student="${esc(s.account)}">
+      <div class="crest ${esc(s.house)}">${s.house ? s.house[0] : "?"}</div>
+      <div><b>${esc(s.name)}</b><span>${esc(s.account)} · Year ${s.year} · ${s.learned.length} spell${s.learned.length === 1 ? "" : "s"}</span></div></button>`).join("")
+    : `<div class="empty">${(T.students || []).length ? "No students match your search." : "No students are online right now."}</div>`;
+  $("s-grid").querySelectorAll("[data-student]").forEach(b => b.onclick = () => studentDetail(b.dataset.student));
+}
+
+function studentDetail(account) {
+  const s = (T.students || []).find(x => x.account === account); if (!s) return closeModal();
+  openModal(`<h2>${esc(s.name)}</h2><div class="sub">${esc(s.account)} · ${esc(s.house || "Unsorted")} · Year ${s.year}</div>
+    <label class="f">KNOWN SPELLS (${s.learned.length})</label>
+    <div class="chips" style="margin-bottom:18px">${s.learned.length ? s.learned.map(id => `<span class="chip cat-${catOf(id)}"><span class="dot"></span>${esc(spellById(id).name)}
+      ${id === "Spell_Stupefy" ? "" : `<button data-revoke="${id}" title="Remove spell">✕</button>`}</span>`).join("") : '<span class="hint">Only Basic Cast.</span>'}</div>
+    <label class="f">TEACH A NEW SPELL</label><div id="sd-picker"></div>
+    <div class="row" style="margin-top:12px"><span class="hint" id="sd-label">Pick a spell above.</span><span style="flex:1"></span><button class="btn primary" id="sd-teach" disabled>TEACH SPELL</button></div>
+    ${isManager() ? `<div style="border-top:1px solid var(--edge);margin-top:20px;padding-top:16px"><label class="f">SCHOOL RECORD</label>
+      <div class="row"><select id="sd-year" style="max-width:140px">${[1,2,3,4,5,6,7].map(y => `<option value="${y}" ${y === s.year ? "selected" : ""}>Year ${y}</option>`).join("")}</select>
+      <input id="sd-occ" maxlength="40" style="max-width:260px" placeholder="Occupation (default: Student)" value="${esc(s.occupation === "Student" ? "" : s.occupation)}">
+      <button class="btn" id="sd-save">SAVE</button></div></div>` : ""}
+    <div class="foot"><button class="btn" id="sd-close">CLOSE</button></div>`, true);
+  let spell = "";
+  spellPicker($("sd-picker"), { known: s.learned, onPick: id => { spell = id; $("sd-label").textContent = "Teach " + spellById(id).name + " to " + s.name; $("sd-teach").disabled = false; } });
+  $("sd-teach").onclick = () => { if (spell) emit("academy:management:teaching:grant:individual", { nickname: s.account, spellId: spell }); };
+  $("sd-close").onclick = closeModal;
+  $("modal").querySelectorAll("[data-revoke]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.revoke;
+    if (await confirmBox("Remove " + spellById(id).name + "?", s.name + " will no longer be able to cast it.", "REMOVE SPELL", true))
+      emit("academy:management:teaching:revoke", { nickname: s.account, spellId: id });
+    else studentDetail(account);
+  });
+  if ($("sd-save")) $("sd-save").onclick = () => emit("academy:management:student:update", { account: s.account, year: Number($("sd-year").value), occupation: $("sd-occ").value.trim() });
+  studentDetail.open = account;
+}
+
+/* ---------- staff ---------- */
+async function setRole(account, role) {
+  if (!account) return toast("Enter an account name.");
+  const ok = await confirmBox("Make " + account + " " + (ROLE_NAMES[role] || role) + "?",
+    role === "admin" ? "Administrators can change everyone's roles. Only give this to people you trust." :
+    role === "student" ? "They will lose access to the staff office." : "They will get access to the staff office tools for this role.",
+    "CONFIRM", role === "admin" || role === "student");
+  if (ok) emit("academy:management:role:set", { nickname: account, role });
+  else renderStaff();
+}
+$("r-set").onclick = () => setRole($("r-name").value.trim().toLowerCase(), $("r-role").value);
+
+function renderStaff() {
+  const list = T.staff || [];
+  $("st-count").textContent = list.length ? list.length + " PEOPLE" : "";
+  $("st-body").innerHTML = list.length ? list.map(p => `<tr>
+    <td><span class="online-dot ${p.online ? "on" : ""}"></span><b>${esc(p.name)}</b> <span class="acct">${esc(p.account)}</span></td>
+    <td><select data-role="${esc(p.account)}" ${p.account === "reiss1892" ? "disabled" : ""} style="max-width:180px">${Object.keys(ROLE_NAMES).map(r => `<option value="${r}" ${r === p.role ? "selected" : ""}>${ROLE_NAMES[r]}</option>`).join("")}</select></td>
+    <td><input data-occ="${esc(p.account)}" maxlength="40" placeholder="${p.role === "student" ? "Student" : ROLE_NAMES[p.role]}" value="${esc(p.occupation)}" style="max-width:220px"></td>
+    <td>${p.role === "student" && !p.occupation ? `<select data-year="${esc(p.account)}" style="max-width:110px">${[1,2,3,4,5,6,7].map(y => `<option value="${y}" ${y === p.year ? "selected" : ""}>Year ${y}</option>`).join("")}</select>` : '<span class="hint">—</span>'}</td>
+    <td><button class="btn small" data-save="${esc(p.account)}">SAVE</button></td></tr>`).join("")
+    : '<tr><td colspan="5" class="empty">No one to show.</td></tr>';
+  $("st-body").querySelectorAll("[data-role]").forEach(sel => sel.onchange = () => setRole(sel.dataset.role, sel.value));
+  $("st-body").querySelectorAll("[data-save]").forEach(b => b.onclick = () => {
+    const a = b.dataset.save, y = $("st-body").querySelector(`[data-year="${a}"]`);
+    emit("academy:management:student:update", { account: a, occupation: $("st-body").querySelector(`[data-occ="${a}"]`).value.trim(), year: y ? Number(y.value) : "" });
+  });
+}
+
+/* ---------- data ---------- */
+function renderAll() {
+  applyRole(); renderDashboard();
+  const page = (document.querySelector(".page.active") || {}).id;
+  if (page === "page-timetable") renderWeek();
+  if (page === "page-teaching") renderTeaching();
+  if (page === "page-students") renderStudents();
+  if (page === "page-staff") renderStaff();
+}
+
+window.addEventListener("academy:schedule:data", e => {
+  sched = e.detail || {};
+  applyRole(); renderDashboard();
+  const page = (document.querySelector(".page.active") || {}).id;
+  if (page === "page-timetable" && !$("modal-bg").classList.contains("open")) renderWeek();
+});
+window.addEventListener("academy:teaching:data", e => {
+  T = Object.assign({ lessons: [], students: [], spells: [], history: [], staff: [], subjects: [] }, e.detail || {});
+  T.lessons = (T.lessons || []).map(l => ({ ...l, startMinute: Number(l.startMinute ?? toMin(l.start)) || 0, days: Array.isArray(l.days) ? l.days.map(Number) : [], students: Array.isArray(l.students) ? l.students : [], duration: Number(l.duration) || 0 }));
+  $("dl-subjects").innerHTML = (T.subjects || []).map(s => `<option value="${esc(s)}">`).join("");
+  const modalOpen = $("modal-bg").classList.contains("open");
+  const page = (document.querySelector(".page.active") || {}).id;
+  if (modalOpen && studentDetail.open && page === "page-students") studentDetail(studentDetail.open);
+  else if (modalOpen) { applyRole(); renderDashboard(); return; }
+  renderAll();
+});
+window.addEventListener("academy:notice", e => toast((e.detail || {}).message || "Update received."));
+window.addEventListener("academy:management:visibility", e => {
+  const open = !!(e.detail || {}).visible;
+  $("management").classList.toggle("visible", open);
+  if (!open) { closeModal(); studentDetail.open = null; } else renderAll();
+});
+const _close = closeModal; closeModal = function () { studentDetail.open = null; _close(); };
+</script>
+<!-- HOUSE_POINTS_PAGE -->
+<style>
+.hp-houses { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 14px; }
+.hp-house { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 8px; border: 1px solid var(--edge); background: linear-gradient(160deg, rgba(39,28,55,.75), rgba(18,13,26,.85)); }
+.hp-house .crest { width: 48px; height: 56px; font-size: 20px; }
+.hp-house small { display: block; font-family: var(--cinzel); font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--muted); }
+.hp-house b { font-family: var(--cinzel); font-size: 32px; line-height: 1.1; }
+.hp-house.first { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(198,164,94,.25) inset; }
+.hp-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.hp-pick button { padding: 9px 14px; border-radius: 5px; border: 1px solid rgba(198,164,94,.25); background: rgba(5,3,9,.5); cursor: pointer; font-family: var(--cinzel); font-size: 11.5px; font-weight: 700; letter-spacing: 1px; color: var(--muted); }
+.hp-pick button.on { background: rgba(198,164,94,.22); color: var(--gold-l); border-color: var(--gold); }
+.hp-pick button.plus.on { background: rgba(108,194,138,.18); color: #9fe0b3; border-color: var(--green); }
+.hp-pick button.minus.on { background: rgba(208,96,90,.18); color: #f0a39d; border-color: var(--red); }
+.hrow.hp-up .ic { background: rgba(108,194,138,.18); color: var(--green); }
+.hrow.hp-down .ic { background: rgba(208,96,90,.18); color: var(--red); }
+@media (max-width: 1300px) { .hp-houses { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+(() => {
+  const HOUSES = ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin"];
+  let HP = { standings: [], log: [], students: [], max: 50 }, F = { house: "", nick: "", amount: null, reason: "" }, busy = false;
+  const request = () => emit("academy:management:points:request");
+  function render() {
+    const box = $("hp-houses"); if (!box) return;
+    const st = HP.standings.length ? HP.standings : HOUSES.map(h => ({ house: h, points: 0 }));
+    box.innerHTML = st.map((s, i) => `<div class="hp-house${i === 0 && s.points > 0 ? " first" : ""}"><div class="crest ${esc(s.house)}">${esc(s.house[0])}</div><div><small>${["1ST","2ND","3RD","4TH"][i]} · ${esc(s.house.toUpperCase())}</small><b>${esc(s.points)}</b></div></div>`).join("");
+    const amounts = [5, 10, 20, 50].filter(n => n <= HP.max);
+    const studentOpts = HP.students.map(s => `<option value="${esc(s.nick)}" ${F.nick === s.nick ? "selected" : ""}>${esc(s.name)} (${esc(s.house)})</option>`).join("");
+    $("hp-form").innerHTML = `
+      <div class="field"><label class="f">FOR A STUDENT (OPTIONAL)</label>
+        <select id="hp-student"><option value="">No particular student, choose a house below</option>${studentOpts}</select></div>
+      <div class="field" ${F.nick ? 'style="display:none"' : ""}><label class="f">HOUSE</label>
+        <div class="hp-pick">${HOUSES.map(h => `<button data-hp-house="${h}" class="${F.house === h ? "on" : ""}">${h.toUpperCase()}</button>`).join("")}</div></div>
+      <div class="field"><label class="f">POINTS</label>
+        <div class="hp-pick">${amounts.map(n => `<button class="plus ${F.amount === n ? "on" : ""}" data-hp-amt="${n}">+${n}</button>`).join("")}${amounts.map(n => `<button class="minus ${F.amount === -n ? "on" : ""}" data-hp-amt="${-n}">−${n}</button>`).join("")}</div></div>
+      <div class="field"><label class="f">REASON</label><input id="hp-reason" maxlength="120" placeholder="e.g. An outstanding Transfiguration essay" value="${esc(F.reason)}"></div>
+      <button class="btn primary" id="hp-go" ${busy || F.amount == null || (!F.house && !F.nick) ? "disabled" : ""}>${F.amount == null ? "CHOOSE AN AMOUNT" : (F.amount > 0 ? "AWARD " + F.amount + " POINTS" : "TAKE " + Math.abs(F.amount) + " POINTS")}</button>`;
+    $("hp-student").onchange = (e) => { F.nick = e.target.value; if (F.nick) F.house = ""; render(); };
+    document.querySelectorAll("[data-hp-house]").forEach(b => b.onclick = () => { F.house = b.dataset.hpHouse; render(); });
+    document.querySelectorAll("[data-hp-amt]").forEach(b => b.onclick = () => { F.amount = Number(b.dataset.hpAmt); render(); });
+    $("hp-reason").oninput = (e) => { F.reason = e.target.value; };
+    $("hp-go").onclick = () => {
+      if (busy) return;
+      if (F.reason.trim().length < 3) { toast("Please give a reason."); return; }
+      busy = true; $("hp-go").disabled = true;
+      emit("academy:management:points:award", { house: F.house, nick: F.nick, amount: F.amount, reason: F.reason.trim() });
+      setTimeout(() => { busy = false; }, 1500);
+    };
+    $("hp-count").textContent = HP.log.length ? HP.log.length + " SHOWN" : "";
+    $("hp-log").innerHTML = HP.log.length ? HP.log.map(e => `<div class="hrow ${e.amount > 0 ? "hp-up" : "hp-down"}"><div class="ic">${e.amount > 0 ? "+" : "−"}</div><div class="tx"><b>${e.amount > 0 ? "+" : ""}${esc(e.amount)} ${esc(e.house)}</b>${e.target ? " · " + esc(e.target) : ""} <em>by ${esc(e.by || "Staff")}: “${esc(e.reason || "")}”</em></div><div class="when">${esc(ago(e.at))}</div></div>`).join("") : `<div class="empty">No points awarded yet this term.</div>`;
+  }
+  window.addEventListener("academy:housepoints:data", (e) => {
+    let d = e.detail; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = null; }
+    if (!d) return;
+    HP = Object.assign({ standings: [], log: [], students: [], max: 50 }, d);
+    if (busy) { busy = false; F.amount = null; F.reason = ""; }
+    render();
+  });
+  document.querySelectorAll('[data-page="points"]').forEach(b => b.addEventListener("click", () => { render(); request(); }));
+  window.addEventListener("academy:management:visibility", (e) => { if ((e.detail || {}).visible) request(); });
+  render();
+})();
+</script>
+<!-- /HOUSE_POINTS_PAGE -->
+</body>
+</html>

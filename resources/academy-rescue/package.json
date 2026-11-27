@@ -1,0 +1,13 @@
+{
+  "name": "academy-rescue",
+  "version": "1.0.0",
+  "description": "Temporary Great Hall rescue teleport",
+  "mafiahub": {
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "clientScripts": [
+      "client/main.js"
+    ]
+  }
+}

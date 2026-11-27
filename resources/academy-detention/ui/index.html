@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Detention Panel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--gold:#c6a45e;--gold-hi:#ead49b;--ink:#f3e6c4;--muted:#b9a780;--line:rgba(198,164,94,.28);--bad:#d9705f;--good:#7fc79a}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,rgba(40,24,52,.55),rgba(6,5,10,.88) 70%)}
+.panel{position:relative;width:min(1240px,92vw);height:min(800px,88vh);display:flex;flex-direction:column;background:linear-gradient(170deg,rgba(30,22,38,.97),rgba(12,9,16,.97));border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.panel:before,.panel:after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold);opacity:.7}
+.panel:before{top:10px;left:10px;border-right:0;border-bottom:0}.panel:after{bottom:10px;right:10px;border-left:0;border-top:0}
+header{padding:28px 44px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end}
+.kicker{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:6px;color:var(--gold)}
+h1{margin:6px 0 0;font-family:'Cinzel',Georgia,serif;font-size:34px;font-weight:600;letter-spacing:4px;color:var(--gold-hi)}
+.me{font-style:italic;font-size:19px;color:var(--muted);text-align:right}
+.me b{font-style:normal;color:var(--ink)}
+.body{flex:1;display:grid;grid-template-columns:210px 1fr 380px;min-height:0}
+nav{border-right:1px solid var(--line);padding:20px 0}
+nav button{display:flex;justify-content:space-between;width:100%;padding:13px 26px;background:none;border:0;border-left:2px solid transparent;color:var(--muted);font:600 13px 'Cinzel',Georgia,serif;letter-spacing:2px;text-align:left;cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--gold-hi);border-left-color:var(--gold);background:linear-gradient(90deg,rgba(198,164,94,.10),transparent)}
+nav .count{min-width:22px;padding:1px 7px;border-radius:10px;background:rgba(217,112,95,.25);color:#f1b3a7;font-size:11px;text-align:center}
+nav .count:empty{display:none}
+main{overflow:auto;padding:22px 28px}
+main::-webkit-scrollbar,aside::-webkit-scrollbar{width:8px}main::-webkit-scrollbar-thumb,aside::-webkit-scrollbar-thumb{background:rgba(198,164,94,.3);border-radius:4px}
+.search{width:100%;padding:11px 15px;margin-bottom:16px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:3px;color:var(--ink);font:18px 'Cormorant Garamond',Georgia,serif;outline:none}
+.search:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:12px 16px;margin-bottom:8px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.02);cursor:pointer;transition:border-color .15s,background .15s}
+.row:hover{border-color:var(--gold)}
+.row.sel{border-color:var(--gold-hi);background:rgba(198,164,94,.08)}
+.row.off{opacity:.5;cursor:default}
+.row.off:hover{border-color:var(--line)}
+.row b{font-size:21px;font-weight:600}
+.row small{display:block;font-size:15px;color:var(--muted)}
+.tag{font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:2px;padding:4px 9px;border-radius:3px;border:1px solid var(--line);color:var(--muted)}
+.tag.Gryffindor{color:#f0a49c;border-color:#9c2b26}.tag.Slytherin{color:#9fdcb3;border-color:#2f6b44}.tag.Ravenclaw{color:#a9bdf0;border-color:#3e64ad}.tag.Hufflepuff{color:#efd27c;border-color:#c9a227}
+.tag.det{color:#f1b3a7;border-color:var(--bad)}
+.empty{padding:50px 10px;text-align:center;font-style:italic;font-size:20px;color:var(--muted)}
+aside{border-left:1px solid var(--line);padding:22px 26px;overflow:auto}
+aside h2{margin:0 0 14px;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:4px;color:var(--gold)}
+.who{font-family:'Cinzel',Georgia,serif;font-size:24px;color:var(--ink);margin-bottom:4px}
+.whosub{font-style:italic;color:var(--muted);margin-bottom:20px;font-size:17px}
+label{display:block;font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:3px;color:var(--gold);margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:rgba(0,0,0,.25);color:var(--ink);font:600 16px 'Cormorant Garamond',Georgia,serif;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.chip.on{border-color:var(--gold-hi);background:rgba(198,164,94,.18);color:var(--gold-hi)}
+textarea{width:100%;height:90px;padding:10px 12px;resize:none;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:3px;color:var(--ink);font:18px 'Cormorant Garamond',Georgia,serif;outline:none}
+textarea:focus{border-color:var(--gold)}
+.go{width:100%;margin-top:20px;padding:15px;cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:15px;font-weight:700;letter-spacing:4px;color:#1d0c08;background:linear-gradient(180deg,#f0a493,#c9604c 55%,#8f3426);border:1px solid #f3b4a5;border-radius:3px}
+.go:disabled{filter:grayscale(.7) brightness(.6);cursor:default}
+.msg{min-height:22px;margin-top:12px;font-style:italic;font-size:17px}
+.msg.ok{color:var(--good)}.msg.bad{color:var(--bad)}
+.card{padding:14px 16px;margin-bottom:10px;border:1px solid rgba(217,112,95,.45);border-radius:4px;background:rgba(217,112,95,.06);display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.card b{font-size:21px}
+.card .time{font-family:'Cinzel',Georgia,serif;font-size:22px;color:#f1b3a7;text-align:right}
+.card small{grid-column:1/-1;color:var(--muted);font-size:16px}
+.rel{padding:7px 14px;border:1px solid var(--line);border-radius:3px;background:none;color:var(--ink);font:600 12px 'Cinzel',Georgia,serif;letter-spacing:2px;cursor:pointer}
+.rel:hover{border-color:var(--good);color:var(--good)}
+.log{padding:10px 4px;border-bottom:1px solid rgba(198,164,94,.12);font-size:17px}
+.log em{color:var(--muted);font-size:14px;display:block}
+.warn{padding:12px 16px;margin-bottom:16px;border:1px solid rgba(217,112,95,.5);border-radius:4px;color:#f1b3a7;font-size:17px}
+.standings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.hs{padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.2);text-align:center}
+.hs small{display:block;font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:2px}
+.hs b{font-family:'Cinzel',Georgia,serif;font-size:24px}
+.hs.Gryffindor small{color:#f0a49c}.hs.Slytherin small{color:#9fdcb3}.hs.Ravenclaw small{color:#a9bdf0}.hs.Hufflepuff small{color:#efd27c}
+.sep{height:1px;margin:26px 0 6px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.chip.plus.on{border-color:#7fc79a;color:#9fe0b3;background:rgba(127,199,154,.14)}
+.chip.minus.on{border-color:#d9705f;color:#f1b3a7;background:rgba(217,112,95,.14)}
+.go.pts{background:linear-gradient(180deg,#f0d898,#c6a45e 55%,#a3801f);color:#1a1408;border-color:#f2c96a}
+.log .pp{color:#9fe0b3}.log .pm{color:#f1b3a7}
+footer{padding:12px 44px;border-top:1px solid var(--line);font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;color:#8a7a5a;text-align:right}
+</style>
+</head>
+<body>
+<div id="wrap"><section class="panel">
+  <header>
+    <div><div class="kicker">HOGWARTS · ORDER AND CONDUCT</div><h1>Detention Panel</h1></div>
+    <div class="me" id="me">Loading…</div>
+  </header>
+  <div class="body">
+    <nav>
+      <button data-tab="students" class="on">STUDENTS <span class="count" id="n-students"></span></button>
+      <button data-tab="active">IN DETENTION <span class="count" id="n-active"></span></button>
+      <button data-tab="log">RECORD</button>
+    </nav>
+    <main id="main"><div class="empty">Loading…</div></main>
+    <aside id="aside"></aside>
+  </div>
+  <footer>F5 OR ESC TO CLOSE</footer>
+</section></div>
+<script>
+const $=id=>document.getElementById(id);
+const send=(n,d)=>{if(typeof callEvent==="function")callEvent(n,d==null?null:JSON.stringify(d));};
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):v}catch(_){return null}};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+const QUICK=["Out of bounds after curfew","Duelling in the corridors","Disrupting a lesson","Disrespecting a prefect","Rule breaking"];
+let D=null,tab="students",picked=null,mins=null,reason="",query="",busy=false,receivedAt=Date.now(),pts=null,ptsReason="";
+
+function fmt(ms){const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function render(){
+  if(!D)return;
+  $("me").textContent="";$("me").append("Signed in as ");$("me").append(el("b",null,D.me.name));$("me").append(" · "+(D.me.staff?"Staff":"Prefect"));
+  $("n-active").textContent=D.active.length||"";
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  const m=$("main");m.innerHTML="";
+  if(!D.spotSet){m.appendChild(el("div","warn",D.me.staff?"No detention room is set. Stand in the room in the Slytherin dungeon and type /setdetention.":"No detention room is set yet. Ask a member of staff to set it."));}
+  if(tab==="students"){
+    if(D.housePoints){const st=el("div","standings");D.housePoints.standings.forEach(h=>{const c=el("div","hs "+h.house);c.append(el("small",null,h.house.toUpperCase()));c.append(el("b",null,String(h.points)));st.append(c);});m.appendChild(st);}
+    const s=el("input","search");s.placeholder="Search students";s.value=query;s.oninput=()=>{query=s.value;render();setTimeout(()=>{const n=document.querySelector(".search");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},0);};
+    m.appendChild(s);
+    const list=D.players.filter(p=>!query||p.name.toLowerCase().includes(query.toLowerCase())||p.nick.toLowerCase().includes(query.toLowerCase()));
+    if(!list.length)m.appendChild(el("div","empty",D.players.length?"No one matches that.":"No other players are online."));
+    list.forEach(p=>{
+      const off=false;
+      const r=el("div","row"+(picked&&picked.nick===p.nick?" sel":"")+(off?" off":""));
+      const left=el("div");left.append(el("b",null,p.name));left.append(el("small",null,p.nick+(p.role!=="student"?" · "+p.role:"")));
+      r.append(left);
+      r.append(el("span","tag "+(p.house||""),(p.house||"No house").toUpperCase()));
+      r.append(p.detained?el("span","tag det","IN DETENTION"):el("span",null,""));
+      r.onclick=()=>{picked=p;mins=mins||D.durations[0];render();};
+      m.appendChild(r);
+    });
+  } else if(tab==="active"){
+    if(!D.active.length)m.appendChild(el("div","empty","No one is in detention."));
+    const elapsed=Date.now()-receivedAt;
+    D.active.forEach(a=>{
+      const c=el("div","card");
+      const l=el("div");l.append(el("b",null,a.name));c.append(l);
+      const t=el("div","time",a.online?fmt(a.remainingMs-elapsed):"paused");t.dataset.ms=a.remainingMs;t.dataset.on=a.online?"1":"";c.append(t);
+      c.append(el("small",null,"“"+a.reason+"” · "+a.minutes+" min from "+a.byName+(a.online?"":" · offline")));
+      const b=el("button","rel","RELEASE");b.onclick=()=>send("prefect:release",{nick:a.nick});c.append(b);
+      m.appendChild(c);
+    });
+  } else {
+    if(!D.log.length)m.appendChild(el("div","empty","Nothing recorded yet."));
+    D.log.forEach(x=>{
+      const r=el("div","log");
+      const when=new Date(x.at);const ts=when.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" "+when.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
+      if(x.type==="points"){const sp=el("span",x.amount>0?"pp":"pm",(x.amount>0?"+":"")+x.amount+" "+x.house);r.append(sp);r.append(" · "+x.by+(x.target&&x.target!==x.house?" (for "+x.target+")":"")+": “"+x.reason+"”");}else r.append(x.type==="detention"?x.by+" gave "+x.target+" "+x.minutes+" min: “"+x.reason+"”":x.type==="released"?x.by+" released "+x.target:x.target+" finished their detention");
+      r.append(el("em",null,ts));m.appendChild(r);
+    });
+  }
+  renderAside();
+}
+function renderAside(){
+  const a=$("aside");a.innerHTML="";
+  a.append(el("h2",null,"ASSIGN DETENTION"));
+  if(!picked){a.append(el("div","whosub","Choose a student from the list."));return;}
+  a.append(el("div","who",picked.name));
+  a.append(el("div","whosub",(picked.house||"No house")+" · "+picked.nick));
+  a.append(el("label",null,"DURATION (MINUTES)"));
+  const ch=el("div","chips");
+  D.durations.forEach(m=>{const c=el("button","chip"+(mins===m?" on":""),String(m));c.onclick=()=>{mins=m;renderAside();};ch.append(c);});
+  a.append(ch);
+  a.append(el("label",null,"REASON"));
+  const q=el("div","chips");
+  QUICK.forEach(t=>{const c=el("button","chip"+(reason===t?" on":""),t);c.onclick=()=>{reason=t;renderAside();};q.append(c);});
+  a.append(q);
+  const ta=el("textarea");ta.placeholder="Or write your own reason…";ta.maxLength=140;ta.value=QUICK.includes(reason)?"":reason;ta.oninput=()=>{reason=ta.value;document.querySelectorAll("aside .chips:last-of-type .chip").forEach(c=>c.classList.remove("on"));};
+  ta.style.marginTop="10px";a.append(ta);
+  const go=el("button","go","SEND TO DETENTION");go.disabled=busy||!D.spotSet;
+  go.onclick=()=>{if(busy)return;busy=true;go.disabled=true;$("msg").textContent="";send("prefect:assign",{nick:picked.nick,minutes:mins,reason:reason.trim()});};
+  const blocked=picked.protected||picked.detained;
+  if(blocked){go.disabled=true;go.textContent=picked.detained?"ALREADY IN DETENTION":"CAN'T GIVE DETENTION";}
+  a.append(go);
+  if(D.housePoints&&picked.house){
+    a.append(el("div","sep"));
+    a.append(el("h2",null,"HOUSE POINTS · "+picked.house.toUpperCase()));
+    const pc=el("div","chips");
+    [1,-1].forEach(sg=>D.housePoints.amounts.forEach(v=>{[sg*v].forEach(n=>{const c=el("button","chip "+(n>0?"plus":"minus")+(pts===n?" on":""),(n>0?"+":"−")+Math.abs(n));c.onclick=()=>{pts=n;renderAside();};pc.append(c);});}));
+    a.append(pc);
+    const pr=el("input","search");pr.placeholder="Reason, e.g. a brilliant answer in Charms";pr.maxLength=120;pr.value=ptsReason;pr.style.marginTop="12px";pr.style.marginBottom="0";pr.oninput=()=>{ptsReason=pr.value;};
+    a.append(pr);
+    const pg=el("button","go pts",pts==null?"CHOOSE AN AMOUNT":(pts>0?"AWARD "+pts+" POINTS":"TAKE "+Math.abs(pts)+" POINTS"));pg.disabled=busy||pts==null;
+    pg.onclick=()=>{if(busy||pts==null)return;busy=true;pg.disabled=true;send("prefect:points",{nick:picked.nick,amount:pts,reason:ptsReason.trim()});};
+    a.append(pg);
+  }
+  const msg=el("div","msg");msg.id="msg";a.append(msg);
+}
+setInterval(()=>{const elapsed=Date.now()-receivedAt;document.querySelectorAll(".card .time").forEach(t=>{if(t.dataset.on)t.textContent=fmt(Number(t.dataset.ms)-elapsed);});},1000);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();});
+window.addEventListener("prefect:loading",()=>{D=null;picked=null;mins=null;reason="";query="";busy=false;tab="students";$("main").innerHTML='<div class="empty">Loading…</div>';$("aside").innerHTML="";});
+window.addEventListener("prefect:data",e=>{D=parse(e.detail);receivedAt=Date.now();if(D&&picked){const np=D.players.find(p=>p.nick===picked.nick);picked=np||null;}render();});
+window.addEventListener("prefect:result",e=>{const r=parse(e.detail)||{};busy=false;if(r.ok){reason="";pts=null;ptsReason="";}render();const m=$("msg")||(()=>{renderAside();return $("msg");})();if(m){m.className="msg "+(r.ok?"ok":"bad");m.textContent=r.message||"";}});
+window.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="F5"){e.preventDefault();send("prefect:close");}});
+</script>
+</body>
+</html>

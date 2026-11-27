@@ -1,0 +1,62 @@
+{
+  "first": "Evangeline",
+  "last": "West",
+  "age": 30,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "female",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Evangeline",
+      "last": "West"
+    },
+    "presets": {
+      "browColour": "EyebrowColorFemale001",
+      "browShape": "EyebrowFemale003",
+      "eyeColour": "EyeColorFemale004",
+      "faceShape": "Eluvia",
+      "hairColour": "HairColorFemale001",
+      "hairStyle": "LongHair_Curly",
+      "marking0": "MarkingFemale000a",
+      "marking1": "MarkingFemale001a",
+      "marking2": "MarkingFemale002a",
+      "skin": "SkinColorFemale021"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": "Gryffindor",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-27T14:19:47.861Z",
+    "formerStudent": true,
+    "completedAt": "2026-11-27T14:19:47.863Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-11-27T14:19:47.861Z",
+  "occupation": "Professor",
+  "backstory": "",
+  "heightRoll": 10,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 367952.5,
+    "y": -451702.5,
+    "z": -81892.25,
+    "yaw": -19.06866043617229
+  }
+}

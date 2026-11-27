@@ -1,0 +1,96 @@
+const APPARITION_DESTINATIONS = new Map([
+    // Common rooms
+    ["FT_HW_GryffindorCommonRoom", "Gryffindor Common Room"],
+    ["FT_HW_SlytherinCommonRoom", "Slytherin Common Room"],
+    ["FT_HW_RavenclawCommonRoom", "Ravenclaw Common Room"],
+    ["FT_HW_HufflepuffCommonRoom", "Hufflepuff Common Room"],
+
+    // Classrooms and lessons
+    ["FT_HW_CharmsClass", "Charms Classroom"],
+    ["FT_HW_DadaClass", "Defence Against the Dark Arts"],
+    ["FT_HW_DivinationClass", "Divination Classroom"],
+    ["FT_HW_PotionsClass", "Potions Classroom"],
+    ["FT_HW_TransfigurationClass", "Transfiguration Classroom"],
+    ["FT_HW_FlyingClass", "Flying Class"],
+    ["FT_HW_FigClass", "Professor Fig's Classroom"],
+    ["FT_HW_Greenhouses", "Greenhouses"],
+
+    // Hogwarts locations
+    ["FT_HW_GreatHall", "Great Hall"],
+    ["FT_HW_Library", "Library"],
+    ["FT_HW_HospitalWing", "Hospital Wing"],
+    ["FT_HW_AstronomyTower", "Astronomy Tower"],
+    ["FT_HW_BellTowerCourtyard", "Bell Tower Courtyard"],
+    ["FT_HW_Boathouse", "Boathouse"],
+    ["FT_HW_CentralTower", "Central Tower"],
+    ["FT_HW_ClockTowerCourtyard", "Clock Tower Courtyard"],
+    ["FT_HW_DADATower", "Defence Against the Dark Arts Tower"],
+    ["FT_HW_FacultyTower", "Faculty Tower"],
+    ["FT_HW_Grandstaircase", "Grand Staircase"],
+    ["FT_HW_GrandStaircaseTower", "Grand Staircase Tower"],
+    ["FT_HW_HogwartsDungeon", "Hogwarts Dungeon"],
+    ["FT_HW_LowerGrandstaircase", "Lower Grand Staircase"],
+    ["FT_HW_MagicalCreatures", "Magical Creatures"],
+    ["FT_HW_NorthTower", "North Tower"],
+    ["FT_HW_QuadCourtyard", "Quad Courtyard"],
+    ["FT_HW_RavenclawTower", "Ravenclaw Tower"],
+    ["FT_HW_RoomOfRequirement", "Room of Requirement"],
+    ["FT_HW_TransfigurationCourtyard", "Transfiguration Courtyard"],
+    ["FT_HW_TrophyRoom", "Trophy Room"],
+    ["FT_HW_ViaductCourtyard", "Viaduct Courtyard"],
+    ["FT_HW_NorthExitHogwarts", "North Exit"],
+    ["FT_HW_SouthExitHogwarts", "South Exit"],
+
+    // Hogsmeade
+    ["FT_CentralHogsmeade", "Central Hogsmeade"],
+    ["FT_Hogsmeade_North", "Hogsmeade North"],
+    ["FT_Hogsmeade_South", "Hogsmeade South"],
+    ["FT_Hogsmeade_West", "Hogsmeade West"]
+]);
+
+function parsePayload(raw) {
+    if (typeof raw === "string") {
+        try { return JSON.parse(raw); } catch (_) { return {}; }
+    }
+    return raw && typeof raw === "object" ? raw : {};
+}
+
+Events.onClient("academy:apparition:travel", (player, raw) => {
+    const data = parsePayload(raw);
+    const id = String(data.id || "");
+    const label = APPARITION_DESTINATIONS.get(id);
+
+    if (!label) {
+        player.sendChat("That Apparition destination is unavailable.");
+        return;
+    }
+
+    try {
+        const requestId = player.fastTravel(id);
+        if (!requestId) {
+            player.sendChat("Apparition could not be started. Try again.");
+            return;
+        }
+
+        player.sendChat("Apparating to " + label + "...");
+        console.log("[academy-apparition] " + player.nickname + " travelling to " + label);
+    } catch (error) {
+        player.sendChat("Apparition failed: " + error.message);
+        console.error("[academy-apparition] Travel error:", error);
+    }
+});
+
+console.log("[academy-apparition] Server resource loaded with " +
+    APPARITION_DESTINATIONS.size + " destinations.");
+
+try {
+    const magicEffects = Fx.catalog().filter(effect =>
+        /magic|teleport|floo|apparition|smoke/i.test(
+            String(effect.name) + " " + String(effect.category)
+        )
+    );
+    console.log("[academy-apparition] Available magical effects:",
+        JSON.stringify(magicEffects, null, 2));
+} catch (error) {
+    console.error("[academy-apparition] Effect catalog error:", error);
+}

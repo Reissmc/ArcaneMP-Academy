@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin Menu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--gold:#c6a45e;--gold-hi:#ead49b;--ink:#f3e6c4;--muted:#b9a780;--dim:#7d6f57;--line:rgba(198,164,94,.28);--panel:rgba(18,13,24,.97);--on:rgba(198,164,94,.16);--red:#d9604f;--green:#7fc493}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif}
+button,input{font:inherit;color:inherit}
+#shade{position:fixed;inset:0;background:rgba(8,6,12,.62);display:none;align-items:center;justify-content:center}
+#shade.on{display:flex}
+.win{width:min(1320px,92vw);height:min(820px,88vh);display:grid;grid-template-rows:auto 1fr auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--line)}
+header small{display:block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;color:var(--gold)}
+header b{font-family:'Cinzel',serif;font-size:26px;letter-spacing:6px;color:var(--gold-hi);font-weight:600}
+.x{width:40px;height:40px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;font-size:20px;color:var(--muted)}
+.x:hover{color:var(--gold-hi);border-color:var(--gold)}
+.body{display:grid;grid-template-columns:330px 1fr;min-height:0}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.search{padding:16px}
+.search input{width:100%;padding:11px 14px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:4px;font-size:18px;outline:none}
+.search input:focus{border-color:var(--gold)}
+#players{flex:1;overflow-y:auto;padding:0 10px 12px}
+.pl{width:100%;text-align:left;display:block;padding:11px 14px;margin-bottom:6px;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer}
+.pl:hover{background:rgba(198,164,94,.06)}
+.pl.sel{background:var(--on);border-color:var(--line)}
+.pl b{display:block;font-size:19px;font-weight:600}
+.pl small{display:block;font-size:14px;color:var(--dim)}
+.pl .tags{margin-top:4px;font-size:13px;color:var(--muted);font-style:italic}
+.empty{padding:20px;color:var(--dim);font-style:italic;font-size:17px}
+main{overflow-y:auto;padding:24px 30px;min-height:0}
+main::-webkit-scrollbar,#players::-webkit-scrollbar{width:8px}main::-webkit-scrollbar-thumb,#players::-webkit-scrollbar-thumb{background:rgba(198,164,94,.3);border-radius:4px}
+h2{margin:0;font-family:'Cinzel',serif;font-size:26px;font-weight:600;letter-spacing:2px;color:var(--gold-hi)}
+.sub{margin:4px 0 22px;color:var(--muted);font-style:italic;font-size:17px}
+h3{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:4px;color:var(--gold);font-weight:600}
+h3 span{font-family:'Cormorant Garamond',serif;letter-spacing:0;font-size:15px;color:var(--dim);font-style:italic;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.25);cursor:pointer;font-size:17px;font-weight:600}
+.chip i{width:16px;height:16px;border:1px solid var(--dim);border-radius:3px;display:grid;place-items:center;font-style:normal;font-size:12px}
+.chip.on{background:var(--on);border-color:var(--gold);color:var(--gold-hi)}
+.chip.on i{background:var(--gold);border-color:var(--gold);color:#1a1209}
+.chip.on i:after{content:"✓"}
+.chip.changed{box-shadow:0 0 0 1px var(--gold-hi) inset}
+.chip.locked{opacity:.55;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.mini{padding:5px 11px;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--muted);margin-left:6px}
+.mini:hover{color:var(--gold-hi);border-color:var(--gold)}
+.pick{display:grid;place-items:center;height:100%;color:var(--dim);font-style:italic;font-size:20px}
+footer{display:flex;align-items:center;gap:14px;padding:16px 28px;border-top:1px solid var(--line)}
+#status{flex:1;font-size:17px;color:var(--muted);font-style:italic}
+#status.ok{color:var(--green)}#status.bad{color:var(--red)}
+.btn{padding:11px 26px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;font-weight:600}
+.btn:hover{border-color:var(--gold)}
+.btn.go{background:linear-gradient(180deg,#d9b866,#a8873f);color:#1a1209;border-color:#d9b866}
+.btn:disabled{opacity:.4;cursor:default}
+.tabs{display:flex;gap:6px;margin:-6px 0 18px;border-bottom:1px solid var(--line)}
+.tab{padding:10px 18px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;color:var(--dim)}
+.tab.on{color:var(--gold-hi);border-bottom-color:var(--gold)}
+.pl .warn{color:#e0a04a;font-style:normal;margin-left:6px}.pl .ban{color:var(--red);font-style:normal;margin-left:6px}
+textarea{width:100%;min-height:80px;padding:12px 14px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:4px;font:inherit;font-size:18px;color:var(--ink);resize:vertical;outline:none}
+textarea:focus,select:focus,.mini-in:focus{border-color:var(--gold)}
+select,.mini-in{padding:10px 12px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:4px;font:inherit;font-size:17px;color:var(--ink);outline:none}
+select option{background:#1a1322}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn.warnb{border-color:#c98a3a;color:#f0c68a}.btn.kickb{border-color:#b9a780}.btn.banb{border-color:var(--red);color:#f3a296}.btn.banb:hover{background:rgba(217,96,79,.12)}
+.rec{padding:10px 14px;border:1px solid var(--line);border-radius:4px;margin-bottom:8px;background:rgba(0,0,0,.2)}
+.rec b{font-size:18px}.rec small{display:block;color:var(--dim);font-size:14px}
+.rec .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.note{color:var(--dim);font-style:italic;font-size:16px}
+</style>
+</head>
+<body>
+<div id="shade">
+  <div class="win">
+    <header>
+      <div><small>STAFF ONLY</small><b>ADMIN MENU</b></div>
+      <div style="display:flex;gap:10px;align-items:center"><button class="btn" id="wlBtn">WHITELIST</button><button class="btn" id="bansBtn">BANS</button><button class="x" id="close" title="Close (F6)">✕</button></div>
+    </header>
+    <div class="body">
+      <aside>
+        <div class="search"><input id="q" placeholder="Search connected players…" autocomplete="off"></div>
+        <div id="players"></div>
+      </aside>
+      <main id="editor"><div class="pick">Choose a player on the left.</div></main>
+    </div>
+    <footer>
+      <div id="status">Changes only take effect when you press Apply.</div>
+      <button class="btn" id="revert" disabled>REVERT</button>
+      <button class="btn go" id="apply" disabled>APPLY</button>
+    </footer>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let data = { players: [], roleGroups: [], spells: [], alwaysSpells: [], me: "" };
+let selected = "";          // account of the selected player
+let draft = null;           // { roles:Set, spells:Set } being edited
+let busy = false;
+let tab = "roles";          // "roles" | "mod"
+let view = "player";        // "player" | "bans"
+
+function send(name, payload) { if (typeof callEvent === "function") callEvent(name, JSON.stringify(payload || {})); }
+function player(acct) { return data.players.find(p => p.account === acct) || null; }
+function setStatus(text, kind) { const s = $("status"); s.textContent = text; s.className = kind || ""; }
+const YEARS = ["Year 1","Year 2","Year 3","Year 4","Year 5","Year 6","Year 7"];
+
+function dirty() {
+  const p = player(selected); if (!p || !draft) return false;
+  const same = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+  return !same(draft.roles, new Set(p.roles)) || !same(draft.spells, new Set(p.spells));
+}
+function refreshButtons() { const d = dirty(); $("apply").disabled = !d || busy; $("revert").disabled = !d || busy; }
+
+function renderPlayers() {
+  const q = $("q").value.trim().toLowerCase();
+  const box = $("players"); box.innerHTML = "";
+  const list = data.players.filter(p => !q || p.account.includes(q) || (p.name || "").toLowerCase().includes(q) || p.roles.some(r => r.toLowerCase().includes(q)));
+  if (!list.length) { box.innerHTML = '<div class="empty">' + (data.players.length ? "No one matches that search." : "No players are connected.") + "</div>"; return; }
+  list.forEach(p => {
+    const b = document.createElement("button"); b.className = "pl" + (p.account === selected ? " sel" : "");
+    const n = document.createElement("b"); n.textContent = p.name || p.account;
+    const a = document.createElement("small"); a.textContent = p.account;
+    const t = document.createElement("div"); t.className = "tags"; t.textContent = p.roles.length ? p.roles.join(" · ") : "No roles";
+    if ((p.warnings || []).length) { const w = document.createElement("span"); w.className = "warn"; w.textContent = "⚠ " + p.warnings.length; t.appendChild(w); }
+    b.append(n, a, t);
+    b.onclick = () => {
+      if (p.account === selected) return;
+      const lost = dirty() ? (player(selected) || {}).name || selected : "";
+      select(p.account);
+      if (lost) setStatus("Unsaved changes for " + lost + " were discarded.", "bad");
+    };
+    box.appendChild(b);
+  });
+}
+
+function select(acct) {
+  view = "player";
+  selected = acct; const p = player(acct);
+  draft = p ? { roles: new Set(p.roles), spells: new Set(p.spells) } : null;
+  renderPlayers(); renderEditor(); refreshButtons();
+  setStatus("Changes only take effect when you press Apply.");
+}
+
+function chip(label, on, changed, locked, onClick) {
+  const c = document.createElement("button");
+  c.className = "chip" + (on ? " on" : "") + (changed ? " changed" : "") + (locked ? " locked" : "");
+  const i = document.createElement("i"); const s = document.createElement("span"); s.textContent = label;
+  c.append(i, s); if (!locked) c.onclick = onClick; return c;
+}
+
+function renderEditor() {
+  $("bansBtn").textContent = "BANS" + ((data.bans || []).length ? " (" + data.bans.length + ")" : "");
+  const wl = data.whitelist || { pending: [] };
+  $("wlBtn").textContent = "WHITELIST" + (wl.pending.length ? " (" + wl.pending.length + ")" : "");
+  $("wlBtn").classList.toggle("go", !!wl.pending.length);
+  if (view === "bans") { renderBans(); return; }
+  if (view === "whitelist") { renderWhitelist(); return; }
+  if (tab === "mod") renderMod(); else renderRoles();
+  const p = player(selected); if (!p) return;
+  const bar = document.createElement("div"); bar.className = "tabs";
+  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")]].forEach(([id, label]) => {
+    const b = document.createElement("button"); b.className = "tab" + (tab === id ? " on" : ""); b.textContent = label;
+    b.onclick = () => { tab = id; renderEditor(); }; bar.appendChild(b);
+  });
+  $("editor").prepend(bar);
+}
+
+function when(iso) { try { return new Date(iso).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (_) { return ""; } }
+function moderate(action, extra) {
+  if (busy) return;
+  busy = true; refreshButtons(); setStatus("Working…");
+  send("academy:admin:moderate", Object.assign({ action, account: selected }, extra || {}));
+}
+
+function renderMod() {
+  const ed = $("editor"); const p = player(selected);
+  if (!p) { ed.innerHTML = '<div class="pick">Choose a player on the left.</div>'; return; }
+  ed.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = p.name || p.account;
+  const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = "Account: " + p.account;
+  ed.append(h, sub);
+  const h3a = document.createElement("h3"); h3a.textContent = "REASON";
+  const reason = document.createElement("textarea"); reason.id = "reason"; reason.maxLength = 200; reason.placeholder = "What did they do? The player sees this for warnings, kicks and bans.";
+  const acts = document.createElement("div"); acts.className = "acts";
+  const warn = document.createElement("button"); warn.className = "btn warnb"; warn.textContent = "WARN";
+  warn.onclick = () => moderate("warn", { reason: reason.value });
+  const kick = document.createElement("button"); kick.className = "btn kickb"; kick.textContent = "KICK";
+  kick.onclick = () => moderate("kick", { reason: reason.value });
+  const dur = document.createElement("select"); dur.id = "dur";
+  [["60","1 hour"],["360","6 hours"],["1440","1 day"],["4320","3 days"],["10080","7 days"],["43200","30 days"],["0","Permanent"]].forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; dur.appendChild(o); });
+  dur.value = "1440";
+  let armed = false;
+  const ban = document.createElement("button"); ban.className = "btn banb"; ban.textContent = "BAN";
+  ban.onclick = () => {
+    if (!armed) { armed = true; ban.textContent = "CLICK AGAIN TO BAN"; setTimeout(() => { armed = false; ban.textContent = "BAN"; }, 3000); return; }
+    moderate("ban", { reason: reason.value, minutes: Number(dur.value) });
+  };
+  acts.append(warn, kick, dur, ban);
+  ed.append(h3a, reason, acts);
+  const h3 = document.createElement("h3"); h3.textContent = "WARNINGS";
+  const ws = p.warnings || [];
+  const cnt = document.createElement("span"); cnt.textContent = ws.length + " on record ";
+  if (ws.length) { const clr = document.createElement("button"); clr.className = "mini"; clr.textContent = "CLEAR ALL"; clr.onclick = () => moderate("clearwarns"); cnt.appendChild(clr); }
+  h3.appendChild(cnt); ed.appendChild(h3);
+  if (!ws.length) { const n = document.createElement("div"); n.className = "note"; n.textContent = "No warnings."; ed.appendChild(n); }
+  ws.forEach(w => { const r = document.createElement("div"); r.className = "rec"; const b = document.createElement("b"); b.textContent = w.reason; const sm = document.createElement("small"); sm.textContent = "by " + w.by + " · " + when(w.at); r.append(b, sm); ed.appendChild(r); });
+}
+
+function wlAct(action, value) {
+  if (busy) return;
+  busy = true; refreshButtons(); setStatus("Working…");
+  send("academy:admin:whitelist", { action, value });
+}
+function renderWhitelist() {
+  const ed = $("editor"); ed.innerHTML = "";
+  const wl = data.whitelist || { pending: [], allowed: [] };
+  const h = document.createElement("h2"); h.textContent = "Whitelist";
+  const sub = document.createElement("div"); sub.className = "sub";
+  sub.textContent = "Players who aren't whitelisted get a code on the connection screen. Approve it here and they can connect.";
+  ed.append(h, sub);
+  const h3 = document.createElement("h3"); h3.textContent = "APPROVE A CODE"; ed.appendChild(h3);
+  const row = document.createElement("div"); row.className = "acts";
+  const inp = document.createElement("input"); inp.className = "mini-in"; inp.placeholder = "Code (e.g. K7QM2P) or account name"; inp.style.flex = "1"; inp.maxLength = 64;
+  const go = document.createElement("button"); go.className = "btn go"; go.textContent = "APPROVE";
+  go.onclick = () => { if (inp.value.trim()) wlAct("approve", inp.value.trim()); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") go.click(); });
+  row.append(inp, go); ed.appendChild(row);
+
+  const h4 = document.createElement("h3"); h4.textContent = "WAITING"; const c4 = document.createElement("span"); c4.textContent = wl.pending.length + " request" + (wl.pending.length === 1 ? "" : "s"); h4.appendChild(c4); ed.appendChild(h4);
+  if (!wl.pending.length) { const n = document.createElement("div"); n.className = "note"; n.textContent = "Nobody is waiting."; ed.appendChild(n); }
+  wl.pending.forEach(p => {
+    const r = document.createElement("div"); r.className = "rec";
+    const top = document.createElement("div"); top.className = "row";
+    const nm = document.createElement("b"); nm.textContent = p.account + "  ·  " + p.code;
+    const btns = document.createElement("span");
+    const ok = document.createElement("button"); ok.className = "mini"; ok.textContent = "APPROVE"; ok.onclick = () => wlAct("approve", p.code);
+    const no = document.createElement("button"); no.className = "mini"; no.textContent = "DISMISS"; no.onclick = () => wlAct("deny", p.code);
+    btns.append(ok, no); top.append(nm, btns);
+    const sm = document.createElement("small"); sm.textContent = "first tried " + when(p.at) + (p.tries > 1 ? " · tried " + p.tries + " times, last " + when(p.last) : "");
+    r.append(top, sm); ed.appendChild(r);
+  });
+
+  const h5 = document.createElement("h3"); h5.textContent = "WHITELISTED"; const c5 = document.createElement("span"); c5.textContent = (wl.allowed || []).length + " players"; h5.appendChild(c5); ed.appendChild(h5);
+  const find = document.createElement("input"); find.className = "mini-in"; find.placeholder = "Search the whitelist…"; find.style.width = "100%"; find.style.marginBottom = "10px";
+  const list = document.createElement("div");
+  const draw = () => {
+    list.innerHTML = ""; const q = find.value.trim().toLowerCase();
+    (wl.allowed || []).filter(a => !q || a.account.includes(q)).slice(0, 200).forEach(a => {
+      const r = document.createElement("div"); r.className = "rec"; const top = document.createElement("div"); top.className = "row";
+      const nm = document.createElement("b"); nm.textContent = a.account;
+      const rm = document.createElement("button"); rm.className = "mini"; rm.textContent = "REMOVE";
+      let armed = false; rm.onclick = () => { if (!armed) { armed = true; rm.textContent = "SURE?"; setTimeout(() => { armed = false; rm.textContent = "REMOVE"; }, 3000); return; } wlAct("remove", a.account); };
+      top.append(nm, rm); const sm = document.createElement("small"); sm.textContent = "added by " + (a.by || "?") + " · " + when(a.at);
+      r.append(top, sm); list.appendChild(r);
+    });
+  };
+  find.addEventListener("input", draw); draw();
+  ed.append(find, list);
+}
+
+function renderBans() {
+  const ed = $("editor"); ed.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = "Banned players";
+  const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = "Bans also cover every PC the account has played from.";
+  ed.append(h, sub);
+  const h3 = document.createElement("h3"); h3.textContent = "BAN SOMEONE WHO ISN'T ONLINE";
+  const row = document.createElement("div"); row.className = "acts";
+  const who = document.createElement("input"); who.className = "mini-in"; who.placeholder = "Account name"; who.style.width = "220px";
+  const why = document.createElement("input"); why.className = "mini-in"; why.placeholder = "Reason"; why.style.flex = "1"; why.maxLength = 200;
+  const dur = document.createElement("select");
+  [["1440","1 day"],["4320","3 days"],["10080","7 days"],["43200","30 days"],["0","Permanent"]].forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; dur.appendChild(o); });
+  const go = document.createElement("button"); go.className = "btn banb"; go.textContent = "BAN";
+  go.onclick = () => { const a = who.value.trim().toLowerCase(); if (!a) return; selected = a; moderate("ban", { account: a, reason: why.value, minutes: Number(dur.value) }); };
+  row.append(who, why, dur, go); ed.append(h3, row);
+  const h4 = document.createElement("h3"); h4.textContent = "ACTIVE BANS"; ed.appendChild(h4);
+  const bans = data.bans || [];
+  if (!bans.length) { const n = document.createElement("div"); n.className = "note"; n.textContent = "Nobody is banned."; ed.appendChild(n); }
+  bans.forEach(b => {
+    const r = document.createElement("div"); r.className = "rec";
+    const top = document.createElement("div"); top.className = "row";
+    const nm = document.createElement("b"); nm.textContent = b.account;
+    const un = document.createElement("button"); un.className = "mini"; un.textContent = "UNBAN";
+    un.onclick = () => { selected = b.account; moderate("unban", { account: b.account }); };
+    top.append(nm, un);
+    const sm = document.createElement("small"); sm.textContent = (b.reason || "") + " · by " + b.by + " · " + when(b.at) + " · " + (b.until ? "until " + when(new Date(b.until).toISOString()) : "permanent");
+    r.append(top, sm); ed.appendChild(r);
+  });
+}
+
+function renderRoles() {
+  const ed = $("editor"); const p = player(selected);
+  if (!p || !draft) { ed.innerHTML = '<div class="pick">Choose a player on the left.</div>'; return; }
+  ed.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = p.name || p.account;
+  const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = "Account: " + p.account + (p.account === data.me ? " (you)" : "");
+  ed.append(h, sub);
+  const orig = new Set(p.roles);
+
+  data.roleGroups.forEach(([group, roles]) => {
+    const h3 = document.createElement("h3"); h3.textContent = group.toUpperCase() + " ROLES";
+    if (group === "Student") { const n = document.createElement("span"); n.textContent = "one year at a time"; h3.appendChild(n); }
+    const box = document.createElement("div"); box.className = "chips";
+    roles.forEach(r => {
+      const locked = (p.protectedRoles || []).includes(r) && draft.roles.has(r);
+      box.appendChild(chip(r, draft.roles.has(r), draft.roles.has(r) !== orig.has(r), locked, () => {
+        if (draft.roles.has(r)) draft.roles.delete(r);
+        else {
+          draft.roles.add(r);
+          // A player is in one year at a time, and a Graduate isn't in a year.
+          if (YEARS.includes(r)) { YEARS.forEach(y => y !== r && draft.roles.delete(y)); draft.roles.delete("Graduate"); }
+          if (r === "Graduate") YEARS.forEach(y => draft.roles.delete(y));
+        }
+        renderEditor(); refreshButtons();
+      }));
+    });
+    ed.append(h3, box);
+  });
+
+  const origSpells = new Set(p.spells);
+  const h3 = document.createElement("h3"); h3.textContent = "SPELLS";
+  const tools = document.createElement("span");
+  const all = document.createElement("button"); all.className = "mini"; all.textContent = "GRANT ALL";
+  all.onclick = () => { data.spells.forEach(s => draft.spells.add(s.id)); renderEditor(); refreshButtons(); };
+  const none = document.createElement("button"); none.className = "mini"; none.textContent = "REVOKE ALL";
+  none.onclick = () => { data.spells.forEach(s => { if (!data.alwaysSpells.includes(s.id)) draft.spells.delete(s.id); }); renderEditor(); refreshButtons(); };
+  tools.append(draft.spells.size + " of " + data.spells.length + " ", all, none); h3.appendChild(tools);
+  const grid = document.createElement("div"); grid.className = "grid";
+  data.spells.forEach(s => {
+    const always = data.alwaysSpells.includes(s.id);
+    grid.appendChild(chip(s.name + (always ? " (always)" : ""), always || draft.spells.has(s.id), draft.spells.has(s.id) !== origSpells.has(s.id), always, () => {
+      if (draft.spells.has(s.id)) draft.spells.delete(s.id); else draft.spells.add(s.id);
+      renderEditor(); refreshButtons();
+    }));
+  });
+  ed.append(h3, grid);
+}
+
+$("q").addEventListener("input", renderPlayers);
+$("close").onclick = () => send("academy:admin:close");
+$("bansBtn").onclick = () => { view = view === "bans" ? "player" : "bans"; renderPlayers(); renderEditor(); };
+$("wlBtn").onclick = () => { view = view === "whitelist" ? "player" : "whitelist"; renderPlayers(); renderEditor(); };
+$("revert").onclick = () => { select(selected); };
+$("apply").onclick = () => {
+  if (!draft || !selected) return;
+  busy = true; refreshButtons(); setStatus("Saving…");
+  send("academy:admin:apply", { account: selected, roles: [...draft.roles], spells: [...draft.spells] });
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "F6") { e.preventDefault(); send("academy:admin:close"); } });
+
+window.addEventListener("academy:admin:visibility", e => {
+  const on = !!(e.detail || {}).visible; $("shade").classList.toggle("on", on);
+  if (on) setTimeout(() => $("q").focus(), 50);
+});
+window.addEventListener("academy:admin:data", e => {
+  const keepDraft = draft && dirty();
+  data = Object.assign({ players: [], roleGroups: [], spells: [], alwaysSpells: [] }, e.detail || {});
+  if (selected && !player(selected) && view === "player") { selected = ""; draft = null; }
+  else if (selected && !keepDraft) { const p = player(selected); draft = { roles: new Set(p.roles), spells: new Set(p.spells) }; }
+  const typing = document.activeElement && /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName);
+  renderPlayers(); if (!typing) renderEditor(); refreshButtons();
+});
+window.addEventListener("academy:admin:result", e => {
+  const r = e.detail || {}; busy = false;
+  if (r.ok && r.player) {
+    const i = data.players.findIndex(p => p.account === r.player.account);
+    if (i >= 0) data.players[i] = r.player; else data.players.push(r.player);
+    if (r.player.account === selected) draft = { roles: new Set(r.player.roles), spells: new Set(r.player.spells) };
+    renderPlayers(); renderEditor();
+  }
+  setStatus(r.message || (r.ok ? "Saved." : "Something went wrong."), r.ok ? "ok" : "bad");
+  refreshButtons();
+});
+window.addEventListener("academy:admin:focus", e => {
+  const a = String((e.detail || {}).account || "").toLowerCase(); if (!a) return;
+  if (player(a)) { select(a); setStatus("Opened from the Alt wheel.", ""); } else setStatus(a + " isn't online.", "bad");
+});
+</script>
+</body>
+</html>

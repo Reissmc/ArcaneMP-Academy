@@ -1,0 +1,66 @@
+{
+  "first": "Robert",
+  "last": "Thorsby",
+  "age": 34,
+  "look": {
+    "faceGear": "GA_Face_004",
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHairColor": "#1c1410",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Robert",
+      "last": "Thorsby"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale001",
+      "browShape": "EyebrowMale002",
+      "eyeColour": "PevieECMale05",
+      "faceShape": "FaceMale002",
+      "hairColour": "PevieHCMale10",
+      "hairStyle": "HairMale011",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001j",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale002"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": "Hufflepuff",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-26T16:45:26.806Z",
+    "formerStudent": true,
+    "completedAt": "2026-11-26T16:45:26.807Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-11-26T16:45:26.806Z",
+  "occupation": "Auror",
+  "backstory": "Robert Thorsby was born into a modest wizarding family in Britain, where he was raised with a strong appreciation for education, discipline, and the importance of understanding magic. From a young age, Robert was naturally curious, often spending hours reading old magical texts and experimenting with simple spells.\n\nHe attended Hogwarts School of Witchcraft and Wizardry, where he developed a particular passion for magical education and the history behind the wizarding world. Although he was a capable student, Robert was never one to seek attention or praise. Instead, he preferred learning through experience, asking questions, and helping those who struggled with their studies.\n\nAfter graduating, Robert spent several years expanding his magical knowledge, studying ancient writings and gaining practical experience beyond the classroom. During this time, he discovered that his true calling was teaching. He believed that a good professor should do more than simply teach spells; they should encourage students to think independently, understand their mistakes, and become responsible witches and wizards.",
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 368726.75,
+    "y": -452107,
+    "z": -81892.25,
+    "yaw": -123.57967816255122
+  },
+  "heightRoll": 10
+}

@@ -1,0 +1,53 @@
+{
+  "first": "Johnson",
+  "last": "Row",
+  "age": 17,
+  "look": {
+    "faceGear": "GA_Face_008",
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHairColor": "#1c1410",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Johnson",
+      "last": "Row"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale001",
+      "browShape": "EyebrowMale001",
+      "eyeColour": "EyeColorMale005",
+      "faceShape": "FaceMale010",
+      "hairColour": "HairColorMale001",
+      "hairStyle": "HairMale013",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002b",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale022"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 33,
+      "ambition": 1,
+      "loyalty": 42,
+      "curiosity": 82
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-11-25T03:10:46.498Z"
+  },
+  "createdAt": "2026-11-25T03:10:46.498Z"
+}

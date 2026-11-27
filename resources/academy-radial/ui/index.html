@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>The Academy</title>
+
+<style>
+#spellbookScreen,
+#inventoryScreen {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:20;
+    color:#eee8f5;
+    font-family:Georgia,serif;
+}
+
+#spellbookScreen.active,
+#inventoryScreen.active {display:flex}
+
+#spellbookScreen {
+    background:rgba(8,5,17,.96);
+    align-items:center;
+    justify-content:center;
+}
+
+.spellbook-panel {
+    width:850px;
+    min-height:500px;
+    padding:40px;
+    position:relative;
+    background:linear-gradient(145deg,#21162f,#100c1b);
+    border:1px solid #a88a51;
+    border-radius:12px;
+}
+
+.spellbook-panel h1 {
+    color:#d9bd83;
+    letter-spacing:5px;
+    font-size:34px;
+}
+
+.subtitle {
+    color:#a99bb8;
+    letter-spacing:3px;
+    font-size:11px;
+}
+
+.divider {
+    height:1px;
+    background:#80663f;
+    margin:25px 0;
+}
+
+.section {
+    color:#d9bd83;
+    letter-spacing:2px;
+}
+
+.spellbook-empty {
+    margin-top:35px;
+    padding:45px;
+    text-align:center;
+    border:1px solid #493853;
+}
+
+.symbol {
+    color:#c3a46c;
+    font-size:42px;
+}
+
+.spellbook-empty h2 {
+    color:#d9bd83;
+    font-weight:normal;
+}
+
+.spellbook-empty p {color:#a99bb8}
+
+.spellbook-list {
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    max-height:330px;
+    overflow-y:auto;
+}
+
+.spellbook-card {
+    padding:18px 12px;
+    min-height:76px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    text-align:center;
+    background:linear-gradient(145deg,#30213e,#191222);
+    border:1px solid #80663f;
+    border-radius:8px;
+    color:#ead7ad;
+}
+
+.spellbook-card .spell-symbol {
+    color:#d9bd83;
+    font-size:25px;
+}
+
+.spellbook-card .spell-name {
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+.spellbook-card.selected {
+    border:2px solid #e5c77e;
+    background:linear-gradient(145deg,#49334e,#24172f);
+}
+
+.spellbook-slots {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    margin:18px 0 28px;
+}
+
+.spell-slot {
+    min-height:75px;
+    padding:10px 6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    color:#e9d5a8;
+    background:#191222;
+    border:1px solid #80663f;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.spell-slot span {
+    color:#c3a46c;
+    font-size:11px;
+}
+
+.spell-slot strong {
+    font-size:12px;
+    font-weight:normal;
+    text-align:center;
+}
+
+.spell-slot.target {
+    border:2px solid #e5c77e;
+    background:#382943;
+}
+
+.spellbook-count {
+    color:#a99bb8;
+    font-size:12px;
+    margin-top:12px;
+    letter-spacing:1px;
+}
+
+.spellbook-back {
+    position:absolute;
+    right:25px;
+    top:25px;
+    padding:10px 16px;
+    background:transparent;
+    border:1px solid #a88a51;
+    color:#d9bd83;
+    cursor:pointer;
+}
+
+/* INVENTORY */
+
+#inventoryScreen {
+    background:transparent;
+    overflow:hidden;
+    color:#eee8f5;
+}
+
+.inventory-left {
+    position:absolute;
+    left:0;
+    top:0;
+    width:50%;
+    height:100%;
+    pointer-events:none;
+}
+
+.inventory-brand {
+    position:absolute;
+    top:5%;
+    left:5%;
+    color:#d9bd83;
+    letter-spacing:5px;
+    font-size:19px;
+    text-shadow:0 2px 8px #000;
+}
+
+.inventory-brand small {
+    display:block;
+    margin-top:8px;
+    color:#b4a3b9;
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+#avatarHole {
+    position:absolute;
+    left:13vw;
+    top:8vh;
+    width:24vw;
+    height:84vh;
+    background:transparent;
+    box-shadow:0 0 0 3px rgba(177,143,83,.7);
+}
+
+.equipment-slot {
+    position:absolute;
+    width:76px;
+    text-align:center;
+    color:#d9bd83;
+    text-shadow:0 2px 5px #000;
+    pointer-events:auto;
+}
+
+.equipment-slot .slot-frame {
+    width:58px;
+    height:58px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:rotate(45deg);
+    background:linear-gradient(145deg,rgba(73,25,44,.94),rgba(24,12,26,.96));
+    border:2px solid #a9874e;
+    box-shadow:0 0 12px #000;
+}
+
+.equipment-slot .slot-icon {
+    transform:rotate(-45deg);
+    font-size:24px;
+    color:#d9bd83;
+}
+
+.equipment-slot strong {
+    display:block;
+    margin-top:12px;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.equipment-slot small {
+    display:block;
+    margin-top:4px;
+    color:#a99bb8;
+    font-size:10px;
+    font-style:italic;
+}
+
+.slot-head {left:3.5vw;top:23%}
+.slot-outfit {right:1vw;top:23%}
+.slot-face {left:3.5vw;top:47%}
+.slot-back {right:1vw;top:47%}
+.slot-neck {left:3.5vw;top:71%}
+.slot-hands {right:1vw;top:71%}
+
+.inventory-right {
+    position:absolute;
+    right:0;
+    top:0;
+    width:50%;
+    height:100%;
+    box-sizing:border-box;
+    padding:4vh 3vw 3vh;
+    background:linear-gradient(110deg,
+        rgba(15,10,20,.94),
+        rgba(10,7,14,.98));
+    border-left:1px solid rgba(178,143,82,.55);
+    box-shadow:-20px 0 50px rgba(0,0,0,.3);
+    display:flex;
+    flex-direction:column;
+}
+
+.inventory-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+}
+
+.inventory-title {
+    color:#e0c58e;
+    font-size:27px;
+    letter-spacing:5px;
+}
+
+.inventory-subtitle {
+    color:#9c8aa4;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-top:8px;
+}
+
+.inventory-count {
+    color:#d9bd83;
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.inventory-search {
+    width:100%;
+    box-sizing:border-box;
+    margin-top:28px;
+    padding:13px 15px;
+    background:rgba(0,0,0,.38);
+    border:0;
+    border-bottom:1px solid #80663f;
+    outline:none;
+    color:#f1e8d6;
+    font-family:Georgia,serif;
+    font-style:italic;
+    font-size:14px;
+}
+
+.inventory-search::placeholder {color:#8d7b8c}
+
+.inventory-tabs {
+    display:flex;
+    justify-content:space-between;
+    gap:5px;
+    margin-top:19px;
+    padding-bottom:13px;
+    border-bottom:2px solid #8e7043;
+}
+
+.inventory-tab {
+    border:0;
+    background:transparent;
+    color:#a99bb8;
+    padding:8px 5px;
+    font-family:Georgia,serif;
+    font-size:10px;
+    letter-spacing:1px;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+}
+
+.inventory-tab.active {
+    color:#e2c58b;
+    border-bottom-color:#d5ad63;
+}
+
+.inventory-grid {
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    display:grid;
+    grid-template-columns:repeat(5,minmax(55px,1fr));
+    grid-auto-rows:86px;
+    gap:8px 12px;
+    align-content:start;
+    padding:25px 5px 15px;
+}
+
+.item-slot {
+    position:relative;
+    width:55px;
+    height:55px;
+    justify-self:center;
+    align-self:center;
+    border:1px solid #68543b;
+    background:linear-gradient(145deg,#302536,#17121a);
+    transform:rotate(45deg);
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+
+.item-slot:hover,
+.item-slot.selected {
+    border:2px solid #d2aa65;
+    background:linear-gradient(145deg,#51364a,#211525);
+    box-shadow:0 0 15px rgba(202,162,91,.35);
+}
+
+.item-slot .item-symbol {
+    display:block;
+    transform:rotate(-45deg);
+    font-size:24px;
+    color:#e0c58e;
+}
+
+.item-slot .item-quantity {
+    position:absolute;
+    right:-13px;
+    bottom:-13px;
+    transform:rotate(-45deg);
+    min-width:19px;
+    padding:2px 4px;
+    background:#261522;
+    border:1px solid #bd9657;
+    color:#f3d9a5;
+    font-size:10px;
+}
+
+.inventory-detail {
+    min-height:105px;
+    border-top:1px solid #80663f;
+    padding:16px 4px 4px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+
+.detail-icon {
+    width:64px;
+    height:64px;
+    flex-shrink:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid #9d7b49;
+    background:linear-gradient(145deg,#35283a,#17111d);
+    color:#e0c58e;
+    font-size:30px;
+}
+
+.detail-name {
+    color:#e0c58e;
+    font-size:17px;
+    letter-spacing:2px;
+}
+
+.detail-description {
+    color:#a99bb8;
+    font-size:12px;
+    margin-top:8px;
+    line-height:1.5;
+}
+
+.inventory-footer {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#9d8da1;
+    font-size:10px;
+    letter-spacing:2px;
+    padding-top:10px;
+}
+
+.inventory-back {
+    background:transparent;
+    border:1px solid #9b7949;
+    color:#d9bd83;
+    padding:8px 13px;
+    font-family:Georgia,serif;
+    cursor:pointer;
+}
+
+.inventory-empty {
+    grid-column:1/-1;
+    text-align:center;
+    padding:35px 10px;
+    color:#b8a6bd;
+    font-style:italic;
+    font-size:13px;
+}
+
+@media(max-width:1100px) {
+    .inventory-right {width:54%;padding-left:2vw;padding-right:2vw}
+    .inventory-left {width:46%}
+    .inventory-grid {grid-template-columns:repeat(4,minmax(45px,1fr))}
+    .slot-outfit,.slot-back,.slot-hands {right:0}
+}
+
+/* ACADEMY_PAUSE_MENU */
+#pauseScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(17,10,29,.97), rgba(5,3,10,.98));
+    color: #eee5d6;
+    font-family: Georgia, serif;
+}
+#pauseScreen.active { display: flex; }
+.pause-panel {
+    width: min(620px, 90vw);
+    padding: 38px;
+    text-align: center;
+    background: linear-gradient(145deg,#261936,#100b19);
+    border: 1px solid #b9985e;
+    box-shadow: 0 0 55px #000b, inset 0 0 25px #0006;
+}
+.pause-title {
+    color: #e5c783;
+    font-size: 27px;
+    letter-spacing: 7px;
+}
+.pause-subtitle {
+    color: #b9a9c2;
+    font: 10px Arial,sans-serif;
+    letter-spacing: 4px;
+    margin: 10px 0 28px;
+}
+.pause-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.pause-options button {
+    padding: 18px 10px;
+    border: 1px solid #a88a51;
+    background: linear-gradient(145deg,#38264b,#171020);
+    color: #eee5d6;
+    font: 13px Georgia,serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+.pause-options button:hover {
+    background: linear-gradient(145deg,#604875,#24172f);
+    border-color: #f0d18e;
+}
+.pause-options .resume {
+    grid-column: 1 / -1;
+    color: #e5c783;
+}
+.pause-footer {
+    margin-top: 24px;
+    color: #b9a9c2;
+    font: 9px Arial,sans-serif;
+    letter-spacing: 3px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="overlay">
+  <div class="heading">THE ACADEMY</div>
+  <div class="subheading">YOUR MAGICAL JOURNEY</div>
+
+  <div class="radial eternal-wheel">
+    <svg class="wheel-art" viewBox="0 0 700 700" aria-hidden="true">
+      <defs>
+        <radialGradient id="wheelNavy">
+          <stop offset="0%" stop-color="#18213b"/>
+          <stop offset="72%" stop-color="#0b142b"/>
+          <stop offset="100%" stop-color="#070e20"/>
+        </radialGradient>
+        <radialGradient id="wheelGlow">
+          <stop offset="0%" stop-color="#f8d98b" stop-opacity=".28"/>
+          <stop offset="65%" stop-color="#d9ad55" stop-opacity=".08"/>
+          <stop offset="100%" stop-color="#d9ad55" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="wheelShadow">
+          <feGaussianBlur stdDeviation="8"/>
+        </filter>
+      </defs>
+
+      <circle cx="350" cy="350" r="337" fill="#000" opacity=".65" filter="url(#wheelShadow)"/>
+      <circle cx="350" cy="350" r="329" fill="url(#wheelNavy)" stroke="#d7b56c" stroke-width="3"/>
+      <circle cx="350" cy="350" r="319" fill="none" stroke="#8f7549" stroke-width="1"/>
+      <circle cx="350" cy="350" r="306" fill="none" stroke="#d5b46e" stroke-width="1" stroke-dasharray="2 5"/>
+
+      <g fill="none" stroke="#c9a765" stroke-width="2">
+        <path d="M350 195 L350 25"/>
+        <path d="M484 272 L631 187"/>
+        <path d="M484 428 L631 513"/>
+        <path d="M350 505 L350 675"/>
+        <path d="M216 428 L69 513"/>
+        <path d="M216 272 L69 187"/>
+      </g>
+
+      <g fill="none" stroke="#8d754c" stroke-width="1">
+        <circle cx="350" cy="350" r="190"/>
+        <circle cx="350" cy="350" r="184" stroke-dasharray="3 7"/>
+        <circle cx="350" cy="350" r="169"/>
+      </g>
+
+      <g fill="none" stroke="#c9a765" stroke-width="2">
+        <circle cx="350" cy="350" r="143"/>
+        <circle cx="350" cy="350" r="132"/>
+        <circle cx="350" cy="350" r="121" stroke-width="1"/>
+      </g>
+
+      <circle cx="350" cy="350" r="125" fill="url(#wheelGlow)"/>
+
+      <g fill="none" stroke="#d6b66f" stroke-width="2">
+        <path d="M350 207 l12 12 -12 12 -12 -12z"/>
+        <path d="M350 469 l12 12 -12 12 -12 -12z"/>
+        <path d="M207 350 l12 12 -12 12 -12 -12z"/>
+        <path d="M469 350 l12 12 -12 12 -12 -12z"/>
+      </g>
+
+      <g fill="#e6c77e">
+        <circle cx="350" cy="24" r="4"/>
+        <circle cx="633" cy="186" r="4"/>
+        <circle cx="633" cy="514" r="4"/>
+        <circle cx="350" cy="676" r="4"/>
+        <circle cx="67" cy="514" r="4"/>
+        <circle cx="67" cy="186" r="4"/>
+      </g>
+
+      <g fill="none" stroke="#d6b66f" stroke-width="1.5">
+        <path d="M350 17 l8 8 -8 8 -8 -8z"/>
+        <path d="M642 175 l8 8 -8 8 -8 -8z"/>
+        <path d="M642 507 l8 8 -8 8 -8 -8z"/>
+        <path d="M350 667 l8 8 -8 8 -8 -8z"/>
+        <path d="M58 507 l8 8 -8 8 -8 -8z"/>
+        <path d="M58 175 l8 8 -8 8 -8 -8z"/>
+      </g>
+    </svg>
+
+    <button class="option spellbook" data-choice="spellbook">
+      <span class="symbol">▤</span><strong>SPELLBOOK</strong><small>Learned magic</small>
+    </button>
+    <button class="option notebook" data-choice="notebook">
+      <span class="symbol">▧</span><strong>NOTEBOOK</strong><small>Quest notes</small>
+    </button>
+    <button class="option potions" data-choice="potions">
+      <span class="symbol">⚗</span><strong>POTIONS</strong><small>Brewed potions</small>
+    </button>
+    <button class="option inventory" data-choice="inventory">
+      <span class="symbol">▰</span><strong>INVENTORY</strong><small>Your belongings</small>
+    </button>
+    <button class="option broom" data-choice="broom">
+      <span class="symbol">✦</span><strong>BROOM</strong><small>Flight equipment</small>
+    </button>
+    <button class="option character" data-choice="character">
+      <span class="symbol">♟</span><strong>CHARACTER</strong><small>Student profile</small>
+    </button>
+
+    <div class="centre">
+      <span>✦</span>
+      <strong>ETERNAL RP</strong>
+      <small>SELECT AN OPTION</small>
+    </div>
+  </div>
+
+  <div id="message">Select an option</div>
+  <div class="hint">TAB TO CLOSE · ESC TO CLOSE</div>
+</div>
+
+<div id="spellbookScreen">
+  <main class="spellbook-panel">
+    <button class="spellbook-back" id="spellbookBack">BACK TO MENU</button>
+    <h1>THE SPELLBOOK</h1>
+    <div class="subtitle">YOUR MAGICAL KNOWLEDGE</div>
+    <div class="divider"></div>
+    <div class="section">EQUIPPED SPELLS — SET <span id="spellbookSetNumber">1</span></div>
+    <div id="spellbookSlots" class="spellbook-slots">
+      <button class="spell-slot" data-slot="0"><span>1</span><strong>EMPTY</strong></button>
+      <button class="spell-slot" data-slot="1"><span>2</span><strong>EMPTY</strong></button>
+      <button class="spell-slot" data-slot="2"><span>3</span><strong>EMPTY</strong></button>
+      <button class="spell-slot" data-slot="3"><span>4</span><strong>EMPTY</strong></button>
+    </div>
+    <div class="section">LEARNED SPELLS — SELECT A SPELL, THEN A SLOT</div>
+    <div id="spellbookList" class="spellbook-list">
+      <div class="spellbook-empty">
+        <div class="symbol">✧</div>
+        <h2>Your magical journey begins</h2>
+        <p>Spells you learn during academy lessons will appear here.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="inventoryScreen">
+  <section class="inventory-left">
+    <div class="inventory-brand">
+      THE ACADEMY
+      <small>STUDENT EQUIPMENT</small>
+    </div>
+
+    <div id="avatarHole"></div>
+
+    <div class="equipment-slot slot-head">
+      <div class="slot-frame"><span class="slot-icon">♛</span></div>
+      <strong>HEAD</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-outfit">
+      <div class="slot-frame"><span class="slot-icon">♜</span></div>
+      <strong>OUTFIT</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-face">
+      <div class="slot-frame"><span class="slot-icon">♧</span></div>
+      <strong>FACE</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-back">
+      <div class="slot-frame"><span class="slot-icon">♙</span></div>
+      <strong>BACK</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-neck">
+      <div class="slot-frame"><span class="slot-icon">◇</span></div>
+      <strong>NECK</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-hands">
+      <div class="slot-frame"><span class="slot-icon">♧</span></div>
+      <strong>HANDS</strong><small>Equipment</small>
+    </div>
+  </section>
+
+  <section class="inventory-right">
+    <header class="inventory-header">
+      <div>
+        <div class="inventory-title">BELONGINGS</div>
+        <div class="inventory-subtitle">YOUR PERSONAL COLLECTION</div>
+      </div>
+      <div class="inventory-count" id="inventoryCount">0 ITEMS</div>
+    </header>
+
+    <input
+      id="inventorySearch"
+      class="inventory-search"
+      type="text"
+      placeholder="Search your belongings..."
+      autocomplete="off"
+    >
+
+    <nav class="inventory-tabs">
+      <button class="inventory-tab active" data-category="all">ALL</button>
+      <button class="inventory-tab" data-category="gear">GEAR</button>
+      <button class="inventory-tab" data-category="potions">POTIONS</button>
+      <button class="inventory-tab" data-category="ingredients">INGREDIENTS</button>
+      <button class="inventory-tab" data-category="misc">MISC.</button>
+    </nav>
+
+    <div id="inventoryGrid" class="inventory-grid">
+      <div class="inventory-empty">Your belongings will appear here.</div>
+    </div>
+
+    <div class="inventory-detail">
+      <div class="detail-icon" id="detailIcon">✧</div>
+      <div>
+        <div class="detail-name" id="detailName">SELECT AN ITEM</div>
+        <div class="detail-description" id="detailDescription">
+          Select an item to view its details.
+        </div>
+      </div>
+    </div>
+
+    <footer class="inventory-footer">
+      <span>THE ACADEMY · STUDENT INVENTORY</span>
+      <button class="inventory-back" id="inventoryBack">RETURN</button>
+    </footer>
+  </section>
+</div>
+
+
+
+<div id="notebookScreen">
+  <main class="notebook-book">
+    <header class="notebook-header">
+      <div class="notebook-heading">My Magical Notebook</div>
+      <div class="notebook-subheading">PRIVATE NOTES & REMEMBRANCES</div>
+    </header>
+    <div class="notebook-body">
+      <aside class="notebook-pages">
+        <div class="notebook-pages-title">MY PAGES</div>
+        <div id="notebookPageList"></div>
+        <button id="notebookNewPage" class="notebook-new">+ NEW PAGE</button>
+      </aside>
+      <section class="notebook-writing">
+        <input id="notebookTitle" maxlength="70" placeholder="Untitled page">
+        <textarea id="notebookText" placeholder="Dear diary...&#10;&#10;Put quill to parchment and begin writing..."></textarea>
+        <div class="notebook-writing-footer">
+          <span id="notebookStatus">Unsaved notebook</span>
+          <button id="notebookDelete">DELETE PAGE</button>
+          <button id="notebookBack">CLOSE NOTEBOOK</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<!-- ACADEMY_PAUSE_MENU -->
+<div id="pauseScreen">
+  <main class="pause-panel">
+    <div class="pause-title">THE ACADEMY</div>
+    <div class="pause-subtitle">YOUR JOURNEY CONTINUES</div>
+    <div class="pause-options">
+      <button class="resume" data-pause-choice="resume">RESUME</button>
+      <button data-pause-choice="character">CHARACTER</button>
+      <button data-pause-choice="inventory">INVENTORY</button>
+      <button data-pause-choice="spellbook">SPELLBOOK</button> <button data-pause-choice="notebook">NOTEBOOK</button>
+      <button data-pause-choice="floo">FLOO NETWORK</button>
+      <button data-pause-choice="settings">SETTINGS</button>
+    </div>
+    <div class="pause-footer">F10 TO OPEN · ESC TO CLOSE</div>
+  </main>
+</div>
+
+<script>
+const spellbook = document.getElementById("spellbookScreen");
+const inventory = document.getElementById("inventoryScreen");
+const avatarHole = document.getElementById("avatarHole");
+
+const inventoryGrid = document.getElementById("inventoryGrid");
+const inventoryCount = document.getElementById("inventoryCount");
+const inventorySearch = document.getElementById("inventorySearch");
+
+const detailIcon = document.getElementById("detailIcon");
+const detailName = document.getElementById("detailName");
+const detailDescription = document.getElementById("detailDescription");
+
+let allItems = [];
+let selectedCategory = "all";
+let selectedItem = null;
+
+const spellNames = {
+    Spell_Accio: "Accio",
+    Spell_Alohomora: "Alohomora",
+    Spell_Alohomora_L2: "Alohomora II",
+    Spell_Alohomora_L3: "Alohomora III",
+    Spell_Transformation: "Transformation",
+    Spell_Oppugno: "Oppugno",
+    Spell_ArrestoMomentum: "Arresto Momentum",
+    Spell_AvadaKedavra: "Avada Kedavra",
+    Spell_Expulso: "Expulso",
+    Spell_Confringo: "Confringo",
+    Spell_Crucio: "Crucio",
+    Spell_Conjuration: "Conjuration",
+    Spell_Depulso: "Depulso",
+    Spell_Descendo: "Descendo",
+    Spell_Diffindo: "Diffindo",
+    Spell_Disillusionment: "Disillusionment",
+    Spell_Vanishment: "Vanishment",
+    Spell_Expelliarmus: "Expelliarmus",
+    Spell_FiendFyre: "Fiendfyre",
+    Spell_Flipendo: "Flipendo",
+    Spell_Glacius: "Glacius",
+    Spell_Imperius: "Imperio",
+    Spell_Incendio: "Incendio",
+    Spell_Levioso: "Levioso",
+    Spell_Lumos: "Lumos",
+    Spell_Petrificus: "Petrificus Totalus",
+    Spell_Protego: "Protego",
+    Spell_Reparo: "Reparo",
+    Spell_Revelio: "Revelio",
+    Spell_Stupefy: "Stupefy",
+    Spell_TransformationOverland: "Transformation (Overland)",
+    Spell_Wingardium: "Wingardium Leviosa"
+};
+
+let spellbookData = { unlocked: [], loadouts: [], currentLoadout: 0 };
+let selectedSpell = null;
+
+function renderSpellbook(data) {
+    const container = document.getElementById("spellbookList");
+    if (!container) return;
+
+    spellbookData = data || spellbookData;
+
+    const unlocked = Array.isArray(spellbookData.unlocked) ? spellbookData.unlocked : [];
+    const spells = [...new Set(unlocked)].filter(id => typeof id === "string");
+    const current = Number.isInteger(spellbookData.currentLoadout)
+        ? spellbookData.currentLoadout : 0;
+    const loadout = (spellbookData.loadouts || [])[current] || {};
+    const slots = Array.isArray(loadout.slots) ? loadout.slots : [];
+
+    document.getElementById("spellbookSetNumber").textContent = String(current + 1);
+
+    document.querySelectorAll(".spell-slot").forEach(button => {
+        const index = Number(button.dataset.slot);
+        const value = slots[index];
+        const spell = typeof value === "string" ? value : "";
+        const label = spell ? (spellNames["Spell_" + spell] || spell) : "EMPTY";
+        button.querySelector("strong").textContent = label;
+        button.classList.toggle("target", selectedSpell !== null);
+    });
+
+    container.replaceChildren();
+
+    if (spells.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "spellbook-empty";
+        empty.innerHTML = '<div class="symbol">✧</div><h2>Your magical journey begins</h2><p>Spells you learn during academy lessons will appear here.</p>';
+        container.appendChild(empty);
+        return;
+    }
+
+    spells.forEach(id => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "spellbook-card";
+        card.classList.toggle("selected", selectedSpell === id);
+        card.addEventListener("click", () => {
+            selectedSpell = selectedSpell === id ? null : id;
+            renderSpellbook(spellbookData);
+        });
+
+        const symbol = document.createElement("div");
+        symbol.className = "spell-symbol";
+        symbol.textContent = "✧";
+
+        const name = document.createElement("div");
+        name.className = "spell-name";
+        name.textContent = spellNames[id] || id.replace(/^Spell_/, "").replace(/([a-z])([A-Z])/g, "$1 $2");
+
+        card.append(symbol, name);
+        container.appendChild(card);
+    });
+
+    const count = document.createElement("div");
+    count.className = "spellbook-count";
+    count.textContent = selectedSpell
+        ? "NOW SELECT SLOT 1, 2, 3 OR 4"
+        : spells.length + (spells.length === 1 ? " SPELL LEARNED" : " SPELLS LEARNED");
+    container.appendChild(count);
+}
+
+document.querySelectorAll(".spell-slot").forEach(button => {
+    button.addEventListener("click", () => {
+        if (!selectedSpell) return;
+
+        const slot = Number(button.dataset.slot);
+        const loadout = Number(spellbookData.currentLoadout) || 0;
+
+        callEvent("spellbook:assign", JSON.stringify({
+            spell: selectedSpell,
+            slot,
+            loadout
+        }));
+
+        selectedSpell = null;
+    });
+});
+
+window.addEventListener("spellbook:data", event => {
+    let data = event.detail || {};
+
+    if (typeof data === "string") {
+        try {
+            data = JSON.parse(data);
+        } catch (_) {
+            console.error("[academy-radial] Invalid spellbook data.");
+            return;
+        }
+    }
+
+    renderSpellbook(data);
+});
+
+function sendHolePosition() {
+    if (!inventory.classList.contains("active")) return;
+
+    const box = avatarHole.getBoundingClientRect();
+
+    callEvent("gear:hole", JSON.stringify({
+        x: Math.round(box.left),
+        y: Math.round(box.top),
+        w: Math.round(box.width),
+        h: Math.round(box.height),
+        visible: box.width > 0 && box.height > 0
+    }));
+}
+
+function itemCategory(item) {
+    const id = String(item.itemId || "").toLowerCase();
+    const kind = String(item.kind || "").toLowerCase();
+
+    if (kind === "gear" || id.includes("gear") ||
+        id.includes("neck_") || id.includes("hand_") ||
+        id.includes("head_") || id.includes("robe_")) return "gear";
+
+    if (/potion|edurus|wiggenweld|maxima|focus|thunderbrew|invisibility/.test(id)) return "potions";
+
+    if (/ingredient|herb|leaf|root|stem|spore|toadstool/.test(id)) return "ingredients";
+
+    if (kind === "item" || kind === "tool") return "misc";
+
+    return "misc";
+}
+
+function itemSymbol(item) {
+    const id = String(item.itemId || "").toLowerCase();
+    const category = itemCategory(item);
+
+    if (category === "potions") return "⚗";
+    if (category === "gear") return "♜";
+    if (category === "ingredients") return "❀";
+    if (id.includes("recipe")) return "✧";
+
+    return "◇";
+}
+
+function renderDetail(item) {
+    selectedItem = item;
+
+    if (!item) {
+        detailIcon.textContent = "✧";
+        detailName.textContent = "SELECT AN ITEM";
+        detailDescription.textContent = "Select an item to view its details.";
+        return;
+    }
+
+    detailIcon.textContent = itemSymbol(item);
+    detailName.textContent = String(item.itemId || "Unknown item").replaceAll("_", " ");
+    detailDescription.textContent =
+        "Quantity: " + String(item.count ?? 1) +
+        "  ·  Category: " + itemCategory(item);
+}
+
+function renderInventory() {
+    const search = inventorySearch.value.trim().toLowerCase();
+
+    const filtered = allItems.filter(item => {
+        const name = String(item.itemId || "").toLowerCase();
+        const matchesSearch = name.includes(search);
+        const matchesCategory =
+            selectedCategory === "all" ||
+            itemCategory(item) === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    inventoryGrid.replaceChildren();
+    inventoryCount.textContent = allItems.length + " ITEM TYPES";
+
+    if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "inventory-empty";
+        empty.textContent = allItems.length
+            ? "No belongings found in this category."
+            : "Your inventory is currently empty.";
+        inventoryGrid.appendChild(empty);
+        renderDetail(null);
+        return;
+    }
+
+    filtered.forEach(item => {
+        const slot = document.createElement("button");
+        slot.className = "item-slot";
+        slot.type = "button";
+        slot.title = String(item.itemId || "Item");
+
+        const symbol = document.createElement("span");
+        symbol.className = "item-symbol";
+        symbol.textContent = itemSymbol(item);
+        slot.appendChild(symbol);
+
+        if (Number(item.count) > 1) {
+            const quantity = document.createElement("span");
+            quantity.className = "item-quantity";
+            quantity.textContent = String(item.count);
+            slot.appendChild(quantity);
+        }
+
+        if (selectedItem && selectedItem.itemId === item.itemId) {
+            slot.classList.add("selected");
+        }
+
+        slot.addEventListener("click", () => {
+            renderDetail(item);
+            renderInventory();
+        });
+
+        inventoryGrid.appendChild(slot);
+    });
+
+    if (selectedItem && !filtered.some(item => item.itemId === selectedItem.itemId)) {
+        renderDetail(null);
+    }
+}
+
+document.querySelectorAll("[data-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+        callEvent("radial:select", button.dataset.choice);
+    });
+});
+
+document.getElementById("spellbookBack").addEventListener("click", () => {
+    callEvent("radial:back", null);
+});
+
+document.getElementById("inventoryBack").addEventListener("click", () => {
+    callEvent("radial:back", null);
+});
+
+document.querySelectorAll(".inventory-tab").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".inventory-tab").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        selectedCategory = button.dataset.category;
+        renderInventory();
+    });
+});
+
+inventorySearch.addEventListener("input", renderInventory);
+
+window.addEventListener("radial:show-spellbook", () => {
+    document.querySelector(".overlay").style.display = "none";
+    inventory.classList.remove("active");
+    spellbook.classList.add("active");
+});
+
+window.addEventListener("radial:show-menu", () => {
+    document.querySelector(".overlay").style.display = "";
+    spellbook.classList.remove("active");
+    inventory.classList.remove("active");
+    pauseScreen.classList.remove("active");
+});
+
+window.addEventListener("radial:show-inventory", () => {
+    document.querySelector(".overlay").style.display = "none";
+    spellbook.classList.remove("active");
+    inventory.classList.add("active");
+    sendHolePosition();
+    setTimeout(sendHolePosition, 100);
+});
+
+window.addEventListener("radial:inventory-loading", () => {
+    allItems = [];
+    selectedItem = null;
+    inventorySearch.value = "";
+    renderInventory();
+    detailName.textContent = "LOADING";
+    detailDescription.textContent = "Retrieving your belongings...";
+});
+
+window.addEventListener("radial:inventory:data", event => {
+    const data = event.detail || {};
+    allItems = Array.isArray(data.items) ? data.items : [];
+    renderInventory();
+});
+
+window.addEventListener("resize", sendHolePosition);
+
+window.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        event.preventDefault();
+
+        if (spellbook.classList.contains("active") ||
+            inventory.classList.contains("active") ||
+            notebookScreen.classList.contains("active")) {
+            callEvent("radial:back", null);
+        } else {
+            callEvent("radial:close", null);
+        }
+    }
+
+    if (event.key === "Tab") {
+        event.preventDefault();
+        callEvent("radial:close", null);
+    }
+});
+
+window.addEventListener("radial:message", event => {
+    document.getElementById("message").textContent = event.detail;
+});
+
+window.addEventListener("amp:hole:cover", event => {
+    avatarHole.style.background = event.detail.cover ?? "";
+});
+
+// ACADEMY_PAUSE_MENU
+const pauseScreen = document.getElementById("pauseScreen");
+
+window.addEventListener("pause:show", () => {
+    document.querySelector(".overlay").style.display = "none";
+    spellbook.classList.remove("active");
+    inventory.classList.remove("active");
+    pauseScreen.classList.add("active");
+});
+
+pauseScreen.querySelectorAll("[data-pause-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+        callEvent("pause:select", button.dataset.pauseChoice);
+    });
+});
+
+window.addEventListener("radial:show-spellbook", () => {
+    pauseScreen.classList.remove("active");
+});
+
+window.addEventListener("radial:show-inventory", () => {
+    pauseScreen.classList.remove("active");
+});
+
+window.addEventListener("radial:show-menu", () => {
+    pauseScreen.classList.remove("active");
+});
+
+
+// PERSONAL NOTEBOOK UI
+const notebookScreen = document.getElementById("notebookScreen");
+const notebookPageList = document.getElementById("notebookPageList");
+const notebookTitle = document.getElementById("notebookTitle");
+const notebookText = document.getElementById("notebookText");
+const notebookStatus = document.getElementById("notebookStatus");
+
+let notebookPages = [{ id: "page-1", title: "First page", text: "" }];
+let notebookActiveId = "page-1";
+let notebookSaveTimer = null;
+
+function notebookActivePage() {
+    return notebookPages.find(page => page.id === notebookActiveId) || null;
+}
+
+function notebookRenderPages() {
+    notebookPageList.replaceChildren();
+    notebookPages.forEach((page, index) => {
+        const button = document.createElement("button");
+        button.className = "notebook-page-link" +
+            (page.id === notebookActiveId ? " active" : "");
+        button.textContent = page.title || ("Page " + (index + 1));
+        button.addEventListener("click", () => {
+            notebookStoreActive();
+            notebookActiveId = page.id;
+            notebookShowActive();
+        });
+        notebookPageList.appendChild(button);
+    });
+}
+
+function notebookStoreActive() {
+    const page = notebookActivePage();
+    if (!page) return;
+    page.title = notebookTitle.value.trim() || "Untitled page";
+    page.text = notebookText.value;
+}
+
+function notebookShowActive() {
+    const page = notebookActivePage();
+    if (!page) return;
+    notebookTitle.value = page.title || "";
+    notebookText.value = page.text || "";
+    notebookRenderPages();
+}
+
+function notebookQueueSave() {
+    notebookStoreActive();
+    notebookStatus.textContent = "Saving...";
+    clearTimeout(notebookSaveTimer);
+    notebookSaveTimer = setTimeout(() => {
+        callEvent("notebook:save", JSON.stringify({ pages: notebookPages }));
+        notebookRenderPages();
+    }, 600);
+}
+
+notebookTitle.addEventListener("input", notebookQueueSave);
+notebookText.addEventListener("input", notebookQueueSave);
+
+document.getElementById("notebookNewPage").addEventListener("click", () => {
+    notebookStoreActive();
+    const page = {
+        id: "page-" + Date.now() + "-" + Math.floor(Math.random() * 100000),
+        title: "New page",
+        text: ""
+    };
+    notebookPages.push(page);
+    notebookActiveId = page.id;
+    notebookShowActive();
+    notebookQueueSave();
+    notebookTitle.focus();
+});
+
+document.getElementById("notebookDelete").addEventListener("click", () => {
+    if (notebookPages.length <= 1) {
+        notebookTitle.value = "";
+        notebookText.value = "";
+        notebookQueueSave();
+        return;
+    }
+    notebookPages = notebookPages.filter(page => page.id !== notebookActiveId);
+    notebookActiveId = notebookPages[0].id;
+    notebookShowActive();
+    notebookQueueSave();
+});
+
+document.getElementById("notebookBack").addEventListener("click", () => {
+    notebookQueueSave();
+    callEvent("radial:back", null);
+});
+
+window.addEventListener("radial:show-notebook", () => {
+    document.querySelector(".overlay").style.display = "none";
+    spellbook.classList.remove("active");
+    inventory.classList.remove("active");
+    pauseScreen.classList.remove("active");
+    notebookScreen.classList.add("active");
+    notebookStatus.textContent = "Loading notebook...";
+    callEvent("notebook:request", null);
+});
+
+window.addEventListener("radial:show-menu", () => {
+    notebookScreen.classList.remove("active");
+});
+
+window.addEventListener("notebook:data", event => {
+    try {
+        let data = event.detail || {};
+        if (typeof data === "string") data = JSON.parse(data);
+        const pages = Array.isArray(data.pages) ? data.pages : [];
+        notebookPages = pages.length ? pages : [
+            { id: "page-1", title: "First page", text: "" }
+        ];
+        notebookActiveId = notebookPages[0].id;
+        notebookShowActive();
+        notebookStatus.textContent = "Notebook loaded";
+    } catch (error) {
+        notebookStatus.textContent = "Could not load notebook";
+        console.error("Notebook load error:", error);
+    }
+});
+
+window.addEventListener("notebook:saved", () => {
+    notebookStatus.textContent = "All changes saved";
+});
+
+window.addEventListener("notebook:error", event => {
+    notebookStatus.textContent = "Save failed — please try again";
+    console.error("Notebook server error:", event.detail);
+});
+
+window.addEventListener("pause:show", () => {
+    notebookScreen.classList.remove("active");
+});
+
+callEvent("radial:ready", null);
+</script>
+
+<!-- ACADEMY_FULL_MENU -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+#pauseScreen { display: none !important; }
+
+#amMenu {
+    position: fixed; inset: 0; z-index: 9000; display: none; flex-direction: column;
+    background: radial-gradient(ellipse at 50% 0%, rgba(58,36,82,.96), rgba(16,11,24,.985) 70%);
+    color: #efe2c2; font-family: 'Cormorant Garamond', Georgia, serif; user-select: none;
+}
+#amMenu.active { display: flex; }
+#amMenu * { box-sizing: border-box; }
+
+.am-top {
+    display: flex; align-items: center; gap: 28px; padding: 22px 48px 0;
+    border-bottom: 1px solid rgba(198,164,94,.35);
+}
+.am-brand { font-family: 'Cinzel', Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: 6px; color: #ead49b; padding-bottom: 16px; }
+.am-tabs { display: flex; gap: 4px; flex: 1; }
+.am-tab {
+    background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer;
+    padding: 10px 16px 16px; color: #b9a780; font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 2.5px;
+}
+.am-tab:hover { color: #efe2c2; }
+.am-tab.active { color: #ead49b; border-bottom-color: #c6a45e; }
+.am-close {
+    margin-bottom: 14px; padding: 9px 22px; cursor: pointer; border-radius: 4px;
+    background: rgba(198,164,94,.12); border: 1px solid #c6a45e; color: #ead49b;
+    font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+}
+.am-close:hover { background: rgba(198,164,94,.25); }
+
+.am-body { flex: 1; overflow: hidden; display: flex; }
+.am-page { display: none; flex: 1; padding: 36px 48px; overflow-y: auto; }
+.am-page.active { display: flex; }
+.am-page::-webkit-scrollbar { width: 8px; }
+.am-page::-webkit-scrollbar-thumb { background: rgba(198,164,94,.35); border-radius: 4px; }
+
+.am-h1 { font-family: 'Cinzel', Georgia, serif; font-size: 34px; font-weight: 700; letter-spacing: 2px; margin: 0; color: #f3e6c4; }
+.am-eyebrow { font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; color: #c6a45e; text-transform: uppercase; }
+.am-card { background: rgba(10,7,16,.55); border: 1px solid rgba(198,164,94,.28); border-radius: 8px; }
+
+/* Character */
+#amCharacter { gap: 40px; align-items: stretch; }
+.am-portrait { flex: 0 0 38%; min-height: 480px; position: relative; }
+.am-portrait-hole { position: absolute; inset: 0; border-radius: 8px; }
+.am-portrait .am-eyebrow { position: absolute; left: 16px; bottom: 14px; z-index: 2; }
+.am-details { flex: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 10px; }
+.am-house { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; }
+.am-crest {
+    width: 46px; height: 52px; display: grid; place-items: center; font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700; font-size: 20px; color: #1a1408;
+    clip-path: polygon(0 0,100% 0,100% 74%,50% 100%,0 74%); background: #8a7a5a;
+}
+.am-crest.Gryffindor { background: linear-gradient(#c9443a,#7a1d1c); color: #f2c96a; }
+.am-crest.Hufflepuff { background: linear-gradient(#ecc94f,#a3801f); color: #1c1608; }
+.am-crest.Ravenclaw { background: linear-gradient(#4f7fd0,#1d3566); color: #d8b97a; }
+.am-crest.org { background: linear-gradient(#6b5a3a,#3a2f1d); color: #ead49b; font-size: 17px; }
+.am-crest.Slytherin { background: linear-gradient(#3e9b5c,#1a4d2c); color: #d0d6dc; }
+.am-grid { display: grid; grid-template-columns: repeat(2, minmax(200px, 1fr)); gap: 14px; }
+.am-stat { padding: 16px 18px; }
+.am-stat b { display: block; margin-top: 6px; font-size: 22px; font-weight: 700; color: #f3e6c4; }
+.am-today { padding: 18px 20px; }
+.am-today b { font-size: 20px; }
+.am-today span { color: #b9a780; font-style: italic; }
+
+/* Student */
+#amStudent { flex-direction: column; gap: 22px; }
+.am-subtabs { display: flex; gap: 10px; }
+.am-subtab {
+    padding: 10px 22px; border-radius: 4px; cursor: pointer;
+    background: rgba(10,7,16,.5); border: 1px solid rgba(198,164,94,.3); color: #b9a780;
+    font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+}
+.am-subtab.active { color: #1a1408; background: #c6a45e; border-color: #c6a45e; }
+.am-subpage { display: none; flex-direction: column; gap: 18px; }
+.am-subpage.active { display: flex; }
+.am-days { display: flex; gap: 8px; flex-wrap: wrap; }
+.am-day {
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; border: 1px solid rgba(198,164,94,.25);
+    background: none; color: #b9a780; font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+}
+.am-day.today { border-color: #c6a45e; color: #ead49b; }
+.am-day.active { background: rgba(198,164,94,.2); color: #f3e6c4; }
+.am-list { display: flex; flex-direction: column; gap: 10px; }
+.am-lesson { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 18px; padding: 16px 20px; }
+.am-lesson .t { font-family: 'Cinzel', Georgia, serif; font-size: 15px; font-weight: 600; color: #ead49b; }
+.am-lesson .s { font-size: 22px; font-weight: 700; color: #f3e6c4; }
+.am-lesson .m { font-size: 16px; color: #b9a780; font-style: italic; }
+.am-lesson.now { border-color: #c6a45e; box-shadow: 0 0 18px rgba(198,164,94,.25); }
+.am-lesson.done { opacity: .5; }
+.am-badge { font-family: 'Cinzel', Georgia, serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 3px; }
+.am-badge.now { background: #c6a45e; color: #1a1408; }
+.am-badge.done { background: rgba(255,255,255,.08); color: #b9a780; }
+.am-badge.elective { background: rgba(176,123,224,.18); color: #d6b8f0; }
+.am-badge.core { background: rgba(198,164,94,.18); color: #ead49b; }
+.am-empty { padding: 30px; text-align: center; color: #b9a780; font-style: italic; font-size: 18px; }
+.am-years { display: flex; gap: 8px; }
+.am-year {
+    width: 46px; height: 46px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(198,164,94,.3);
+    background: none; color: #b9a780; font-family: 'Cinzel', Georgia, serif; font-size: 16px; font-weight: 700;
+}
+.am-year.mine { border-color: #c6a45e; color: #ead49b; }
+.am-year.active { background: #c6a45e; color: #1a1408; }
+.am-subject { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; padding: 14px 20px; }
+.am-subject .s { font-size: 20px; font-weight: 700; color: #f3e6c4; }
+.am-subject .m { grid-column: 1 / 2; font-size: 16px; color: #b9a780; font-style: italic; }
+.am-subject .am-badge { grid-row: 1 / 3; grid-column: 2; align-self: center; }
+.am-note { color: #b9a780; font-size: 16px; }
+.am-footer { padding: 10px 48px 16px; text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 10px; letter-spacing: 2px; color: rgba(185,167,128,.7); }
+</style>
+
+<div id="amMenu">
+  <header class="am-top">
+    <div class="am-brand">THE ACADEMY</div>
+    <nav class="am-tabs">
+      <button class="am-tab" data-am-tab="character">CHARACTER</button>
+      <button class="am-tab" data-am-tab="student">STUDENT</button>
+      <button class="am-tab" data-am-tab="housecup">HOUSE CUP</button>
+      <button class="am-tab" data-am-go="inventory">INVENTORY</button>
+      <button class="am-tab" data-am-go="spellbook">SPELLBOOK</button>
+      <button class="am-tab" data-am-go="notebook">NOTEBOOK</button>
+      <button class="am-tab" data-am-soon="Floo Network">FLOO NETWORK</button>
+      <button class="am-tab" data-am-soon="Settings">SETTINGS</button>
+    </nav>
+    <button class="am-close" id="amResume">RESUME</button>
+  </header>
+
+  <div class="am-body">
+    <section class="am-page" id="amCharacter">
+      <div class="am-portrait am-card"><div class="am-portrait-hole" id="amHole"></div><div class="am-eyebrow">Live portrait</div></div>
+      <div class="am-details">
+        <div>
+          <div class="am-eyebrow" id="amYearName">Student</div>
+          <h1 class="am-h1" id="amName">Loading…</h1>
+        </div>
+        <div class="am-house"><div class="am-crest" id="amCrest">?</div><span id="amHouse">—</span></div>
+        <div class="am-grid">
+          <div class="am-stat am-card"><div class="am-eyebrow" id="amYearLabel">School year</div><b id="amYear">—</b></div>
+          <div class="am-stat am-card"><div class="am-eyebrow">Age</div><b id="amAge">—</b></div>
+          <div class="am-stat am-card"><div class="am-eyebrow" id="amEnrolledLabel">Enrolled</div><b id="amEnrolled">—</b></div>
+          <div class="am-stat am-card"><div class="am-eyebrow">Account</div><b id="amAccount">—</b></div>
+        </div>
+        <div class="am-today am-card">
+          <div class="am-eyebrow">Next lesson today</div>
+          <div id="amNext"><span>Nothing else scheduled today.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="am-page" id="amHouseCup">
+      <div class="hc-wrap">
+        <div class="am-eyebrow">The race for the House Cup</div>
+        <h1 class="am-h1">House Cup</h1>
+        <div class="hc-bars" id="hcBars"></div>
+        <div class="am-eyebrow" style="margin-top:28px">Recent points</div>
+        <div class="am-list" id="hcRecent"></div>
+      </div>
+    </section>
+    <section class="am-page" id="amStudent">
+      <div class="am-subtabs">
+        <button class="am-subtab" data-am-sub="schedule">DAILY SCHEDULE</button>
+        <button class="am-subtab" data-am-sub="curriculum">CURRICULUM</button>
+      </div>
+      <div class="am-subpage" id="amSchedule">
+        <div class="am-days" id="amDays"></div>
+        <div class="am-list" id="amLessons"></div>
+      </div>
+      <div class="am-subpage" id="amCurriculum">
+        <div class="am-years" id="amYears"></div>
+        <div class="am-note" id="amCurrNote"></div>
+        <div class="am-list" id="amSubjects"></div>
+      </div>
+    </section>
+  </div>
+  <div class="am-footer" id="amFooter">ESC TO CLOSE</div>
+</div>
+
+<script>
+(() => {
+  const menu = document.getElementById("amMenu");
+  const hole = document.getElementById("amHole");
+  const $ = (id) => document.getElementById(id);
+  const ORDER = [1, 2, 3, 4, 5, 6, 0];
+  let data = null, tab = "character", sub = "schedule", day = null, year = null;
+
+  const send = (name, payload) => { if (typeof callEvent === "function") callEvent(name, payload); };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const hhmm = (m) => String(Math.floor(((m % 1440) + 1440) % 1440 / 60)).padStart(2, "0") + ":" + String(((m % 60) + 60) % 60).padStart(2, "0");
+
+  function sendHole() {
+    const visible = menu.classList.contains("active") && tab === "character";
+    const r = hole.getBoundingClientRect();
+    send("gear:hole", JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), visible }));
+  }
+
+  function setTab(name) {
+    tab = name;
+    document.querySelectorAll("[data-am-tab]").forEach(b => b.classList.toggle("active", b.dataset.amTab === name));
+    $("amCharacter").classList.toggle("active", name === "character");
+    $("amStudent").classList.toggle("active", name === "student");
+    { const hc = $("amHouseCup"); if (hc) hc.classList.toggle("active", name === "housecup"); }
+    send("menu:preview", name === "character" ? "true" : "false");
+    setTimeout(sendHole, 60);
+    if (name === "student") setSub(sub);
+  }
+
+  function setSub(name) {
+    sub = name;
+    document.querySelectorAll("[data-am-sub]").forEach(b => b.classList.toggle("active", b.dataset.amSub === name));
+    $("amSchedule").classList.toggle("active", name === "schedule");
+    $("amCurriculum").classList.toggle("active", name === "curriculum");
+  }
+
+  function show() {
+    menu.classList.add("active");
+    send("menu:request", null);
+    setTab("character");
+  }
+
+  function hide() {
+    if (!menu.classList.contains("active")) return;
+    menu.classList.remove("active");
+    send("menu:preview", "false");
+    sendHole();
+  }
+
+  function renderCharacter() {
+    const c = data.character;
+    $("amName").textContent = (c.first + " " + (c.last || "")).trim();
+    const student = c.isStudent !== false;
+    const sorted = c.house && c.house !== "Unsorted";
+    if (student) {
+      $("amYearName").textContent = c.yearName + " · " + (sorted ? c.house : "Unsorted");
+      $("amHouse").textContent = c.house;
+      $("amCrest").className = "am-crest " + c.house;
+      $("amCrest").textContent = sorted ? c.house[0] : "?";
+      $("amYearLabel").textContent = "School year";
+      $("amYear").textContent = "Year " + c.year;
+    } else {
+      const org = c.affiliation || (sorted ? c.house : "");
+      $("amYearName").textContent = c.occupation + (org ? " · " + org : "");
+      $("amHouse").textContent = sorted ? c.house + (c.affiliation ? " · " + c.affiliation : "") : (c.affiliation || "No affiliation");
+      $("amCrest").className = "am-crest " + (sorted ? c.house : "org");
+      $("amCrest").textContent = sorted ? c.house[0] : (org ? org.replace(/^St /, "").replace(/[^A-Z]/g, "").slice(0, 2) || org[0] : "·");
+      $("amYearLabel").textContent = "Occupation";
+      $("amYear").textContent = c.occupation;
+    }
+    $("amEnrolledLabel").textContent = student ? "Enrolled" : "Character since";
+    document.querySelector('[data-am-tab="student"]').textContent = student ? "STUDENT" : "TIMETABLE";
+    document.querySelector('[data-am-sub="curriculum"]').style.display = student ? "" : "none";
+    if (!student && sub === "curriculum") setSub("schedule");
+    $("amAge").textContent = c.age ? c.age : "—";
+    $("amEnrolled").textContent = c.enrolled ? new Date(c.enrolled).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "—";
+    $("amAccount").textContent = c.account;
+
+    const s = data.schedule;
+    const next = s.lessons.find(l => l.days.includes(s.today) && l.start + l.duration > s.now);
+    const box = $("amNext");
+    box.replaceChildren();
+    if (next) {
+      box.append(el("b", "", next.subject), " ", el("span", "", "at " + hhmm(next.start) + (next.room ? " · " + next.room : "") + (next.professor ? " · " + next.professor : "")));
+    } else box.append(el("span", "", "Nothing else scheduled today."));
+  }
+
+  function renderSchedule() {
+    const s = data.schedule;
+    if (day === null) day = s.today;
+    const days = $("amDays");
+    days.replaceChildren(...ORDER.map(d => {
+      const b = el("button", "am-day" + (d === s.today ? " today" : "") + (d === day ? " active" : ""), s.dayNames[d] + (d === s.today ? " · Today" : ""));
+      b.onclick = () => { day = d; renderSchedule(); };
+      return b;
+    }));
+    const list = $("amLessons");
+    const todays = s.lessons.filter(l => l.days.includes(day));
+    if (!todays.length) { list.replaceChildren(el("div", "am-empty am-card", "No lessons scheduled for " + s.dayNames[day] + ".")); return; }
+    list.replaceChildren(...todays.map(l => {
+      const isToday = day === s.today;
+      const now = isToday && s.now >= l.start && s.now < l.start + l.duration;
+      const done = isToday && s.now >= l.start + l.duration;
+      const row = el("div", "am-lesson am-card" + (now ? " now" : "") + (done ? " done" : ""));
+      const info = el("div");
+      info.append(el("div", "s", l.subject), el("div", "m", [l.professor, l.room, l.description].filter(Boolean).join(" · ")));
+      row.append(el("div", "t", hhmm(l.start) + " – " + hhmm(l.start + l.duration)), info);
+      if (now) row.append(el("span", "am-badge now", "NOW"));
+      else if (done) row.append(el("span", "am-badge done", "DONE"));
+      else row.append(el("span"));
+      return row;
+    }));
+  }
+
+  function renderCurriculum() {
+    const c = data.curriculum;
+    if (year === null) year = c.year;
+    $("amYears").replaceChildren(...[1, 2, 3, 4, 5, 6, 7].map(y => {
+      const b = el("button", "am-year" + (y === c.year ? " mine" : "") + (y === year ? " active" : ""), String(y));
+      b.onclick = () => { year = y; renderCurriculum(); };
+      return b;
+    }));
+    $("amCurrNote").textContent = year === c.year
+      ? "Your current year. These are the lessons you'll take before moving up."
+      : "Year " + year + (year > c.year ? ". You'll take these lessons later." : ". You've already completed this year.");
+    const subjects = (c.years && c.years[String(year)]) || [];
+    const list = $("amSubjects");
+    if (!subjects.length) { list.replaceChildren(el("div", "am-empty am-card", "No subjects listed for Year " + year + " yet.")); return; }
+    list.replaceChildren(...subjects.map(s => {
+      const row = el("div", "am-subject am-card");
+      row.append(el("div", "s", s.subject), el("span", "am-badge " + (s.core === false ? "elective" : "core"), s.core === false ? "ELECTIVE" : "CORE"), el("div", "m", s.note || ""));
+      return row;
+    }));
+  }
+
+  window.addEventListener("menu:data", (event) => {
+    try {
+      data = typeof event.detail === "string" ? JSON.parse(event.detail) : event.detail;
+      day = null; year = null;
+      renderCharacter(); renderSchedule(); renderCurriculum();
+    } catch (e) { console.log("[academy-menu] render error " + e); }
+  });
+
+  document.querySelectorAll("[data-am-tab]").forEach(b => b.onclick = () => setTab(b.dataset.amTab));
+  document.querySelectorAll("[data-am-sub]").forEach(b => b.onclick = () => setSub(b.dataset.amSub));
+  document.querySelectorAll("[data-am-go]").forEach(b => b.onclick = () => { hide(); send("pause:select", b.dataset.amGo); });
+  let footTimer = null;
+  document.querySelectorAll("[data-am-soon]").forEach(b => b.onclick = () => {
+    $("amFooter").textContent = b.dataset.amSoon.toUpperCase() + " IS COMING SOON";
+    clearTimeout(footTimer);
+    footTimer = setTimeout(() => { $("amFooter").textContent = "ESC TO CLOSE"; }, 2500);
+  });
+  $("amResume").onclick = () => { hide(); send("pause:select", "resume"); };
+
+  window.addEventListener("pause:show", show);
+  ["radial:show-menu", "radial:show-spellbook", "radial:show-inventory", "radial:show-notebook"].forEach(n => window.addEventListener(n, hide));
+  window.addEventListener("resize", sendHole);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("active")) { e.preventDefault(); hide(); send("pause:select", "resume"); }
+  });
+})();
+</script>
+<!-- HOUSE_CUP -->
+<style>
+.hc-wrap { width: 100%; max-width: 1100px; margin: 0 auto; }
+.hc-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+.hc-row { display: grid; grid-template-columns: 56px 190px 1fr 90px; align-items: center; gap: 18px; }
+.hc-rank { font-family: 'Cinzel', Georgia, serif; font-size: 26px; color: rgba(234,212,155,.6); text-align: center; }
+.hc-row:first-child .hc-rank { color: #ead49b; text-shadow: 0 0 14px rgba(234,212,155,.6); }
+.hc-name { font-family: 'Cinzel', Georgia, serif; font-size: 20px; letter-spacing: 2px; }
+.hc-track { height: 22px; border: 1px solid rgba(198,164,94,.3); border-radius: 3px; background: rgba(0,0,0,.3); overflow: hidden; }
+.hc-fill { height: 100%; width: 0; transition: width 1s ease; }
+.hc-pts { font-family: 'Cinzel', Georgia, serif; font-size: 24px; text-align: right; }
+.hc-Gryffindor .hc-fill { background: linear-gradient(90deg, #5c1410, #c0392b, #e8735f); } .hc-Gryffindor .hc-name { color: #f0a49c; }
+.hc-Hufflepuff .hc-fill { background: linear-gradient(90deg, #5a4508, #c9a227, #f3d77a); } .hc-Hufflepuff .hc-name { color: #efd27c; }
+.hc-Ravenclaw .hc-fill { background: linear-gradient(90deg, #142a5c, #3e64ad, #8eaaf0); } .hc-Ravenclaw .hc-name { color: #a9bdf0; }
+.hc-Slytherin .hc-fill { background: linear-gradient(90deg, #0d3a1f, #2f8a52, #8fdcab); } .hc-Slytherin .hc-name { color: #9fdcb3; }
+.hc-entry { display: grid; grid-template-columns: 90px 1fr; gap: 4px 16px; padding: 12px 18px; border: 1px solid rgba(198,164,94,.2); border-radius: 4px; background: rgba(0,0,0,.18); }
+.hc-entry b { font-family: 'Cinzel', Georgia, serif; font-size: 18px; grid-row: 1 / 3; align-self: center; }
+.hc-entry .up { color: #9fe0b3; } .hc-entry .down { color: #f1b3a7; }
+.hc-entry small { color: #b9a780; font-size: 15px; }
+</style>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  window.addEventListener("menu:data", (event) => {
+    let d = event.detail; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = null; }
+    const hc = d && d.houseCup; if (!hc || !$("hcBars")) return;
+    const bars = $("hcBars"); bars.innerHTML = "";
+    const top = Math.max(500, Math.ceil(Math.max(0, ...hc.standings.map(s => s.points)) * 1.15));
+    hc.standings.forEach((s, i) => {
+      const r = el("div", "hc-row hc-" + s.house);
+      r.append(el("div", "hc-rank", ["I", "II", "III", "IV"][i]), el("div", "hc-name", s.house.toUpperCase()));
+      const t = el("div", "hc-track"), f = el("div", "hc-fill"); t.append(f); r.append(t);
+      r.append(el("div", "hc-pts", String(s.points)));
+      bars.append(r);
+      setTimeout(() => { f.style.width = Math.max(0, s.points) / top * 100 + "%"; }, 60);
+    });
+    const list = $("hcRecent"); list.innerHTML = "";
+    if (!hc.recent.length) list.append(el("div", "am-note", "No points have been awarded yet this term."));
+    hc.recent.forEach(e => {
+      const row = el("div", "hc-entry");
+      row.append(el("b", e.amount > 0 ? "up" : "down", (e.amount > 0 ? "+" : "") + e.amount));
+      row.append(el("span", null, e.house + (e.target && e.target !== e.house ? " · " + e.target : "")));
+      row.append(el("small", null, (e.by || "Staff") + ": “" + (e.reason || "") + "”"));
+      list.append(row);
+    });
+  });
+})();
+</script>
+<!-- /HOUSE_CUP -->
+<!-- CHARACTER_BIO -->
+<style>
+.am-bio { padding: 18px 22px; }
+.am-bio p { margin: 8px 0 0; font-size: 19px; line-height: 1.45; color: #e9dcc0; white-space: pre-wrap; font-style: italic; }
+</style>
+<script>
+(() => {
+  window.addEventListener("menu:data", (event) => {
+    let d = event.detail; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = null; }
+    const c = d && d.character; if (!c) return;
+    const details = document.querySelector("#amCharacter .am-details"); if (!details) return;
+    let bio = document.getElementById("amBio");
+    if (!bio) {
+      bio = document.createElement("div"); bio.id = "amBio"; bio.className = "am-bio am-card";
+      const k = document.createElement("div"); k.className = "am-eyebrow"; k.textContent = "Backstory";
+      const p = document.createElement("p"); bio.append(k, p); details.append(bio);
+    }
+    const text = String(c.backstory || "").trim();
+    bio.style.display = text ? "" : "none";
+    bio.querySelector("p").textContent = text;
+  });
+})();
+</script>
+<!-- /CHARACTER_BIO -->
+<!-- /ACADEMY_FULL_MENU -->
+
+</body>
+</html>
+<!-- TAB_WHEEL_V2 -->
+<style>
+.overlay { background: radial-gradient(circle at center, rgba(0,0,0,.28), rgba(0,0,0,0) 62%) !important; }
+.overlay > .heading, .overlay > .subheading, .overlay > .hint, .overlay > #message, .overlay > .radial { display: none !important; }
+
+#twWheel { position: relative; width: min(600px, 74vh, 86vw); aspect-ratio: 1; user-select: none; }
+#twWheel svg.tw-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#twWheel .tw-item {
+    position: absolute; width: 22%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(236,232,224,.82); text-align: center; pointer-events: none;
+    transition: color .15s ease, transform .15s ease, opacity .2s ease;
+}
+#twWheel .tw-item svg { width: 34%; min-width: 40px; aspect-ratio: 1; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0,0,0,.8)); }
+#twWheel .tw-item span { font: 500 clamp(11px, 1.55vh, 14px) 'Cormorant Garamond', Georgia, serif; letter-spacing: .6px; text-shadow: 0 1px 3px #000; white-space: nowrap; }
+#twWheel .tw-item.hot { color: #fff; transform: translate(-50%, -50%) scale(1.08); }
+#twWheel .tw-item.hot svg { filter: drop-shadow(0 0 6px rgba(255,236,190,.55)) drop-shadow(0 1px 2px #000); }
+#twWheel .tw-item.dim { opacity: .35; }
+#twWheel .tw-arrow svg { width: 17%; min-width: 24px; stroke-width: 2; }
+#twWheel .tw-arrow.hot { color: #e8c886; }
+
+#twCentre {
+    position: absolute; left: 50%; top: 50%; width: 41%; height: 41%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+    pointer-events: none; text-align: center;
+}
+#twEyebrow { font: 600 clamp(9px, 1.25vh, 11px) 'Cinzel', Georgia, serif; letter-spacing: 3.5px; color: rgba(225,220,210,.72); }
+#twTitle { font: 600 clamp(15px, 2.4vh, 21px) 'Cinzel', Georgia, serif; letter-spacing: 2.5px; color: #f6f1e6; text-shadow: 0 2px 8px #000; max-width: 92%; line-height: 1.15; }
+#twRule { width: 34%; height: 1px; background: linear-gradient(90deg, transparent, #c9a45c, transparent); }
+#twSub { width: 26px; height: 26px; color: rgba(230,225,215,.75); }
+#twSub svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#twNote { font: italic 500 clamp(11px, 1.5vh, 13px) 'Cormorant Garamond', Georgia, serif; color: #e2c98d; max-width: 80%; min-height: 1em; }
+#twHint { margin-top: 14px; font: 600 10px 'Cinzel', Georgia, serif; letter-spacing: 3px; color: rgba(225,220,210,.55); text-shadow: 0 1px 3px #000; }
+</style>
+
+<script>
+(() => {
+  const overlay = document.querySelector(".overlay");
+  if (!overlay || document.getElementById("twWheel")) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const send = (n, p) => { if (typeof callEvent === "function") callEvent(n, p); };
+
+  // Line-art icons (24x24 grid)
+  const I = {
+    spellbook: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M12 6.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.6l2-.3z"/>',
+    notebook: '<path d="M4 5h9a2 2 0 0 1 2 2v13H6a2 2 0 0 1-2-2z"/><path d="M7 9h5M7 12h5M7 15h3"/><path d="M21 3c-3 1-5.5 4-6.5 8l-.7 3.5 2.2-2.6C19 10 20.5 7 21 3z"/><path d="M14.5 11l2 1"/>',
+    inventory: '<path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M4.5 8h15l-1.2 11.5a1.7 1.7 0 0 1-1.7 1.5H7.4a1.7 1.7 0 0 1-1.7-1.5z"/><path d="M9 12h6v3H9z"/>',
+    potions: '<path d="M9.5 3h5M10.5 3v5.2L5.6 16.6A2.9 2.9 0 0 0 8.1 21h7.8a2.9 2.9 0 0 0 2.5-4.4L13.5 8.2V3"/><path d="M7.4 14.5h9.2"/><circle cx="10.5" cy="17.5" r=".6"/><circle cx="13.6" cy="16.6" r=".5"/>',
+    broom: '<path d="M20 3L11 12"/><path d="M11 12c-2.6-.4-5 .8-6.4 3.4L3 21l5.6-1.6c2.6-1.4 3.8-3.8 3.4-6.4"/><path d="M6 17.5l2.2-2.2M8.3 19l2-2.3M4.6 15.4l2.3-2"/>',
+    character: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 21c.6-4.2 3.6-6.8 7.5-6.8s6.9 2.6 7.5 6.8"/><path d="M8.6 5.6L12 2.5l3.4 3.1"/>',
+    schedule: '<path d="M7 3h10M7 21h10"/><path d="M8 3c0 4 4 5 4 9s-4 5-4 9M16 3c0 4-4 5-4 9s4 5 4 9"/><path d="M10 18.5h4"/>',
+    housecup: '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 13v4M8.5 21h7l-.8-4H9.3z"/>',
+    floo: '<path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-7a5 5 0 0 1 10 0v7"/><path d="M12 20c-1.8 0-2.8-1.2-2.8-2.6 0-1.6 1.4-2.2 1.6-3.9 1.2.8 1.4 1.8 1.2 2.6.6-.3 1-1 1-1.6 1 .8 1.8 1.8 1.8 3 0 1.4-1 2.5-2.8 2.5z"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/><circle cx="12" cy="12" r="6.6"/>',
+    academy: '<path d="M4 21V10l2-2 2 2v11M16 21V10l2-2 2 2v11"/><path d="M8 21v-8h8v8"/><path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/><path d="M12 13V7.5M12 4l2 3.5h-4z"/><path d="M3 21h18"/>',
+    close: '<circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/>',
+    prev: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="M9 5l7 7-7 7"/>',
+    star: '<path d="M12 3l1.8 5.6H19.6l-4.7 3.4 1.8 5.6-4.7-3.4-4.7 3.4 1.8-5.6-4.7-3.4h5.8z"/>'
+  };
+
+  const PAGES = [
+    [
+      { id: "spellbook", label: "Spellbook", icon: "spellbook" },
+      { id: "notebook", label: "Notebook", icon: "notebook" },
+      { id: "inventory", label: "Inventory", icon: "inventory" },
+      { id: "potions", label: "Potions", icon: "potions" },
+      { id: "broom", label: "Broom", icon: "broom" },
+      { id: "character", label: "Character", icon: "character", menu: "character" }
+    ],
+    [
+      { id: "schedule", label: "Schedule", icon: "schedule", menu: "student" },
+      { id: "housecup", label: "House Cup", icon: "housecup", menu: "housecup" },
+      { id: "floo", label: "Floo Network", icon: "floo", soon: true },
+      { id: "settings", label: "Settings", icon: "settings", soon: true },
+      { id: "academy", label: "Academy Menu", icon: "academy", menu: "character" },
+      { id: "close", label: "Close", icon: "close", close: true }
+    ]
+  ];
+  // 8 slots, 45 degrees apart, clockwise from the top. Slots 3 and 5 hold the page arrows.
+  const ITEM_SLOTS = [0, 1, 2, 4, 6, 7];
+  const ARROW_NEXT = 3, ARROW_PREV = 5;
+  const VB = 600, C = 300, R_OUT = 292, R_IN = 128, R_ICON = 212;
+  const slotAngle = (s) => (s * 45 - 90) * Math.PI / 180;
+
+  // ---------- build ----------
+  const wheel = document.createElement("div");
+  wheel.id = "twWheel";
+  const art = document.createElementNS(NS, "svg");
+  art.setAttribute("class", "tw-art");
+  art.setAttribute("viewBox", "0 0 " + VB + " " + VB);
+  let lines = "";
+  for (let s = 0; s < 8; s++) {
+    const a = slotAngle(s) + Math.PI / 8;
+    const x1 = C + Math.cos(a) * (R_IN + 4), y1 = C + Math.sin(a) * (R_IN + 4);
+    const x2 = C + Math.cos(a) * (R_OUT - 6), y2 = C + Math.sin(a) * (R_OUT - 6);
+    lines += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+  }
+  art.innerHTML =
+    '<defs>' +
+      '<radialGradient id="twDisc" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="#3a3a3e" stop-opacity=".62"/><stop offset="100%" stop-color="#1d1d21" stop-opacity=".72"/></radialGradient>' +
+      '<radialGradient id="twCore" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#2a2a2e" stop-opacity=".72"/><stop offset="100%" stop-color="#121215" stop-opacity=".82"/></radialGradient>' +
+      '<radialGradient id="twSegGlow" cx="50%" cy="50%" r="50%"><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#fff" stop-opacity=".09"/></radialGradient>' +
+      '<linearGradient id="twArcGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity=".95"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<filter id="twBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>' +
+      '<filter id="twSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>' +
+    '</defs>' +
+    '<circle cx="300" cy="306" r="292" fill="#000" opacity=".35" filter="url(#twSoft)"/>' +
+    '<circle cx="300" cy="300" r="' + R_OUT + '" fill="url(#twDisc)" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>' +
+    '<circle cx="300" cy="300" r="' + (R_OUT - 7) + '" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>' +
+    '<path id="twSeg" d="" fill="url(#twSegGlow)" opacity="0" style="transition:opacity .15s"/>' +
+    '<g stroke="rgba(255,255,255,.10)" stroke-width="1">' + lines + '</g>' +
+    '<circle cx="300" cy="300" r="' + R_IN + '" fill="url(#twCore)" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/>' +
+    '<circle cx="300" cy="300" r="' + (R_IN - 8) + '" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>' +
+    '<g id="twArc" opacity="0" style="transition:opacity .15s">' +
+      '<path id="twArcGlow" d="" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".35" filter="url(#twBlur)"/>' +
+      '<path id="twArcLine" d="" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>' +
+    '</g>';
+  wheel.append(art);
+
+  const centre = document.createElement("div");
+  centre.id = "twCentre";
+  centre.innerHTML = '<div id="twEyebrow"></div><div id="twTitle"></div><div id="twRule"></div><div id="twSub"></div><div id="twNote"></div>';
+  wheel.append(centre);
+
+  const itemEls = [];
+  for (let s = 0; s < 8; s++) {
+    const d = document.createElement("div");
+    d.className = "tw-item";
+    const a = slotAngle(s);
+    d.style.left = ((C + Math.cos(a) * R_ICON) / VB * 100) + "%";
+    d.style.top = ((C + Math.sin(a) * R_ICON) / VB * 100) + "%";
+    wheel.append(d);
+    itemEls.push(d);
+  }
+  const hint = document.createElement("div");
+  hint.id = "twHint";
+  hint.textContent = "HOLD TAB · POINT · RELEASE TO CHOOSE · SCROLL FOR MORE";
+  overlay.append(wheel, hint);
+
+  const $ = (id) => document.getElementById(id);
+  const icon = (k) => '<svg viewBox="0 0 24 24">' + (I[k] || I.star) + '</svg>';
+
+  // ---------- state ----------
+  let page = 0, hot = -1, noteTimer = null;
+
+  function arcPath(r, a0, a1) {
+    const x0 = C + Math.cos(a0) * r, y0 = C + Math.sin(a0) * r;
+    const x1 = C + Math.cos(a1) * r, y1 = C + Math.sin(a1) * r;
+    return "M" + x0 + " " + y0 + " A" + r + " " + r + " 0 0 1 " + x1 + " " + y1;
+  }
+  function segPath(a0, a1) {
+    const p = (r, a) => (C + Math.cos(a) * r) + " " + (C + Math.sin(a) * r);
+    return "M" + p(R_IN, a0) + " L" + p(R_OUT, a0) + " A" + R_OUT + " " + R_OUT + " 0 0 1 " + p(R_OUT, a1) +
+           " L" + p(R_IN, a1) + " A" + R_IN + " " + R_IN + " 0 0 0 " + p(R_IN, a0) + " Z";
+  }
+
+  function entryAt(slot) {
+    if (slot === ARROW_NEXT) return { arrow: 1, label: "Next Page", icon: "next" };
+    if (slot === ARROW_PREV) return { arrow: -1, label: "Previous Page", icon: "prev" };
+    const i = ITEM_SLOTS.indexOf(slot);
+    return i >= 0 ? (PAGES[page][i] || null) : null;
+  }
+
+  function render() {
+    for (let s = 0; s < 8; s++) {
+      const e = entryAt(s), d = itemEls[s];
+      d.className = "tw-item" + (e && e.arrow ? " tw-arrow" : "") + (s === hot ? " hot" : "");
+      if (!e) { d.innerHTML = ""; continue; }
+      d.innerHTML = e.arrow ? icon(e.icon) : icon(e.icon) + "<span></span>";
+      if (!e.arrow) d.querySelector("span").textContent = e.label;
+    }
+    const e = hot >= 0 ? entryAt(hot) : null;
+    $("twEyebrow").textContent = "THE ACADEMY · " + (page + 1) + "/" + PAGES.length;
+    $("twTitle").textContent = e ? e.label.toUpperCase() : "SELECT";
+    $("twSub").innerHTML = icon(e ? e.icon : "star");
+    const seg = $("twSeg"), arc = $("twArc");
+    if (hot >= 0) {
+      const a = slotAngle(hot), h = Math.PI / 8;
+      seg.setAttribute("d", segPath(a - h, a + h));
+      seg.setAttribute("opacity", "1");
+      const d = arcPath(R_IN + 1, a - h + .05, a + h - .05);
+      $("twArcGlow").setAttribute("d", d);
+      $("twArcLine").setAttribute("d", d);
+      arc.setAttribute("opacity", "1");
+    } else {
+      seg.setAttribute("opacity", "0");
+      arc.setAttribute("opacity", "0");
+    }
+  }
+
+  function note(text) {
+    $("twNote").textContent = text || "";
+    clearTimeout(noteTimer);
+    if (text) noteTimer = setTimeout(() => { $("twNote").textContent = ""; }, 3000);
+  }
+
+  function turn(dir) {
+    page = (page + dir + PAGES.length) % PAGES.length;
+    note("");
+    render();
+  }
+
+  function openMenu(tab) {
+    window.dispatchEvent(new CustomEvent("pause:show"));
+    setTimeout(() => {
+      const b = document.querySelector('[data-am-tab="' + tab + '"]');
+      if (b) b.click();
+    }, 30);
+  }
+
+  function choose(slot) {
+    const e = entryAt(slot);
+    if (!e) return;
+    if (e.arrow) { turn(e.arrow); return; }
+    if (e.close) { send("radial:close", null); return; }
+    if (e.soon) { note(e.label + " is coming soon."); return; }
+    if (e.menu) { openMenu(e.menu); return; }
+    send("radial:select", e.id);
+  }
+
+  function slotFromPoint(x, y) {
+    const r = wheel.getBoundingClientRect();
+    const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+    const dist = Math.hypot(dx, dy) / (r.width / 2) * (VB / 2);
+    if (dist < 34 || dist > R_OUT + 30) return -1;
+    let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+    deg = (deg + 360 + 22.5) % 360;
+    return Math.floor(deg / 45);
+  }
+
+  overlay.addEventListener("mousemove", (ev) => {
+    const s = slotFromPoint(ev.clientX, ev.clientY);
+    const next = s >= 0 && entryAt(s) ? s : -1;
+    if (next !== hot) { hot = next; render(); }
+  });
+  overlay.addEventListener("mouseleave", () => { if (hot !== -1) { hot = -1; render(); } });
+  overlay.addEventListener("click", (ev) => {
+    const s = slotFromPoint(ev.clientX, ev.clientY);
+    if (s >= 0) choose(s);
+  });
+  overlay.addEventListener("wheel", (ev) => { ev.preventDefault(); turn(ev.deltaY > 0 ? 1 : -1); }, { passive: false });
+  window.addEventListener("keydown", (ev) => {
+    if (overlay.style.display === "none") return;
+    if (ev.key === "ArrowRight" || ev.key === "e" || ev.key === "E") turn(1);
+    if (ev.key === "ArrowLeft" || ev.key === "q" || ev.key === "Q") turn(-1);
+  });
+
+  window.addEventListener("radial:message", (ev) => note(String(ev.detail || "")));
+
+  // ---------- hold Tab ----------
+  // Hold Tab: point at an option and let go to choose it. Letting go on nothing closes the wheel.
+  // A quick tap (under 0.25s, nothing pointed at) leaves the wheel open; tap Tab again to close.
+  let openedAt = 0, released = true;
+  const wheelVisible = () => overlay.style.display !== "none";
+  function tabUp() {
+    if (released) return;
+    released = true;
+    if (!wheelVisible()) return;
+    if (hot >= 0) {
+      const e = entryAt(hot);
+      if (e && !e.arrow) { choose(hot); return; }
+    }
+    send("radial:close", null);
+  }
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Tab" || !wheelVisible()) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    if (!ev.repeat && released) send("radial:close", null);
+  }, true);
+  window.addEventListener("keyup", (ev) => { if (ev.key === "Tab") { ev.preventDefault(); tabUp(); } }, true);
+  window.addEventListener("radial:tab-up", tabUp);
+  window.addEventListener("radial:show-menu", () => { page = 0; hot = -1; note(""); render(); openedAt = Date.now(); released = false; });
+
+  render();
+})();
+</script>
+<!-- /TAB_WHEEL_V2 -->

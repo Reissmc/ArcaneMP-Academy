@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Magical Academy</title>
+<style>
+#local-time { text-align: right; margin-top: 3px; font-size: 13px; font-style: italic; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<!-- TOP RIGHT: ACADEMY CLOCK + TIMETABLE -->
+<section id="schedule-panel" class="hud-card">
+    <div class="clock-row">
+        <span id="schedule-day">SYNCING</span>
+        <b id="schedule-time">--:--</b>
+    </div>
+    <div id="local-time"></div>
+
+    <div class="now-block">
+        <div class="eyebrow">Now</div>
+        <div id="schedule-current" class="activity-name">Awaiting timetable</div>
+        <div id="schedule-detail" class="activity-detail"></div>
+    </div>
+
+    <div id="next-row" class="info-row">
+        <span>Next</span>
+        <b id="schedule-next">—</b>
+        <em id="schedule-next-time"></em>
+    </div>
+
+    <div id="curfew-row" class="info-row curfew-row">
+        <span>Curfew</span>
+        <b id="schedule-curfew">21:00</b>
+        <em id="curfew-countdown"></em>
+    </div>
+</section>
+
+<!-- BOTTOM LEFT: MINIMAP + VITALS -->
+<section id="bottom-left">
+    <div id="academy-minimap">
+        <div class="map-outer">
+            <div class="map-frame">
+                <img id="academy-map-image" alt="">
+                <div class="map-player"></div>
+            </div>
+            <div class="map-north">N</div>
+        </div>
+        <div class="map-caption">Academy Grounds</div>
+    </div>
+
+    <div id="status-panel" class="hud-card">
+        <div class="vital">
+            <span class="vital-icon health-icon">♥</span>
+            <div class="bar-track"><div id="health-bar" class="bar-fill health-fill"></div></div>
+            <b id="health-value" class="vital-value">--</b>
+        </div>
+        <div class="vital">
+            <span class="vital-icon hunger-icon">❦</span>
+            <div class="bar-track"><div id="hunger-bar" class="bar-fill hunger-fill"></div></div>
+            <b id="hunger-value" class="vital-value">--</b>
+        </div>
+        <div class="vital xp-vital" id="xp-row" title="Level">
+            <span class="vital-icon xp-icon">✦</span>
+            <div class="bar-track"><div id="xp-bar" class="bar-fill xp-fill"></div></div>
+            <b id="xp-value" class="vital-value">Lv 1</b>
+            <span id="xp-gain" class="xp-gain"></span>
+        </div>
+        <div class="vital gal-vital" id="gal-row" title="Galleons in your purse">
+            <span class="vital-icon gal-icon">&#x29BF;</span>
+            <span class="gal-label">GALLEONS</span>
+            <b id="gal-value" class="vital-value">0</b>
+            <span id="gal-gain" class="xp-gain gal-gain"></span>
+        </div>
+    </div>
+</section>
+
+<!-- BOTTOM RIGHT: EQUIPPED SPELLS -->
+<section id="spell-panel">
+    <div id="spell-set"></div>
+    <div class="spell-slots">
+        <div class="spell-slot empty"><div class="diamond"><div class="cooldown"></div><span></span></div><i></i><small>1</small><label></label></div>
+        <div class="spell-slot empty"><div class="diamond"><div class="cooldown"></div><span></span></div><i></i><small>2</small><label></label></div>
+        <div class="spell-slot empty"><div class="diamond"><div class="cooldown"></div><span></span></div><i></i><small>3</small><label></label></div>
+        <div class="spell-slot empty"><div class="diamond"><div class="cooldown"></div><span></span></div><i></i><small>4</small><label></label></div>
+    </div>
+</section>
+
+<!-- CENTRE: NOTICES (auto-fade) -->
+<div id="academy-notice"></div>
+
+<script>
+console.log("[academy-ui] Magical Academy HUD v2 loaded.");
+
+let academyMapAnchor = null;
+let lastHealthPct = 0;
+let lastHungerPct = 0;
+let noticeTimer = null;
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value == null ? "—" : value;
+}
+
+function setBar(id, percentage) {
+    const element = document.getElementById(id);
+    if (!element) return;
+    const value = Math.max(0, Math.min(100, Number(percentage) || 0));
+    element.style.width = value + "%";
+    element.classList.toggle("low", value <= 25);
+}
+
+// Game time is the big clock; each player's real local time is shown small underneath.
+function formatMinutes(total) {
+    const m = ((Math.round(total) % 1440) + 1440) % 1440;
+    return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+}
+
+function updateLocalClock() {
+    const d = new Date();
+    setText("local-time", formatMinutes(d.getHours() * 60 + d.getMinutes()) + " your time");
+}
+setInterval(updateLocalClock, 1000);
+updateLocalClock();
+
+function toMinutes(hhmm) {
+    const parts = String(hhmm || "").split(":").map(Number);
+    if (parts.length < 2 || isNaN(parts[0]) || isNaN(parts[1])) return null;
+    return parts[0] * 60 + parts[1];
+}
+
+// Vitals fade back when both bars are full, and come forward when anything drops.
+function updateVitalsIdle() {
+    const panel = document.getElementById("status-panel");
+    if (panel) panel.classList.toggle("idle", lastHealthPct >= 99.5 && lastHungerPct >= 99.5);
+}
+
+window.addEventListener("academy:health", event => {
+    const data = event.detail;
+    if (!data) return;
+    lastHealthPct = Number(data.percentage) || 0;
+    setBar("health-bar", data.percentage);
+    setText("health-value", Math.round(data.current));
+    updateVitalsIdle();
+});
+
+window.addEventListener("academy:hunger", event => {
+    const data = event.detail;
+    if (!data) return;
+    lastHungerPct = Number(data.percentage) || 0;
+    setBar("hunger-bar", data.percentage);
+    setText("hunger-value",
+        (data.current != null ? data.current : Math.round(data.percentage)) + "%"
+    );
+    updateVitalsIdle();
+});
+
+window.addEventListener("academy:minimap", event => {
+    const data = event.detail;
+    if (!data || !data.image || !data.anchor) return;
+    document.getElementById("academy-map-image").src = data.image;
+    academyMapAnchor = data.anchor;
+});
+
+window.addEventListener("academy:minimap:position", event => {
+    const data = event.detail;
+    if (!data || !academyMapAnchor) return;
+
+    const image = document.getElementById("academy-map-image");
+    const frame = document.querySelector(".map-frame");
+    const player = document.querySelector(".map-player");
+    if (!image || !frame || !player) return;
+
+    const scale = (frame.clientWidth * 2) / academyMapAnchor.extent;
+    const shiftX = -(data.y - academyMapAnchor.y) * scale;
+    const shiftY = (data.x - academyMapAnchor.x) * scale;
+
+    image.style.transform = "translate3d(" + shiftX + "px, " + shiftY + "px, 0)";
+    player.style.transform = "translate(-50%, -65%) rotate(" + data.yaw + "deg)";
+});
+
+window.addEventListener("academy:schedule:data", event => {
+    const data = event.detail || {};
+    const lessons = Array.isArray(data.lessons) ? data.lessons : [];
+    const now = toMinutes(data.time) ?? 0;
+
+    const activeLesson = lessons.find(lesson => {
+        const start = toMinutes(lesson.start) ?? 0;
+        return now >= start && now < start + Number(lesson.duration || 0);
+    });
+
+    const current = activeLesson ? activeLesson.subject : data.current;
+    let detail = activeLesson
+        ? [activeLesson.professor, activeLesson.room].filter(Boolean).join(" • ")
+        : data.detail;
+    if (detail && current && String(detail).trim() === String(current).trim()) detail = "";
+
+    setText("schedule-day", data.day);
+    setText("schedule-time", data.time);
+    setText("schedule-current", current);
+    setText("schedule-detail", detail || "");
+    setText("schedule-next", data.next);
+    setText("schedule-next-time", data.nextTime || "");
+    setText("schedule-curfew", data.curfew);
+
+    // Hide the "Next" row when it's just the curfew (the curfew row already shows it).
+    const nextRow = document.getElementById("next-row");
+    nextRow.style.display = (!data.next || /curfew/i.test(data.next)) ? "none" : "";
+
+    // Curfew countdown
+    const curfewRow = document.getElementById("curfew-row");
+    const curfew = toMinutes(data.curfew);
+    let label = "";
+    curfewRow.classList.remove("soon", "active");
+    if (curfew != null) {
+        const diff = curfew - now;
+        if (diff <= 0 || now < 6 * 60) {
+            label = "in effect";
+            curfewRow.classList.add("active");
+        } else {
+            const h = Math.floor(diff / 60), m = diff % 60;
+            label = "in " + (h ? h + "h " : "") + String(m).padStart(h ? 2 : 1, "0") + "m";
+            if (diff <= 30) curfewRow.classList.add("soon");
+        }
+    }
+    setText("curfew-countdown", label);
+});
+
+window.addEventListener("academy:notice", event => {
+    const data = event.detail || {};
+    const notice = document.getElementById("academy-notice");
+    clearTimeout(noticeTimer);
+    notice.textContent = data.message || "";
+    notice.classList.toggle("visible", !!data.message);
+    if (data.message) {
+        noticeTimer = setTimeout(() => notice.classList.remove("visible"),
+            Number(data.duration) || 6000);
+    }
+});
+
+// Equipped spells, sent by client/main.js from the current spell set.
+// detail: { set: 0-3, slots: [{ id, name, category, cooldown, remaining } | null] }
+window.addEventListener("academy:spells", event => {
+    const data = event.detail || {};
+    const slots = Array.isArray(data.slots) ? data.slots : [];
+    const setLabel = document.getElementById("spell-set");
+    if (setLabel) setLabel.textContent = Number.isInteger(data.set) ? "SET " + (data.set + 1) : "";
+
+    document.querySelectorAll(".spell-slot").forEach((el, i) => {
+        const spell = slots[i];
+        const glyph = el.querySelector(".diamond span");
+        const cd = el.querySelector(".cooldown");
+        el.className = "spell-slot" + (spell ? " cat-" + (spell.category || "essential") : " empty");
+        glyph.textContent = spell ? spell.short : "";
+        el.querySelector("label").textContent = spell ? spell.name : "";
+        const fraction = spell && spell.cooldown > 0 ? Math.max(0, Math.min(1, spell.cooldown)) : 0;
+        el.classList.toggle("cooling", fraction > 0);
+        cd.style.height = (fraction * 100) + "%";
+        el.querySelector("i").textContent = fraction > 0 && spell.remaining >= 1 ? Math.ceil(spell.remaining) : "";
+    });
+});
+
+window.addEventListener("keydown", event => {
+    if (event.key === "F6" && !event.repeat) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof callEvent === "function") callEvent("academy:mouse:lock", null);
+    }
+}, true);
+
+if (typeof callEvent === "function") callEvent("academy:ready", null);
+</script>
+<script>
+/* ===== LEVEL / XP ROW ===== */
+(function () {
+    let levelTimer = null;
+    window.addEventListener("academy:xp", function (event) {
+        let d = event.detail;
+        try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = null; }
+        if (!d) return;
+        const row = document.getElementById("xp-row");
+        const bar = document.getElementById("xp-bar");
+        const val = document.getElementById("xp-value");
+        if (!row || !bar || !val) return;
+        bar.style.width = Math.max(0, Math.min(100, Number(d.percentage) || 0)) + "%";
+        val.textContent = "Lv " + (d.level || 1);
+        row.title = d.max ? "Level " + d.level + " (max)" : "Level " + d.level + ": " + d.xp + " / " + d.need + " XP";
+        row.classList.toggle("max", !!d.max);
+        if (d.gained) {
+            const g = document.getElementById("xp-gain");
+            if (g) { g.textContent = "+" + d.gained + " XP"; g.classList.remove("show"); void g.offsetWidth; g.classList.add("show"); }
+        }
+        if (d.levelUp) {
+            row.classList.add("levelup");
+            clearTimeout(levelTimer);
+            levelTimer = setTimeout(function () { row.classList.remove("levelup"); }, 3000);
+        }
+        const panel = document.getElementById("status-panel");
+        if (panel && (d.gained || d.levelUp)) { panel.classList.remove("idle"); setTimeout(function () { if (typeof updateVitalsIdle === "function") updateVitalsIdle(); }, 4000); }
+    });
+})();
+</script>
+<style>
+/* ===== GALLEONS ROW ===== */
+.gal-vital { position: relative; }
+.gal-icon { color: #e8c45f; text-shadow: 0 0 8px rgba(232,196,95,.55); }
+.gal-label { flex: 1; font-size: 11px; letter-spacing: 3px; color: rgba(214,190,130,.75); align-self: center; }
+#gal-value { color: #f0d898; }
+.gal-gain { color: #f0d898; }
+.gal-gain.spend { color: #e08a7a; }
+</style>
+<script>
+/* ===== GALLEONS ROW ===== */
+(function () {
+    window.addEventListener("academy:galleons", function (event) {
+        let d = event.detail;
+        try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = null; }
+        if (!d) return;
+        const val = document.getElementById("gal-value");
+        if (val) val.textContent = Number(d.galleons || 0).toLocaleString("en-GB");
+        if (d.gained) {
+            const g = document.getElementById("gal-gain");
+            if (g) { g.textContent = (d.gained > 0 ? "+" : "") + d.gained + " G"; g.classList.toggle("spend", d.gained < 0); g.classList.remove("show"); void g.offsetWidth; g.classList.add("show"); }
+            const panel = document.getElementById("status-panel");
+            if (panel) { panel.classList.remove("idle"); setTimeout(function () { if (typeof updateVitalsIdle === "function") updateVitalsIdle(); }, 4000); }
+        }
+    });
+})();
+</script>
+<!-- ===== WROUGHT FILIGREE HUD ===== -->
+<style>
+#status-panel{display:none!important}
+#wf-hud{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:1100px;height:210px;pointer-events:none;font-family:'Cardo','Cormorant Garamond',Georgia,serif;color:#f6e7c1;z-index:5}
+#wf-hud .lbl,#wf-hud{text-shadow:0 1px 2px #000,0 0 6px #000}
+.wf-bar{position:absolute;height:26px;width:330px}
+.wf-bar .fr{position:absolute;inset:0;background:#0b0910;border:2px solid #9c7a3c;box-shadow:inset 0 0 0 1px #000,inset 0 0 10px #000,0 0 0 1px #000,0 4px 10px rgba(0,0,0,.6);clip-path:polygon(0 50%,12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%)}
+.wf-bar .fl{position:absolute;top:5px;bottom:5px;transition:width .6s ease;clip-path:polygon(0 50%,8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%)}
+.wf-bar.l .fl{right:6px}.wf-bar.r .fl{left:6px}
+.wf-damask{background-image:radial-gradient(circle at 25% 50%,rgba(255,255,255,.22) 0 2px,transparent 3px),radial-gradient(circle at 75% 50%,rgba(0,0,0,.25) 0 3px,transparent 4px),repeating-linear-gradient(60deg,rgba(255,255,255,.08) 0 3px,transparent 3px 9px),repeating-linear-gradient(-60deg,rgba(0,0,0,.15) 0 3px,transparent 3px 9px);background-size:18px 16px,18px 16px,auto,auto}
+.wf-bar .fl.low{animation:wfpulse 1.2s ease-in-out infinite}
+@keyframes wfpulse{50%{filter:brightness(1.5)}}
+.wf-bar .tx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;letter-spacing:.06em}
+.wf-ic{position:absolute;top:50%;width:40px;height:40px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#2a2230,#0b0910);border:2px solid #9c7a3c;box-shadow:0 0 0 1px #000,0 4px 8px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-size:18px}
+.wf-coin{display:inline-block;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1b8,#c4962f 60%,#7d5a17);box-shadow:0 0 8px rgba(255,220,140,.7)}
+#wf-crest{position:absolute;left:50%;top:-40px;transform:translateX(-50%);width:260px;height:250px}
+#wf-crest .halo{position:absolute;left:10px;top:0;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,var(--wf-c,#3a1f66) 0%,transparent 100%);opacity:.55;transition:background .6s}
+#wf-crest img{position:absolute;left:50%;top:36px;transform:translateX(-50%);height:150px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.85));display:none}
+#wf-crest .plain{position:absolute;left:50%;top:36px;transform:translateX(-50%)}
+#wf-banner{position:absolute;left:50%;top:196px;transform:translateX(-50%);padding:5px 34px;font-size:13px;letter-spacing:.42em;color:#fbe8b0;white-space:nowrap;background:linear-gradient(90deg,var(--wf-d,#160a2c),var(--wf-c,#3a1f66),var(--wf-d,#160a2c));clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);border-top:1.5px solid #c9a253;border-bottom:1.5px solid #c9a253}
+#wf-lv{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:640px;height:22px;font-size:13px}
+#wf-lv .r{position:absolute;left:60px;right:110px;top:7px;height:8px;background:#0b0910;border:1.5px solid #9c7a3c;box-shadow:0 0 0 1px #000}
+#wf-lv .r span{position:absolute;left:1px;top:1px;bottom:1px;width:0;background:linear-gradient(90deg,#8a6a2e,#fbe8b0);transition:width .6s}
+/* schedule panel in the same ironwork frame */
+#schedule-panel{border:2px solid #9c7a3c!important;border-radius:0!important;background:linear-gradient(180deg,rgba(20,14,26,.84),rgba(12,9,16,.84))!important;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 6px rgba(12,9,16,.7),inset 0 0 0 7px rgba(156,122,60,.5),0 10px 26px rgba(0,0,0,.6)!important;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+</style>
+<div id="wf-hud">
+ <div class="wf-bar l" style="left:110px;top:58px"><div class="fr"></div><div class="fl wf-damask" id="wf-hp" style="background-color:#a5161f;width:0"></div><div class="tx" id="wf-hp-t">--</div><div class="wf-ic" style="left:-46px;color:#ff6b6b">&#9829;</div></div>
+ <div class="wf-bar l" style="left:110px;top:104px"><div class="fr"></div><div class="fl wf-damask" id="wf-hu" style="background-color:#c66b10;width:0"></div><div class="tx" id="wf-hu-t">--</div><div class="wf-ic" style="left:-46px;color:#ffb35c">&#10086;</div></div>
+ <div class="wf-bar r" style="right:110px;top:58px"><div class="fr"></div><div class="fl wf-damask" id="wf-xp" style="background-color:var(--wf-x,#6b2fc9);width:0"></div><div class="tx" id="wf-xp-t">Experience</div><div class="wf-ic" style="right:-46px;color:#e7d3ff">&#10022;</div></div>
+ <div class="wf-bar r" style="right:110px;top:104px"><div class="fr"></div><div class="tx"><span class="wf-coin"></span><span id="wf-gal">0</span> Galleons</div><div class="wf-ic" style="right:-46px;color:#ffd36b">&#667;</div></div>
+ <div id="wf-crest"><div class="halo"></div><svg viewBox="0 0 260 250" width="260" height="250" style="position:absolute;inset:0;overflow:visible"><g fill="none" stroke="#c9a253" stroke-width="2.4" stroke-linecap="round" style="filter:drop-shadow(0 2px 2px #000)">
+<path d="M64 120 C24 118 14 80 40 68 C58 60 70 80 54 88"/><path d="M196 120 C236 118 246 80 220 68 C202 60 190 80 206 88"/>
+<path d="M70 156 C30 170 22 204 52 206 C72 206 72 184 56 184"/><path d="M190 156 C230 170 238 204 208 206 C188 206 188 184 204 184"/>
+<path d="M60 104 C40 100 34 112 44 118"/><path d="M200 104 C220 100 226 112 216 118"/></g>
+<g style="filter:drop-shadow(0 2px 3px #000)"><path d="M130 4 L140 24 L130 34 L120 24Z" fill="#c9a253"/><path d="M106 30 L130 18 L154 30 L130 40Z" fill="#8a6a2e"/>
+<circle cx="130" cy="24" r="5" style="fill:var(--wf-x,#6b2fc9)" stroke="#fbe8b0"/><circle cx="44" cy="70" r="5" style="fill:var(--wf-x,#6b2fc9)" stroke="#fbe8b0"/><circle cx="216" cy="70" r="5" style="fill:var(--wf-x,#6b2fc9)" stroke="#fbe8b0"/></g></svg>
+  <svg class="plain" id="wf-plain" width="120" height="138" viewBox="0 0 150 172"><path d="M75 6 L138 22 L134 92 Q128 140 75 166 Q22 140 16 92 L12 22Z" fill="#c9a253"/><path d="M75 14 L130 28 L126 92 Q120 134 75 157 Q30 134 24 92 L20 28Z" fill="#2a1a4a" stroke="rgba(0,0,0,.45)" stroke-width="2"/><path d="M75 52 L81 75 L104 75 L85 89 L92 112 L75 98 L58 112 L65 89 L46 75 L69 75Z" fill="#f6e2a8"/></svg>
+  <img id="wf-img" alt="">
+  <div id="wf-banner">THE ACADEMY</div></div>
+ <div id="wf-lv"><span id="wf-lv-l" style="position:absolute;left:0;top:2px;color:#d8b46a">LV 1</span><div class="r"><span id="wf-lv-b"></span></div><span id="wf-lv-r" style="position:absolute;right:0;top:2px">0%</span></div>
+</div>
+<script>
+/* ===== WROUGHT FILIGREE HUD: mirrors the classic vitals, shows the player's house crest ===== */
+(function () {
+  const HOUSES = {
+    gryffindor: { name: "GRYFFINDOR", c: "#7a1018", d: "#2e0408", x: "#a3242c" },
+    slytherin:  { name: "SLYTHERIN",  c: "#0f4a2a", d: "#03170c", x: "#1d7a46" },
+    ravenclaw:  { name: "RAVENCLAW",  c: "#16316e", d: "#060f2c", x: "#2f5bb7" },
+    hufflepuff: { name: "HUFFLEPUFF", c: "#b8860b", d: "#4a3206", x: "#c99a1c" }
+  };
+  const $ = (id) => document.getElementById(id);
+  const pct = (el) => { if (!el) return 0; const w = parseFloat(el.style.width); return isNaN(w) ? 0 : Math.max(0, Math.min(100, w)); };
+  const txt = (el) => el ? String(el.textContent || "").trim() : "";
+  function setFill(id, p) { const f = $(id); if (!f) return; f.style.width = "calc((100% - 12px) * " + (p / 100) + ")"; f.classList.toggle("low", p <= 25 && id !== "wf-xp"); }
+  function sync() {
+    const hp = pct($("health-bar")), hu = pct($("hunger-bar")), xp = pct($("xp-bar"));
+    setFill("wf-hp", hp); setFill("wf-hu", hu); setFill("wf-xp", xp);
+    $("wf-hp-t").textContent = txt($("health-value")) || "--";
+    $("wf-hu-t").textContent = txt($("hunger-value")) || "--";
+    $("wf-xp-t").textContent = "Experience " + Math.round(xp) + "%";
+    $("wf-gal").textContent = txt($("gal-value")) || "0";
+    const lv = txt($("xp-value")) || "Lv 1";
+    $("wf-lv-l").textContent = lv.toUpperCase();
+    $("wf-lv-r").textContent = Math.round(xp) + "%";
+    $("wf-lv-b").style.width = xp + "%";
+  }
+  setInterval(sync, 300); sync();
+  function setHouse(house) {
+    const h = HOUSES[String(house || "").toLowerCase()];
+    const root = $("wf-hud");
+    if (!h) { root.style.removeProperty("--wf-c"); root.style.removeProperty("--wf-d"); root.style.removeProperty("--wf-x"); $("wf-img").style.display = "none"; $("wf-plain").style.display = ""; $("wf-banner").textContent = "THE ACADEMY"; return; }
+    root.style.setProperty("--wf-c", h.c); root.style.setProperty("--wf-d", h.d); root.style.setProperty("--wf-x", h.x);
+    $("wf-banner").textContent = h.name;
+    const img = $("wf-img");
+    img.onload = () => { img.style.display = "block"; $("wf-plain").style.display = "none"; };
+    img.onerror = () => { img.style.display = "none"; $("wf-plain").style.display = ""; };
+    img.src = "crests/" + String(house).toLowerCase() + ".png";
+  }
+  window.addEventListener("academy:house", (event) => {
+    let d = event.detail; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = {}; }
+    setHouse(d && d.house);
+  });
+})();
+</script>
+<!-- ===== END WROUGHT FILIGREE HUD ===== -->
+
+<!-- SPELL ICONS: show the spell's picture inside its diamond (ui/spells/<spell>.png); letters stay as a fallback -->
+<style>
+.spell-slot .diamond img.spell-img { position: absolute; left: 50%; top: 50%; width: 142%; height: 142%; transform: translate(-50%, -50%) rotate(-45deg); z-index: 0; pointer-events: none; display: none; }
+.spell-slot.has-img .diamond img.spell-img { display: block; }
+.spell-slot.has-img .diamond span { opacity: 0; }
+.spell-slot.has-img .diamond { background: #000; }
+</style>
+<script>
+(() => {
+  const known = {};   // spell file -> true (picture exists) / false (no picture yet)
+  const fileOf = (id) => String(id || "").replace(/^Spell_/, "").replace(/_L\d+$/, "").toLowerCase();
+  function check(file, done) {
+    if (file in known) return done(known[file]);
+    const t = new Image();
+    t.onload = () => { known[file] = true; done(true); };
+    t.onerror = () => { known[file] = false; done(false); };
+    t.src = "spells/" + file + ".png";
+  }
+  window.addEventListener("academy:spells", (event) => {
+    const slots = Array.isArray((event.detail || {}).slots) ? event.detail.slots : [];
+    document.querySelectorAll(".spell-slot").forEach((el, i) => {
+      const spell = slots[i], d = el.querySelector(".diamond");
+      if (!d) return;
+      let img = d.querySelector("img.spell-img");
+      if (!img) { img = document.createElement("img"); img.className = "spell-img"; img.alt = ""; d.prepend(img); }
+      if (!spell) { el.classList.remove("has-img"); return; }
+      const file = fileOf(spell.id || spell.name);
+      if (known[file]) { if (img.dataset.f !== file) { img.src = "spells/" + file + ".png"; img.dataset.f = file; } el.classList.add("has-img"); return; }
+      el.classList.remove("has-img");
+      check(file, (ok) => { if (ok && el.isConnected) { img.src = "spells/" + file + ".png"; img.dataset.f = file; el.classList.add("has-img"); } });
+    });
+  });
+})();
+</script>
+<!-- /SPELL ICONS -->
+</body>
+</html>

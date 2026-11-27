@@ -1,0 +1,266 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: #392a1b;
+  font-family: Georgia, serif;
+}
+
+#menu {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse, #080b10a8, #050609d9);
+}
+
+.panel {
+  width: min(760px, 90vw);
+  padding: 42px;
+  text-align: center;
+  border: 2px solid #b99a60;
+  outline: 1px solid #b99a6080;
+  outline-offset: 7px;
+  background:
+    linear-gradient(90deg, #d8c49b0c 1px, transparent 1px),
+    linear-gradient(#d8c49b0c 1px, transparent 1px),
+    radial-gradient(ellipse at top, #f4e5c5, #d8c49b 75%, #c6ad7d);
+  background-size: 22px 22px, 22px 22px, auto;
+  box-shadow: 0 18px 70px #000d, inset 0 0 45px #80643b55;
+}
+
+.eyebrow {
+  color: #80643c;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 5px;
+}
+
+h1 {
+  margin: 13px 0 5px;
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: 8px;
+  color: #382819;
+}
+
+.subtitle {
+  margin: 8px 0;
+  color: #715638;
+  font-size: 15px;
+  font-style: italic;
+}
+
+.ornament {
+  margin: 22px 0;
+  color: #987447;
+  letter-spacing: 3px;
+}
+
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.destination {
+  min-height: 220px;
+  padding: 22px 12px;
+  border: 1px solid #927448;
+  background: linear-gradient(145deg, #f5e8c9, #d7c092);
+  color: #392a1b;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: .18s ease;
+}
+
+.destination:hover {
+  transform: translateY(-4px);
+  background: #fff0ce;
+  border-color: #5f4526;
+  box-shadow: 0 8px 22px #72532b55;
+}
+
+.symbol { font-size: 38px; color: #89643a; }
+.name { font-size: 17px; letter-spacing: 2px; font-weight: bold; }
+.description { color: #745a39; font-size: 13px; font-style: italic; }
+.select { margin-top: 12px; font: 10px Arial; letter-spacing: 2px; }
+
+.confirmation {
+  padding: 24px;
+  border: 1px solid #a88b58;
+  background: #e9d8b4;
+}
+
+.confirmation h2 {
+  font-size: 29px;
+  letter-spacing: 3px;
+}
+
+.confirmation p { color: #715638; }
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.actions button {
+  padding: 13px 24px;
+  border: 1px solid #76542e;
+  background: #49341f;
+  color: #f5e6c5;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+.actions .secondary {
+  background: transparent;
+  color: #49341f;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 27px;
+  color: #80643c;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 560px) {
+  .panel { padding: 25px 16px; }
+  .destinations { grid-template-columns: 1fr; gap: 10px; }
+  .destination { min-height: 145px; }
+}
+
+/* Expanded categorized Apparition menu */
+#menu {
+  overflow-y: auto;
+  align-items: flex-start;
+  padding: 24px 0;
+}
+
+.panel {
+  width: min(1050px, 94vw);
+  max-height: none;
+  margin: auto;
+}
+
+.destination-section {
+  margin: 25px 0;
+  text-align: left;
+}
+
+.destination-section h2 {
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #a88b58;
+  color: #76542e;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.destination {
+  min-width: 0;
+  min-height: 125px;
+  padding: 15px 9px;
+  gap: 8px;
+}
+
+.destination .name {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.destination .description {
+  font-size: 12px;
+}
+
+.destination .select {
+  margin-top: 5px;
+}
+
+@media (max-width: 700px) {
+  .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .destination-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Group Apparition invitation */
+#groupInvite {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #050609d9;
+}
+
+#groupInvite.hidden {
+  display: none !important;
+}
+
+.invite-card {
+  width: min(480px, 92vw);
+  padding: 34px 26px;
+  border: 2px solid #b99a60;
+  outline: 1px solid #b99a6080;
+  outline-offset: 5px;
+  background: radial-gradient(ellipse at top, #f4e5c5, #d8c49b 75%, #c6ad7d);
+  box-shadow: 0 18px 70px #000d, inset 0 0 45px #80643b55;
+  text-align: center;
+}
+
+.invite-card h2 {
+  margin: 14px 0;
+  color: #382819;
+  letter-spacing: 3px;
+}
+
+.invite-card h3 {
+  margin: 10px 0;
+  color: #49341f;
+  font-size: 22px;
+}
+
+.invite-card p {
+  color: #715638;
+}
+
+.invite-destination {
+  margin: 22px 0 4px;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 3px;
+}
+
+.invite-countdown {
+  font-size: 12px;
+  font-style: italic;
+}

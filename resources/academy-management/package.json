@@ -1,0 +1,16 @@
+{
+  "name": "academy-management",
+  "version": "1.0.0",
+  "description": "Standalone magical academy management system",
+  "mafiahub": {
+    "clientScripts": [
+      "client/main.js"
+    ],
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "files": [
+      "ui/**"
+    ]
+  }
+}

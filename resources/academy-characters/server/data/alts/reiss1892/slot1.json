@@ -1,0 +1,55 @@
+{
+  "character": {
+    "first": "Daemon",
+    "last": "Hawthorn",
+    "age": 35,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Daemon",
+        "last": "Hawthorn"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale001",
+        "hairStyle": "HairMale011",
+        "marking0": "MarkingMale000d",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale001"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-25T01:14:25.429Z",
+    "hunger": 0,
+    "lastLocation": {
+      "areaId": "Overland",
+      "x": 357411.75,
+      "y": -455197.25,
+      "z": -78708.25,
+      "yaw": -130.0600250432759
+    },
+    "sorting": {
+      "house": "Gryffindor",
+      "ceremonyCompleted": true,
+      "completedAt": "2026-11-26T15:45:05.414Z"
+    },
+    "heightRoll": 8
+  }
+}

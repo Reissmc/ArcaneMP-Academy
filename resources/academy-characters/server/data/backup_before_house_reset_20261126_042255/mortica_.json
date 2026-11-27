@@ -1,0 +1,58 @@
+{
+  "first": "Molly",
+  "last": "Jayne",
+  "age": 17,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "female",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Molly",
+      "last": "Jayne"
+    },
+    "presets": {
+      "browColour": "EyebrowColorFemale016",
+      "browShape": "EyebrowFemale001",
+      "eyeColour": "EyeColorFemale010",
+      "faceShape": "FaceFemale003",
+      "hairColour": "HairColorFemale015",
+      "hairStyle": "HairFemale014",
+      "marking0": "MarkingFemale000f",
+      "marking1": "MarkingFemale001c",
+      "marking2": "MarkingFemale002a",
+      "skin": "SkinColorFemale003"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 30,
+      "ambition": 46,
+      "loyalty": 81,
+      "curiosity": 67
+    },
+    "house": "Hufflepuff",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-25T02:08:42.078Z",
+    "completedAt": "2026-11-26T02:27:02.774Z"
+  },
+  "createdAt": "2026-11-25T02:08:42.078Z",
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 368834.5,
+    "y": -451918,
+    "z": -81909.75,
+    "yaw": 100.41773487566178
+  },
+  "hunger": 100
+}

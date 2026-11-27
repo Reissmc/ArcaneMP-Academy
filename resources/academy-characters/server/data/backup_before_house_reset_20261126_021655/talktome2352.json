@@ -1,0 +1,51 @@
+{
+  "first": "Alistair",
+  "last": "Vance",
+  "age": 35,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Alistair",
+      "last": "Vance"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale003",
+      "browShape": "EyebrowMale014",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "FaceMale001",
+      "hairColour": "HairColorMale007",
+      "hairStyle": "HairMale001",
+      "marking0": "MarkingMale000d",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 89,
+      "ambition": 96,
+      "loyalty": 59,
+      "curiosity": 58
+    },
+    "house": "Slytherin",
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-11-25T20:20:13.393Z"
+  },
+  "hunger": 100,
+  "createdAt": "2026-11-25T20:20:13.394Z"
+}

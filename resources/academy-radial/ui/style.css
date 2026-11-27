@@ -1,0 +1,390 @@
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    color: #eee5d6;
+    font-family: Georgia, serif;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(12,8,22,.72), rgba(5,4,10,.28) 65%, transparent);
+}
+
+.heading {
+    color: #e5c783;
+    letter-spacing: 7px;
+    font-size: 22px;
+}
+
+.subheading {
+    color: #b9a9c2;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+.radial {
+    width: min(540px, 76vw);
+    aspect-ratio: 1;
+    position: relative;
+    margin: 25px 0 12px;
+}
+
+.radial::before {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    border: 1px solid rgba(203,166,99,.65);
+    border-radius: 50%;
+    box-shadow: 0 0 35px #0009, inset 0 0 35px #0009;
+}
+
+.option {
+    position: absolute;
+    width: 31%;
+    height: 27%;
+    border: 1px solid #b9985e;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(43,29,58,.97), rgba(12,9,21,.97));
+    color: #eee5d6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.option:hover {
+    background: linear-gradient(145deg, #604875, #24172f);
+    border-color: #f0d18e;
+    transform: scale(1.06);
+}
+
+.option .symbol {
+    font-size: 27px;
+    color: #e2bd77;
+    margin-bottom: 5px;
+}
+
+.option strong {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.option small {
+    font: 9px Arial, sans-serif;
+    color: #b9adbf;
+    margin-top: 5px;
+}
+
+.spellbook { top: 2%; left: 34.5%; }
+.inventory { top: 36%; right: 1%; }
+.floo { bottom: 2%; left: 34.5%; }
+.character { top: 36%; left: 1%; }
+
+.centre {
+    position: absolute;
+    left: 35%;
+    top: 35%;
+    width: 30%;
+    height: 30%;
+    border: 1px solid #b9985e;
+    border-radius: 50%;
+    background: radial-gradient(circle, #342344, #100c19);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 0 25px #000a;
+}
+
+.centre span { color: #e2bd77; font-size: 25px; }
+.centre strong { font-size: 10px; letter-spacing: 2px; }
+.centre small { font: 8px Arial, sans-serif; color: #b9adbf; }
+
+#message {
+    color: #e0c080;
+    font: 11px Arial, sans-serif;
+    min-height: 15px;
+}
+
+.hint {
+    color: #a99bb0;
+    font: 9px Arial, sans-serif;
+    letter-spacing: 2px;
+    margin-top: 14px;
+}
+
+
+/* ETERNAL RP SIX-SECTION MENU */
+.eternal-wheel { width:min(650px,82vw); }
+.eternal-wheel::before {
+    inset:5%;
+    border:2px solid rgba(211,177,112,.85);
+    box-shadow:0 0 45px #000d,inset 0 0 45px #000b;
+}
+.eternal-wheel .option {
+    width:29%; height:23%;
+    border-radius:50%;
+    border:2px solid #c5a66b;
+    background:radial-gradient(circle at 35% 25%,#243e59,#101d30 72%);
+    box-shadow:0 5px 20px #000b,inset 0 0 18px #d6b46a22;
+}
+.eternal-wheel .option:hover {
+    background:radial-gradient(circle,#385b78,#172b40 75%);
+    border-color:#f5d99a;
+    box-shadow:0 0 24px #d7b66b66,inset 0 0 20px #e7c77a33;
+}
+.eternal-wheel .option .symbol {
+    color:#e5c987; font-size:30px;
+    text-shadow:0 0 12px #d8b46b66;
+}
+.eternal-wheel .option strong {
+    color:#f3e6c8; font-size:11px; letter-spacing:1.8px;
+}
+.eternal-wheel .option small { color:#c5c4c2; font-size:9px; }
+.eternal-wheel .spellbook { top:0; left:35.5%; }
+.eternal-wheel .inventory { top:25%; right:0; }
+.eternal-wheel .notebook { bottom:5%; right:13%; }
+.eternal-wheel .potions { bottom:5%; left:13%; }
+.eternal-wheel .broom { top:25%; left:0; }
+.eternal-wheel .character { top:0; left:5%; }
+.eternal-wheel .centre {
+    left:35%; top:35%; width:30%; height:30%;
+    border:2px solid #d0ad6c;
+    background:radial-gradient(circle,#29435b,#0c1727);
+    box-shadow:0 0 35px #000d,inset 0 0 22px #d6b46a33;
+}
+.eternal-wheel .centre strong { color:#f1d99f; font-size:12px; letter-spacing:2px; }
+
+/* PARCHMENT NOTEBOOK */
+#notebookScreen {
+    display:none; position:fixed; inset:0; z-index:35;
+    align-items:center; justify-content:center;
+    padding:3vh 3vw;
+    background:radial-gradient(ellipse,#101a27ee,#05080df5);
+    color:#342719;
+}
+#notebookScreen.active { display:flex; }
+.notebook-book {
+    width:min(1100px,94vw); height:min(760px,90vh);
+    padding:24px;
+    border:9px solid #49301d;
+    border-radius:9px;
+    background:linear-gradient(135deg,#b38a52,#684426);
+    box-shadow:0 25px 80px #000d,inset 0 0 0 2px #d9bd83;
+}
+.notebook-header {
+    text-align:center; padding:3px 0 17px;
+    border-bottom:1px solid #76552f;
+}
+.notebook-heading {
+    font-family:"Segoe Print","Bradley Hand",cursive;
+    font-size:clamp(27px,4vw,43px);
+    color:#f1dfb5; text-shadow:1px 2px 3px #24170d;
+}
+.notebook-subheading {
+    font:9px Georgia,serif; letter-spacing:4px; color:#e3c99b;
+}
+.notebook-body { display:flex; height:calc(100% - 85px); padding-top:18px; gap:18px; }
+.notebook-pages {
+    width:24%; min-width:150px; padding:15px 10px;
+    background:#e0c99e; border:1px solid #94744a;
+    box-shadow:inset 0 0 20px #76552f33;
+}
+.notebook-pages-title {
+    font:11px Georgia,serif; letter-spacing:2px;
+    padding-bottom:12px; border-bottom:1px solid #a88b5e;
+}
+#notebookPageList { display:flex; flex-direction:column; gap:6px; margin-top:12px; }
+.notebook-page-link,.notebook-new {
+    border:0; padding:10px; text-align:left; cursor:pointer;
+    background:transparent; color:#49331f;
+    font:14px "Segoe Print","Bradley Hand",cursive;
+}
+.notebook-page-link.active { background:#b99b6b66; border-left:3px solid #79532e; }
+.notebook-new { width:100%; margin-top:14px; border-top:1px solid #a88b5e; }
+.notebook-writing {
+    display:flex; flex:1; min-width:0; flex-direction:column;
+    padding:22px 28px 15px;
+    background:repeating-linear-gradient(to bottom,#f1e4c5 0,#f1e4c5 31px,#c7b58e 32px);
+    box-shadow:inset 0 0 22px #76552f33;
+}
+#notebookTitle {
+    border:0; outline:0; background:transparent;
+    color:#392719; font:24px "Segoe Print","Bradley Hand",cursive;
+    border-bottom:1px solid #a88b5e; padding:0 0 9px;
+}
+#notebookText {
+    flex:1; width:100%; resize:none; border:0; outline:0;
+    background:transparent; color:#392719;
+    font:19px/32px "Segoe Print","Bradley Hand",cursive;
+    padding-top:5px;
+}
+#notebookText::placeholder { color:#8c795d; }
+.notebook-writing-footer {
+    display:flex; align-items:center; justify-content:flex-end; gap:9px;
+    border-top:1px solid #a88b5e; padding-top:10px;
+}
+#notebookStatus { margin-right:auto; color:#705638; font:11px Georgia,serif; }
+.notebook-writing-footer button {
+    padding:9px 12px; border:1px solid #79532e;
+    background:#e0c99e; color:#49331f; cursor:pointer;
+    font:10px Georgia,serif; letter-spacing:1px;
+}
+@media(max-width:700px) {
+    .notebook-book { padding:12px; border-width:5px; }
+    .notebook-body { gap:8px; }
+    .notebook-pages { width:28%; min-width:95px; padding:8px 5px; }
+    .notebook-writing { padding:12px; }
+    #notebookText { font-size:15px; }
+}
+
+
+/* REFERENCE-MATCHED SIX-SEGMENT WHEEL */
+.eternal-wheel {
+    width: min(700px, 76vh, 82vw);
+    aspect-ratio: 1;
+    margin: 12px 0 8px;
+    isolation: isolate;
+}
+
+.eternal-wheel::before {
+    display: none;
+}
+
+.eternal-wheel .wheel-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: visible;
+    filter: drop-shadow(0 12px 24px #000c);
+    pointer-events: none;
+}
+
+
+.eternal-wheel .option {
+    position: absolute;
+    z-index: 2;
+    width: 22%;
+    height: 18%;
+    padding: 3px;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    color: #e9d18f;
+    transform: none;
+    text-shadow: 0 2px 5px #000;
+}
+
+.eternal-wheel .option:hover,
+.eternal-wheel .option:focus-visible {
+    border: 0;
+    background: radial-gradient(ellipse, #e5c47722, transparent 72%);
+    box-shadow: none;
+    transform: scale(1.04);
+}
+
+.eternal-wheel .option .symbol {
+    color: #edce82;
+    font-size: clamp(27px, 3.5vh, 40px);
+    margin-bottom: 5px;
+    text-shadow: 0 0 12px #e7c77966;
+}
+
+.eternal-wheel .option strong {
+    color: #e8ca83;
+    font-family: Georgia, serif;
+    font-size: clamp(9px, 1.25vh, 13px);
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.eternal-wheel .option small {
+    color: #d8c89e;
+    font: clamp(8px, 1vh, 10px) Georgia, serif;
+    margin-top: 5px;
+    white-space: nowrap;
+}
+
+
+.eternal-wheel .spellbook {
+    top: 11%; bottom: auto; left: 23%; right: auto;
+}
+
+.eternal-wheel .notebook {
+    top: 11%; bottom: auto; right: 23%; left: auto;
+}
+
+.eternal-wheel .potions {
+    top: 41%; bottom: auto; right: 1%; left: auto;
+}
+
+.eternal-wheel .inventory {
+    top: auto; bottom: 9%; right: 23%; left: auto;
+}
+
+.eternal-wheel .broom {
+    top: auto; bottom: 9%; left: 23%; right: auto;
+}
+
+.eternal-wheel .character {
+    top: 41%; bottom: auto; left: 1%; right: auto;
+}
+
+.eternal-wheel .centre {
+    z-index: 3;
+    left: 31%;
+    top: 31%;
+    width: 38%;
+    height: 38%;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #302342 0%, #17172d 60%, #0a1123 100%);
+    box-shadow:
+        0 0 0 2px #d4b36d,
+        0 0 0 7px #5c4934,
+        0 0 0 9px #c5a363,
+        0 0 28px 8px #e4bd6b55,
+        inset 0 0 28px #e7c77a33;
+    gap: 9px;
+}
+
+.eternal-wheel .centre span {
+    color: #f2d58b;
+    font-size: clamp(27px, 4vh, 42px);
+    text-shadow: 0 0 16px #ffd979;
+}
+
+.eternal-wheel .centre strong {
+    color: #f0d48c;
+    font: bold clamp(12px, 1.7vh, 17px) Georgia, serif;
+    letter-spacing: 2px;
+}
+
+.eternal-wheel .centre small {
+    color: #e5d8b8;
+    font: 9px Arial, sans-serif;
+}
+
+@media (max-height: 720px) {
+    .eternal-wheel {
+        width: min(590px, 70vh, 78vw);
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "hogwarts-rp",
+  "version": "1.0.0",
+  "description": "Hogwarts Roleplay systems and opening story",
+  "mafiahub": {
+    "clientScripts": ["client/main.js"],
+    "serverScripts": ["server/main.js"],
+    "files": ["ui/**"]
+  }
+}

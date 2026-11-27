@@ -1,0 +1,62 @@
+{
+  "first": "Roland",
+  "last": "Raywood",
+  "age": 15,
+  "look": {
+    "faceGear": "GA_Face_008",
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHairColor": "#e6e3df",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Roland",
+      "last": "Raywood"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale010",
+      "browShape": "EyebrowMale001",
+      "eyeColour": "EyeColorMale004",
+      "faceShape": "FaceMale006",
+      "hairColour": "HairColorMale010",
+      "hairStyle": "HairMale001",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 76,
+      "ambition": 51,
+      "loyalty": 4,
+      "curiosity": 77
+    },
+    "house": "Ravenclaw",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-25T01:40:33.821Z",
+    "completedAt": "2026-11-26T02:29:01.304Z"
+  },
+  "createdAt": "2026-11-25T01:40:33.822Z",
+  "hunger": 100,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 368974.25,
+    "y": -449906.25,
+    "z": -81909.75,
+    "yaw": -96.99008640296091
+  }
+}

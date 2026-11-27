@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ollivanders</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--gold:#c6a45e;--gold-hi:#ead49b;--ink:#f3e6c4;--muted:#b9a780;--dim:#7d6f57;--line:rgba(198,164,94,.28);--panel:rgba(18,13,24,.97);--on:rgba(198,164,94,.16);--red:#d9604f;--green:#7fc493}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif}
+button{font:inherit;color:inherit}
+#shade{position:fixed;inset:0;background:rgba(8,6,12,.55);display:none;align-items:center;justify-content:center}
+#shade.on{display:flex}
+.win{width:min(1240px,92vw);height:min(760px,86vh);display:grid;grid-template-rows:auto 1fr auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--line)}
+header small{display:block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;color:var(--gold)}
+header b{font-family:'Cinzel',serif;font-size:26px;letter-spacing:6px;color:var(--gold-hi);font-weight:600}
+header i{display:block;font-size:15px;color:var(--dim)}
+.x{width:40px;height:40px;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;font-size:20px;color:var(--muted)}
+.x:hover{color:var(--gold-hi);border-color:var(--gold)}
+.body{display:grid;grid-template-columns:44% 56%;min-height:0}
+.stage{position:relative;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(198,164,94,.10),transparent 70%)}
+.stage svg{width:92%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.stage .tag{margin-top:6px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:4px;color:var(--gold)}
+.stage .lore{margin-top:8px;font-size:21px;font-style:italic;color:var(--gold-hi);text-align:center;padding:0 30px;min-height:58px}
+.stage .cur{position:absolute;left:24px;bottom:18px;right:24px;font-size:15px;color:var(--dim);font-style:italic;text-align:center}
+main{overflow-y:auto;padding:22px 30px}
+main::-webkit-scrollbar{width:8px}main::-webkit-scrollbar-thumb{background:rgba(198,164,94,.3);border-radius:4px}
+h3{margin:18px 0 8px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:4px;color:var(--gold);font-weight:600}
+h3:first-child{margin-top:0}
+.pick{display:grid;grid-template-columns:150px 40px 1fr 40px;align-items:center;gap:8px;margin-bottom:8px}
+.pick .nm{font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;color:var(--muted)}
+.pick button{height:38px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.3);cursor:pointer;font-size:20px;color:var(--gold-hi)}
+.pick button:hover{border-color:var(--gold)}
+.pick .val{text-align:center;font-size:19px;font-weight:600}
+.pick .val small{display:block;font-size:13px;font-weight:500;color:var(--dim)}
+.lucky{margin-top:6px;padding:9px 18px;border:1px dashed var(--line);border-radius:4px;background:none;cursor:pointer;font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--muted)}
+.lucky:hover{border-color:var(--gold);color:var(--gold-hi)}
+footer{display:flex;align-items:center;gap:18px;padding:16px 28px;border-top:1px solid var(--line)}
+.purse{font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;color:var(--muted)}
+.purse b{font-size:20px;color:var(--gold-hi);letter-spacing:1px;margin-left:6px}
+#status{flex:1;font-size:17px;font-style:italic;color:var(--muted);text-align:right}
+#status.ok{color:var(--green)}#status.bad{color:var(--red)}
+.buy{padding:13px 30px;border:1px solid #d9b866;border-radius:4px;background:linear-gradient(180deg,#d9b866,#a8873f);color:#1a1209;cursor:pointer;font-family:'Cinzel',serif;font-size:14px;font-weight:700;letter-spacing:3px}
+.buy:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<div id="shade">
+  <div class="win">
+    <header>
+      <div><small>DIAGON ALLEY</small><b>OLLIVANDERS</b><i>Makers of fine wands since 382 B.C.</i></div>
+      <button class="x" id="close" title="Close">✕</button>
+    </header>
+    <div class="body">
+      <div class="stage">
+        <svg id="wand" viewBox="30 35 560 90" aria-hidden="true"></svg>
+        <div class="tag">YOUR WAND</div>
+        <div class="lore" id="lore"></div>
+        <div class="cur" id="cur"></div>
+      </div>
+      <main id="opts"></main>
+    </div>
+    <footer>
+      <div class="purse">YOUR PURSE <b id="purse">0</b> G</div>
+      <div id="status">"The wand chooses the wizard."</div>
+      <button class="buy" id="buy">BUY</button>
+    </footer>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let data = null, busy = false;
+const sel = { wood: 0, woodFinish: 1, handle: 0, handleFinish: 1, loreWood: 0, core: 0, length: 6, flex: 3 };
+const FINISH = ["Pale", "Natural", "Dark"];
+const WOOD_TONES = [["#c9a77a","#a98559"],["#8e6640","#6e4c2c"],["#4a3222","#2f1f15"]];
+const HANDLE_TONES = [["#d8c19a","#b49a70"],["#7a5434","#5c3d24"],["#2b211d","#17110e"]];
+function send(name, p) { if (typeof callEvent === "function") callEvent(name, JSON.stringify(p || {})); }
+function setStatus(t, k) { const s = $("status"); s.textContent = t; s.className = k || ""; }
+
+function drawWand() {
+  if (!data) return;
+  const wt = WOOD_TONES[sel.woodFinish], ht = HANDLE_TONES[sel.handleFinish];
+  const woodNo = data.woods[sel.wood] || 0, h = sel.handle;
+  // Each handle style gets its own silhouette; each wood style its own taper and knots. (An illustration, not the 3D model.)
+  const bulge = 10 + (h % 5) * 3, rings = 1 + (h % 4), knob = 8 + ((h * 7) % 9), taper = 3 + (woodNo % 4);
+  let rs = "";
+  for (let i = 0; i < rings; i++) rs += `<rect x="${130 + i * 22}" y="${80 - bulge - 2}" width="6" height="${bulge * 2 + 4}" rx="3" fill="${ht[0]}" opacity=".85"/>`;
+  let knots = "";
+  for (let i = 0; i < (woodNo % 3) + 1; i++) knots += `<ellipse cx="${300 + i * 70 + (woodNo * 13) % 40}" cy="${80 + ((i + woodNo) % 2 ? 2 : -2)}" rx="7" ry="2.4" fill="${wt[1]}" opacity=".9"/>`;
+  $("wand").innerHTML = `
+    <defs>
+      <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wt[0]}"/><stop offset=".55" stop-color="${wt[1]}"/><stop offset="1" stop-color="${wt[0]}"/></linearGradient>
+      <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ht[0]}"/><stop offset=".6" stop-color="${ht[1]}"/><stop offset="1" stop-color="${ht[0]}"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#ead49b" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M 210 ${80 - 9} L 560 ${80 - taper} Q 572 80 560 ${80 + taper} L 210 ${80 + 9} Z" fill="url(#gw)"/>
+    ${knots}
+    <path d="M 60 80 Q 60 ${80 - bulge} 95 ${80 - bulge} L 205 ${80 - 11} Q 218 80 205 ${80 + 11} L 95 ${80 + bulge} Q 60 ${80 + bulge} 60 80 Z" fill="url(#gh)"/>
+    ${rs}
+    <circle cx="${52 - knob / 3}" cy="80" r="${knob}" fill="url(#gh)"/>
+    <circle cx="566" cy="80" r="16" fill="url(#glow)"/>`;
+  const L = data;
+  $("lore").textContent = `${L.lengths[sel.length]}" ${L.loreWoods[sel.loreWood]}, ${L.cores[sel.core]} core, ${L.flex[sel.flex].toLowerCase()}`;
+}
+
+function picker(label, get, set, count, show) {
+  const row = document.createElement("div"); row.className = "pick";
+  const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = label;
+  const prev = document.createElement("button"); prev.textContent = "‹";
+  const val = document.createElement("div"); val.className = "val";
+  const next = document.createElement("button"); next.textContent = "›";
+  const paint = () => { const s = show(get()); val.innerHTML = ""; val.append(s[0]); if (s[1]) { const sm = document.createElement("small"); sm.textContent = s[1]; val.append(sm); } };
+  prev.onclick = () => { set((get() - 1 + count) % count); paint(); drawWand(); };
+  next.onclick = () => { set((get() + 1) % count); paint(); drawWand(); };
+  paint(); row.append(nm, prev, val, next); return row;
+}
+
+function render() {
+  const o = $("opts"); o.innerHTML = "";
+  const h1 = document.createElement("h3"); h1.textContent = "THE LOOK"; o.append(h1);
+  o.append(
+    picker("Wood style", () => sel.wood, v => sel.wood = v, data.woods.length, v => ["Style " + (v + 1), "of " + data.woods.length]),
+    picker("Wood finish", () => sel.woodFinish, v => sel.woodFinish = v, data.finishes, v => [FINISH[v] || "Finish " + (v + 1)]),
+    picker("Handle", () => sel.handle, v => sel.handle = v, data.handles, v => ["Style " + (v + 1), "of " + data.handles]),
+    picker("Handle finish", () => sel.handleFinish, v => sel.handleFinish = v, data.finishes, v => [FINISH[v] || "Finish " + (v + 1)]));
+  const h2 = document.createElement("h3"); h2.textContent = "ITS STORY"; o.append(h2);
+  o.append(
+    picker("Wood", () => sel.loreWood, v => sel.loreWood = v, data.loreWoods.length, v => [data.loreWoods[v]]),
+    picker("Core", () => sel.core, v => sel.core = v, data.cores.length, v => [data.cores[v]]),
+    picker("Length", () => sel.length, v => sel.length = v, data.lengths.length, v => [data.lengths[v] + " inches"]),
+    picker("Flexibility", () => sel.flex, v => sel.flex = v, data.flex.length, v => [data.flex[v]]));
+  const lucky = document.createElement("button"); lucky.className = "lucky"; lucky.textContent = "LET THE WAND CHOOSE YOU";
+  lucky.onclick = () => {
+    const r = n => Math.floor(Math.random() * n);
+    Object.assign(sel, { wood: r(data.woods.length), woodFinish: r(data.finishes), handle: r(data.handles), handleFinish: r(data.finishes),
+      loreWood: r(data.loreWoods.length), core: r(data.cores.length), length: r(data.lengths.length), flex: r(data.flex.length) });
+    render();
+  };
+  o.append(lucky);
+  $("purse").textContent = data.galleons;
+  $("buy").textContent = "BUY FOR " + data.price + " G";
+  $("buy").disabled = busy || data.galleons < data.price;
+  const c = data.current;
+  $("cur").textContent = c ? `Your wand now: ${c.length}" ${c.loreWood}, ${c.core} core` : "You're carrying the wand you started with.";
+  drawWand();
+}
+
+$("close").onclick = () => send("academy:wandshop:close");
+document.addEventListener("keydown", e => { if (e.key === "Escape") send("academy:wandshop:close"); });
+$("buy").onclick = () => {
+  if (busy || !data) return;
+  busy = true; $("buy").disabled = true; setStatus("Mr Ollivander wraps it carefully…");
+  send("academy:wandshop:buy", { wood: data.woods[sel.wood], woodFinish: sel.woodFinish, handle: sel.handle, handleFinish: sel.handleFinish,
+    loreWood: data.loreWoods[sel.loreWood], core: data.cores[sel.core], length: data.lengths[sel.length], flex: data.flex[sel.flex] });
+};
+window.addEventListener("academy:wandshop:visibility", e => { $("shade").classList.toggle("on", !!(e.detail || {}).visible); if ((e.detail || {}).visible) setStatus('"The wand chooses the wizard."'); });
+window.addEventListener("academy:wandshop:data", e => { data = e.detail; busy = false; render(); });
+window.addEventListener("academy:wandshop:result", e => {
+  const r = e.detail || {}; busy = false;
+  if (r.data) { data = r.data; render(); }
+  setStatus(r.message || "", r.ok ? "ok" : "bad");
+});
+</script>
+</body>
+</html>

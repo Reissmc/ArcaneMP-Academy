@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your character</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--gold:#c6a45e;--gold-hi:#ead49b;--ink:#f3e6c4;--muted:#b9a780;--dim:#7d6f57;--line:rgba(198,164,94,.28);--bg:#0e0a13;--panel:rgba(20,14,26,.96)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif}
+button,input,select,textarea{font:inherit;color:inherit}
+/* The character shows through this hole; everything around it is covered by its giant shadow. */
+#preview-hole{position:fixed;left:35vw;top:12vh;width:30vw;bottom:9vh;z-index:0;cursor:grab;touch-action:none;user-select:none;
+  box-shadow:0 0 0 100vmax var(--bg);border-radius:6px}
+#preview-hole:active{cursor:grabbing}
+.backdrop{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 70% at 50% 55%,transparent 55%,rgba(14,10,19,.35) 80%),radial-gradient(ellipse at 80% 0%,rgba(92,54,120,.35),transparent 60%)}
+.frame{position:fixed;left:35vw;top:12vh;width:30vw;bottom:9vh;z-index:2;pointer-events:none;border:1px solid var(--line);border-radius:6px}
+.frame:before,.frame:after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold);opacity:.8}
+.frame:before{top:8px;left:8px;border-right:0;border-bottom:0}.frame:after{bottom:8px;right:8px;border-left:0;border-top:0}
+.frame .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:5px;color:var(--muted);text-shadow:0 2px 6px #000}
+header{position:fixed;top:0;left:0;right:0;height:10vh;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;border-bottom:1px solid var(--line)}
+.brand small{display:block;font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:6px;color:var(--gold)}
+.brand b{font-family:'Cinzel',Georgia,serif;font-size:30px;letter-spacing:8px;color:var(--gold-hi);font-weight:600}
+.steps{display:flex;gap:8px}
+.step{display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid transparent;border-radius:4px;background:none;cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:13px;letter-spacing:3px;color:var(--dim)}
+.step i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;font-size:12px;letter-spacing:0}
+.step.on{color:var(--gold-hi);border-color:var(--line);background:rgba(198,164,94,.08)}
+.step.done{color:var(--muted)}
+main{position:fixed;z-index:3;right:2vw;top:12vh;bottom:9vh;width:31vw;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.page{display:none;flex:1;min-height:0;overflow-y:auto;padding:26px 28px}
+.page.on{display:block}
+.page::-webkit-scrollbar{width:8px}.page::-webkit-scrollbar-thumb{background:rgba(198,164,94,.3);border-radius:4px}
+h2{margin:0;font-family:'Cinzel',Georgia,serif;font-size:28px;font-weight:600;letter-spacing:3px;color:var(--gold-hi)}
+.lead{margin:6px 0 26px;font-style:italic;font-size:20px;color:var(--muted)}
+label.f{display:block;font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;color:var(--gold);margin:0 0 8px}
+.field{margin-bottom:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+input,textarea{width:100%;padding:13px 16px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:4px;font-size:21px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{resize:none;height:230px;line-height:1.4}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:14px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.25);cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:14px;letter-spacing:3px;color:var(--muted);text-align:center}
+.opt:hover{border-color:var(--gold)}
+.opt.on{border-color:var(--gold-hi);background:rgba(198,164,94,.14);color:var(--gold-hi)}
+.agebox{display:flex;align-items:center;gap:14px}
+.agebox input{width:120px;text-align:center}
+.hint{font-style:italic;color:var(--dim);font-size:16px}
+/* appearance */
+.tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.tab{padding:10px 18px;border:0;background:none;cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:3px;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--gold-hi);border-bottom-color:var(--gold)}
+.pick{display:grid;grid-template-columns:140px 40px 1fr 40px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(198,164,94,.1)}
+.pick .nm{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:2px;color:var(--muted)}
+.pick .val{text-align:center;font-size:20px;font-weight:600}
+.pick .val small{display:block;font-size:13px;color:var(--dim);font-weight:500}
+.pick.locked{opacity:.55}.pick.locked .val{font-size:17px;color:var(--muted)}
+.arrow{width:46px;height:40px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.3);cursor:pointer;font-size:18px;color:var(--gold-hi)}
+.arrow:hover{border-color:var(--gold);background:rgba(198,164,94,.12)}
+.random{margin-top:18px}
+/* story */
+.occs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.occ{padding:14px 16px;text-align:left;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.25);cursor:pointer}
+.occ b{display:block;font-size:20px}
+.occ small{color:var(--dim);font-size:15px;font-style:italic}
+.occ:hover{border-color:var(--gold)}
+.occ.on{border-color:var(--gold-hi);background:rgba(198,164,94,.12)}
+.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.count{float:right;font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:0;font-size:14px;color:var(--dim)}
+/* footer */
+.foot{display:flex;align-items:center;gap:14px;padding:18px 40px;border-top:1px solid var(--line)}
+.btn{padding:14px 26px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.3);cursor:pointer;font-family:'Cinzel',Georgia,serif;font-size:14px;font-weight:600;letter-spacing:4px;color:var(--ink)}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{border-color:#f2c96a;color:#1a1408;background:linear-gradient(180deg,#f0d898,#c6a45e 55%,#a3801f)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:default}
+#status{flex:1;text-align:center;font-style:italic;font-size:18px;color:var(--gold-hi)}
+.err{color:#e8806f !important}
+</style>
+</head>
+<body>
+<div id="preview-hole"></div>
+<div class="backdrop"></div>
+<div class="frame"><div class="cap">DRAG TO TURN</div></div>
+<header>
+  <div class="brand"><small>A NEW STORY BEGINS</small><b>THE ACADEMY</b></div>
+  <nav class="steps">
+    <button class="step on" data-step="0"><i>I</i>IDENTITY</button>
+    <button class="step" data-step="1"><i>II</i>APPEARANCE</button>
+    <button class="step" data-step="2"><i>III</i>STORY</button>
+  </nav>
+</header>
+<main>
+  <section class="page on" id="p0">
+    <h2>Who are you?</h2>
+    <div class="lead">Your name as the castle will know it.</div>
+    <div class="two">
+      <div class="field"><label class="f">FIRST NAME</label><input id="first" maxlength="24" placeholder="e.g. Eleanor"></div>
+      <div class="field"><label class="f">SURNAME</label><input id="last" maxlength="24" placeholder="e.g. Blackwood"></div>
+    </div>
+    <div class="field"><label class="f">BODY</label>
+      <div class="seg"><button class="opt" data-gender="0">MASCULINE</button><button class="opt" data-gender="1">FEMININE</button></div></div>
+    <div class="field"><label class="f">AGE</label>
+      <div class="agebox"><button class="arrow" id="ageDown">‹</button><input id="age" type="number" min="11" max="100" value="11"><button class="arrow" id="ageUp">›</button>
+      <span class="hint" id="ageHint">Hogwarts students are 11 to 18.</span></div></div>
+  </section>
+  <section class="page" id="p1">
+    <h2>Appearance</h2>
+    <div class="lead">Every change shows on your character straight away.</div>
+    <div class="tabs" id="aTabs"></div>
+    <div id="aList"><div class="hint">Preparing your appearance options…</div></div>
+    <button class="btn random" id="randomise">✦ SURPRISE ME</button>
+  </section>
+  <section class="page" id="p2">
+    <h2>Your story</h2>
+    <div class="lead">What brings you to Hogwarts? Staff can change your role later.</div>
+    <div class="field"><label class="f">OCCUPATION</label><div class="occs" id="occs"></div></div>
+    <div class="field" id="houseField" style="display:none"><label class="f">YOUR OLD HOGWARTS HOUSE</label>
+      <div class="houses" id="houses"></div>
+      <div class="hint" style="margin-top:8px">Students are sorted by the Sorting Hat instead.</div></div>
+    <div class="field"><label class="f">BACKSTORY <span class="count" id="bioCount">0 / 1200</span></label>
+      <textarea id="bio" maxlength="1200" placeholder="Where did you grow up? What are you hoping to find at Hogwarts? (optional)"></textarea></div>
+  </section>
+  <div class="foot">
+    <button class="btn" id="back">CANCEL</button>
+    <span id="status">Preparing the character creator…</span>
+    <button class="btn primary" id="next">NEXT</button>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function send(name,data){if(typeof callEvent==="function")callEvent("academy:characters:"+name,JSON.stringify(data??{}))}
+window.addEventListener("amp:hole:cover",e=>{const h=$("preview-hole");if(h)h.style.background=e.detail?.cover??""});
+
+// --- preview rotation ---
+let drag=false,lastX=0;const hole=$("preview-hole");
+hole.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;hole.setPointerCapture(e.pointerId);e.preventDefault()});
+hole.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;if(dx)send("rotate",{deltaYaw:dx*0.5})});
+["pointerup","pointercancel"].forEach(n=>hole.addEventListener(n,()=>drag=false));
+
+// --- state ---
+let step=0,schema=null,sel={},gender=0,aTab="face",occupation="Student",formerHouse="";
+const LABELS={faceShape:"Face",skin:"Skin tone",eyeColour:"Eye colour",browShape:"Eyebrows",browColour:"Eyebrow colour",marking0:"Marking 1",marking1:"Marking 2",marking2:"Marking 3",marking3:"Marking 4",hairStyle:"Hairstyle",hairColour:"Hair colour",facialHair:"Facial hair",facialHairColor:"Facial hair colour",glasses:"Glasses"};
+const GROUPS=[["face","FACE",["faceShape","skin","eyeColour","browShape","browColour"]],["hair","HAIR",["hairStyle","hairColour","facialHair","facialHairColor"]],["details","DETAILS",["glasses","marking0","marking1","marking2","marking3"]],["clothing","CLOTHING",["cloOutfit","cloRobe","cloHat","cloScarf","cloGloves"]]];
+Object.assign(LABELS,{cloOutfit:"Outfit",cloRobe:"Robe / cloak",cloHat:"Hat",cloScarf:"Scarf / neckwear",cloGloves:"Gloves"});
+const CLOTH_WORD={cloOutfit:"Outfit",cloRobe:"Robe",cloHat:"Hat",cloScarf:"Neckwear",cloGloves:"Gloves"};
+let EDIT=false;
+const NONE_OK=["facialHair","glasses","marking0","marking1","marking2","marking3","cloRobe","cloHat","cloScarf","cloGloves"];
+const OCCS=[["Student","A pupil of Hogwarts, sorted by the Hat"],["Professor","Teaches a subject at Hogwarts"],["Hogsmeade Shopkeeper","Runs a shop in the village"],["Innkeeper","Keeps the Three Broomsticks or the Hog's Head"],["Ministry Official","Works for the Ministry of Magic"],["Auror","A dark-wizard catcher"],["Healer","Trained at St Mungo's"],["Daily Prophet Journalist","Always chasing a story"],["Gringotts Curse-Breaker","Works for the goblins' bank"],["Magizoologist","Studies magical creatures"],["Hogsmeade Resident","Lives in the village"]];
+const HOUSES=["Gryffindor","Hufflepuff","Ravenclaw","Slytherin","None"];
+const isStudent=()=>occupation==="Student";
+
+function setStatus(t,err){$("status").textContent=t||"";$("status").classList.toggle("err",!!err)}
+function go(n){
+  step=n;
+  document.querySelectorAll(".page").forEach((p,i)=>p.classList.toggle("on",i===n));
+  document.querySelectorAll(".step").forEach((s,i)=>{s.classList.toggle("on",i===n);s.classList.toggle("done",i<n)});
+  $("back").textContent=n===0?"CANCEL":"BACK";
+  $("next").textContent=n===2?(EDIT?"SAVE CHANGES":"BEGIN YOUR STORY"):"NEXT";
+  setStatus("");
+}
+function validIdentity(){
+  const first=$("first").value.trim(),last=$("last").value.trim(),age=Number($("age").value);
+  if(!first||!last){setStatus("Enter a first name and a surname.",true);return false}
+  if(!/^[\p{L}][\p{L}' -]*$/u.test(first)||!/^[\p{L}][\p{L}' -]*$/u.test(last)){setStatus("Names can only use letters, spaces, hyphens and apostrophes.",true);return false}
+  if(!Number.isInteger(age)||age<11||age>100){setStatus("Age must be between 11 and 100.",true);return false}
+  return true;
+}
+function validStory(){
+  const age=Number($("age").value);
+  if(isStudent()&&age>18){setStatus("Students are 11 to 18. Change your age or choose another occupation.",true);return false}
+  if(!isStudent()&&age<17){setStatus("Adults must be at least 17. Choose Student or change your age.",true);return false}
+  if(!isStudent()&&!formerHouse){setStatus("Choose your old Hogwarts house, or None.",true);return false}
+  return true;
+}
+$("next").onclick=()=>{
+  if(step===0){if(!validIdentity())return;send("name",{first:$("first").value.trim(),last:$("last").value.trim()});go(1);return}
+  if(step===1){go(2);return}
+  if(!validIdentity()){go(0);return}
+  if(!validStory())return;
+  $("next").disabled=true;setStatus("Bringing your character to life…");
+  send("confirm",{first:$("first").value.trim(),last:$("last").value.trim(),age:Number($("age").value),gender,occupation,formerHouse:isStudent()?"":formerHouse,backstory:$("bio").value.trim()});
+  setTimeout(()=>{$("next").disabled=false},6000);
+};
+$("back").onclick=()=>{if(step===0)send("cancel",{});else go(step-1)};
+document.querySelectorAll(".step").forEach(s=>s.onclick=()=>{const n=Number(s.dataset.step);if(n>0&&step===0&&!validIdentity())return;go(n)});
+["first","last"].forEach(id=>$(id).addEventListener("change",()=>send("name",{first:$("first").value.trim(),last:$("last").value.trim()})));
+$("ageDown").onclick=()=>{$("age").value=Math.max(11,(Number($("age").value)||11)-1)};
+$("ageUp").onclick=()=>{$("age").value=Math.min(100,(Number($("age").value)||11)+1)};
+function setGender(g,sendIt){gender=g;document.querySelectorAll("[data-gender]").forEach(b=>b.classList.toggle("on",Number(b.dataset.gender)===g));if(sendIt){send("gender",{gender:g});setStatus("Changing body…")}}
+document.querySelectorAll("[data-gender]").forEach(b=>b.onclick=()=>setGender(Number(b.dataset.gender),true));
+
+// --- appearance ---
+function options(key){const o=(schema?.categories?.[key]?.options)||[];return NONE_OK.includes(key)?[""].concat(o):o}
+function renderAppearance(){
+  if(!schema){return}
+  const groups=GROUPS.map(([id,name,keys])=>[id,name,keys.filter(k=>schema.categories?.[k])]).filter(g=>g[2].length);
+  const extra=Object.keys(schema.categories||{}).filter(k=>k!=="preset"&&!GROUPS.some(g=>g[2].includes(k)));
+  if(extra.length)groups.push(["more","MORE",extra]);
+  if(!groups.some(g=>g[0]===aTab))aTab=groups[0]?.[0];
+  $("aTabs").innerHTML="";
+  groups.forEach(([id,name])=>{const b=document.createElement("button");b.className="tab"+(id===aTab?" on":"");b.textContent=name;b.onclick=()=>{aTab=id;renderAppearance()};$("aTabs").append(b)});
+  const list=$("aList");list.innerHTML="";
+  (groups.find(g=>g[0]===aTab)||[0,0,[]])[2].forEach(key=>{
+    if(schema.locked&&schema.locked[key]){const row=document.createElement("div");row.className="pick locked";const nm=document.createElement("div");nm.className="nm";nm.textContent=(LABELS[key]||key).toUpperCase();const v=document.createElement("div");v.className="val";v.append("Locked");const sm=document.createElement("small");sm.textContent=schema.locked[key];v.append(sm);row.append(nm,document.createElement("span"),v,document.createElement("span"));list.append(row);return;}
+    const opts=options(key);const cur=Math.max(0,opts.indexOf(sel[key]??""));
+    const row=document.createElement("div");row.className="pick";
+    const nm=document.createElement("div");nm.className="nm";nm.textContent=(LABELS[key]||key).toUpperCase();
+    const l=document.createElement("button");l.className="arrow";l.textContent="‹";
+    const r=document.createElement("button");r.className="arrow";r.textContent="›";
+    const v=document.createElement("div");v.className="val";
+    const isNone=opts[cur]==="";
+    v.innerHTML="";v.append(isNone?"None":(CLOTH_WORD[key]&&/_(\d+)$/.test(opts[cur])?CLOTH_WORD[key]+" No. "+parseInt(/_(\d+)$/.exec(opts[cur])[1],10):"Style "+String(NONE_OK.includes(key)?cur:cur+1).padStart(2,"0")));
+    const sm=document.createElement("small");sm.textContent=(NONE_OK.includes(key)?cur:cur+1)+" of "+(NONE_OK.includes(key)?opts.length-1:opts.length);v.append(sm);
+    const move=d=>{const n=(cur+d+opts.length)%opts.length;sel[key]=opts[n];send("patch",{[key]:opts[n]});renderAppearance()};
+    l.onclick=()=>move(-1);r.onclick=()=>move(1);
+    row.append(nm,l,v,r);list.append(row);
+  });
+}
+$("randomise").onclick=()=>{
+  if(!schema)return;const patch={};
+  Object.entries(schema.categories||{}).forEach(([k,c])=>{if(k==="preset"||k.startsWith("clo")||(schema.locked&&schema.locked[k]))return;const o=options(k);if(!o.length)return;patch[k]=o[Math.floor(Math.random()*o.length)]});
+  Object.assign(sel,patch);send("patch",patch);renderAppearance();
+};
+
+// --- story ---
+function renderStory(){
+  $("occs").innerHTML="";
+  OCCS.forEach(([name,desc])=>{const b=document.createElement("button");b.className="occ"+(name===occupation?" on":"");const t=document.createElement("b");t.textContent=name;const s=document.createElement("small");s.textContent=desc;b.append(t,s);b.onclick=()=>{occupation=name;renderStory()};$("occs").append(b)});
+  $("houseField").style.display=isStudent()?"none":"";
+  $("houses").innerHTML="";
+  HOUSES.forEach(h=>{const b=document.createElement("button");b.className="opt"+(h===formerHouse?" on":"");b.textContent=h.toUpperCase();b.onclick=()=>{formerHouse=h;renderStory()};$("houses").append(b)});
+  $("ageHint").textContent=isStudent()?"Hogwarts students are 11 to 18.":"Adults are 17 or older.";
+}
+$("bio").addEventListener("input",()=>{$("bioCount").textContent=$("bio").value.length+" / 1200"});
+
+// --- from the game ---
+window.addEventListener("academy:characters:data",e=>{
+  const d=e.detail||{};schema=d.schema||schema;
+  sel=Object.assign({},d.state?.selections||{});
+  setGender(Number(d.state?.gender??schema?.gender??gender),false);
+  renderAppearance();
+  if(/Changing body|Preparing/.test($("status").textContent))setStatus("");
+});
+window.addEventListener("academy:characters:state",e=>{const s=e.detail;if(s?.gender!==undefined)setGender(Number(s.gender),false);$("next").disabled=false;setStatus("Something went wrong saving. Check your details and try again.",true)});
+window.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.activeElement.tagName!=="TEXTAREA")send("cancel",{})});
+setGender(0,false);renderStory();go(0);setStatus("Preparing the character creator…");
+// EDIT_CHARACTER_V1: editing an existing character
+window.addEventListener("academy:characters:edit",e=>{
+  let d=e.detail||{};try{if(typeof d==="string")d=JSON.parse(d)}catch(_){d={}}
+  EDIT=true;
+  $("first").value=d.first||"";$("last").value=d.last||"";if(d.age)$("age").value=d.age;
+  $("bio").value=d.backstory||"";$("bioCount").textContent=$("bio").value.length+" / 1200";
+  occupation=d.occupation||"Student";formerHouse=d.house||"None";
+  const brand=document.querySelector(".brand");if(brand){brand.querySelector("small").textContent="EDIT YOUR CHARACTER";}
+  const occF=$("occs")&&$("occs").closest(".field");if(occF)occF.style.display="none";
+  const hf=$("houseField");if(hf)hf.style.display="none";renderStory();if(hf)hf.style.display="none";
+  const orig=renderStory;renderStory=function(){orig();const h=$("houseField");if(h)h.style.display="none"};
+  go(step);setStatus("Editing "+((d.first||"")+" "+(d.last||"")).trim()+". Your occupation and house stay the same.");
+});
+
+send("ready",null);
+</script>
+</body>
+</html>

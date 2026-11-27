@@ -1,0 +1,698 @@
+{
+ "FT_HW_GreatHall": {
+  "title": "Great Hall",
+  "position": {
+   "x": 367914.15625,
+   "y": -452477.0625,
+   "z": -81902
+  }
+ },
+ "FT_HW_Grandstaircase": {
+  "title": "Grand Staircase",
+  "position": {
+   "x": 364561.5625,
+   "y": -454234.21875,
+   "z": -82098.3203125
+  }
+ },
+ "FT_OL_ArchiesFort_HS_AH": {
+  "title": "West Hogwarts Valley",
+  "position": {
+   "x": 331536.78125,
+   "y": -363597.3125,
+   "z": -85378.78125
+  }
+ },
+ "FT_OL_BothyA_CO_AM": {
+  "title": "Marunweem Lake",
+  "position": {
+   "x": 486007.34375,
+   "y": -171533.265625,
+   "z": -93991.671875
+  }
+ },
+ "FT_OL_BothyA_CO_AS": {
+  "title": "South Poidsear Coast",
+  "position": {
+   "x": 440975.3125,
+   "y": -172449.1875,
+   "z": -93319.59375
+  }
+ },
+ "FT_OL_BothyA_CO_BA": {
+  "title": "West Manor Cape",
+  "position": {
+   "x": 460409.71875,
+   "y": -93652.2734375,
+   "z": -94866.5703125
+  }
+ },
+ "FT_OL_BothyA_CO_BQ": {
+  "title": "South Clagmar Coast",
+  "position": {
+   "x": 547246.0625,
+   "y": -7935.830078125,
+   "z": -95024.140625
+  }
+ },
+ "FT_OL_BothyA_HN_AK": {
+  "title": "North Ford Bog",
+  "position": {
+   "x": 372222.8125,
+   "y": -631250.9375,
+   "z": -81906.140625
+  }
+ },
+ "FT_OL_BothyA_HN_AP": {
+  "title": "East North Ford Bog",
+  "position": {
+   "x": 400969.09375,
+   "y": -593690.375,
+   "z": -87421.828125
+  }
+ },
+ "FT_OL_BothyA_HN_AS": {
+  "title": "East Hogsmeade Valley",
+  "position": {
+   "x": 422413.8125,
+   "y": -545099.9375,
+   "z": -83149
+  }
+ },
+ "FT_OL_BothyA_HN_BI": {
+  "title": "Central Hogwarts Valley",
+  "position": {
+   "x": 385265.8125,
+   "y": -390042.28125,
+   "z": -89114.4609375
+  }
+ },
+ "FT_OL_BothyA_HS_AW": {
+  "title": "South Feldcroft",
+  "position": {
+   "x": 238415.71875,
+   "y": -262890.03125,
+   "z": -95617.2421875
+  }
+ },
+ "FT_OL_BothyA_HS_AZ": {
+  "title": "Northern South Sea Bog",
+  "position": {
+   "x": 373786.15625,
+   "y": -280908.1875,
+   "z": -90483.4765625
+  }
+ },
+ "FT_OL_Cairn_Dungeon_2_CO_AA": {
+  "title": "Tomb of Treachery",
+  "position": {
+   "x": 410482.09375,
+   "y": -246806.640625,
+   "z": -95641.7890625
+  }
+ },
+ "FT_OL_CairnDungeon3_HS_BF": {
+  "title": "Feldcroft Catacomb",
+  "position": {
+   "x": 279538,
+   "y": -244654.1875,
+   "z": -88831.1796875
+  }
+ },
+ "FT_OL_CastleArbroath_CO_BQ": {
+  "title": "Clagmar Castle",
+  "position": {
+   "x": 557248.375,
+   "y": -35038.76171875,
+   "z": -90687.4296875
+  }
+ },
+ "FT_OL_CastleChepstow_HS_AW": {
+  "title": "Rookwood Castle",
+  "position": {
+   "x": 246934.765625,
+   "y": -281301.46875,
+   "z": -91032.75
+  }
+ },
+ "FT_OL_CastleDungeon1_TU_BB": {
+  "title": "Korrow Ruins ",
+  "position": {
+   "x": 282760.46875,
+   "y": -511657,
+   "z": -80693.203125
+  }
+ },
+ "FT_OL_CastleJerpoint_CO_AG": {
+  "title": "Poidsear Castle",
+  "position": {
+   "x": 426537.65625,
+   "y": -224421.15625,
+   "z": -89025.1328125
+  }
+ },
+ "FT_OL_CavDungeon12_CO_AV": {
+  "title": "Tower Tunnel",
+  "position": {
+   "x": 540151.375,
+   "y": -166773.4375,
+   "z": -82630.1171875
+  }
+ },
+ "FT_OL_CaveOfDarkness_CO_AH": {
+  "title": "Phoenix Mountain Cave",
+  "position": {
+   "x": 460080.6875,
+   "y": -239205.546875,
+   "z": -88947.359375
+  }
+ },
+ "FT_OL_CoastalEntrance_CO_AA": {
+  "title": "North Poidsear Coast",
+  "position": {
+   "x": 405626.84375,
+   "y": -247967.609375,
+   "z": -84650.15625
+  }
+ },
+ "FT_OL_CoastRegionVault_HS_BA": {
+  "title": "East South Sea Bog",
+  "position": {
+   "x": 398497.15625,
+   "y": -259040.21875,
+   "z": -86902.2890625
+  }
+ },
+ "FT_OL_DarkForestEast_HN_AU": {
+  "title": "East North Hogwarts Region",
+  "position": {
+   "x": 345625.15625,
+   "y": -528912,
+   "z": -87451.0234375
+  }
+ },
+ "FT_OL_DFBanditCamp_HN_AN": {
+  "title": "West Forbidden Forest",
+  "position": {
+   "x": 335355.96875,
+   "y": -576558.5625,
+   "z": -84882.109375
+  }
+ },
+ "FT_OL_FalbartonCastle_FO_AU": {
+  "title": "Falbarton Castle",
+  "position": {
+   "x": 445656.03125,
+   "y": -542006.375,
+   "z": -82007.0078125
+  }
+ },
+ "FT_OL_Fig07Graphorn_CO_BB": {
+  "title": "Cragcroft Shore",
+  "position": {
+   "x": 512778.90625,
+   "y": -124921.15625,
+   "z": -94138.59375
+  }
+ },
+ "FT_OL_Forbidden_Forest_Entrance_HN_AV": {
+  "title": "Forbidden Forest",
+  "position": {
+   "x": 349968.4375,
+   "y": -497332.75,
+   "z": -87621.0703125
+  }
+ },
+ "FT_OL_GoblinBridge_CO_AM": {
+  "title": "Marunweem Bridge",
+  "position": {
+   "x": 465986.40625,
+   "y": -185298.375,
+   "z": -94758.25
+  }
+ },
+ "FT_OL_Gobmine_Dungeon_07_HS_BA": {
+  "title": "The Mine’s Eye ",
+  "position": {
+   "x": 404745.9375,
+   "y": -282184.40625,
+   "z": -84343.9609375
+  }
+ },
+ "FT_OL_GobmineDungeon06_CO_AN": {
+  "title": "Coastal Mine ",
+  "position": {
+   "x": 525868.6875,
+   "y": -211887.46875,
+   "z": -95301.8125
+  }
+ },
+ "FT_OL_HamletHalkirk_CO_BB": {
+  "title": "Bainburgh ",
+  "position": {
+   "x": 490506.1875,
+   "y": -127097.1484375,
+   "z": -93494.40625
+  }
+ },
+ "FT_OL_HamletHearth_HN_BD": {
+  "title": "Aranshire",
+  "position": {
+   "x": 406465.65625,
+   "y": -450350.1875,
+   "z": -82751.2578125
+  }
+ },
+ "FT_OL_HamletHelmsdale_CO_BD": {
+  "title": "Cragcroft",
+  "position": {
+   "x": 591532.4375,
+   "y": -93455.1875,
+   "z": -91614.7265625
+  }
+ },
+ "FT_OL_HamletIrondale_HS_AY": {
+  "title": "Irondale",
+  "position": {
+   "x": 340792.46875,
+   "y": -248089.28125,
+   "z": -88475.6171875
+  }
+ },
+ "FT_OL_HamletKeenbridge_HS_AR": {
+  "title": "Keenbridge",
+  "position": {
+   "x": 380450.28125,
+   "y": -323597.65625,
+   "z": -90280.1875
+  }
+ },
+ "FT_OL_HamletKinloch_HS_AW": {
+  "title": "Feldcroft ",
+  "position": {
+   "x": 259909.046875,
+   "y": -277415.0625,
+   "z": -92668.5
+  }
+ },
+ "FT_OL_HamletLowerHogsfield_HN_BG": {
+  "title": "Lower Hogsfield ",
+  "position": {
+   "x": 360930.1875,
+   "y": -413280.5,
+   "z": -89647.1171875
+  }
+ },
+ "FT_OL_HamletMaruweem_CO_AT": {
+  "title": "Marunweem ",
+  "position": {
+   "x": 478199.96875,
+   "y": -153471.78125,
+   "z": -95024.9765625
+  }
+ },
+ "FT_OL_HamletMotherwell_HN_BJ": {
+  "title": "Brocburrow ",
+  "position": {
+   "x": 433063.65625,
+   "y": -380046.75,
+   "z": -82240.796875
+  }
+ },
+ "FT_OL_HamletStirling_HN_AS": {
+  "title": "Upper Hogsfield ",
+  "position": {
+   "x": 399816.4375,
+   "y": -560612.75,
+   "z": -80013.84375
+  }
+ },
+ "FT_OL_NorthBogEntrance_HN_AO": {
+  "title": "North Ford Bog Entrance",
+  "position": {
+   "x": 380933.59375,
+   "y": -591183.5,
+   "z": -85013
+  }
+ },
+ "FT_OL_NorthFeldcroft_HS_AG": {
+  "title": "North Feldcroft",
+  "position": {
+   "x": 298005.375,
+   "y": -337862.28125,
+   "z": -82847.7421875
+  }
+ },
+ "FT_OL_OldIsidoraCastle_CO_AS": {
+  "title": "Marunweem Ruins",
+  "position": {
+   "x": 452065.4375,
+   "y": -152649.25,
+   "z": -95466.2421875
+  }
+ },
+ "FT_OL_PercivalsTower_HN_AK": {
+  "title": "San Bakar's Tower",
+  "position": {
+   "x": 373263,
+   "y": -612516,
+   "z": -82019.53125
+  }
+ },
+ "FT_OL_SanctumDungeonCavern2_HN_AU": {
+  "title": "Jackdaw's Tomb",
+  "position": {
+   "x": 339676.125,
+   "y": -548877.1875,
+   "z": -87686.84375
+  }
+ },
+ "FT_OL_SNC_02_MooncalfDen_HN_AZ": {
+  "title": "Mooncalf Den",
+  "position": {
+   "x": 311464.25,
+   "y": -486187.96875,
+   "z": -78023.0625
+  }
+ },
+ "FT_OL_TheCollectorsCave_HN_AU": {
+  "title": "The Collector's Cave",
+  "position": {
+   "x": 356655.1875,
+   "y": -521648.96875,
+   "z": -82766.2734375
+  }
+ },
+ "FT_HW_AstronomyTower": {
+  "title": "Astronomy Tower",
+  "position": {
+   "x": 348253.1875,
+   "y": -458689.71875,
+   "z": -78597
+  }
+ },
+ "FT_HW_BellTowerCourtyard": {
+  "title": "Bell Tower Courtyard",
+  "position": {
+   "x": 348323.75,
+   "y": -468716.21875,
+   "z": -86199.4765625
+  }
+ },
+ "FT_HW_Boathouse": {
+  "title": "Boathouse",
+  "position": {
+   "x": 374775.6875,
+   "y": -470044.0625,
+   "z": -89610
+  }
+ },
+ "FT_HW_CentralTower": {
+  "title": "Central Hall",
+  "position": {
+   "x": 356840.5625,
+   "y": -465336.6875,
+   "z": -84527
+  }
+ },
+ "FT_HW_CharmsClass": {
+  "title": "Charms Classroom",
+  "position": {
+   "x": 348965.90625,
+   "y": -458274,
+   "z": -81780
+  }
+ },
+ "FT_HW_ClockTowerCourtyard": {
+  "title": "Clock Tower Courtyard ",
+  "position": {
+   "x": 354304.15625,
+   "y": -447352.09375,
+   "z": -82787.8125
+  }
+ },
+ "FT_HW_DADATower": {
+  "title": "Defence Against the Dark Arts Tower",
+  "position": {
+   "x": 352010.5,
+   "y": -460115.15625,
+   "z": -83468.1328125
+  }
+ },
+ "FT_HW_DadaClass": {
+  "title": "Defence Against the Dark Arts Classroom",
+  "position": {
+   "x": 350984.65625,
+   "y": -455830.40625,
+   "z": -84189
+  }
+ },
+ "FT_HW_DivinationClass": {
+  "title": "Divination Classroom",
+  "position": {
+   "x": 358761.875,
+   "y": -466562.40625,
+   "z": -82094
+  }
+ },
+ "FT_HW_FacultyTower": {
+  "title": "Faculty Tower",
+  "position": {
+   "x": 362548.96875,
+   "y": -451870.15625,
+   "z": -81399
+  }
+ },
+ "FT_HW_FigClass": {
+  "title": "Professor Fig's Classroom",
+  "position": {
+   "x": 350695.96875,
+   "y": -458699.28125,
+   "z": -82791
+  }
+ },
+ "FT_HW_FlyingClass": {
+  "title": "Flying Class Lawn",
+  "position": {
+   "x": 343170,
+   "y": -463570.875,
+   "z": -86318
+  }
+ },
+ "FT_HW_GrandStaircase": {
+  "title": "Grand Staircase",
+  "position": {
+   "x": 364561.5625,
+   "y": -454234.21875,
+   "z": -82098.3203125
+  }
+ },
+ "FT_HW_GrandstaircaseTower": {
+  "title": "Grand Staircase Tower",
+  "position": {
+   "x": 362634.21875,
+   "y": -456285.96875,
+   "z": -77879.8984375
+  }
+ },
+ "FT_HW_Greenhouses": {
+  "title": "Greenhouses",
+  "position": {
+   "x": 355648.65625,
+   "y": -472258.34375,
+   "z": -86456
+  }
+ },
+ "FT_HW_GryffindorCommonRoom": {
+  "title": "Gryffindor Common Room",
+  "position": {
+   "x": 355123.65625,
+   "y": -451386.84375,
+   "z": -80596
+  }
+ },
+ "FT_HW_Haven": {
+  "title": "The Map Chamber",
+  "position": {
+   "x": 349276.84375,
+   "y": -458391.8125,
+   "z": -90195
+  }
+ },
+ "FT_HW_HospitalWing": {
+  "title": "Hospital Wing",
+  "position": {
+   "x": 356871.5,
+   "y": -449014.8125,
+   "z": -77607
+  }
+ },
+ "FT_HW_HufflepuffCommonRoom": {
+  "title": "Hufflepuff Common Room",
+  "position": {
+   "x": 364177.59375,
+   "y": -448075.875,
+   "z": -83610
+  }
+ },
+ "FT_HW_Library": {
+  "title": "Library",
+  "position": {
+   "x": 348700.5,
+   "y": -468560.3125,
+   "z": -85599
+  }
+ },
+ "FT_HW_LowerGrandstaircase": {
+  "title": "Lower Grand Staircase",
+  "position": {
+   "x": 360550.875,
+   "y": -453649.4375,
+   "z": -84210
+  }
+ },
+ "FT_HW_MagicalCreatures": {
+  "title": "Beasts Classroom",
+  "position": {
+   "x": 340356.1875,
+   "y": -457099.96875,
+   "z": -85481.15625
+  }
+ },
+ "FT_HW_NorthExitHogwarts": {
+  "title": "Hogwarts North Exit",
+  "position": {
+   "x": 337851.3125,
+   "y": -474154.4375,
+   "z": -86099.671875
+  }
+ },
+ "FT_HW_NorthTower": {
+  "title": "West Tower",
+  "position": {
+   "x": 344577.96875,
+   "y": -462073.75,
+   "z": -84606
+  }
+ },
+ "FT_HW_PotionsClass": {
+  "title": "Potions Classroom",
+  "position": {
+   "x": 354228.46875,
+   "y": -463418.34375,
+   "z": -85547
+  }
+ },
+ "FT_HW_QuadCourtyard": {
+  "title": "Quad Courtyard",
+  "position": {
+   "x": 359799,
+   "y": -456575.46875,
+   "z": -83199
+  }
+ },
+ "FT_HW_RavenclawCommonRoom": {
+  "title": "Ravenclaw Common Room",
+  "position": {
+   "x": 357492.90625,
+   "y": -456629.09375,
+   "z": -78036
+  }
+ },
+ "FT_HW_RavenclawTower": {
+  "title": "Ravenclaw Tower",
+  "position": {
+   "x": 359046.15625,
+   "y": -457170.8125,
+   "z": -80699
+  }
+ },
+ "FT_HW_RoomOfRequirement": {
+  "title": "Room of Requirement",
+  "position": {
+   "x": 140,
+   "y": 1090,
+   "z": 110
+  }
+ },
+ "FT_HW_SlytherinCommonRoom": {
+  "title": "Slytherin Common Room",
+  "position": {
+   "x": 360305.09375,
+   "y": -456744.75,
+   "z": -84595.8515625
+  }
+ },
+ "FT_HW_SouthExitHogwarts": {
+  "title": "Hogwarts South Exit",
+  "position": {
+   "x": 349366.875,
+   "y": -434705.15625,
+   "z": -82943.40625
+  }
+ },
+ "FT_HW_TransfigurationClass": {
+  "title": "Transfiguration Classroom",
+  "position": {
+   "x": 347778.3125,
+   "y": -462967.84375,
+   "z": -85699
+  }
+ },
+ "FT_HW_TransfigurationCourtyard": {
+  "title": "Transfiguration Courtyard",
+  "position": {
+   "x": 350649.21875,
+   "y": -461348.25,
+   "z": -85695.5
+  }
+ },
+ "FT_HW_TrophyRoom": {
+  "title": "Trophy Room ",
+  "position": {
+   "x": 361394.15625,
+   "y": -453340.875,
+   "z": -75805
+  }
+ },
+ "FT_HW_ViaductCourtyard": {
+  "title": "Viaduct Courtyard",
+  "position": {
+   "x": 364087.53125,
+   "y": -457850,
+   "z": -83184.34375
+  }
+ },
+ "FT_Hogsmeade_North": {
+  "title": "North Hogsmeade",
+  "position": {
+   "x": 395570.5625,
+   "y": -519939.21875,
+   "z": -82036.5
+  }
+ },
+ "FT_Hogsmeade_South": {
+  "title": "South Hogsmeade",
+  "position": {
+   "x": 390379.71875,
+   "y": -512150.3125,
+   "z": -83329.7265625
+  }
+ },
+ "FT_Hogsmeade_West": {
+  "title": "West Hogsmeade",
+  "position": {
+   "x": 383460.375,
+   "y": -515966.65625,
+   "z": -82908.109375
+  }
+ },
+ "FT_HW_GrandStaircaseTower": {
+  "title": "Grand Staircase Tower",
+  "position": {
+   "x": 362634.21875,
+   "y": -456285.96875,
+   "z": -77879.8984375
+  }
+ }
+}

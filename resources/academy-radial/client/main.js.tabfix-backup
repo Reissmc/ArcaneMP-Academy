@@ -1,0 +1,217 @@
+const RADIAL_URL = "fw://resources/academy-radial/ui/index.html";
+
+let radialView = null;
+let radialOpen = false;
+let avatarPreview = 0;
+let pageReady = false;
+let pendingInventory = null;
+
+function destroyAvatarPreview() {
+    if (avatarPreview) {
+        AvatarPreview.destroy(avatarPreview);
+        avatarPreview = 0;
+    }
+}
+
+function closeRadial() {
+    if (!radialView || !radialOpen) return;
+
+    destroyAvatarPreview();
+    radialOpen = false;
+    Web.focusView(radialView, false);
+    Web.hideView(radialView);
+}
+
+function openRadial() {
+    if (!radialView || radialOpen) return;
+
+    radialOpen = true;
+    Web.showView(radialView);
+    Web.focusView(radialView, true);
+}
+
+// ACADEMY_PAUSE_MENU
+function openPauseMenu() {
+    if (!radialView) return;
+    if (!radialOpen) openRadial();
+    Web.emit(radialView, "pause:show", null);
+}
+
+function createAvatarPreview() {
+    destroyAvatarPreview();
+
+    avatarPreview = AvatarPreview.create({
+        anchor: {
+            view: radialView,
+            rect: { x: 0, y: 0, w: 0, h: 0, visible: false }
+        },
+        camera: {
+            framing: "full",
+            yaw: -8
+        },
+        backdrop: {
+            color: "#17111f",
+            gradient: "#0d0915",
+            match: true
+        },
+        world: {
+            scale: 0.45
+        }
+    });
+
+    if (!avatarPreview) {
+        console.log(
+            "[academy-radial] Avatar preview unavailable: " +
+            AvatarPreview.state(0).status
+        );
+    } else {
+        console.log("[academy-radial] Live character preview created.");
+    }
+}
+
+try {
+    radialView = Web.createView(RADIAL_URL, {
+        width: 0,
+        height: 0,
+        x: 0,
+        y: 0,
+        visible: false,
+        focus: false
+    });
+
+    Web.on(radialView, "radial:close", closeRadial);
+
+    Web.on(radialView, "radial:select", (choice) => {
+        console.log("[academy-radial] Selected: " + choice);
+
+        if (choice === "spellbook") {
+            Web.emit(radialView, "radial:show-spellbook", null);
+            return;
+        }
+
+        if (choice === "inventory") {
+            createAvatarPreview();
+            Web.emit(radialView, "radial:show-inventory", null);
+            Web.emit(radialView, "radial:inventory-loading", null);
+            Events.emitServer("academy:inventory:request", {});
+            return;
+        }
+
+        Web.emit(
+            radialView,
+            "radial:message",
+            choice + " will be available in a future update."
+        );
+    });
+
+    Web.on(radialView, "pause:select", (choice) => {
+        if (choice === "resume") {
+            closeRadial();
+            return;
+        }
+
+        if (choice === "spellbook") {
+            Web.emit(radialView, "radial:show-spellbook", null);
+            return;
+        }
+
+        if (choice === "inventory") {
+            createAvatarPreview();
+            Web.emit(radialView, "radial:show-inventory", null);
+            Web.emit(radialView, "radial:inventory-loading", null);
+            Events.emitServer("academy:inventory:request", {});
+            return;
+        }
+
+        Web.emit(radialView, "radial:message",
+            choice.toUpperCase() + " will be available soon.");
+    });
+
+    Web.on(radialView, "gear:hole", (hole) => {
+        if (!avatarPreview) return;
+
+        try {
+            const rect = typeof hole === "string" ? JSON.parse(hole) : hole;
+
+            AvatarPreview.update(avatarPreview, {
+                anchor: {
+                    view: radialView,
+                    rect: {
+                        x: rect.x,
+                        y: rect.y,
+                        w: rect.w,
+                        h: rect.h,
+                        visible: rect.visible
+                    }
+                }
+            });
+        } catch (error) {
+            console.log("[academy-radial] Avatar anchor error: " + String(error));
+        }
+    });
+
+    Web.on(radialView, "radial:back", () => {
+        destroyAvatarPreview();
+        Web.emit(radialView, "radial:show-menu", null);
+    });
+
+    Web.on(radialView, "radial:ready", () => {
+        pageReady = true;
+        console.log("[academy-radial] Inventory page is ready.");
+
+        if (pendingInventory !== null) {
+            Web.emit(radialView, "radial:inventory:data", pendingInventory);
+            pendingInventory = null;
+        }
+    });
+
+    Events.on("academy:inventory:data", (payload) => {
+        console.log("[academy-radial] Inventory response received.");
+
+        if (!pageReady) {
+            pendingInventory = payload;
+            return;
+        }
+
+        Web.emit(radialView, "radial:inventory:data", payload);
+    });
+
+    // Keep F10 as a backup and use ESC for the custom pause menu.
+    Game.setPauseMenuEnabled(false);
+
+    Key.bind("escape", () => {
+        if (!radialOpen) openPauseMenu();
+    });
+
+    Key.bind("f10", () => {
+        openPauseMenu();
+    });
+
+    Key.bind("tab", () => {
+        if (radialOpen) closeRadial();
+        else openRadial();
+    });
+
+    console.log("[academy-radial] Academy interface loaded.");
+} catch (error) {
+    console.log("[academy-radial] ERROR: " + String(error));
+}
+
+Events.on("academy:inventory:data", (payload) => {
+    console.log(
+        "[academy-radial] INVENTORY DATA RECEIVED: " +
+        JSON.stringify(payload)
+    );
+});
+
+
+// ACADEMY_NATIVE_UI_CONTROLS
+try {
+    Game.setMenuPageEnabled("inventory", false);
+    Game.setMenuPageEnabled("map", false);
+    Game.setToolWheelEnabled(false);
+
+    console.log("[academy-radial] Native inventory, map and tool wheel disabled.");
+} catch (error) {
+    console.log("[academy-radial] Native UI control error: " + String(error));
+}

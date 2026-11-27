@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Floo Network</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--gold:#c6a45e;--gold-hi:#ead49b;--ink:#f3e6c4;--muted:#b9a780;--line:rgba(198,164,94,.28);--floo:#4ff0a0;--floo-dim:#1f7a52}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(20,60,40,.55),rgba(6,8,10,.88) 70%)}
+.panel{position:relative;width:min(1100px,90vw);height:min(760px,86vh);display:flex;flex-direction:column;
+  background:linear-gradient(170deg,rgba(26,30,30,.96),rgba(10,12,14,.97));border:1px solid var(--line);border-radius:6px;
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(79,240,160,.10)}
+.panel:before,.panel:after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold);opacity:.7}
+.panel:before{top:10px;left:10px;border-right:0;border-bottom:0}
+.panel:after{bottom:10px;right:10px;border-left:0;border-top:0}
+header{padding:34px 48px 22px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.kicker{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:6px;color:var(--floo)}
+h1{margin:8px 0 0;font-family:'Cinzel',Georgia,serif;font-size:38px;font-weight:600;letter-spacing:4px;color:var(--gold-hi)}
+.here{margin-top:6px;font-style:italic;font-size:20px;color:var(--muted)}
+.here b{font-style:normal;color:var(--ink)}
+.search{width:300px;padding:12px 16px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:3px;color:var(--ink);font:18px 'Cormorant Garamond',Georgia,serif;outline:none}
+.search:focus{border-color:var(--gold)}
+.body{flex:1;display:grid;grid-template-columns:220px 1fr;min-height:0}
+nav{border-right:1px solid var(--line);padding:22px 0}
+nav button{display:flex;justify-content:space-between;width:100%;padding:13px 28px;background:none;border:0;border-left:2px solid transparent;color:var(--muted);font:600 13px 'Cinzel',Georgia,serif;letter-spacing:2px;text-align:left;cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--gold-hi);border-left-color:var(--gold);background:linear-gradient(90deg,rgba(198,164,94,.10),transparent)}
+nav button span{opacity:.6}
+.list{overflow:auto;padding:22px 30px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-content:start}
+.list::-webkit-scrollbar{width:8px}.list::-webkit-scrollbar-thumb{background:rgba(198,164,94,.3);border-radius:4px}
+.dest{position:relative;padding:16px 18px 16px 46px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:4px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:border-color .15s,background .15s,transform .15s}
+.dest:hover{border-color:var(--floo);background:rgba(79,240,160,.06);transform:translateY(-1px)}
+.dest:before{content:"";position:absolute;left:18px;top:50%;width:10px;height:10px;margin-top:-5px;transform:rotate(45deg);border:1px solid var(--floo);background:rgba(79,240,160,.2);box-shadow:0 0 10px rgba(79,240,160,.5)}
+.dest b{display:block;font-size:21px;font-weight:600;line-height:1.2}
+.dest small{display:block;margin-top:3px;font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.dest.current{opacity:.45;cursor:default}
+.dest.current:hover{border-color:var(--line);background:rgba(255,255,255,.02);transform:none}
+.dest.current small{color:var(--floo)}
+.empty{grid-column:1/-1;padding:60px 20px;text-align:center;font-style:italic;font-size:21px;color:var(--muted)}
+footer{padding:14px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:3px;color:#8a7a5a}
+#error{color:#e8806f;letter-spacing:1px}
+/* the green whoosh */
+#whoosh{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 70%,rgba(160,255,200,.95),rgba(40,220,130,.85) 35%,rgba(6,60,30,.95) 75%);transition:opacity .45s}
+#whoosh.on{opacity:1}
+#whoosh div{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-family:'Cinzel',Georgia,serif;font-size:44px;letter-spacing:6px;color:#05240f;text-shadow:0 0 30px #fff}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <section class="panel">
+    <header>
+      <div>
+        <div class="kicker">THE FLOO NETWORK</div>
+        <h1>Where to?</h1>
+        <div class="here" id="here">Speak your destination clearly…</div>
+      </div>
+      <input class="search" id="search" placeholder="Search destinations" autocomplete="off">
+    </header>
+    <div class="body">
+      <nav id="nav"></nav>
+      <div class="list" id="list"><div class="empty">Reaching the Floo Network…</div></div>
+    </div>
+    <footer><span id="error"></span><span>CLICK A FLAME TO TRAVEL · ESC TO CLOSE</span></footer>
+  </section>
+</div>
+<div id="whoosh"><div id="whooshText"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const send=(n,d)=>{if(typeof callEvent==="function")callEvent(n,d==null?null:JSON.stringify(d));};
+let data={destinations:[]},region="All",busy=false;
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):v}catch(_){return null}};
+
+function render(){
+  const q=$("search").value.trim().toLowerCase();
+  const all=Array.isArray(data.destinations)?data.destinations:[];
+  const regions=["All",...new Set(all.map(d=>d.region))];
+  if(!regions.includes(region))region="All";
+  $("nav").innerHTML="";
+  regions.forEach(r=>{
+    const b=document.createElement("button");
+    b.className=r===region?"on":"";
+    const n=r==="All"?all.length:all.filter(d=>d.region===r).length;
+    b.innerHTML="<em></em><span></span>";b.firstChild.textContent=r.toUpperCase();b.lastChild.textContent=n;
+    b.firstChild.style.fontStyle="normal";
+    b.onclick=()=>{region=r;render();};
+    $("nav").appendChild(b);
+  });
+  const shown=all.filter(d=>(region==="All"||d.region===region)&&(!q||d.title.toLowerCase().includes(q)));
+  $("list").innerHTML="";
+  if(!shown.length){
+    const e=document.createElement("div");e.className="empty";
+    e.textContent=all.length?"No flames match that.":"You haven't lit any other Floo Flames yet. Find them around the world to add them here.";
+    $("list").appendChild(e);return;
+  }
+  shown.forEach(d=>{
+    const b=document.createElement("button");
+    const cur=d.id===data.here;
+    b.className="dest"+(cur?" current":"");
+    const t=document.createElement("b");t.textContent=d.title;
+    const s=document.createElement("small");s.textContent=cur?"YOU ARE HERE":d.region.toUpperCase();
+    b.append(t,s);
+    if(!cur)b.onclick=()=>travel(d);
+    $("list").appendChild(b);
+  });
+}
+function travel(d){
+  if(busy)return;busy=true;$("error").textContent="";
+  $("whooshText").textContent=d.title.toUpperCase();
+  $("whoosh").classList.add("on");
+  setTimeout(()=>send("floo:travel",{to:d.id}),500);
+}
+function close(){if(!busy)send("floo:close");}
+window.addEventListener("floo:loading",e=>{
+  const d=parse(e.detail)||{};busy=false;$("whoosh").classList.remove("on");$("error").textContent="";$("search").value="";region="All";
+  data={destinations:[]};$("here").innerHTML="Speak your destination clearly…";
+  $("list").innerHTML='<div class="empty">Reaching the Floo Network…</div>';$("nav").innerHTML="";
+  setTimeout(()=>$("search").focus(),50);
+});
+window.addEventListener("floo:list",e=>{
+  data=parse(e.detail)||{destinations:[]};
+  const h=$("here");h.textContent="";
+  if(data.hereTitle){h.append("You stand at ");const b=document.createElement("b");b.textContent=data.hereTitle;h.append(b);}
+  render();
+});
+window.addEventListener("floo:error",e=>{
+  const d=parse(e.detail)||{};busy=false;$("whoosh").classList.remove("on");$("error").textContent=d.message||"Something went wrong.";
+});
+$("search").addEventListener("input",render);
+window.addEventListener("keydown",e=>{
+  if(e.key==="Escape")close();
+  if(e.key==="Enter"){const first=document.querySelector(".dest:not(.current)");if(first)first.click();}
+});
+send("floo:ready");
+</script>
+</body>
+</html>

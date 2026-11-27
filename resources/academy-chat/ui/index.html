@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Academy Chat</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+    --gold: #c6a45e;
+    --gold-light: #ead49b;
+    --text: #efe2c2;
+    --dim: #b9a780;
+    --glass: rgba(12,16,26,.72);
+    --edge: rgba(198,164,94,.35);
+    --gryffindor: #e4675b;
+    --hufflepuff: #ecc94f;
+    --ravenclaw: #6f9fe8;
+    --slytherin: #5cc07a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--text);
+    user-select: none;
+}
+
+#chat {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#log {
+    max-height: 300px;
+    overflow-y: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: background .25s ease, border-color .25s ease;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+}
+
+#chat.open #log {
+    overflow-y: auto;
+    background: var(--glass);
+    border-color: var(--edge);
+    user-select: text;
+}
+
+.line {
+    font-size: 18px;
+    line-height: 1.25;
+    text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.8);
+    word-wrap: break-word;
+    transition: opacity 1s ease;
+}
+.line.faded { opacity: 0; }
+#chat.open .line.faded { opacity: 1; }
+
+.name { font-weight: 700; }
+.name.Gryffindor { color: var(--gryffindor); }
+.name.Hufflepuff { color: var(--hufflepuff); }
+.name.Ravenclaw { color: var(--ravenclaw); }
+.name.Slytherin { color: var(--slytherin); }
+
+.tag {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 1px 5px;
+    margin-right: 5px;
+    border-radius: 3px;
+    vertical-align: 2px;
+    text-shadow: none;
+}
+
+.say .verb { color: var(--dim); }
+.shout { font-weight: 700; }
+.shout .verb { color: #f0a85a; }
+.whisper { color: var(--dim); font-style: italic; }
+.me, .do { color: #d6b8f0; font-style: italic; }
+.do { color: var(--gold-light); }
+.ooc { color: #a9b0bd; }
+.ooc .tag { background: rgba(169,176,189,.2); color: #c9ced8; }
+.pm-in, .pm-out { color: #f3b6d8; }
+.pm-in .tag, .pm-out .tag { background: rgba(243,182,216,.18); color: #f3b6d8; }
+.staff { color: #ff9a8a; }
+.staff .tag { background: rgba(201,68,58,.35); color: #ffd2cc; }
+.system { color: var(--gold-light); font-style: italic; }
+.quote { color: #ffffff; }
+
+#input-row {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: var(--glass);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 12px rgba(198,164,94,.25);
+}
+#chat.open #input-row { display: flex; }
+
+#channel {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 54px;
+}
+
+#input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 18px;
+}
+#input::placeholder { color: rgba(185,167,128,.6); font-style: italic; }
+
+#counter { font-size: 13px; color: var(--dim); min-width: 32px; text-align: right; }
+</style>
+</head>
+<body>
+<div id="chat">
+    <div id="log"></div>
+    <div id="input-row">
+        <span id="channel">LOCAL</span>
+        <input id="input" maxlength="240" autocomplete="off" spellcheck="false"
+               placeholder="Speak to those nearby… /ooc /me /do /s /w /pm /chat">
+        <span id="counter"></span>
+    </div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const log = document.getElementById("log");
+const input = document.getElementById("input");
+const channelLabel = document.getElementById("channel");
+const counter = document.getElementById("counter");
+
+const FADE_AFTER_MS = 20000;
+const MAX_LINES = 150;
+const history = [];
+let historyIndex = -1;
+
+function send(name, payload) {
+    if (typeof callEvent === "function") callEvent(name, payload);
+}
+
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+}
+
+// Split text so anything inside "speech marks" can be styled separately.
+function withQuotes(text) {
+    return String(text).split(/("[^"]*"|\u201c[^\u201d]*\u201d)/g)
+        .filter(part => part !== "")
+        .map(part => /^["\u201c]/.test(part) && part.length > 1
+            ? el("span", "quote", part)
+            : document.createTextNode(part));
+}
+
+function nameEl(line) {
+    return el("span", "name " + (line.house || ""), line.name || "");
+}
+
+function buildLine(line) {
+    const row = el("div", "line " + (line.channel || "system"));
+    const text = String(line.text || "");
+    switch (line.channel) {
+        case "say":
+            row.append(nameEl(line), el("span", "verb", " says: "), text);
+            break;
+        case "shout":
+            row.append(nameEl(line), el("span", "verb", " shouts: "), text + (/[!?]$/.test(text) ? "" : "!"));
+            break;
+        case "whisper":
+            row.append(nameEl(line), " whispers: ", text);
+            break;
+        case "me":
+            row.append("* ", nameEl(line), " ", ...withQuotes(text));
+            break;
+        case "do":
+            row.append("* ", ...withQuotes(text), " ", el("span", "", "(("), nameEl(line), el("span", "", "))"));
+            break;
+        case "ooc":
+            row.append(el("span", "tag", "OOC"), nameEl(line), ": " + text);
+            break;
+        case "pm-in":
+            row.append(el("span", "tag", "PM FROM"), nameEl(line), ": " + text);
+            break;
+        case "pm-out":
+            row.append(el("span", "tag", "PM TO"), nameEl(line), ": " + text);
+            break;
+        case "staff":
+            row.append(el("span", "tag", "STAFF"), nameEl(line), ": " + text);
+            break;
+        default:
+            if (line.name) row.append(el("span", "name", line.name + ": "));
+            row.append(text);
+    }
+    return row;
+}
+
+function addLine(line) {
+    if (!line || !String(line.text || "").trim()) return;
+    const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 4;
+    const row = buildLine(line);
+    log.appendChild(row);
+    while (log.children.length > MAX_LINES) log.removeChild(log.firstChild);
+    setTimeout(() => row.classList.add("faded"), FADE_AFTER_MS);
+    if (atBottom || !chat.classList.contains("open")) log.scrollTop = log.scrollHeight;
+}
+
+function channelFor(text) {
+    const m = /^\/(\w+)/.exec(text);
+    if (!m) return "LOCAL";
+    const c = m[1].toLowerCase();
+    return ({ ooc: "OOC", o: "OOC", me: "ACTION", do: "SCENE", s: "SHOUT", shout: "SHOUT",
+              w: "WHISPER", whisper: "WHISPER", pm: "PM", msg: "PM", a: "STAFF", staff: "STAFF" })[c] || "COMMAND";
+}
+
+function openChat() {
+    chat.classList.add("open");
+    input.value = "";
+    historyIndex = -1;
+    updateInput();
+    log.scrollTop = log.scrollHeight;
+    setTimeout(() => input.focus(), 0);
+}
+
+function closeChat() {
+    chat.classList.remove("open");
+    input.blur();
+    input.value = "";
+    log.scrollTop = log.scrollHeight;
+}
+
+function updateInput() {
+    channelLabel.textContent = channelFor(input.value);
+    const left = 240 - input.value.length;
+    counter.textContent = left <= 40 ? String(left) : "";
+}
+
+input.addEventListener("input", updateInput);
+
+window.addEventListener("keydown", (event) => {
+    if (!chat.classList.contains("open")) return;
+    if (event.key === "Enter") {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (text) {
+            history.unshift(text);
+            if (history.length > 30) history.pop();
+        }
+        closeChat();
+        send("chat:send", JSON.stringify(text));
+    } else if (event.key === "Escape") {
+        event.preventDefault();
+        closeChat();
+        send("chat:close", null);
+    } else if (event.key === "ArrowUp" && history.length) {
+        event.preventDefault();
+        historyIndex = Math.min(historyIndex + 1, history.length - 1);
+        input.value = history[historyIndex];
+        updateInput();
+    } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        historyIndex = Math.max(historyIndex - 1, -1);
+        input.value = historyIndex >= 0 ? history[historyIndex] : "";
+        updateInput();
+    } else if (event.key === "PageUp") {
+        log.scrollTop -= 120;
+    } else if (event.key === "PageDown") {
+        log.scrollTop += 120;
+    }
+});
+
+// Clicking outside the chat while it's open closes it.
+document.addEventListener("mousedown", (event) => {
+    if (chat.classList.contains("open") && !chat.contains(event.target)) {
+        closeChat();
+        send("chat:close", null);
+    }
+});
+
+window.addEventListener("chat:line", (event) => addLine(event.detail));
+window.addEventListener("chat:open", () => openChat());
+window.addEventListener("chat:closed", () => closeChat());
+
+send("chat:ready", null);
+</script>
+</body>
+</html>

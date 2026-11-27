@@ -1,0 +1,10 @@
+{
+  "name": "academy-characters",
+  "version": "0.1.0",
+  "description": "Custom academy character creation",
+  "mafiahub": {
+    "clientScripts": ["client/main.js"],
+    "serverScripts": ["server/main.js"],
+    "files": ["ui/**"]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "first": "Professor",
+  "last": "Vixen",
+  "age": 41,
+  "look": {
+    "faceGear": "GA_Face_008",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Professor",
+      "last": "Vixen"
+    },
+    "presets": {
+      "browColour": "PevieEYCMale06",
+      "browShape": "EyebrowMale006",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "FaceMale009",
+      "hairColour": "PevieHCMale06",
+      "hairStyle": "GarryLong",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale021"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    },
+    "wandStyle": "T000_M02_H002_M02"
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": "Slytherin",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-26T20:09:56.456Z",
+    "formerStudent": true,
+    "completedAt": "2026-11-26T20:09:56.458Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-11-26T20:09:56.456Z",
+  "occupation": "Auror",
+  "backstory": "",
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 357901.5,
+    "y": -450312.75,
+    "z": -77591,
+    "yaw": 80.31212365743461
+  },
+  "heightRoll": 10
+}

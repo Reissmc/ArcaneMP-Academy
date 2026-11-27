@@ -1,0 +1,10 @@
+{
+  "name": "academy-apparition",
+  "version": "1.0.0",
+  "description": "Custom Hogwarts Apparition menu",
+  "mafiahub": {
+    "clientScripts": ["client/main.js"],
+    "files": ["ui/**"],
+    "serverScripts": ["server/main.js"]
+  }
+}

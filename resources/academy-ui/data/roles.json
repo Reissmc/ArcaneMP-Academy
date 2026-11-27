@@ -1,0 +1,60 @@
+{
+  "reiss1892": {
+    "roles": [
+      "Admin",
+      "Auror",
+      "Graduate"
+    ],
+    "legacy": "admin",
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-11-26T23:15:36.062Z"
+  },
+  "talktome2352": {
+    "roles": [
+      "Admin",
+      "Head of Auror Office",
+      "Graduate"
+    ],
+    "legacy": "admin",
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-11-26T19:05:52.595Z"
+  },
+  "viking0355": {
+    "roles": [
+      "Admin",
+      "Professor",
+      "Graduate"
+    ],
+    "legacy": "admin",
+    "updatedBy": "viking0355",
+    "updatedAt": "2026-11-26T21:20:04.940Z"
+  },
+  "theretroholic": {
+    "roles": [
+      "Admin",
+      "Professor"
+    ],
+    "legacy": "admin",
+    "updatedBy": "viking0355",
+    "updatedAt": "2026-11-26T21:24:03.827Z"
+  },
+  "mortica_": {
+    "roles": [
+      "Professor",
+      "Graduate"
+    ],
+    "legacy": "professor",
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-11-27T13:51:30.009Z"
+  },
+  "flamingdelta": {
+    "roles": [
+      "Admin",
+      "Professor",
+      "Graduate"
+    ],
+    "legacy": "admin",
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-11-27T14:38:53.182Z"
+  }
+}

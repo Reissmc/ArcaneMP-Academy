@@ -1,0 +1,38 @@
+{
+ "viking0355": {
+  "style": "T009_M00_H007_M02",
+  "bought": "2026-11-26T21:46:46.024Z",
+  "wood": 9,
+  "woodFinish": 0,
+  "handle": 7,
+  "handleFinish": 2,
+  "loreWood": "Cedar",
+  "core": "Phoenix Feather",
+  "flex": "Quite Inflexible",
+  "length": "12"
+ },
+ "reiss1892": {
+  "style": "T003_M00_H001_M01",
+  "bought": "2026-11-26T21:46:30.933Z",
+  "wood": 3,
+  "woodFinish": 0,
+  "handle": 1,
+  "handleFinish": 1,
+  "loreWood": "Fir",
+  "core": "Unicorn Hair",
+  "flex": "Unyielding",
+  "length": "14"
+ },
+ "theretroholic": {
+  "style": "T000_M02_H002_M02",
+  "bought": "2026-11-26T21:54:34.186Z",
+  "wood": 0,
+  "woodFinish": 2,
+  "handle": 2,
+  "handleFinish": 2,
+  "loreWood": "Ebony",
+  "core": "Dragon Heartstring",
+  "flex": "Unyielding",
+  "length": "13"
+ }
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emotes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root { --gold: #c6a45e; --gold-l: #ead49b; --text: #efe2c2; --muted: #b3a37f; --dim: #7f7090; --edge: rgba(198,164,94,.28); --cinzel: 'Cinzel', Georgia, serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; color: var(--text); font-family: 'Cormorant Garamond', Georgia, serif; user-select: none; }
+#wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(10,6,16,.55), rgba(5,3,9,.82)); }
+.panel { width: min(1100px, 92vw); height: min(720px, 86vh); display: flex; flex-direction: column; border-radius: 12px; border: 1px solid rgba(198,164,94,.5);
+  background: radial-gradient(ellipse at 30% -10%, rgba(88,52,128,.55), transparent 60%), linear-gradient(160deg, #1d1529, #0d0915 75%); box-shadow: 0 30px 80px #000c; overflow: hidden; }
+header { display: flex; align-items: center; gap: 18px; padding: 18px 24px 14px; border-bottom: 1px solid var(--edge); }
+header h1 { margin: 0; font-family: var(--cinzel); font-size: 22px; letter-spacing: 4px; color: var(--gold-l); }
+header small { font-family: var(--cinzel); font-size: 10px; letter-spacing: 2px; color: var(--muted); }
+#search { margin-left: auto; width: 300px; padding: 10px 14px; border-radius: 6px; border: 1px solid rgba(198,164,94,.3); background: rgba(5,3,9,.6); color: var(--text); font: inherit; font-size: 17px; outline: none; }
+#search:focus { border-color: var(--gold); }
+.body { flex: 1; display: flex; min-height: 0; }
+nav { width: 200px; padding: 14px 10px; border-right: 1px solid var(--edge); display: flex; flex-direction: column; gap: 3px; overflow-y: auto; }
+nav button { text-align: left; padding: 10px 14px; border-radius: 6px; border: 1px solid transparent; background: none; cursor: pointer; color: var(--muted);
+  font-family: var(--cinzel); font-size: 11.5px; font-weight: 700; letter-spacing: 1.6px; display: flex; justify-content: space-between; }
+nav button span { color: var(--dim); }
+nav button:hover { color: var(--text); background: rgba(255,255,255,.03); }
+nav button.on { color: var(--gold-l); border-color: var(--edge); background: linear-gradient(90deg, rgba(198,164,94,.15), transparent); }
+main { flex: 1; overflow-y: auto; padding: 18px 20px; }
+main::-webkit-scrollbar { width: 8px; } main::-webkit-scrollbar-thumb { background: rgba(198,164,94,.3); border-radius: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+.emote { position: relative; height: 128px; border-radius: 10px; border: 1px solid rgba(198,164,94,.2); cursor: pointer; text-align: center; padding: 16px 10px 10px;
+  background: linear-gradient(160deg, rgba(39,28,55,.85), rgba(15,10,22,.9)); color: var(--text); transition: transform .12s, border-color .12s, box-shadow .12s; }
+.emote:hover, .emote.focus { transform: translateY(-3px); border-color: var(--c, var(--gold)); box-shadow: 0 8px 24px rgba(0,0,0,.5), 0 0 0 1px var(--c, var(--gold)) inset; }
+.emote .ic { font-size: 34px; line-height: 44px; color: var(--c, var(--gold-l)); text-shadow: 0 0 14px var(--c, transparent); }
+.emote .nm { font-size: 18px; font-weight: 700; margin-top: 6px; line-height: 1.1; }
+.emote .ct { font-family: var(--cinzel); font-size: 9px; letter-spacing: 1.5px; color: var(--dim); margin-top: 5px; }
+.emote .star { position: absolute; top: 6px; right: 8px; font-size: 16px; color: var(--dim); padding: 2px 4px; border-radius: 4px; }
+.emote .star.on { color: var(--gold-l); }
+.emote .star:hover { background: rgba(255,255,255,.08); color: var(--gold-l); }
+.emote .key { position: absolute; top: 7px; left: 9px; font-family: var(--cinzel); font-size: 10px; font-weight: 700; color: var(--gold); }
+.empty { color: var(--muted); font-style: italic; text-align: center; padding: 60px 20px; font-size: 18px; }
+footer { display: flex; align-items: center; gap: 14px; padding: 12px 24px; border-top: 1px solid var(--edge); font-size: 15px; color: var(--muted); }
+footer b { font-family: var(--cinzel); font-size: 11px; color: var(--gold); }
+.btn { padding: 9px 18px; border-radius: 5px; border: 1px solid rgba(198,164,94,.5); background: rgba(198,164,94,.08); cursor: pointer; font-family: var(--cinzel); font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold-l); }
+.btn:hover { background: rgba(198,164,94,.2); }
+.btn.stop { margin-left: auto; border-color: rgba(208,96,90,.6); color: #f0a39d; background: rgba(208,96,90,.08); }
+#seated { display: none; color: #f0a85a; }
+</style>
+</head>
+<body>
+<div id="wrap" style="display:none">
+  <div class="panel">
+    <header>
+      <div><h1>EMOTES</h1><small>N TO CLOSE · ★ TO PIN FAVOURITES · 1–9 PLAY FAVOURITES</small></div>
+      <input id="search" placeholder="Search emotes…" autocomplete="off" spellcheck="false">
+    </header>
+    <div class="body">
+      <nav id="cats"></nav>
+      <main><div class="grid" id="grid"></div></main>
+    </div>
+    <footer>
+      <span><b>F</b> sit on chairs &amp; benches</span>
+      <span>Moving cancels an emote.</span>
+      <span id="seated">You're seated. Press F to stand before emoting.</span>
+      <button class="btn stop" id="stop">■ STOP EMOTE</button>
+    </footer>
+  </div>
+</div>
+<script>
+const C = { magic: "#b58ae6", kite: "#6fc0e8", book: "#e9c75a", howler: "#e0675b", pose: "#ead49b", weather: "#8fb4d9" };
+const BUILT_IN = [
+  { key: "fireworks", name: "Fireworks", icon: "✸", category: "Magic", c: C.magic, type: "activity", id: "fireworks" },
+  { key: "snitch", name: "Golden Snitch", icon: "◉", category: "Magic", c: "#f2d16b", type: "activity", id: "snitch" },
+  { key: "band", name: "One-Man Band", icon: "♫", category: "Magic", c: C.magic, type: "activity", id: "band" },
+  { key: "cards", name: "Card Tricks", icon: "♠", category: "Magic", c: C.magic, type: "activity", id: "cards" },
+  { key: "cloud-snow", name: "Snow Cloud", icon: "❄", category: "Weather", c: C.weather, type: "activity", id: "raincloud", variant: "snow" },
+  { key: "cloud-rain", name: "Rain Cloud", icon: "☂", category: "Weather", c: C.weather, type: "activity", id: "raincloud", variant: "rain" },
+  { key: "kite-house", name: "House Kite", icon: "⛉", category: "Kites", c: C.kite, type: "activity", id: "kite" },
+  { key: "kite-gryffindor", name: "Gryffindor Kite", icon: "⛉", category: "Kites", c: "#e4675b", type: "activity", id: "kite", variant: "gryffindor" },
+  { key: "kite-hufflepuff", name: "Hufflepuff Kite", icon: "⛉", category: "Kites", c: "#ecc94f", type: "activity", id: "kite", variant: "hufflepuff" },
+  { key: "kite-ravenclaw", name: "Ravenclaw Kite", icon: "⛉", category: "Kites", c: "#6f9fe8", type: "activity", id: "kite", variant: "ravenclaw" },
+  { key: "kite-slytherin", name: "Slytherin Kite", icon: "⛉", category: "Kites", c: "#5cc07a", type: "activity", id: "kite", variant: "slytherin" },
+  { key: "kite-phoenix", name: "Phoenix Kite", icon: "♨", category: "Kites", c: "#f0a85a", type: "activity", id: "kite", variant: "phoenix" },
+  { key: "kite-occamy", name: "Occamy Kite", icon: "❦", category: "Kites", c: "#7fd1b9", type: "activity", id: "kite", variant: "occamy" },
+  { key: "kite-kelpie", name: "Kelpie Kite", icon: "≈", category: "Kites", c: "#6fc0e8", type: "activity", id: "kite", variant: "kelpie" },
+  { key: "kite-swoopingevil", name: "Swooping Evil Kite", icon: "❧", category: "Kites", c: "#9fd16b", type: "activity", id: "kite", variant: "swoopingevil" },
+  { key: "book-fireflies", name: "Firefly Book", icon: "✧", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "fireflies" },
+  { key: "book-snow", name: "Snowfall Book", icon: "❅", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "snow" },
+  { key: "book-leaves", name: "Autumn Book", icon: "❀", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "leaves" },
+  { key: "book-runes", name: "Rune Book", icon: "ᚱ", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "runes" },
+  { key: "book-constellations", name: "Star Book", icon: "✶", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "constellations" },
+  { key: "book-ghost", name: "Ghostly Book", icon: "☾", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "ghost" },
+  { key: "book-storm", name: "Storm Book", icon: "ϟ", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "storm" },
+  { key: "book-pranks", name: "Prank Book", icon: "☺", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "pranks" },
+  { key: "book-dragons", name: "Dragon Book", icon: "♆", category: "Living Books", c: C.book, type: "activity", id: "livingbook", variant: "dragons" },
+  { key: "howler-f", name: "Howler (Witch)", icon: "✉", category: "Howlers", c: C.howler, type: "activity", id: "howler", variant: "female" },
+  { key: "howler-m", name: "Howler (Wizard)", icon: "✉", category: "Howlers", c: C.howler, type: "activity", id: "howler", variant: "male" },
+];
+let custom = [], cat = "All", q = "", favs = [];
+try { favs = JSON.parse(localStorage.getItem("academy-emote-favs") || "[]"); } catch (_) { favs = []; }
+const saveFavs = () => { try { localStorage.setItem("academy-emote-favs", JSON.stringify(favs)); } catch (_) {} };
+const send = (n, d) => { if (typeof callEvent === "function") callEvent(n, d == null ? null : JSON.stringify(d)); };
+const all = () => BUILT_IN.concat(custom.map(e => ({ key: "custom:" + e.path, name: e.name, icon: e.icon, category: e.category, c: C.pose, type: "clip", path: e.path, loop: e.loop, hold: e.hold })));
+const $ = (id) => document.getElementById(id);
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+
+function cats() {
+  const list = all(), names = ["All", "Favourites", ...new Set(list.map(e => e.category))];
+  $("cats").innerHTML = names.map(n => {
+    const count = n === "All" ? list.length : n === "Favourites" ? favs.filter(k => list.some(e => e.key === k)).length : list.filter(e => e.category === n).length;
+    return `<button class="${n === cat ? "on" : ""}" data-cat="${esc(n)}">${esc(n.toUpperCase())}<span>${count}</span></button>`;
+  }).join("");
+  $("cats").querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { cat = b.dataset.cat; render(); });
+}
+
+function visible() {
+  const list = all();
+  let out = cat === "All" ? list : cat === "Favourites" ? favs.map(k => list.find(e => e.key === k)).filter(Boolean) : list.filter(e => e.category === cat);
+  if (q) out = list.filter(e => (e.name + " " + e.category).toLowerCase().includes(q));
+  return out;
+}
+
+function render() {
+  cats();
+  const list = visible();
+  $("grid").innerHTML = list.length ? list.map(e => {
+    const fi = favs.indexOf(e.key);
+    return `<div class="emote" data-key="${esc(e.key)}" style="--c:${e.c}">
+      ${fi >= 0 && fi < 9 ? `<span class="key">${fi + 1}</span>` : ""}
+      <span class="star ${fi >= 0 ? "on" : ""}" data-star="${esc(e.key)}" title="Pin to favourites">${fi >= 0 ? "★" : "☆"}</span>
+      <div class="ic">${esc(e.icon)}</div><div class="nm">${esc(e.name)}</div><div class="ct">${esc(e.category.toUpperCase())}</div></div>`;
+  }).join("") : `<div class="empty">${cat === "Favourites" && !q ? "Pin emotes with ☆ to keep them here, and play them with 1–9." : "No emotes match."}</div>`;
+  $("grid").querySelectorAll("[data-key]").forEach(el => el.onclick = (ev) => {
+    if (ev.target.closest("[data-star]")) return;
+    const e = all().find(x => x.key === el.dataset.key); if (e) playEmote(e);
+  });
+  $("grid").querySelectorAll("[data-star]").forEach(s => s.onclick = () => {
+    const k = s.dataset.star, i = favs.indexOf(k);
+    if (i >= 0) favs.splice(i, 1); else favs.push(k);
+    saveFavs(); render();
+  });
+}
+
+function playEmote(e) {
+  const { type, id, variant, path, loop, hold } = e;
+  send("emotes:play", { type, id, variant: variant || "", path, loop: !!loop, hold: !!hold });
+}
+
+$("search").oninput = (e) => { q = e.target.value.trim().toLowerCase(); render(); };
+$("stop").onclick = () => send("emotes:stop", null);
+$("wrap").addEventListener("mousedown", (e) => { if (e.target === $("wrap")) send("emotes:close", null); });
+
+window.addEventListener("keydown", (e) => {
+  if ($("wrap").style.display === "none") return;
+  if (e.key === "Escape" || ((e.key === "n" || e.key === "N") && document.activeElement !== $("search"))) { e.preventDefault(); send("emotes:close", null); return; }
+  if (/^[1-9]$/.test(e.key) && document.activeElement !== $("search")) {
+    const list = all(), k = favs[Number(e.key) - 1], em = list.find(x => x.key === k);
+    if (em) { e.preventDefault(); playEmote(em); }
+  }
+  if (e.key === "Enter") { const first = visible()[0]; if (first) playEmote(first); }
+});
+
+window.addEventListener("emotes:open", (e) => {
+  const d = e.detail || {};
+  if (Array.isArray(d.custom)) custom = d.custom;
+  $("seated").style.display = d.seated ? "inline" : "none";
+  $("wrap").style.display = "flex";
+  q = ""; $("search").value = "";
+  render();
+});
+window.addEventListener("emotes:custom", (e) => { custom = Array.isArray(e.detail) ? e.detail : []; render(); });
+window.addEventListener("emotes:hide", () => { $("wrap").style.display = "none"; });
+send("emotes:ready", null);
+</script>
+</body>
+</html>

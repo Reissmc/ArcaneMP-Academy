@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap');
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none;font-family:'Cormorant Garamond',Georgia,serif;color:#f3e6c4}
+#dark{position:fixed;inset:0;opacity:0;transition:opacity 1.6s ease;
+  background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(40,6,10,.35) 0%,rgba(20,4,8,.82) 60%,rgba(5,0,2,.96) 100%)}
+#dark.on{opacity:1}
+#dark.on{animation:pulse 4.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(.78)}}
+#txt{position:fixed;left:0;right:0;top:38%;text-align:center;opacity:0;transition:opacity 1.2s ease 0.6s}
+#txt.on{opacity:1}
+#txt small{display:block;font-family:'Cinzel',serif;letter-spacing:7px;font-size:13px;color:#c6a45e}
+#txt h1{margin:10px 0 6px;font-weight:500;font-size:44px;letter-spacing:2px;text-shadow:0 2px 12px #000}
+#txt p{margin:0;font-style:italic;font-size:21px;color:#b9a780}
+#timer{margin-top:28px;font-family:'Cinzel',serif;font-size:38px;color:#ead49b;letter-spacing:4px;text-shadow:0 0 18px rgba(0,0,0,.9)}
+#light{position:fixed;inset:0;opacity:0;transition:opacity 3s ease-in;
+  background:radial-gradient(circle at 50% 45%,#ffffff 0%,#fff8e6 35%,#fff1d0 70%,#f5e2b8 100%)}
+#light.on{opacity:1}
+#light.out{transition:opacity 2.4s ease-out;opacity:0}
+#lightTxt{position:fixed;left:0;right:0;top:44%;text-align:center;font-style:italic;font-size:30px;color:#7a6440;opacity:0;transition:opacity 1.5s ease 1s}
+#lightTxt.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="dark"></div>
+<div id="txt"><small>YOU HAVE BEEN</small><h1>Knocked Unconscious</h1><p>The world grows dim around you&hellip;</p><div id="timer">1:00</div></div>
+<div id="light"></div>
+<div id="lightTxt">You see the light&hellip;</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let tick = null, until = 0;
+function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function reset() { clearInterval(tick); ["dark", "txt", "light", "lightTxt"].forEach(i => $(i).className = ""); }
+window.addEventListener("downed:start", e => {
+  reset(); const secs = (e.detail && e.detail.seconds) || 60; until = Date.now() + secs * 1000;
+  $("timer").textContent = fmt(secs); $("dark").className = "on"; $("txt").className = "on";
+  tick = setInterval(() => { $("timer").textContent = fmt((until - Date.now()) / 1000); }, 250);
+});
+window.addEventListener("downed:light", () => {
+  clearInterval(tick); $("txt").className = ""; $("light").className = "on"; $("lightTxt").className = "on";
+});
+window.addEventListener("downed:end", e => {
+  clearInterval(tick);
+  if (e.detail && e.detail.revived) { reset(); return; }
+  $("lightTxt").className = ""; $("dark").className = "";
+  setTimeout(() => { $("light").className = "on out"; setTimeout(reset, 2600); }, 900);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+const fs = require("node:fs/promises");
+const path = require("node:path");
+
+const DATA_DIR = path.join(__dirname, "data");
+
+console.log("[academy-characters] SERVER SCRIPT STARTED");
+
+function getCharacterFile(nickname) {
+    const safeName = String(nickname || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "");
+
+    if (!safeName) return null;
+
+    return path.join(DATA_DIR, safeName + ".json");
+}
+
+async function loadCharacter(nickname) {
+    const file = getCharacterFile(nickname);
+    if (!file) return null;
+
+    try {
+        return JSON.parse(await fs.readFile(file, "utf8"));
+    } catch (error) {
+        if (error.code !== "ENOENT") {
+            console.error("[academy-characters] LOAD ERROR:", error);
+        }
+        return null;
+    }
+}
+
+async function saveCharacter(nickname, character) {
+    const file = getCharacterFile(nickname);
+    if (!file) throw new Error("Invalid player nickname");
+
+    await fs.mkdir(DATA_DIR, { recursive: true });
+
+    const temporaryFile = file + ".tmp";
+
+    await fs.writeFile(
+        temporaryFile,
+        JSON.stringify(character, null, 2),
+        "utf8"
+    );
+
+    await fs.rename(temporaryFile, file);
+}
+
+function createSortingProfile() {
+    const personality = {
+        courage: Math.floor(Math.random() * 100) + 1,
+        ambition: Math.floor(Math.random() * 100) + 1,
+        loyalty: Math.floor(Math.random() * 100) + 1,
+        curiosity: Math.floor(Math.random() * 100) + 1
+    };
+
+    const houseTraits = {
+        Gryffindor: personality.courage,
+        Slytherin: personality.ambition,
+        Hufflepuff: personality.loyalty,
+        Ravenclaw: personality.curiosity
+    };
+
+    const highestScore = Math.max(...Object.values(houseTraits));
+
+    const matchingHouses = Object.entries(houseTraits)
+        .filter(([, score]) => score === highestScore)
+        .map(([house]) => house);
+
+    const house = matchingHouses[
+        Math.floor(Math.random() * matchingHouses.length)
+    ];
+
+    return {
+        personality,
+        house,
+        ceremonyCompleted: false,
+        assignedAt: new Date().toISOString()
+    };
+}
+
+Events.on("loadingFinished", async (player) => {
+    console.log("[academy-characters] CHECKING CHARACTER:", player.nickname);
+
+    const saved = await loadCharacter(player.nickname);
+
+    if (!player.connected) return;
+
+    if (saved && saved.look) {
+        console.log("[academy-characters] RESTORING CHARACTER:", player.nickname);
+
+        player.setLook(saved.look, (error) => {
+            if (error) {
+                console.error("[academy-characters] RESTORE FAILED:", error.code);
+            } else {
+                console.log("[academy-characters] CHARACTER RESTORED:", player.nickname);
+            }
+        });
+
+        return;
+    }
+
+    console.log("[academy-characters] NEW CHARACTER REQUIRED:", player.nickname);
+
+    player.emit("academy:characters:inspect", "{}");
+});
+
+Events.onClient("academy:characters:save", async (player, data) => {
+    try {
+        if (!data || typeof data !== "object") return;
+
+        const first = String(data.first || "").trim();
+        const last = String(data.last || "").trim();
+        const age = Number(data.age);
+        const look = data.look;
+
+        if (!first || first.length > 24) return;
+        if (!last || last.length > 24) return;
+        if (!Number.isInteger(age) || age < 11 || age > 100) return;
+
+        if (!look || typeof look !== "object") return;
+        if (look.format !== "arcanemp-look") return;
+        if (!look.presets || typeof look.presets !== "object") return;
+        if (Object.keys(look.presets).length === 0) return;
+
+        // Never overwrite an existing character or generate a replacement house.
+        const existing = await loadCharacter(player.nickname);
+
+        if (existing && existing.look) {
+            console.log("[academy-characters] EXISTING CHARACTER PROTECTED:", player.nickname);
+            return;
+        }
+
+        const sorting = createSortingProfile();
+
+        await saveCharacter(player.nickname, {
+            first,
+            last,
+            age,
+            look,
+            sorting,
+            createdAt: new Date().toISOString()
+        });
+
+        console.log("[academy-characters] CHARACTER SAVED:", player.nickname);
+        console.log("[academy-characters] HIDDEN HOUSE ASSIGNED:", sorting.house);
+
+    } catch (error) {
+        console.error("[academy-characters] SAVE ERROR:", error);
+    }
+});

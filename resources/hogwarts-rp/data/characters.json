@@ -1,0 +1,322 @@
+{
+  "reiss1892": {
+    "first": "Daemon",
+    "last": "Hawthorn",
+    "age": 35,
+    "house": null,
+    "sortingProfile": 0.9661388628865325,
+    "hunger": 0,
+    "look": {
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_110",
+        "GA_Outfit_072"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Slytherin",
+      "name": {
+        "first": "Cornelius",
+        "last": "Blackthorne"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale006",
+        "hairColour": "HairColorMale010",
+        "hairStyle": "SunghoonShaved",
+        "marking0": "MarkingMale000d",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale001"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      },
+      "wandStyle": "T003_M00_H001_M01"
+    },
+    "createdAt": "2026-11-25T01:14:25.429Z",
+    "migratedFrom": "academy-characters"
+  },
+  "viking0355": {
+    "first": "George",
+    "last": "Higgens",
+    "age": 33,
+    "house": null,
+    "sortingProfile": 0.20551922736440809,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_004",
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Gryffindor",
+      "name": {
+        "first": "Paul",
+        "last": "Rootwell"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale012",
+        "browShape": "EyebrowMale011",
+        "eyeColour": "EyeColorMale011",
+        "faceShape": "RomanHead",
+        "hairColour": "HairColorMale010",
+        "hairStyle": "HairMale045",
+        "marking0": "MarkingMale000d",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale006"
+      },
+      "pronoun": "wizard",
+      "scale": 1.2000000476837158,
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      },
+      "wandStyle": "T009_M00_H007_M02"
+    },
+    "createdAt": "2026-11-25T02:12:35.593Z",
+    "migratedFrom": "academy-characters"
+  },
+  "mortica_": {
+    "first": "Molly",
+    "last": "Jayne",
+    "age": 17,
+    "house": null,
+    "sortingProfile": 0.6949979349879224,
+    "hunger": 0,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Gryffindor",
+      "name": {
+        "first": "Evangeline",
+        "last": "West"
+      },
+      "presets": {
+        "browColour": "EyebrowColorFemale001",
+        "browShape": "EyebrowFemale003",
+        "eyeColour": "EyeColorFemale004",
+        "faceShape": "Eluvia",
+        "hairColour": "HairColorFemale001",
+        "hairStyle": "LongHair_Curly",
+        "marking0": "MarkingFemale000a",
+        "marking1": "MarkingFemale001a",
+        "marking2": "MarkingFemale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorFemale021"
+      },
+      "pronoun": "wizard",
+      "scale": 1.2000000476837158,
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-25T02:08:42.078Z",
+    "migratedFrom": "academy-characters"
+  },
+  "startedcoast": {
+    "first": "Johnson",
+    "last": "Row",
+    "age": 17,
+    "house": null,
+    "sortingProfile": 0.292327953617725,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_008",
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Johnson",
+        "last": "Row"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale001",
+        "browShape": "EyebrowMale001",
+        "eyeColour": "EyeColorMale005",
+        "faceShape": "FaceMale010",
+        "hairColour": "HairColorMale001",
+        "hairStyle": "HairMale013",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002b",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale022"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-25T03:10:46.498Z",
+    "migratedFrom": "academy-characters"
+  },
+  "flamingdelta": {
+    "first": "Robert",
+    "last": "Thorsby",
+    "age": 30,
+    "house": null,
+    "sortingProfile": 0.8160010072243189,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_004",
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Hufflepuff",
+      "name": {
+        "first": "Robert",
+        "last": "Thorsby"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale001",
+        "browShape": "EyebrowMale002",
+        "eyeColour": "PevieECMale05",
+        "faceShape": "FaceMale002",
+        "hairColour": "PevieHCMale10",
+        "hairStyle": "HairMale011",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001j",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale002"
+      },
+      "pronoun": "wizard",
+      "scale": 1.2000000476837158,
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-25T02:06:29.761Z",
+    "migratedFrom": "academy-characters"
+  },
+  "theretroholic": {
+    "first": "Professor",
+    "last": "Vixen",
+    "age": 41,
+    "house": "Slytherin",
+    "sortingProfile": 0.8125,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_008",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Slytherin",
+      "name": {
+        "first": "Professor",
+        "last": "Vixen"
+      },
+      "presets": {
+        "browColour": "PevieEYCMale06",
+        "browShape": "EyebrowMale006",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale009",
+        "hairColour": "PevieHCMale06",
+        "hairStyle": "GarryLong",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale021"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      },
+      "wandStyle": "T000_M02_H002_M02"
+    },
+    "createdAt": "2026-11-26T20:09:56.456Z",
+    "migratedFrom": "academy-characters"
+  },
+  "sivbrit": {
+    "first": "Aurora",
+    "last": "Woods",
+    "age": 11,
+    "house": null,
+    "sortingProfile": 0.5870723667814728,
+    "hunger": 0,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Hufflepuff",
+      "name": {
+        "first": "Aurora",
+        "last": "Woods"
+      },
+      "presets": {
+        "browColour": "EyebrowColorFemale026",
+        "browShape": "EyebrowFemale007",
+        "eyeColour": "PevieECFemale07",
+        "faceShape": "Face3JawEdit",
+        "hairColour": "Brown_A",
+        "hairStyle": "Victorian_Romantic3",
+        "marking0": "MarkingFemale000a",
+        "marking1": "MarkingFemale001a",
+        "marking2": "MarkingFemale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorFemale021"
+      },
+      "pronoun": "wizard",
+      "scale": 1.159999966621399,
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-27T13:57:00.253Z",
+    "migratedFrom": "academy-characters"
+  }
+}

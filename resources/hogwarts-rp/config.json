@@ -1,0 +1,125 @@
+{
+  "serverName": "Hogwarts Legacy RP",
+  "adminAccounts": [
+    "reiss1892"
+  ],
+  "staffAccounts": [],
+  "houses": [
+    "Gryffindor",
+    "Hufflepuff",
+    "Ravenclaw",
+    "Slytherin"
+  ],
+  "schedule": {
+    "enabled": true,
+    "periodMinutes": 45,
+    "periods": [
+      "Breakfast",
+      "Charms",
+      "Defence Against the Dark Arts",
+      "Herbology",
+      "Lunch",
+      "Potions",
+      "History of Magic",
+      "Dinner",
+      "Curfew"
+    ]
+  },
+  "hunger": {
+    "max": 100,
+    "decayPerMinute": 0.2,
+    "mealRestore": 25
+  },
+  "spellSets": 1,
+  "flooDestinations": [
+    {
+      "label": "Great Hall",
+      "id": "FT_HW_GreatHall"
+    },
+    {
+      "label": "Hogsmeade",
+      "id": "FT_CentralHogsmeade"
+    }
+  ],
+  "train": {
+    "enabled": true,
+    "arrivalDestination": "FT_HW_GreatHall",
+    "stationStop": "hogsmeade",
+    "platformWaitMs": 120000
+  },
+  "spawn": {
+    "enabled": false,
+    "position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "yaw": 0,
+    "note": "Set measured Overland train-station coordinates before enabling."
+  },
+  "sortingHat": {
+    "enabled": false,
+    "npcEnabled": false,
+    "npcPosition": {
+      "x": 369068.75,
+      "y": -449294.25,
+      "z": -81852,
+      "yaw": -102.69384765625
+    },
+    "note": "Position reused from the existing server's Sorting Hat setup."
+  },
+  "npcs": [
+    {
+      "key": "daemon-hawthorn",
+      "characterId": "GerboldOllivander",
+      "label": "Daemon Hawthorn",
+      "position": {
+        "x": 3317.75,
+        "y": 5104.5,
+        "z": 211.25
+      },
+      "radius": 350,
+      "dialogue": [
+        "Ah, there you are. Welcome to Diagon Alley. I trust the journey wasn't too troublesome?",
+        "Your first stop is Ollivanders. No young witch or wizard should begin their journey without a wand.",
+        "Take this voucher to Ollivanders. Once you have your wand, come straight back to me."
+      ]
+    },
+    {
+      "key": "daemon-model-test",
+      "characterId": "T3TownspersonMale1",
+      "label": "Model Test",
+      "position": {
+        "x": 3320.75,
+        "y": 5104.5,
+        "z": 211.25
+      },
+      "radius": 250,
+      "dialogue": [
+        "This is a temporary character model test."
+      ]
+    }
+  ],
+  "ministry": {
+    "enabled": true,
+    "departments": [
+      "Magical Law Enforcement",
+      "Improper Use of Magic Office",
+      "Department of Mysteries"
+    ]
+  },
+  "defaults": {
+    "hideDefaultHudGroups": false,
+    "disableToolWheel": false,
+    "disableActionScreen": false,
+    "disablePauseMenu": false,
+    "disableFastTravelMap": false,
+    "disableDefaultInventory": false,
+    "disableDefaultGuideCollections": false
+  },
+  "limits": {
+    "maxInventoryStacks": 100,
+    "maxCaseText": 500,
+    "maxReasonLength": 180
+  }
+}

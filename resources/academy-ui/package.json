@@ -1,0 +1,13 @@
+{
+  "name": "academy-ui",
+  "version": "1.0.0",
+  "description": "Custom Magical Academy HUD",
+  "mafiahub": {
+    "clientScripts": [
+      "client/main.js"
+    ],
+    "files": [
+      "ui/**"
+    ]
+  }
+}

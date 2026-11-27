@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>The Academy</title>
+
+<style>
+#spellbookScreen,
+#inventoryScreen {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:20;
+    color:#eee8f5;
+    font-family:Georgia,serif;
+}
+
+#spellbookScreen.active,
+#inventoryScreen.active {display:flex}
+
+#spellbookScreen {
+    background:rgba(8,5,17,.96);
+    align-items:center;
+    justify-content:center;
+}
+
+.spellbook-panel {
+    width:850px;
+    min-height:500px;
+    padding:40px;
+    position:relative;
+    background:linear-gradient(145deg,#21162f,#100c1b);
+    border:1px solid #a88a51;
+    border-radius:12px;
+}
+
+.spellbook-panel h1 {
+    color:#d9bd83;
+    letter-spacing:5px;
+    font-size:34px;
+}
+
+.subtitle {
+    color:#a99bb8;
+    letter-spacing:3px;
+    font-size:11px;
+}
+
+.divider {
+    height:1px;
+    background:#80663f;
+    margin:25px 0;
+}
+
+.section {
+    color:#d9bd83;
+    letter-spacing:2px;
+}
+
+.spellbook-empty {
+    margin-top:35px;
+    padding:45px;
+    text-align:center;
+    border:1px solid #493853;
+}
+
+.symbol {
+    color:#c3a46c;
+    font-size:42px;
+}
+
+.spellbook-empty h2 {
+    color:#d9bd83;
+    font-weight:normal;
+}
+
+.spellbook-empty p {color:#a99bb8}
+
+.spellbook-back {
+    position:absolute;
+    right:25px;
+    top:25px;
+    padding:10px 16px;
+    background:transparent;
+    border:1px solid #a88a51;
+    color:#d9bd83;
+    cursor:pointer;
+}
+
+/* INVENTORY */
+
+#inventoryScreen {
+    background:transparent;
+    overflow:hidden;
+    color:#eee8f5;
+}
+
+.inventory-left {
+    position:absolute;
+    left:0;
+    top:0;
+    width:50%;
+    height:100%;
+    pointer-events:none;
+}
+
+.inventory-brand {
+    position:absolute;
+    top:5%;
+    left:5%;
+    color:#d9bd83;
+    letter-spacing:5px;
+    font-size:19px;
+    text-shadow:0 2px 8px #000;
+}
+
+.inventory-brand small {
+    display:block;
+    margin-top:8px;
+    color:#b4a3b9;
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+#avatarHole {
+    position:absolute;
+    left:13vw;
+    top:8vh;
+    width:24vw;
+    height:84vh;
+    background:transparent;
+    box-shadow:0 0 0 3px rgba(177,143,83,.7);
+}
+
+.equipment-slot {
+    position:absolute;
+    width:76px;
+    text-align:center;
+    color:#d9bd83;
+    text-shadow:0 2px 5px #000;
+    pointer-events:auto;
+}
+
+.equipment-slot .slot-frame {
+    width:58px;
+    height:58px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:rotate(45deg);
+    background:linear-gradient(145deg,rgba(73,25,44,.94),rgba(24,12,26,.96));
+    border:2px solid #a9874e;
+    box-shadow:0 0 12px #000;
+}
+
+.equipment-slot .slot-icon {
+    transform:rotate(-45deg);
+    font-size:24px;
+    color:#d9bd83;
+}
+
+.equipment-slot strong {
+    display:block;
+    margin-top:12px;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.equipment-slot small {
+    display:block;
+    margin-top:4px;
+    color:#a99bb8;
+    font-size:10px;
+    font-style:italic;
+}
+
+.slot-head {left:3.5vw;top:23%}
+.slot-outfit {right:1vw;top:23%}
+.slot-face {left:3.5vw;top:47%}
+.slot-back {right:1vw;top:47%}
+.slot-neck {left:3.5vw;top:71%}
+.slot-hands {right:1vw;top:71%}
+
+.inventory-right {
+    position:absolute;
+    right:0;
+    top:0;
+    width:50%;
+    height:100%;
+    box-sizing:border-box;
+    padding:4vh 3vw 3vh;
+    background:linear-gradient(110deg,
+        rgba(15,10,20,.94),
+        rgba(10,7,14,.98));
+    border-left:1px solid rgba(178,143,82,.55);
+    box-shadow:-20px 0 50px rgba(0,0,0,.3);
+    display:flex;
+    flex-direction:column;
+}
+
+.inventory-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+}
+
+.inventory-title {
+    color:#e0c58e;
+    font-size:27px;
+    letter-spacing:5px;
+}
+
+.inventory-subtitle {
+    color:#9c8aa4;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-top:8px;
+}
+
+.inventory-count {
+    color:#d9bd83;
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.inventory-search {
+    width:100%;
+    box-sizing:border-box;
+    margin-top:28px;
+    padding:13px 15px;
+    background:rgba(0,0,0,.38);
+    border:0;
+    border-bottom:1px solid #80663f;
+    outline:none;
+    color:#f1e8d6;
+    font-family:Georgia,serif;
+    font-style:italic;
+    font-size:14px;
+}
+
+.inventory-search::placeholder {color:#8d7b8c}
+
+.inventory-tabs {
+    display:flex;
+    justify-content:space-between;
+    gap:5px;
+    margin-top:19px;
+    padding-bottom:13px;
+    border-bottom:2px solid #8e7043;
+}
+
+.inventory-tab {
+    border:0;
+    background:transparent;
+    color:#a99bb8;
+    padding:8px 5px;
+    font-family:Georgia,serif;
+    font-size:10px;
+    letter-spacing:1px;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+}
+
+.inventory-tab.active {
+    color:#e2c58b;
+    border-bottom-color:#d5ad63;
+}
+
+.inventory-grid {
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    display:grid;
+    grid-template-columns:repeat(5,minmax(55px,1fr));
+    grid-auto-rows:86px;
+    gap:8px 12px;
+    align-content:start;
+    padding:25px 5px 15px;
+}
+
+.item-slot {
+    position:relative;
+    width:55px;
+    height:55px;
+    justify-self:center;
+    align-self:center;
+    border:1px solid #68543b;
+    background:linear-gradient(145deg,#302536,#17121a);
+    transform:rotate(45deg);
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+
+.item-slot:hover,
+.item-slot.selected {
+    border:2px solid #d2aa65;
+    background:linear-gradient(145deg,#51364a,#211525);
+    box-shadow:0 0 15px rgba(202,162,91,.35);
+}
+
+.item-slot .item-symbol {
+    display:block;
+    transform:rotate(-45deg);
+    font-size:24px;
+    color:#e0c58e;
+}
+
+.item-slot .item-quantity {
+    position:absolute;
+    right:-13px;
+    bottom:-13px;
+    transform:rotate(-45deg);
+    min-width:19px;
+    padding:2px 4px;
+    background:#261522;
+    border:1px solid #bd9657;
+    color:#f3d9a5;
+    font-size:10px;
+}
+
+.inventory-detail {
+    min-height:105px;
+    border-top:1px solid #80663f;
+    padding:16px 4px 4px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+
+.detail-icon {
+    width:64px;
+    height:64px;
+    flex-shrink:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid #9d7b49;
+    background:linear-gradient(145deg,#35283a,#17111d);
+    color:#e0c58e;
+    font-size:30px;
+}
+
+.detail-name {
+    color:#e0c58e;
+    font-size:17px;
+    letter-spacing:2px;
+}
+
+.detail-description {
+    color:#a99bb8;
+    font-size:12px;
+    margin-top:8px;
+    line-height:1.5;
+}
+
+.inventory-footer {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#9d8da1;
+    font-size:10px;
+    letter-spacing:2px;
+    padding-top:10px;
+}
+
+.inventory-back {
+    background:transparent;
+    border:1px solid #9b7949;
+    color:#d9bd83;
+    padding:8px 13px;
+    font-family:Georgia,serif;
+    cursor:pointer;
+}
+
+.inventory-empty {
+    grid-column:1/-1;
+    text-align:center;
+    padding:35px 10px;
+    color:#b8a6bd;
+    font-style:italic;
+    font-size:13px;
+}
+
+@media(max-width:1100px) {
+    .inventory-right {width:54%;padding-left:2vw;padding-right:2vw}
+    .inventory-left {width:46%}
+    .inventory-grid {grid-template-columns:repeat(4,minmax(45px,1fr))}
+    .slot-outfit,.slot-back,.slot-hands {right:0}
+}
+
+/* ACADEMY_PAUSE_MENU */
+#pauseScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(17,10,29,.97), rgba(5,3,10,.98));
+    color: #eee5d6;
+    font-family: Georgia, serif;
+}
+#pauseScreen.active { display: flex; }
+.pause-panel {
+    width: min(620px, 90vw);
+    padding: 38px;
+    text-align: center;
+    background: linear-gradient(145deg,#261936,#100b19);
+    border: 1px solid #b9985e;
+    box-shadow: 0 0 55px #000b, inset 0 0 25px #0006;
+}
+.pause-title {
+    color: #e5c783;
+    font-size: 27px;
+    letter-spacing: 7px;
+}
+.pause-subtitle {
+    color: #b9a9c2;
+    font: 10px Arial,sans-serif;
+    letter-spacing: 4px;
+    margin: 10px 0 28px;
+}
+.pause-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.pause-options button {
+    padding: 18px 10px;
+    border: 1px solid #a88a51;
+    background: linear-gradient(145deg,#38264b,#171020);
+    color: #eee5d6;
+    font: 13px Georgia,serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+.pause-options button:hover {
+    background: linear-gradient(145deg,#604875,#24172f);
+    border-color: #f0d18e;
+}
+.pause-options .resume {
+    grid-column: 1 / -1;
+    color: #e5c783;
+}
+.pause-footer {
+    margin-top: 24px;
+    color: #b9a9c2;
+    font: 9px Arial,sans-serif;
+    letter-spacing: 3px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="overlay">
+  <div class="heading">THE ACADEMY</div>
+  <div class="subheading">YOUR MAGICAL JOURNEY</div>
+
+  <div class="radial">
+    <button class="option spellbook" data-choice="spellbook">
+      <span class="symbol">✧</span><strong>SPELLBOOK</strong>
+      <small>Learned magic</small>
+    </button>
+
+    <button class="option inventory" data-choice="inventory">
+      <span class="symbol">♜</span><strong>INVENTORY</strong>
+      <small>Your belongings</small>
+    </button>
+
+    <button class="option floo" data-choice="floo">
+      <span class="symbol">✦</span><strong>FLOO NETWORK</strong>
+      <small>Magical travel</small>
+    </button>
+
+    <button class="option character" data-choice="character">
+      <span class="symbol">♙</span><strong>CHARACTER</strong>
+      <small>Student profile</small>
+    </button>
+
+    <div class="centre">
+      <span>✦</span><strong>ACADEMY</strong>
+      <small>SELECT AN OPTION</small>
+    </div>
+  </div>
+
+  <div id="message">Select an option</div>
+  <div class="hint">TAB TO CLOSE · ESC TO CLOSE</div>
+</div>
+
+<div id="spellbookScreen">
+  <main class="spellbook-panel">
+    <button class="spellbook-back" id="spellbookBack">BACK TO MENU</button>
+    <h1>THE SPELLBOOK</h1>
+    <div class="subtitle">YOUR MAGICAL KNOWLEDGE</div>
+    <div class="divider"></div>
+    <div class="section">LEARNED SPELLS</div>
+    <div class="spellbook-empty">
+      <div class="symbol">✧</div>
+      <h2>Your magical journey begins</h2>
+      <p>Spells you learn during academy lessons will appear here.</p>
+    </div>
+  </main>
+</div>
+
+<div id="inventoryScreen">
+  <section class="inventory-left">
+    <div class="inventory-brand">
+      THE ACADEMY
+      <small>STUDENT EQUIPMENT</small>
+    </div>
+
+    <div id="avatarHole"></div>
+
+    <div class="equipment-slot slot-head">
+      <div class="slot-frame"><span class="slot-icon">♛</span></div>
+      <strong>HEAD</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-outfit">
+      <div class="slot-frame"><span class="slot-icon">♜</span></div>
+      <strong>OUTFIT</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-face">
+      <div class="slot-frame"><span class="slot-icon">♧</span></div>
+      <strong>FACE</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-back">
+      <div class="slot-frame"><span class="slot-icon">♙</span></div>
+      <strong>BACK</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-neck">
+      <div class="slot-frame"><span class="slot-icon">◇</span></div>
+      <strong>NECK</strong><small>Equipment</small>
+    </div>
+
+    <div class="equipment-slot slot-hands">
+      <div class="slot-frame"><span class="slot-icon">♧</span></div>
+      <strong>HANDS</strong><small>Equipment</small>
+    </div>
+  </section>
+
+  <section class="inventory-right">
+    <header class="inventory-header">
+      <div>
+        <div class="inventory-title">BELONGINGS</div>
+        <div class="inventory-subtitle">YOUR PERSONAL COLLECTION</div>
+      </div>
+      <div class="inventory-count" id="inventoryCount">0 ITEMS</div>
+    </header>
+
+    <input
+      id="inventorySearch"
+      class="inventory-search"
+      type="text"
+      placeholder="Search your belongings..."
+      autocomplete="off"
+    >
+
+    <nav class="inventory-tabs">
+      <button class="inventory-tab active" data-category="all">ALL</button>
+      <button class="inventory-tab" data-category="gear">GEAR</button>
+      <button class="inventory-tab" data-category="potions">POTIONS</button>
+      <button class="inventory-tab" data-category="ingredients">INGREDIENTS</button>
+      <button class="inventory-tab" data-category="misc">MISC.</button>
+    </nav>
+
+    <div id="inventoryGrid" class="inventory-grid">
+      <div class="inventory-empty">Your belongings will appear here.</div>
+    </div>
+
+    <div class="inventory-detail">
+      <div class="detail-icon" id="detailIcon">✧</div>
+      <div>
+        <div class="detail-name" id="detailName">SELECT AN ITEM</div>
+        <div class="detail-description" id="detailDescription">
+          Select an item to view its details.
+        </div>
+      </div>
+    </div>
+
+    <footer class="inventory-footer">
+      <span>THE ACADEMY · STUDENT INVENTORY</span>
+      <button class="inventory-back" id="inventoryBack">RETURN</button>
+    </footer>
+  </section>
+</div>
+
+
+<!-- ACADEMY_PAUSE_MENU -->
+<div id="pauseScreen">
+  <main class="pause-panel">
+    <div class="pause-title">THE ACADEMY</div>
+    <div class="pause-subtitle">YOUR JOURNEY CONTINUES</div>
+    <div class="pause-options">
+      <button class="resume" data-pause-choice="resume">RESUME</button>
+      <button data-pause-choice="character">CHARACTER</button>
+      <button data-pause-choice="inventory">INVENTORY</button>
+      <button data-pause-choice="spellbook">SPELLBOOK</button>
+      <button data-pause-choice="floo">FLOO NETWORK</button>
+      <button data-pause-choice="settings">SETTINGS</button>
+    </div>
+    <div class="pause-footer">F10 TO OPEN · ESC TO CLOSE</div>
+  </main>
+</div>
+
+<script>
+const spellbook = document.getElementById("spellbookScreen");
+const inventory = document.getElementById("inventoryScreen");
+const avatarHole = document.getElementById("avatarHole");
+
+const inventoryGrid = document.getElementById("inventoryGrid");
+const inventoryCount = document.getElementById("inventoryCount");
+const inventorySearch = document.getElementById("inventorySearch");
+
+const detailIcon = document.getElementById("detailIcon");
+const detailName = document.getElementById("detailName");
+const detailDescription = document.getElementById("detailDescription");
+
+let allItems = [];
+let selectedCategory = "all";
+let selectedItem = null;
+
+function sendHolePosition() {
+    if (!inventory.classList.contains("active")) return;
+
+    const box = avatarHole.getBoundingClientRect();
+
+    callEvent("gear:hole", JSON.stringify({
+        x: Math.round(box.left),
+        y: Math.round(box.top),
+        w: Math.round(box.width),
+        h: Math.round(box.height),
+        visible: box.width > 0 && box.height > 0
+    }));
+}
+
+function itemCategory(item) {
+    const id = String(item.itemId || "").toLowerCase();
+    const kind = String(item.kind || "").toLowerCase();
+
+    if (kind === "gear" || id.includes("gear") ||
+        id.includes("neck_") || id.includes("hand_") ||
+        id.includes("head_") || id.includes("robe_")) return "gear";
+
+    if (/potion|edurus|wiggenweld|maxima|focus|thunderbrew|invisibility/.test(id)) return "potions";
+
+    if (/ingredient|herb|leaf|root|stem|spore|toadstool/.test(id)) return "ingredients";
+
+    if (kind === "item" || kind === "tool") return "misc";
+
+    return "misc";
+}
+
+function itemSymbol(item) {
+    const id = String(item.itemId || "").toLowerCase();
+    const category = itemCategory(item);
+
+    if (category === "potions") return "⚗";
+    if (category === "gear") return "♜";
+    if (category === "ingredients") return "❀";
+    if (id.includes("recipe")) return "✧";
+
+    return "◇";
+}
+
+function renderDetail(item) {
+    selectedItem = item;
+
+    if (!item) {
+        detailIcon.textContent = "✧";
+        detailName.textContent = "SELECT AN ITEM";
+        detailDescription.textContent = "Select an item to view its details.";
+        return;
+    }
+
+    detailIcon.textContent = itemSymbol(item);
+    detailName.textContent = String(item.itemId || "Unknown item").replaceAll("_", " ");
+    detailDescription.textContent =
+        "Quantity: " + String(item.count ?? 1) +
+        "  ·  Category: " + itemCategory(item);
+}
+
+function renderInventory() {
+    const search = inventorySearch.value.trim().toLowerCase();
+
+    const filtered = allItems.filter(item => {
+        const name = String(item.itemId || "").toLowerCase();
+        const matchesSearch = name.includes(search);
+        const matchesCategory =
+            selectedCategory === "all" ||
+            itemCategory(item) === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    inventoryGrid.replaceChildren();
+    inventoryCount.textContent = allItems.length + " ITEM TYPES";
+
+    if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "inventory-empty";
+        empty.textContent = allItems.length
+            ? "No belongings found in this category."
+            : "Your inventory is currently empty.";
+        inventoryGrid.appendChild(empty);
+        renderDetail(null);
+        return;
+    }
+
+    filtered.forEach(item => {
+        const slot = document.createElement("button");
+        slot.className = "item-slot";
+        slot.type = "button";
+        slot.title = String(item.itemId || "Item");
+
+        const symbol = document.createElement("span");
+        symbol.className = "item-symbol";
+        symbol.textContent = itemSymbol(item);
+        slot.appendChild(symbol);
+
+        if (Number(item.count) > 1) {
+            const quantity = document.createElement("span");
+            quantity.className = "item-quantity";
+            quantity.textContent = String(item.count);
+            slot.appendChild(quantity);
+        }
+
+        if (selectedItem && selectedItem.itemId === item.itemId) {
+            slot.classList.add("selected");
+        }
+
+        slot.addEventListener("click", () => {
+            renderDetail(item);
+            renderInventory();
+        });
+
+        inventoryGrid.appendChild(slot);
+    });
+
+    if (selectedItem && !filtered.some(item => item.itemId === selectedItem.itemId)) {
+        renderDetail(null);
+    }
+}
+
+document.querySelectorAll("[data-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+        callEvent("radial:select", button.dataset.choice);
+    });
+});
+
+document.getElementById("spellbookBack").addEventListener("click", () => {
+    callEvent("radial:back", null);
+});
+
+document.getElementById("inventoryBack").addEventListener("click", () => {
+    callEvent("radial:back", null);
+});
+
+document.querySelectorAll(".inventory-tab").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".inventory-tab").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        selectedCategory = button.dataset.category;
+        renderInventory();
+    });
+});
+
+inventorySearch.addEventListener("input", renderInventory);
+
+window.addEventListener("radial:show-spellbook", () => {
+    document.querySelector(".overlay").style.display = "none";
+    inventory.classList.remove("active");
+    spellbook.classList.add("active");
+});
+
+window.addEventListener("radial:show-menu", () => {
+    document.querySelector(".overlay").style.display = "";
+    spellbook.classList.remove("active");
+    inventory.classList.remove("active");
+});
+
+window.addEventListener("radial:show-inventory", () => {
+    document.querySelector(".overlay").style.display = "none";
+    spellbook.classList.remove("active");
+    inventory.classList.add("active");
+    sendHolePosition();
+    setTimeout(sendHolePosition, 100);
+});
+
+window.addEventListener("radial:inventory-loading", () => {
+    allItems = [];
+    selectedItem = null;
+    inventorySearch.value = "";
+    renderInventory();
+    detailName.textContent = "LOADING";
+    detailDescription.textContent = "Retrieving your belongings...";
+});
+
+window.addEventListener("radial:inventory:data", event => {
+    const data = event.detail || {};
+    allItems = Array.isArray(data.items) ? data.items : [];
+    renderInventory();
+});
+
+window.addEventListener("resize", sendHolePosition);
+
+window.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        event.preventDefault();
+
+        if (spellbook.classList.contains("active") ||
+            inventory.classList.contains("active")) {
+            callEvent("radial:back", null);
+        } else {
+            callEvent("radial:close", null);
+        }
+    }
+
+    if (event.key === "Tab") {
+        event.preventDefault();
+        callEvent("radial:close", null);
+    }
+});
+
+window.addEventListener("radial:message", event => {
+    document.getElementById("message").textContent = event.detail;
+});
+
+window.addEventListener("amp:hole:cover", event => {
+    avatarHole.style.background = event.detail.cover ?? "";
+});
+
+// ACADEMY_PAUSE_MENU
+const pauseScreen = document.getElementById("pauseScreen");
+
+window.addEventListener("pause:show", () => {
+    document.querySelector(".overlay").style.display = "none";
+    spellbook.classList.remove("active");
+    inventory.classList.remove("active");
+    pauseScreen.classList.add("active");
+});
+
+pauseScreen.querySelectorAll("[data-pause-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+        callEvent("pause:select", button.dataset.pauseChoice);
+    });
+});
+
+window.addEventListener("radial:show-spellbook", () => {
+    pauseScreen.classList.remove("active");
+});
+
+window.addEventListener("radial:show-inventory", () => {
+    pauseScreen.classList.remove("active");
+});
+
+window.addEventListener("radial:show-menu", () => {
+    pauseScreen.classList.remove("active");
+});
+
+callEvent("radial:ready", null);
+</script>
+</body>
+</html>

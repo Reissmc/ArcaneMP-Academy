@@ -1,0 +1,20 @@
+{
+ "pvp": true,
+ "pve": true,
+ "curses": false,
+ "kneelSeconds": 60,
+ "hospital": {
+  "x": 357955,
+  "y": -450228,
+  "z": -77590
+ },
+ "bar": true,
+ "barOffset": 70,
+ "barGlyph": 0,
+ "barSegments": 12,
+ "barFontSize": 14,
+ "barWhenFull": false,
+ "zones": [],
+ "downVersion": 1,
+ "barVersion": 2
+}

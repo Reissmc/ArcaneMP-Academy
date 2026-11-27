@@ -1,0 +1,181 @@
+console.log("[academy-characters] CLIENT SCRIPT STARTED");
+
+const CREATOR_URL = "fw://resources/academy-characters/ui/index.html";
+
+let creatorView = null;
+let creatorActive = false;
+
+function sendData() {
+    if (!creatorView) return;
+
+    const schema = Creator.getSchema();
+    const state = Creator.getState();
+
+    if (schema && state) {
+        Web.emit(creatorView, "academy:characters:data", {
+            schema,
+            state
+        });
+    }
+}
+
+function closeMenu() {
+    if (creatorActive) {
+        Creator.cancel();
+        creatorActive = false;
+    }
+
+    CreatorPreview.restoreCamera();
+
+    if (creatorView !== null) {
+        Web.destroyView(creatorView);
+        creatorView = null;
+    }
+}
+
+Events.on("academy:characters:inspect", () => {
+    console.log("[academy-characters] INSPECT EVENT RECEIVED");
+    if (creatorView !== null) return;
+
+    const caps = Creator.getCapabilities();
+    console.log("[academy-characters] CREATOR HOLDER: " + String(caps?.sessionHolder));
+    console.log("[academy-characters] CREATOR ACTIVE: " + String(Creator.isActive()));
+    console.log("[academy-characters] CREATOR VERSION: " + String(caps?.version));
+    console.log("[academy-characters] CREATOR ACTIVE: " + Creator.isActive());
+    if (!Creator.begin()) {
+        console.log("[academy-characters] CREATOR BUSY");
+        return;
+    }
+
+    creatorActive = true;
+
+    try {
+        CreatorPreview.setCamera({ dist: 220, height: 90, pitch: -5, fov: 45, shift: -80 });
+
+        creatorView = Web.createView(CREATOR_URL, {
+            focus: true,
+            zIndex: 100
+        });
+
+        Web.on(creatorView, "academy:characters:ready", () => {
+            console.log("[academy-characters] MENU READY");
+            sendData();
+        });
+
+        Web.on(creatorView, "academy:characters:patch", (patch) => {
+            if (!creatorActive || !patch || typeof patch !== "object") return;
+
+            const schema = Creator.getSchema();
+            if (!schema) return;
+
+            const safePatch = {};
+
+            for (const [category, value] of Object.entries(patch)) {
+                const options = schema.categories?.[category]?.options;
+
+                if (typeof value !== "string" || !options) continue;
+
+                if (options.includes(value) || value === "") {
+                    safePatch[category] = value;
+                }
+            }
+
+            if (Object.keys(safePatch).length) {
+                Creator.applyPatch(safePatch);
+
+                setTimeout(() => {
+                    sendData();
+                }, 700);
+            }
+        });
+
+        Web.on(creatorView, "academy:characters:gender", (data) => {
+            if (!creatorActive) return;
+
+            const gender = Number(data?.gender);
+            if (gender !== 0 && gender !== 1) return;
+
+            const schema = Creator.getSchema();
+            const presets = schema?.categories?.preset?.options || [];
+
+            const prefix = gender === 0 ? "BodyMale" : "BodyFemale";
+            const preset = presets.find(id => id.startsWith(prefix));
+
+            if (!preset) return;
+
+            Creator.applyPatch({ preset });
+
+            setTimeout(() => {
+                sendData();
+            }, 1000);
+        });
+
+        Web.on(creatorView, "academy:characters:name", (data) => {
+            if (!creatorActive) return;
+
+            const first = String(data?.first || "").trim().slice(0, 24);
+            const last = String(data?.last || "").trim().slice(0, 24);
+
+            if (first) Creator.setName(first, last);
+        });
+
+        Web.on(creatorView, "academy:characters:confirm", (data) => {
+            if (!creatorActive) return;
+
+            const first = String(data?.first || "").trim();
+            const last = String(data?.last || "").trim();
+            const age = Number(data?.age);
+
+            if (!first || !last || !Number.isInteger(age) || age < 11 || age > 100) {
+                Web.emit(creatorView, "academy:characters:state", Creator.getState());
+                return;
+            }
+
+            Creator.setName(first, last);
+
+            const look = Creator.exportLook();
+
+            if (!look) {
+                console.log("[academy-characters] COULD NOT EXPORT LOOK");
+                return;
+            }
+
+            if (!Creator.commit()) {
+                console.log("[academy-characters] COULD NOT COMMIT CREATOR");
+                return;
+            }
+
+            creatorActive = false;
+
+            Events.emitServer("academy:characters:save", {
+                first,
+                last,
+                age,
+                look
+            });
+
+            CreatorPreview.restoreCamera();
+
+            Web.destroyView(creatorView);
+            creatorView = null;
+
+            console.log("[academy-characters] CHARACTER SENT FOR SAVING");
+        });
+
+        Web.on(creatorView, "academy:characters:cancel", closeMenu);
+
+        console.log("[academy-characters] CHARACTER MENU OPENING");
+
+    } catch (error) {
+        console.log("[academy-characters] MENU ERROR: " + String(error));
+        closeMenu();
+    }
+});
+
+Events.on("resourceStop", (resourceName) => {
+    if (resourceName !== "academy-characters") return;
+
+    console.log("[academy-characters] CLEANING UP CREATOR");
+
+    closeMenu();
+});

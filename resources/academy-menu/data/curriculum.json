@@ -1,0 +1,86 @@
+{
+  "note": "Edit freely. Each year lists its subjects. core = everyone takes it; core:false = elective.",
+  "years": {
+    "1": [
+      { "subject": "Charms", "core": true, "note": "Levitation, unlocking and light-making charms." },
+      { "subject": "Transfiguration", "core": true, "note": "Simple object-to-object transformations." },
+      { "subject": "Defence Against the Dark Arts", "core": true, "note": "Basic jinxes, counters and Expelliarmus." },
+      { "subject": "Potions", "core": true, "note": "Cure for Boils, Wiggenweld and ingredient safety." },
+      { "subject": "Herbology", "core": true, "note": "Handling Mandrakes, Venomous Tentacula and more." },
+      { "subject": "History of Magic", "core": true, "note": "Goblin rebellions and the founding of Hogwarts." },
+      { "subject": "Astronomy", "core": true, "note": "Midnight star charts from the Astronomy Tower." },
+      { "subject": "Flying", "core": true, "note": "Broom handling with Madam Kogawa. First years only." }
+    ],
+    "2": [
+      { "subject": "Charms", "core": true, "note": "Wingardium Leviosa, Accio and Reparo." },
+      { "subject": "Transfiguration", "core": true, "note": "Animal-to-object transfiguration." },
+      { "subject": "Defence Against the Dark Arts", "core": true, "note": "Protego, Petrificus Totalus and duelling." },
+      { "subject": "Potions", "core": true, "note": "Swelling Solution and Edurus Potion." },
+      { "subject": "Herbology", "core": true, "note": "Chinese Chomping Cabbage and dangerous plants." },
+      { "subject": "History of Magic", "core": true, "note": "Witch trials and the Statute of Secrecy." },
+      { "subject": "Astronomy", "core": true, "note": "Planets and their magical properties." }
+    ],
+    "3": [
+      { "subject": "Charms", "core": true, "note": "Cheering Charms and advanced utility spells." },
+      { "subject": "Transfiguration", "core": true, "note": "Conjuring and Vanishing basics." },
+      { "subject": "Defence Against the Dark Arts", "core": true, "note": "Boggarts, Grindylows and dark creatures." },
+      { "subject": "Potions", "core": true, "note": "Shrinking Solution and Maxima Potion." },
+      { "subject": "Herbology", "core": true, "note": "Fanged plants and greenhouse three." },
+      { "subject": "History of Magic", "core": true, "note": "Wizarding wars of the Middle Ages." },
+      { "subject": "Astronomy", "core": true, "note": "Lunar cycles and constellations." },
+      { "subject": "Care of Magical Creatures", "core": false, "note": "Elective. Hippogriffs, Nifflers and beast care." },
+      { "subject": "Divination", "core": false, "note": "Elective. Tea leaves, crystal balls and omens." },
+      { "subject": "Arithmancy", "core": false, "note": "Elective. The magical properties of numbers." },
+      { "subject": "Study of Ancient Runes", "core": false, "note": "Elective. Translating runic scripts." },
+      { "subject": "Muggle Studies", "core": false, "note": "Elective. Life without magic." }
+    ],
+    "4": [
+      { "subject": "Charms", "core": true, "note": "Summoning and Banishing at range." },
+      { "subject": "Transfiguration", "core": true, "note": "Switching Spells and Conjuration." },
+      { "subject": "Defence Against the Dark Arts", "core": true, "note": "Unforgivable Curses: theory only." },
+      { "subject": "Potions", "core": true, "note": "Wit-Sharpening Potion and antidotes." },
+      { "subject": "Herbology", "core": true, "note": "Bubotubers and Gillyweed." },
+      { "subject": "History of Magic", "core": true, "note": "Formation of the Ministry of Magic." },
+      { "subject": "Astronomy", "core": true, "note": "Mapping the moons of Jupiter." },
+      { "subject": "Care of Magical Creatures", "core": false, "note": "Elective." },
+      { "subject": "Divination", "core": false, "note": "Elective." },
+      { "subject": "Arithmancy", "core": false, "note": "Elective." },
+      { "subject": "Study of Ancient Runes", "core": false, "note": "Elective." },
+      { "subject": "Muggle Studies", "core": false, "note": "Elective." }
+    ],
+    "5": [
+      { "subject": "O.W.L. Revision", "core": true, "note": "Ordinary Wizarding Level examinations at the end of the year." },
+      { "subject": "Charms", "core": true, "note": "O.W.L. year. Silencing Charm and Vanishing." },
+      { "subject": "Transfiguration", "core": true, "note": "O.W.L. year. Vanishing Spells." },
+      { "subject": "Defence Against the Dark Arts", "core": true, "note": "O.W.L. year. Practical duelling assessment." },
+      { "subject": "Potions", "core": true, "note": "O.W.L. year. Draught of Peace." },
+      { "subject": "Herbology", "core": true, "note": "O.W.L. year." },
+      { "subject": "History of Magic", "core": true, "note": "O.W.L. year." },
+      { "subject": "Astronomy", "core": true, "note": "O.W.L. year. Practical exam at midnight." },
+      { "subject": "Care of Magical Creatures", "core": false, "note": "Elective. O.W.L." },
+      { "subject": "Divination", "core": false, "note": "Elective. O.W.L." },
+      { "subject": "Arithmancy", "core": false, "note": "Elective. O.W.L." },
+      { "subject": "Study of Ancient Runes", "core": false, "note": "Elective. O.W.L." }
+    ],
+    "6": [
+      { "subject": "Apparition Lessons", "core": true, "note": "Ministry-approved course. Destination, Determination, Deliberation." },
+      { "subject": "N.E.W.T. Charms", "core": false, "note": "Requires an O.W.L. Non-verbal spells." },
+      { "subject": "N.E.W.T. Transfiguration", "core": false, "note": "Requires an O.W.L. Human transfiguration." },
+      { "subject": "N.E.W.T. Defence Against the Dark Arts", "core": false, "note": "Requires an O.W.L. Non-verbal combat." },
+      { "subject": "N.E.W.T. Potions", "core": false, "note": "Requires an O.W.L. Amortentia and Felix Felicis." },
+      { "subject": "N.E.W.T. Herbology", "core": false, "note": "Requires an O.W.L." },
+      { "subject": "N.E.W.T. Care of Magical Creatures", "core": false, "note": "Requires an O.W.L." },
+      { "subject": "N.E.W.T. Ancient Runes", "core": false, "note": "Requires an O.W.L." }
+    ],
+    "7": [
+      { "subject": "N.E.W.T. Revision", "core": true, "note": "Nastily Exhausting Wizarding Tests at the end of the year." },
+      { "subject": "N.E.W.T. Charms", "core": false, "note": "Final year." },
+      { "subject": "N.E.W.T. Transfiguration", "core": false, "note": "Final year." },
+      { "subject": "N.E.W.T. Defence Against the Dark Arts", "core": false, "note": "Final year." },
+      { "subject": "N.E.W.T. Potions", "core": false, "note": "Final year." },
+      { "subject": "N.E.W.T. Herbology", "core": false, "note": "Final year." },
+      { "subject": "N.E.W.T. Care of Magical Creatures", "core": false, "note": "Final year." },
+      { "subject": "N.E.W.T. Ancient Runes", "core": false, "note": "Final year." }
+    ]
+  }
+}

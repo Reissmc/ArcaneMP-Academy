@@ -1,0 +1,16 @@
+{
+  "name": "academy-radial",
+  "version": "1.0.0",
+  "description": "Custom Academy TAB radial menu",
+  "mafiahub": {
+    "clientScripts": [
+      "client/main.js"
+    ],
+    "files": [
+      "ui/**"
+    ],
+    "serverScripts": [
+      "server/main.js"
+    ]
+  }
+}

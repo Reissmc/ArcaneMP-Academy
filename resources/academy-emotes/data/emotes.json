@@ -1,0 +1,7 @@
+{
+  "note": "Extra body emotes. Add an entry per animation: name, category (Poses, Greetings, Reactions...), icon (one character), path (/Game/... AnimSequence path), loop (repeat) and hold (freeze on the last frame). Players see changes the next time they open the menu.",
+  "emotes": [
+    { "name": "Cheer", "category": "Poses", "icon": "✺", "path": "/Game/Animation/Human/Adult/Adult_F/AdF_BM_Idle_Positive_Cheer_v02_anm.AdF_BM_Idle_Positive_Cheer_v02_anm", "loop": false, "hold": false },
+    { "name": "Crouch", "category": "Poses", "icon": "◣", "path": "/Game/Animation/Human/Hu_Crouch_RF_Idle_anm.Hu_Crouch_RF_Idle_anm", "loop": true, "hold": false }
+  ]
+}

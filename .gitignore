@@ -1,0 +1,17 @@
+# never pushed: secrets, the server program, logs, installs and backups
+/server.json
+/server.json.*
+*.secret
+.env
+*.env
+/ArcaneMPServer
+/crashpad_handler
+*.so
+*.so.*
+/logs/
+node_modules/
+*.before-*
+*.bak*
+*.backup*
+*.failed-*
+*.tmp

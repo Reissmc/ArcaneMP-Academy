@@ -1,0 +1,25 @@
+{
+ "counter": {
+  "x": 391847,
+  "y": -519200,
+  "z": -82065,
+  "vw": 0
+ },
+ "prices": {
+  "Outfit": 30,
+  "Back": 25,
+  "Head": 15,
+  "Neck": 10,
+  "Hand": 10,
+  "Face": 10
+ },
+ "restricted": {},
+ "hidden": [
+  "AurorCoat_Belt",
+  "AurorCoat_Belt_M",
+  "AurorCoat_NoBelt",
+  "AurorCoat_NoBelt_M",
+  "AurorUniform",
+  "AurorUniform_M"
+ ]
+}

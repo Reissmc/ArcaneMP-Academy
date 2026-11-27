@@ -1,0 +1,19 @@
+{
+  "name": "hogwarts-rp",
+  "version": "1.0.0",
+  "description": "Custom Hogwarts roleplay systems for ArcaneMP",
+  "mafiahub": {
+    "clientScripts": [
+      "client/main.js"
+    ],
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "files": [
+      "ui/**",
+      "data/**",
+      "config.json",
+      "README.md"
+    ]
+  }
+}

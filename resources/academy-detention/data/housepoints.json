@@ -1,0 +1,101 @@
+{
+ "totals": {
+  "Gryffindor": 0,
+  "Hufflepuff": 10,
+  "Ravenclaw": 0,
+  "Slytherin": 0
+ },
+ "log": [
+  {
+   "at": "2026-11-27T14:22:27.956Z",
+   "house": "Hufflepuff",
+   "amount": 10,
+   "target": "Aurora Woods",
+   "targetNick": "sivbrit",
+   "by": "Evangeline West",
+   "byNick": "mortica_",
+   "reason": "For being cool"
+  },
+  {
+   "at": "2026-11-26T21:25:34.990Z",
+   "house": "Gryffindor",
+   "amount": -10,
+   "target": "Paul Rootwell",
+   "targetNick": "viking0355",
+   "by": "Cornelius Ashgrove",
+   "byNick": "reiss1892",
+   "reason": "BAD BOY GOLLY"
+  },
+  {
+   "at": "2026-11-26T21:25:11.305Z",
+   "house": "Gryffindor",
+   "amount": 10,
+   "target": "Paul Rootwell",
+   "targetNick": "viking0355",
+   "by": "Cornelius Ashgrove",
+   "byNick": "reiss1892",
+   "reason": "Good Lad GOLLY"
+  },
+  {
+   "at": "2026-11-26T19:12:52.472Z",
+   "house": "Slytherin",
+   "amount": -5,
+   "target": "Cornelius Ashgrove",
+   "targetNick": "reiss1892",
+   "by": "Cornelius Ashgrove",
+   "byNick": "reiss1892",
+   "reason": "Idk"
+  },
+  {
+   "at": "2026-11-26T19:12:08.714Z",
+   "house": "Slytherin",
+   "amount": 5,
+   "target": "Cornelius Ashgrove",
+   "targetNick": "reiss1892",
+   "by": "Cornelius Ashgrove",
+   "byNick": "reiss1892",
+   "reason": "Outstanding Auror Performance"
+  },
+  {
+   "at": "2026-11-26T15:59:02.173Z",
+   "house": "Gryffindor",
+   "amount": -5,
+   "target": null,
+   "targetNick": null,
+   "by": "Daemon Hawthorn",
+   "byNick": "reiss1892",
+   "reason": "Hahaha"
+  },
+  {
+   "at": "2026-11-26T15:57:21.249Z",
+   "house": "Gryffindor",
+   "amount": 5,
+   "target": null,
+   "targetNick": null,
+   "by": "Daemon Hawthorn",
+   "byNick": "reiss1892",
+   "reason": "An Outstanding Lesson In Charms"
+  },
+  {
+   "at": "2026-11-26T15:57:06.406Z",
+   "house": "Gryffindor",
+   "amount": -5,
+   "target": null,
+   "targetNick": null,
+   "by": "Daemon Hawthorn",
+   "byNick": "reiss1892",
+   "reason": "Bye"
+  },
+  {
+   "at": "2026-11-26T15:56:56.952Z",
+   "house": "Gryffindor",
+   "amount": 5,
+   "target": null,
+   "targetNick": null,
+   "by": "Daemon Hawthorn",
+   "byNick": "reiss1892",
+   "reason": "Outstanding performance in lesson"
+  }
+ ],
+ "since": "2026-11-26T15:55:27.092Z"
+}

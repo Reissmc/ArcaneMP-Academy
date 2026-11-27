@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600&display=swap');
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none}
+#b{position:fixed;top:26px;left:50%;transform:translateX(-50%);min-width:420px;padding:14px 34px 16px;text-align:center;display:none;
+  background:linear-gradient(180deg,rgba(48,14,12,.92),rgba(20,8,8,.92));border:1px solid rgba(217,112,95,.6);border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.6);color:#f3e6c4}
+#b.on{display:block}
+.k{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:7px;color:#f1b3a7}
+.t{font-family:'Cinzel',Georgia,serif;font-size:38px;font-weight:600;letter-spacing:3px;margin:2px 0}
+.r{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;color:#d8c7a4;max-width:620px}
+</style>
+</head>
+<body>
+<div id="b"><div class="k">DETENTION</div><div class="t" id="t">0:00</div><div class="r" id="r"></div></div>
+<script>
+let endAt=0;
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):v}catch(_){return null}};
+function tick(){const s=Math.max(0,Math.round((endAt-Date.now())/1000));document.getElementById("t").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+window.addEventListener("detention:status",e=>{
+  const d=parse(e.detail)||{};
+  const b=document.getElementById("b");
+  if(!d.active){b.classList.remove("on");endAt=0;return;}
+  endAt=Date.now()+Number(d.remainingMs||0);
+  document.getElementById("r").textContent="“"+(d.reason||"")+"” · set by "+(d.by||"a prefect");
+  b.classList.add("on");tick();
+});
+setInterval(tick,1000);
+if(typeof callEvent==="function")callEvent("detention:ready",null);
+</script>
+</body>
+</html>

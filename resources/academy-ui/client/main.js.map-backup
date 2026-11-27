@@ -1,0 +1,177 @@
+console.log("[academy-ui] New Magical Academy HUD starting.");
+
+const ACADEMY_HUD_URL = "fw://resources/academy-ui/ui/index.html";
+let hudView = null;
+let hudMouseUnlocked = false;
+let academyMapAnchor = null;
+
+try {
+    Game.setActionScreenEnabled(false);
+    Game.setToolWheelEnabled(false);
+
+    const hiddenGroups = Hud.groups().filter(group =>
+        /minimap|quickheal|quickitem|brewing|spell|actionring/i.test(String(group))
+    );
+
+    hiddenGroups.forEach(group => Hud.hideGroup(group));
+
+    Game.setMenuPageEnabled("map", false);
+    Game.setMenuPageEnabled("inventory", false);
+
+    hudView = Web.createView(ACADEMY_HUD_URL, {
+        width: 0,
+        height: 0,
+        x: 0,
+        y: 0,
+        zIndex: 100,
+        visible: true,
+        focus: false
+    });
+
+    function updateHealth() {
+        if (!hudView) return;
+
+        try {
+            const current = LocalPlayer.stateInfo.getHealth();
+            const maximum = LocalPlayer.stateInfo.getMaxHealth();
+
+            if (current == null || maximum == null || maximum <= 0) return;
+
+            Web.emit(hudView, "academy:health", {
+                current,
+                maximum,
+                percentage: Math.max(0, Math.min(100, current / maximum * 100))
+            });
+        } catch (error) {
+            console.log("[academy-ui] Health update error: " + error);
+        }
+    }
+
+    Key.bind("f6", () => {
+        if (hudMouseUnlocked) return;
+        hudMouseUnlocked = true;
+        Web.focusView(hudView, true);
+    });
+
+    Web.on(hudView, "academy:mouse:lock", () => {
+        hudMouseUnlocked = false;
+        Web.focusView(hudView, false);
+    });
+
+    Web.on(hudView, "academy:ready", () => {
+        updateHealth();
+        try {
+            Events.emitServer("academy:management:schedule:request", {});
+        } catch (_) {}
+    });
+
+    Events.on("mapCaptured", result => {
+        if (!result || result.name !== "academy_minimap" || !result.ok) return;
+
+        try {
+            const image = MapCapture.lastImage();
+            if (!image) return;
+
+            academyMapAnchor = {
+                x: result.x,
+                y: result.y,
+                extent: result.extent
+            };
+
+            Web.emit(hudView, "academy:minimap", {
+                image,
+                anchor: academyMapAnchor
+            });
+        } catch (error) {
+            console.log("[academy-ui] Minimap image error: " + error);
+        }
+    });
+
+    function captureAcademyMap() {
+        try {
+            if (MapCapture.busy()) return;
+
+            const position = LocalPlayer.getPosition();
+            if (!position) return;
+
+            MapCapture.capture({
+                name: "academy_minimap",
+                x: position.x,
+                y: position.y,
+                z: position.z,
+                yaw: 0,
+                size: 512,
+                extent: 30000,
+                fog: false
+            });
+        } catch (error) {
+            console.log("[academy-ui] Map capture error: " + error);
+        }
+    }
+
+    function updateAcademyMapPosition() {
+        try {
+            if (!academyMapAnchor) return;
+
+            const position = LocalPlayer.getPosition();
+            const rotation = LocalPlayer.getRotation();
+            if (!position) return;
+
+            Web.emit(hudView, "academy:minimap:position", {
+                x: position.x,
+                y: position.y,
+                yaw: rotation ? rotation.yaw : 0
+            });
+        } catch (error) {
+            console.log("[academy-ui] Minimap movement error: " + error);
+        }
+    }
+
+    Events.on("academy:schedule:data", raw => {
+        if (!hudView) return;
+
+        try {
+            const data = typeof raw === "string" ? JSON.parse(raw) : raw;
+            Web.emit(hudView, "academy:schedule:data", data);
+        } catch (error) {
+            console.log("[academy-ui] Schedule data error: " + error);
+        }
+    });
+
+    Events.on("academy:notice", raw => {
+        if (!hudView) return;
+
+        try {
+            const data = typeof raw === "string" ? JSON.parse(raw) : raw;
+            Web.emit(hudView, "academy:notice", data);
+        } catch (_) {}
+    });
+
+    captureAcademyMap();
+
+    setInterval(captureAcademyMap, 1500);
+    setInterval(updateAcademyMapPosition, 50);
+    setInterval(updateHealth, 500);
+
+    setInterval(() => {
+        try {
+            Events.emitServer("academy:management:schedule:request", {});
+        } catch (_) {}
+    }, 2000);
+
+    setInterval(() => {
+        try {
+            Game.setActionScreenEnabled(false);
+            Game.setToolWheelEnabled(false);
+
+            Hud.groups().filter(group =>
+                /minimap|quickheal|quickitem|brewing|spell|actionring/i.test(String(group))
+            ).forEach(group => Hud.hideGroup(group));
+        } catch (_) {}
+    }, 1000);
+
+    console.log("[academy-ui] New HUD client and minimap systems loaded.");
+
+} catch (error) {
+    console.log("[academy-ui] Client startup error: " + error);
+}

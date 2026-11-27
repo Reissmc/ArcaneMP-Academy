@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--gold:#c6a45e;--gold-hi:#ead49b;--ink:#f3e6c4;--muted:#b9a780;--line:rgba(198,164,94,.3)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+/* letterbox bars for the cinematic feel */
+.bar{position:fixed;left:0;right:0;height:0;background:#000;transition:height .8s ease;z-index:1}
+.bar.top{top:0}.bar.bottom{bottom:0}
+body.cine .bar{height:9vh}
+/* dialogue */
+#line{position:fixed;left:50%;bottom:12vh;transform:translate(-50%,20px);width:min(1100px,80vw);padding:22px 40px 26px;opacity:0;transition:opacity .35s,transform .35s;z-index:2;
+  background:linear-gradient(180deg,rgba(18,12,22,.88),rgba(10,7,12,.92));border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#line.on{opacity:1;transform:translate(-50%,0)}
+#speaker{font-family:'Cinzel',Georgia,serif;font-size:15px;letter-spacing:5px;color:var(--gold);margin-bottom:8px}
+#text{font-size:30px;line-height:1.35;min-height:40px}
+#line.hat #speaker{color:#d9b880}
+#line.hat #text{font-style:italic}
+#line.shout #text{font-family:'Cinzel',Georgia,serif;font-style:normal;font-size:52px;font-weight:700;letter-spacing:6px;text-align:center}
+.skip{position:absolute;right:18px;bottom:10px;font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:3px;color:#7e705a}
+/* questions */
+#question{position:fixed;inset:0;display:none;place-items:center;z-index:3;background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.25),rgba(0,0,0,.65))}
+#question.on{display:grid}
+.card{width:min(980px,84vw);padding:40px 48px 36px;background:linear-gradient(170deg,rgba(32,22,38,.96),rgba(12,9,16,.97));border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.7);position:relative}
+.card:before,.card:after{content:"";position:absolute;width:24px;height:24px;border:1px solid var(--gold);opacity:.7}
+.card:before{top:10px;left:10px;border-right:0;border-bottom:0}.card:after{bottom:10px;right:10px;border-left:0;border-top:0}
+.qk{font-family:'Cinzel',Georgia,serif;font-size:12px;letter-spacing:6px;color:var(--gold)}
+.qt{font-size:34px;font-style:italic;margin:12px 0 26px;line-height:1.3}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:18px;align-items:center;width:100%;padding:16px 22px;text-align:left;cursor:pointer;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:4px;color:var(--ink);font:600 23px 'Cormorant Garamond',Georgia,serif;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--gold-hi);background:rgba(198,164,94,.10);transform:translateX(4px)}
+.opt b{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;font:600 14px 'Cinzel',Georgia,serif;color:var(--gold-hi)}
+.dots{display:flex;gap:8px;margin-top:24px;justify-content:center}
+.dots i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);opacity:.5}
+.dots i.done{background:var(--gold);opacity:.9}.dots i.now{background:var(--gold-hi);opacity:1;box-shadow:0 0 8px var(--gold)}
+/* house reveal */
+#house{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2;opacity:0;transition:opacity 1s}
+#house.on{opacity:1}
+#house div{font-family:'Cinzel',Georgia,serif;font-size:120px;font-weight:700;letter-spacing:14px;text-shadow:0 0 40px currentColor,0 6px 20px #000;transform:scale(.9);transition:transform 1.4s ease}
+#house.on div{transform:scale(1)}
+/* hint */
+#hint{position:fixed;top:14vh;left:50%;transform:translateX(-50%);padding:12px 26px;background:rgba(12,9,16,.85);border:1px solid var(--line);border-radius:4px;font-size:22px;opacity:0;transition:opacity .4s;z-index:2}
+#hint.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="bar top"></div><div class="bar bottom"></div>
+<div id="hint"></div>
+<div id="house"><div id="houseName"></div></div>
+<div id="line"><div id="speaker"></div><div id="text"></div><div class="skip">SPACE TO CONTINUE</div></div>
+<div id="question"><div class="card"><div class="qk" id="qk"></div><div class="qt" id="qt"></div><div class="opts" id="opts"></div><div class="dots" id="dots"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):v}catch(_){return null}};
+const COLORS={Gryffindor:"#e0483a",Hufflepuff:"#f1c232",Ravenclaw:"#5b86e5",Slytherin:"#3fb46b"};
+let typing=null,hideT=null,hintT=null,answered=false;
+function line(d){
+  if(!d||!d.text)return;
+  document.body.classList.add("cine");
+  $("question").classList.remove("on");
+  const L=$("line");
+  L.classList.toggle("hat",/hat/i.test(d.speaker||""));
+  L.classList.toggle("shout",!!d.shout);
+  $("speaker").textContent=String(d.speaker||"").toUpperCase();
+  if(d.shout&&COLORS[d.house])$("text").style.color=COLORS[d.house];else $("text").style.color="";
+  clearInterval(typing);clearTimeout(hideT);
+  const full=String(d.text);let i=0;$("text").textContent="";
+  typing=setInterval(()=>{i+=2;$("text").textContent=full.slice(0,i);if(i>=full.length)clearInterval(typing);},22);
+  L.classList.add("on");
+  hideT=setTimeout(()=>L.classList.remove("on"),Math.max(1500,(d.ms||4000)-250));
+}
+window.addEventListener("ceremony:line",e=>line(parse(e.detail)));
+window.addEventListener("ceremony:question",e=>{
+  const d=parse(e.detail)||{};answered=false;
+  $("line").classList.remove("on");
+  $("qk").textContent="THE SORTING HAT ASKS · "+d.index+" OF "+d.total;
+  $("qt").textContent=d.text||"";
+  const o=$("opts");o.innerHTML="";
+  (d.options||[]).forEach((t,n)=>{const b=document.createElement("button");b.className="opt";const k=document.createElement("b");k.textContent=String.fromCharCode(65+n);const s=document.createElement("span");s.textContent=t;b.append(k,s);
+    b.onclick=()=>{if(answered)return;answered=true;$("question").classList.remove("on");if(typeof callEvent==="function")callEvent("ceremony:answer",JSON.stringify({index:n}));};o.appendChild(b);});
+  const dots=$("dots");dots.innerHTML="";for(let i=1;i<=d.total;i++){const x=document.createElement("i");if(i<d.index)x.className="done";if(i===d.index)x.className="now";dots.appendChild(x);}
+  $("question").classList.add("on");
+});
+window.addEventListener("keydown",e=>{if(!$("question").classList.contains("on"))return;const n="1234abcd".indexOf(e.key.toLowerCase());if(n>=0){const b=$("opts").children[n%4];if(b)b.click();}});
+window.addEventListener("ceremony:house",e=>{const d=parse(e.detail)||{};$("houseName").textContent=String(d.house||"").toUpperCase();$("houseName").style.color=COLORS[d.house]||"#ead49b";setTimeout(()=>$("house").classList.add("on"),900);setTimeout(()=>$("house").classList.remove("on"),6500);});
+window.addEventListener("ceremony:hint",e=>{const d=parse(e.detail)||{};document.body.classList.remove("cine");$("hint").textContent=d.text||"";$("hint").classList.add("on");clearTimeout(hintT);hintT=setTimeout(()=>$("hint").classList.remove("on"),7000);});
+window.addEventListener("ceremony:reset",()=>{document.body.classList.remove("cine");["line","question","house","hint"].forEach(id=>$(id).classList.remove("on"));clearInterval(typing);});
+</script>
+</body>
+</html>

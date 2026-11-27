@@ -1,0 +1,61 @@
+{
+  "first": "Aurora",
+  "last": "Woods",
+  "age": 11,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "female",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Aurora",
+      "last": "Woods"
+    },
+    "presets": {
+      "browColour": "EyebrowColorFemale026",
+      "browShape": "EyebrowFemale007",
+      "eyeColour": "PevieECFemale07",
+      "faceShape": "Face3JawEdit",
+      "hairColour": "Brown_A",
+      "hairStyle": "Victorian_Romantic3",
+      "marking0": "MarkingFemale000a",
+      "marking1": "MarkingFemale001a",
+      "marking2": "MarkingFemale002a",
+      "skin": "SkinColorFemale021"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": "Hufflepuff",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-27T13:57:00.253Z",
+    "completedAt": "2026-11-27T13:59:54.160Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-11-27T13:57:00.253Z",
+  "occupation": "Student",
+  "backstory": "",
+  "heightRoll": 9,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 368127.75,
+    "y": -451944,
+    "z": -81895.75,
+    "yaw": -149.46552138100927
+  }
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; font-family: 'Cormorant Garamond', Georgia, serif; color: #eadfca; }
+#bag { position: fixed; inset: 0; display: none; }
+#bag.open { display: block; }
+#bag::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,7,5,.35) 0%, rgba(10,7,5,.12) 30%, rgba(12,8,6,.55) 55%, rgba(12,8,6,.86) 64%, rgba(10,7,5,.92) 100%); }
+
+/* ---------- left: you and what you're wearing ---------- */
+#stage { position: absolute; left: 3vw; top: 6vh; width: 47vw; height: 86vh; }
+#hole { position: absolute; left: 27%; width: 46%; top: 0; height: 100%; }
+.eq { position: absolute; width: 22%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.eq.l { left: 4%; } .eq.r { right: 4%; }
+.eq.r1, .eq.l1 { top: 4%; } .eq.r2, .eq.l2 { top: 37%; } .eq.r3, .eq.l3 { top: 70%; }
+.dia { position: relative; width: 66px; height: 66px; display: grid; place-items: center; cursor: pointer; }
+.dia::before { content: ""; position: absolute; inset: 9px; transform: rotate(45deg); border: 1px solid rgba(196,150,86,.85);
+  background: radial-gradient(circle at 50% 40%, #74182a, #4a0d18 62%, #2c070e); box-shadow: 0 0 0 4px rgba(20,8,8,.55), 0 0 0 5px rgba(196,150,86,.35), 0 6px 16px rgba(0,0,0,.6); transition: box-shadow .15s, border-color .15s; }
+.dia:hover::before, .eq.over .dia::before { border-color: #f0cf88; box-shadow: 0 0 0 4px rgba(20,8,8,.55), 0 0 0 5px rgba(240,207,136,.7), 0 0 18px rgba(240,190,110,.45); }
+.dia svg { position: relative; width: 30px; height: 30px; fill: none; stroke: #f0dcc4; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px #000); }
+.eq .lbl { margin-top: 8px; font: 600 10.5px 'Cinzel', Georgia, serif; letter-spacing: 2.4px; color: #efe3cc; text-shadow: 0 1px 3px #000; }
+.eq .nm { margin-top: 2px; font: italic 500 13px 'Cormorant Garamond', Georgia, serif; color: #c9b99c; text-shadow: 0 1px 3px #000; max-width: 100%; }
+.eq.empty .nm { color: #8f8270; }
+
+/* ---------- right: the bag ---------- */
+#panel { position: absolute; right: 3.5vw; top: 4vh; width: min(560px, 38vw); height: 90vh; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; gap: 14px; }
+#search { flex: 1; height: 36px; padding: 0 12px; border: 0; border-bottom: 1px solid rgba(196,150,86,.45); outline: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.2)); color: #eadfca; font: italic 500 16px 'Cormorant Garamond', Georgia, serif; }
+#search::placeholder { color: #9b8b72; }
+#gal { display: flex; align-items: center; gap: 6px; font: 600 14px 'Cinzel', Georgia, serif; color: #ecd497; white-space: nowrap; }
+#gal i { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff1b8, #d9a93a 55%, #8a6414); box-shadow: 0 0 6px rgba(236,200,100,.5); }
+.tabs { display: flex; justify-content: space-between; margin: 18px 8px 10px; }
+.tab { display: flex; align-items: center; gap: 9px; cursor: pointer; padding: 4px 2px; font: 600 12px 'Cinzel', Georgia, serif; letter-spacing: 2px; color: #a8987d; }
+.tab svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.tab b { font-weight: 500; letter-spacing: 1px; color: inherit; opacity: .85; }
+.tab:hover { color: #e3d3b4; }
+.tab.on { color: #f0d699; text-shadow: 0 0 10px rgba(240,214,153,.35); }
+.rule { position: relative; height: 14px; margin: 4px 0; }
+.rule::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: linear-gradient(90deg, rgba(196,150,86,0), #c4965a 12%, #8a6436 50%, #c4965a 88%, rgba(196,150,86,0)); }
+.rule::after { content: ""; position: absolute; left: 50%; top: 2px; width: 9px; height: 9px; transform: translateX(-50%) rotate(45deg); background: #8e1b2a; border: 1px solid #e2b874; box-shadow: 0 0 6px rgba(226,184,116,.5); }
+.rule .tip { position: absolute; top: 4px; width: 6px; height: 6px; transform: rotate(45deg); background: #c4965a; }
+.rule .tip.a { left: 3%; } .rule .tip.b { right: 3%; }
+#gridwrap { flex: 0 1 auto; max-height: 62vh; overflow-y: auto; overflow-x: hidden; margin: 6px 0; position: relative; }
+#gridwrap::-webkit-scrollbar { width: 5px; } #gridwrap::-webkit-scrollbar-thumb { background: rgba(196,150,86,.35); border-radius: 3px; }
+#grid { position: relative; margin: 0 auto; }
+.cell { position: absolute; width: 64px; height: 64px; display: grid; place-items: center; cursor: default; }
+.cell::before { content: ""; position: absolute; inset: 11px; transform: rotate(45deg); border: 1px solid rgba(160,120,70,.28);
+  background: linear-gradient(135deg, rgba(60,42,30,.85), rgba(30,21,15,.9)); box-shadow: inset 0 0 10px rgba(0,0,0,.6); transition: border-color .15s, box-shadow .15s; }
+.cell.item { cursor: pointer; }
+.cell.item::before { border-color: rgba(214,166,96,.75); background: radial-gradient(circle at 50% 40%, rgba(110,74,44,.95), rgba(46,31,21,.95)); box-shadow: inset 0 0 10px rgba(0,0,0,.5), 0 0 0 3px rgba(20,12,8,.5), 0 0 0 4px rgba(196,150,86,.25); }
+.cell.item:hover::before, .cell.sel::before { border-color: #f4d48e; box-shadow: inset 0 0 10px rgba(0,0,0,.4), 0 0 0 3px rgba(20,12,8,.5), 0 0 0 4px rgba(244,212,142,.6), 0 0 16px rgba(240,190,110,.4); }
+.cell.worn::after { content: ""; position: absolute; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #e8c77a; box-shadow: 0 0 6px #e8c77a; }
+.cell svg { position: relative; width: 26px; height: 26px; fill: none; stroke: #f2e2c6; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px #000); }
+.cell .n { position: absolute; bottom: 1px; min-width: 18px; padding: 0 4px; border-radius: 3px; background: #2a5a8a; border: 1px solid #9fc2e8; color: #fff; font: 600 10px Georgia, serif; text-align: center; line-height: 13px; }
+.cell.drag { opacity: .35; }
+.cell .gpic { position: relative; width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 1px 3px #000); }
+.hint { text-align: center; font: italic 500 14px 'Cormorant Garamond', Georgia, serif; color: #b6a68a; margin-top: 8px; min-height: 18px; }
+.hint.ok { color: #a6d8a0; } .hint.bad { color: #e8a090; }
+
+#tip { position: fixed; z-index: 10; display: none; max-width: 260px; padding: 10px 13px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(34,24,17,.97), rgba(20,14,10,.97)); border: 1px solid rgba(196,150,86,.6); box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+#tip b { display: block; font: 600 15px 'Cinzel', Georgia, serif; color: #f0d699; letter-spacing: .5px; }
+#tip span { display: block; margin-top: 3px; font: italic 500 14px 'Cormorant Garamond', Georgia, serif; color: #cbbb9e; }
+#menu { position: fixed; z-index: 11; display: none; min-width: 170px; padding: 6px 0;
+  background: linear-gradient(180deg, rgba(34,24,17,.98), rgba(20,14,10,.98)); border: 1px solid rgba(196,150,86,.6); box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+#menu div { padding: 7px 16px; cursor: pointer; font: 600 15px 'Cormorant Garamond', Georgia, serif; color: #eadfca; }
+#menu div:hover { background: rgba(196,150,86,.18); color: #f0d699; }
+#menu .h { cursor: default; font: 600 10px 'Cinzel', Georgia, serif; letter-spacing: 2px; color: #b38f59; padding: 6px 16px 3px; }
+#menu .h:hover { background: none; color: #b38f59; }
+#ghost { position: fixed; z-index: 12; width: 54px; height: 54px; display: none; pointer-events: none; place-items: center; }
+#ghost::before { content: ""; position: absolute; inset: 8px; transform: rotate(45deg); border: 1px solid #f4d48e; background: rgba(90,60,36,.9); box-shadow: 0 0 16px rgba(240,190,110,.5); }
+#ghost svg { position: relative; width: 24px; height: 24px; fill: none; stroke: #f2e2c6; stroke-width: 1.5; }
+#hole.over { box-shadow: inset 0 0 60px rgba(240,200,120,.25); border-radius: 40%; }
+#close { margin-top: 6px; text-align: center; font: 600 10px 'Cinzel', Georgia, serif; letter-spacing: 2px; color: #8f8270; }
+</style>
+</head>
+<body>
+<div id="bag">
+  <div id="stage">
+    <div id="hole"></div>
+  </div>
+  <div id="panel">
+    <div class="top"><input id="search" placeholder="Search your bag..." autocomplete="off"><div id="gal"></div></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="rule"><i class="tip a"></i><i class="tip b"></i></div>
+    <div id="gridwrap"><div id="grid"></div></div>
+    <div class="rule"><i class="tip a"></i><i class="tip b"></i></div>
+    <div class="hint" id="hint">Click something to use it, or drag it onto yourself.</div>
+    <div id="close">I OR ESC TO CLOSE · RIGHT-CLICK FOR MORE</div>
+  </div>
+</div>
+<div id="tip"></div>
+<div id="menu"></div>
+<div id="ghost"></div>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id);
+const send = (name, p) => { if (typeof callEvent === "function") callEvent(name, JSON.stringify(p || {})); };
+const parse = (d) => { if (d && typeof d === "object") return d; try { return JSON.parse(d); } catch (_) { return {}; } };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// line icons, 24x24
+const I = {
+  Head: '<path d="M12 3l5 11H7z"/><path d="M3.5 15.5c2.5 2 14.5 2 17 0-1.5-1.6-15.5-1.6-17 0z"/><path d="M9 9.5c2 .8 4 .8 6 0"/>',
+  Face: '<path d="M3 11h18"/><path d="M5.5 11c0 2.6 1.5 4 3.2 4s3-1.4 3.3-4M12 11c.3 2.6 1.6 4 3.3 4s3.2-1.4 3.2-4"/><path d="M8 7c1.3-1.2 2.6-1.2 4 0 1.4-1.2 2.7-1.2 4 0"/>',
+  Neck: '<path d="M5 5c1 5 13 5 14 0"/><path d="M8 8.5l-1.5 11h3l1.2-9.5M16 8.5l1.5 11h-3l-1.2-9.5"/><path d="M7 14h2.6M14.4 14H17"/>',
+  Outfit: '<path d="M9 3h6l5 4-2.5 3.5L16 9.5V21H8V9.5l-1.5 1L4 7z"/><path d="M10 3l2 4 2-4M12 7v14"/>',
+  Back: '<path d="M8.5 3h7l5 18h-17z"/><path d="M8.5 3c1 3 6 3 7 0M12 6v15"/>',
+  Hands: '<path d="M8 21v-7l-2.5-4 1.6-1L9 11V5h1.6v6V3.5h1.6V11V4.5h1.6V11l2-2.5 1.4.9L14.5 15v6z"/>',
+  potions: '<path d="M10 3h4M10.7 3v5.3L6.2 15.8A2.8 2.8 0 0 0 8.6 20h6.8a2.8 2.8 0 0 0 2.4-4.2l-4.5-7.5V3"/><path d="M7.8 14h8.4"/>',
+  plants: '<path d="M8 15h8l-1.4 6H9.4z"/><path d="M12 15c0-4-1.2-7-5.5-8.5 4 0 5.5 2.4 5.5 5 .5-4.4 3-7 7-7-3.6 1.8-5.5 5.4-5.5 10.5"/>',
+  ingredients: '<path d="M8 7h8v2.5l2 2.3V20H6v-8.2l2-2.3z"/><path d="M7.5 4h9v3h-9zM6 14h12"/>',
+  tools: '<path d="M5 19l9-9M14 10l1.8-4.6 3.8-1.2-1.2 3.8L14 10"/><path d="M5 19l-1 1"/>',
+  quest: '<path d="M6 4h10l3 3v13H6z"/><path d="M9 9h7M9 12.5h7M9 16h4"/>',
+  wardrobe: '<path d="M4 8.5c2.5-1 5-2.2 8-4.5 3 2.3 5.5 3.5 8 4.5"/><path d="M12 4V2.5a1.5 1.5 0 1 1 1.5 1.5"/><path d="M4 8.5L12 15l8-6.5"/>',
+  belongings: '<path d="M4 9h16v10H4z"/><path d="M4 9l2-4h12l2 4M10 13h4"/><path d="M9 5V3.5h6V5"/>',
+  ingredientsTab: '<path d="M6 10h12l-1.5 9.5h-9z"/><path d="M5 10c0-3 3-5 7-5s7 2 7 5"/><path d="M9 7.5c1-1.5 2-2 3-2"/>'
+};
+const svg = (k) => '<svg viewBox="0 0 24 24">' + (I[k] || I.belongings) + '</svg>';
+// GEAR_PICS_V1: the game's own clothing pictures, from the Gladrags shop's icons.
+const gearPic = (it) => {
+  if (it.cat !== "gear") return svg(it.cat);
+  const b = String(it.itemId || "").replace(/_(Basic|Common|Uncommon|Rare|Epic|Superb|Extraordinary|Legendary)$/i, "");
+  return '<img class="gpic" src="../../academy-clothes/ui/icons/' + b + '.webp" data-slot="' + (it.slot || "Outfit") + '" onerror="this.outerHTML=svg(this.dataset.slot)">';
+};
+const SLOTS = [["Head", "l l1"], ["Face", "l l2"], ["Neck", "l l3"], ["Outfit", "r r1"], ["Back", "r r2"], ["Hands", "r r3"]];
+const TABS = [["wardrobe", "WARDROBE", "wardrobe", ["gear"]], ["belongings", "BELONGINGS", "belongings", ["potions", "plants", "tools", "quest"]], ["ingredients", "INGREDIENTS", "ingredientsTab", ["ingredients"]]];
+
+let data = { items: [], near: [] }, tab = "wardrobe", q = "", sel = null, hintTimer = null;
+const keyOf = (it) => it.itemId + "|" + (it.variation || "");
+const byKey = (k) => (data.items || []).find(it => keyOf(it) === k) || null;
+
+// equipment around the character
+const stage = $("stage");
+for (const [slot, pos] of SLOTS) {
+  const e = document.createElement("div");
+  e.className = "eq empty " + pos; e.dataset.slot = slot;
+  e.innerHTML = '<div class="dia">' + svg(slot) + '</div><div class="lbl">' + slot.toUpperCase() + '</div><div class="nm">Empty</div>';
+  stage.append(e);
+}
+
+function hint(text, kind) {
+  const h = $("hint"); clearTimeout(hintTimer);
+  h.className = "hint" + (kind ? " " + kind : "");
+  h.textContent = text || "Click something to use it, or drag it onto yourself.";
+  if (text) hintTimer = setTimeout(() => hint(""), 3500);
+}
+
+function renderEquip() {
+  const worn = {};
+  for (const it of data.items || []) if (it.cat === "gear" && it.equipped && it.slot) worn[it.slot] = it;
+  document.querySelectorAll(".eq").forEach(e => {
+    const it = worn[e.dataset.slot];
+    e.classList.toggle("empty", !it);
+    e.querySelector(".nm").textContent = it ? it.name : "Empty";
+    e.dataset.k = it ? keyOf(it) : "";
+  });
+}
+
+function renderTabs() {
+  const items = data.items || [];
+  $("tabs").innerHTML = TABS.map(([id, label, icon, cats]) => {
+    const n = items.filter(it => cats.includes(it.cat) && !(it.cat === "gear" && it.equipped)).length;
+    return '<div class="tab' + (tab === id ? " on" : "") + '" data-tab="' + id + '">' + svg(icon) + '<span>' + label + '</span><b>' + n + '</b></div>';
+  }).join("");
+}
+
+function shown() {
+  const cats = TABS.find(t => t[0] === tab)[3];
+  return (data.items || []).filter(it => cats.includes(it.cat) && !(it.cat === "gear" && it.equipped) && (!q || it.name.toLowerCase().includes(q)));
+}
+
+function renderGrid() {
+  const list = shown();
+  const wrap = $("gridwrap"), grid = $("grid");
+  const W = wrap.clientWidth || 520, S = 74, H = 72;
+  const per = Math.max(3, Math.floor((W - 8) / S));
+  const STEP = H / 2;          // diamonds in a full row
+  const pairs = Math.max(3, Math.ceil(list.length / (per * 2 - 1)));
+  const total = Math.max(list.length, pairs * (per * 2 - 1));
+  const cells = [];
+  let i = 0, row = 0;
+  while (i < total) {
+    const odd = row % 2 === 1, count = odd ? per - 1 : per;
+    for (let c = 0; c < count && i < total; c++, i++) cells.push({ x: c * S + (odd ? S / 2 : 0) + 5, y: row * STEP });
+    row++;
+  }
+  grid.style.width = (per * S) + "px";
+  grid.style.height = ((row - 1) * STEP + 66) + "px";
+  grid.innerHTML = cells.map((p, n) => {
+    const it = list[n];
+    if (!it) return '<div class="cell" style="left:' + p.x + 'px;top:' + p.y + 'px"></div>';
+    const k = keyOf(it);
+    return '<div class="cell item' + (sel === k ? " sel" : "") + '" data-k="' + esc(k) + '" style="left:' + p.x + 'px;top:' + p.y + 'px">' +
+      gearPic(it) + (it.count > 1 ? '<span class="n">' + it.count + '</span>' : "") + '</div>';
+  }).join("");
+}
+
+function render() {
+  renderEquip(); renderTabs(); renderGrid();
+  $("gal").innerHTML = data.galleons != null ? '<i></i>' + Number(data.galleons).toLocaleString() : "";
+  sendHole();
+}
+
+// ---------- actions ----------
+function primary(it) {
+  if (!it) return;
+  if (it.cat === "gear") return act(it.equipped ? "unequip" : "equip", it);
+  if (it.usable) return act("use", it);
+  if (it.tool) return act("tool", it);
+  hint(it.name + " can't be used from the bag. Right-click to give it to someone.");
+}
+function act(action, it, extra) {
+  if (!it) return;
+  send("academy:inv:action", Object.assign({ action, itemId: it.itemId, variation: it.variation || "" }, extra || {}));
+}
+
+// tooltip
+const tip = $("tip");
+function showTip(it, x, y) {
+  if (!it) { tip.style.display = "none"; return; }
+  const bits = [];
+  if (it.cat === "gear") bits.push([it.rarity, it.slot || "Clothing"].filter(Boolean).join(" ") + (it.equipped ? " · worn" : ""));
+  else bits.push(it.cat === "potions" ? "Potion" : it.cat === "plants" ? "Plant" : it.cat === "tools" ? "Tool" : it.cat === "quest" ? "Keepsake" : "Ingredient");
+  if (it.count > 1) bits.push("You have " + it.count);
+  if (it.stats && (it.stats.offense || it.stats.defense)) bits.push("Offence " + (it.stats.offense || 0) + " · Defence " + (it.stats.defense || 0));
+  tip.innerHTML = "<b>" + esc(it.name) + "</b>" + bits.map(b => "<span>" + esc(b) + "</span>").join("");
+  tip.style.display = "block";
+  tip.style.left = Math.min(x + 18, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.min(y + 14, innerHeight - tip.offsetHeight - 8) + "px";
+}
+
+// right-click menu
+const menu = $("menu");
+function openMenu(it, x, y) {
+  if (!it) return;
+  const rows = ['<div class="h">' + esc(it.name.toUpperCase()) + '</div>'];
+  if (it.cat === "gear") rows.push('<div data-m="' + (it.equipped ? "unequip" : "equip") + '">' + (it.equipped ? "Take off" : "Wear") + '</div>');
+  else if (it.usable) rows.push('<div data-m="use">Use</div>');
+  const near = data.near || [];
+  if (!(it.cat === "gear" && it.equipped)) {
+    rows.push('<div class="h">GIVE TO</div>');
+    if (near.length) near.forEach(n => rows.push('<div data-m="give" data-to="' + esc(n) + '">' + esc(n) + '</div>'));
+    else rows.push('<div class="h" style="letter-spacing:.5px;font:italic 500 13px Georgia,serif;color:#8f8270">Nobody close enough</div>');
+  }
+  menu.innerHTML = rows.join(""); menu.dataset.k = keyOf(it);
+  menu.style.display = "block";
+  menu.style.left = Math.min(x, innerWidth - menu.offsetWidth - 6) + "px";
+  menu.style.top = Math.min(y, innerHeight - menu.offsetHeight - 6) + "px";
+}
+const closeMenu = () => { menu.style.display = "none"; };
+menu.addEventListener("click", (e) => {
+  const r = e.target.closest("[data-m]"); if (!r) return;
+  const it = byKey(menu.dataset.k); closeMenu();
+  if (r.dataset.m === "give") act("give", it, { to: r.dataset.to, count: it && it.count > 1 ? it.count : 1 });
+  else act(r.dataset.m, it);
+});
+
+// ---------- pointer: click, drag onto yourself, drag off to remove ----------
+let press = null, dragging = null;
+const ghost = $("ghost"), hole = $("hole");
+const itemAt = (el) => { const c = el && el.closest && el.closest("[data-k]"); return c && c.dataset.k ? byKey(c.dataset.k) : null; };
+const overHole = (x, y) => { const r = hole.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+const overGrid = (x, y) => { const r = $("panel").getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+
+document.addEventListener("mousedown", (e) => {
+  if (e.button !== 0) return;
+  if (!e.target.closest("#menu")) closeMenu();
+  const it = itemAt(e.target);
+  if (it) press = { it, x: e.clientX, y: e.clientY, fromEquip: !!e.target.closest(".eq") };
+});
+document.addEventListener("mousemove", (e) => {
+  if (press && !dragging && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) {
+    dragging = press; tip.style.display = "none";
+    ghost.innerHTML = svg(dragging.it.cat === "gear" ? (dragging.it.slot || "Outfit") : dragging.it.cat);
+    ghost.style.display = "grid";
+  }
+  if (dragging) {
+    ghost.style.left = (e.clientX - 27) + "px"; ghost.style.top = (e.clientY - 27) + "px";
+    hole.classList.toggle("over", !dragging.fromEquip && overHole(e.clientX, e.clientY));
+    return;
+  }
+  showTip(itemAt(e.target), e.clientX, e.clientY);
+});
+document.addEventListener("mouseup", (e) => {
+  if (dragging) {
+    const d = dragging; dragging = null; press = null;
+    ghost.style.display = "none"; hole.classList.remove("over");
+    if (d.fromEquip) { if (overGrid(e.clientX, e.clientY)) act("unequip", d.it); return; }
+    if (overHole(e.clientX, e.clientY) || e.target.closest(".eq")) primary(d.it.cat === "gear" && d.it.equipped ? null : d.it);
+    return;
+  }
+  if (press) {
+    const it = press.it; press = null;
+    sel = keyOf(it); primary(it); renderGrid();
+  }
+});
+document.addEventListener("contextmenu", (e) => { e.preventDefault(); const it = itemAt(e.target); if (it) openMenu(it, e.clientX, e.clientY); else closeMenu(); });
+
+$("tabs").addEventListener("click", (e) => { const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; sel = null; render(); } });
+$("search").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); renderGrid(); });
+document.addEventListener("keydown", (e) => {
+  if (!$("bag").classList.contains("open")) return;
+  const typing = e.target.tagName === "INPUT";
+  if (e.key === "Escape" || (!typing && (e.key === "i" || e.key === "I"))) { e.preventDefault(); closeMenu(); send("academy:inv:close"); }
+});
+
+// where the live character is drawn
+function sendHole() {
+  const open = $("bag").classList.contains("open");
+  const r = hole.getBoundingClientRect();
+  send("academy:inv:hole", { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), visible: open });
+}
+window.addEventListener("resize", () => { renderGrid(); sendHole(); });
+
+window.addEventListener("academy:inv:visibility", (e) => {
+  const d = parse(e.detail);
+  $("bag").classList.toggle("open", !!d.visible);
+  if (d.visible) {
+    if (d.tab && TABS.some(t => t[0] === d.tab)) tab = d.tab;
+    q = ""; $("search").value = ""; sel = null; hint(""); render();
+    setTimeout(sendHole, 80);
+  } else { closeMenu(); tip.style.display = "none"; sendHole(); }
+});
+window.addEventListener("academy:inv:data", (e) => {
+  data = parse(e.detail); if (!Array.isArray(data.items)) data.items = [];
+  render();
+  if (data.note) hint(data.note);
+});
+window.addEventListener("academy:inv:result", (e) => { const d = parse(e.detail); if (d.message) hint(d.message, d.ok ? "ok" : "bad"); });
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Magical Academy</title>
+</head>
+<body>
+
+<!-- TOP LEFT: PLAYER STATUS -->
+<section id="status-panel" class="ornate-panel">
+    <div class="panel-title">
+        <span>✦</span>
+        <div>
+            <h2>VITALITY</h2>
+            <small>YOUR CONDITION</small>
+        </div>
+        <span>✦</span>
+    </div>
+
+    <div class="status-row">
+        <div class="status-icon health-icon">♥</div>
+        <div class="status-content">
+            <div class="status-label"><span>HEALTH</span><b id="health-value">-- / --</b></div>
+            <div class="bar-track"><div id="health-bar" class="bar-fill health-fill"></div></div>
+        </div>
+    </div>
+
+    <div class="status-row">
+        <div class="status-icon hunger-icon">✧</div>
+        <div class="status-content">
+            <div class="status-label"><span>HUNGER</span><b id="hunger-value">--</b></div>
+            <div class="bar-track"><div id="hunger-bar" class="bar-fill hunger-fill"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- TOP RIGHT: ACADEMY TIMETABLE -->
+<section id="schedule-panel" class="ornate-panel">
+    <div class="academy-header">
+        <div class="crest">
+            <span>✦</span>
+            <b>✧</b>
+            <span>✦</span>
+        </div>
+        <h1>THE ACADEMY</h1>
+        <p>MAGICAL EDUCATION</p>
+        <div class="gold-divider"><span>✧</span></div>
+    </div>
+
+    <div class="schedule-grid">
+        <div class="schedule-item">
+            <span>DAY</span>
+            <b id="schedule-day">SYNCING</b>
+        </div>
+        <div class="schedule-item">
+            <span>TIME</span>
+            <b id="schedule-time">--:--</b>
+        </div>
+        <div class="schedule-item">
+            <span>PERIOD</span>
+            <b id="schedule-period">SYNCING</b>
+        </div>
+        <div class="schedule-item">
+            <span>CURFEW</span>
+            <b id="schedule-curfew" class="gold-text">21:00</b>
+        </div>
+    </div>
+
+    <div class="gold-divider"><span>✧</span></div>
+
+    <div class="activity-block">
+        <div class="activity-heading">CURRENT ACTIVITY</div>
+        <div id="schedule-current" class="activity-name">Awaiting timetable</div>
+        <div id="schedule-detail" class="activity-detail"></div>
+    </div>
+
+    <div class="activity-block next-activity">
+        <div class="activity-heading">NEXT ACTIVITY</div>
+        <div id="schedule-next" class="activity-name">—</div>
+        <div id="schedule-next-time" class="activity-detail"></div>
+    </div>
+</section>
+
+<!-- BOTTOM LEFT: EXISTING LIVE MINIMAP -->
+<section id="academy-minimap">
+    <div class="map-outer">
+        <div class="map-frame">
+            <img id="academy-map-image" alt="Academy minimap">
+            <div class="map-crosshair"></div>
+            <div class="map-player"></div>
+        </div>
+    </div>
+    <div class="map-caption"><span>✦</span> ACADEMY GROUNDS <span>✦</span></div>
+</section>
+
+<!-- BOTTOM RIGHT: EQUIPPED SPELLS -->
+<section id="spell-panel">
+    <div class="spell-heading">EQUIPPED SPELLS</div>
+    <div class="spell-slots">
+        <div class="spell-slot">
+            <div class="diamond"><span>✦</span></div>
+            <small>1</small>
+        </div>
+        <div class="spell-slot">
+            <div class="diamond"><span>✧</span></div>
+            <small>2</small>
+        </div>
+        <div class="spell-slot">
+            <div class="diamond"><span>◇</span></div>
+            <small>3</small>
+        </div>
+        <div class="spell-slot">
+            <div class="diamond"><span>✥</span></div>
+            <small>4</small>
+        </div>
+    </div>
+</section>
+
+<div id="academy-notice"></div>
+
+<script>
+console.log("[academy-ui] Magical Academy HUD loaded.");
+
+let academyMapAnchor = null;
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value == null ? "—" : value;
+}
+
+function setBar(id, percentage) {
+    const element = document.getElementById(id);
+    if (!element) return;
+    const value = Number(percentage);
+    element.style.width = Math.max(0, Math.min(100, value || 0)) + "%";
+}
+
+window.addEventListener("academy:health", event => {
+    const data = event.detail;
+    if (!data) return;
+
+    setBar("health-bar", data.percentage);
+    setText("health-value", data.current + " / " + data.maximum);
+});
+
+window.addEventListener("academy:hunger", event => {
+    const data = event.detail;
+    if (!data) return;
+
+    setBar("hunger-bar", data.percentage);
+    setText("hunger-value",
+        data.current != null ? data.current + "%" : Math.round(data.percentage) + "%"
+    );
+});
+
+window.addEventListener("academy:minimap", event => {
+    const data = event.detail;
+    if (!data || !data.image || !data.anchor) return;
+
+    const image = document.getElementById("academy-map-image");
+    image.src = data.image;
+    academyMapAnchor = data.anchor;
+});
+
+window.addEventListener("academy:minimap:position", event => {
+    const data = event.detail;
+    if (!data || !academyMapAnchor) return;
+
+    const image = document.getElementById("academy-map-image");
+    const frame = document.querySelector(".map-frame");
+    const player = document.querySelector(".map-player");
+
+    if (!image || !frame || !player) return;
+
+    const scale = (frame.clientWidth * 2) / academyMapAnchor.extent;
+    const shiftX = -(data.y - academyMapAnchor.y) * scale;
+    const shiftY = (data.x - academyMapAnchor.x) * scale;
+
+    image.style.transform =
+        "translate3d(" + shiftX + "px, " + shiftY + "px, 0)";
+
+    player.style.transform =
+        "translate(-50%, -65%) rotate(" + data.yaw + "deg)";
+});
+
+window.addEventListener("academy:schedule:data", event => {
+    const data = event.detail || {};
+
+    const lessons = Array.isArray(data.lessons) ? data.lessons : [];
+    const parts = String(data.time || "00:00").split(":").map(Number);
+    const now = parts[0] * 60 + parts[1];
+
+    const activeLesson = lessons.find(lesson => {
+        const start = String(lesson.start || "00:00").split(":").map(Number);
+        const startMinute = start[0] * 60 + start[1];
+        return now >= startMinute &&
+            now < startMinute + Number(lesson.duration || 0);
+    });
+
+    setText("schedule-day", data.day);
+    setText("schedule-time", data.time);
+    setText("schedule-period", activeLesson ? activeLesson.subject : data.period);
+    setText("schedule-curfew", data.curfew);
+    setText("schedule-current", activeLesson ? activeLesson.subject : data.current);
+    setText("schedule-detail", activeLesson
+        ? (activeLesson.professor || "") + " • " + (activeLesson.room || "")
+        : data.detail
+    );
+    setText("schedule-next", data.next);
+    setText("schedule-next-time", data.nextTime);
+});
+
+window.addEventListener("academy:notice", event => {
+    const data = event.detail || {};
+    const notice = document.getElementById("academy-notice");
+    notice.textContent = data.message || "";
+});
+
+window.addEventListener("keydown", event => {
+    if (event.key === "F6" && !event.repeat) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof callEvent === "function") {
+            callEvent("academy:mouse:lock", null);
+        }
+    }
+}, true);
+
+if (typeof callEvent === "function") {
+    callEvent("academy:ready", null);
+}
+</script>
+</body>
+</html>

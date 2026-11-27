@@ -1,0 +1,62 @@
+{
+  "first": "George",
+  "last": "Higgens",
+  "age": 33,
+  "look": {
+    "faceGear": "GA_Face_004",
+    "facialHair": "M_Facial_zBase_ConductorMustache",
+    "facialHairColor": "#a9a6a2",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "George",
+      "last": "Higgens"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale007",
+      "browShape": "EyebrowMale004",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "FaceMale001",
+      "hairColour": "HairColorMale010",
+      "hairStyle": "HairMale045",
+      "marking0": "MarkingMale000d",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 62,
+      "ambition": 13,
+      "loyalty": 70,
+      "curiosity": 72
+    },
+    "house": "Ravenclaw",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-25T02:12:35.593Z",
+    "completedAt": "2026-11-26T02:36:33.166Z"
+  },
+  "createdAt": "2026-11-25T02:12:35.593Z",
+  "hunger": 100,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 368427.75,
+    "y": -451912.5,
+    "z": -81909.75,
+    "yaw": 54.2256743679587
+  }
+}

@@ -1,0 +1,504 @@
+const fs = require("node:fs/promises");
+const fsSync = require("node:fs");
+const path = require("node:path");
+
+const DATA_DIR = path.join(__dirname, "data");
+
+console.log("[academy-characters] SERVER SCRIPT STARTED");
+
+function getCharacterFile(nickname) {
+    const safeName = String(nickname || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "");
+
+    if (!safeName) return null;
+
+    return path.join(DATA_DIR, safeName + ".json");
+}
+
+async function loadCharacter(nickname) {
+    const file = getCharacterFile(nickname);
+    if (!file) return null;
+
+    try {
+        return JSON.parse(await fs.readFile(file, "utf8"));
+    } catch (error) {
+        if (error.code !== "ENOENT") {
+            console.error("[academy-characters] LOAD ERROR:", error);
+        }
+        return null;
+    }
+}
+
+async function saveCharacter(nickname, character) {
+    const file = getCharacterFile(nickname);
+    if (!file) throw new Error("Invalid player nickname");
+
+    await fs.mkdir(DATA_DIR, { recursive: true });
+
+    const temporaryFile = file + ".tmp";
+
+    await fs.writeFile(
+        temporaryFile,
+        JSON.stringify(character, null, 2),
+        "utf8"
+    );
+
+    await fs.rename(temporaryFile, file);
+}
+
+const HUNGER_MAX = 100;
+const HUNGER_PER_MEAL = 25;
+const HUNGER_EAT_COOLDOWN_MS = 8000;
+const hungerEatCooldowns = new Map();
+
+function clampHunger(value) {
+    const number = Number(value);
+    return Number.isFinite(number) ? Math.max(0, Math.min(HUNGER_MAX, number)) : 0;
+}
+
+function sendHunger(player, value) {
+    if (!player || !player.connected) return;
+    const current = clampHunger(value);
+    player.emit("academy:hunger", JSON.stringify({
+        current,
+        percentage: current
+    }));
+}
+
+function foodIsServed() {
+    const meal = World.meal;
+    if (["breakfast", "lunch", "dinner", "dessert"].includes(meal)) return true;
+    if (meal !== "game") return false;
+
+    const minuteOfDay = Number(World.hour) * 60 + Number(World.minute);
+    return Number.isFinite(minuteOfDay) && minuteOfDay >= 360 && minuteOfDay < 1200;
+}
+
+function createSortingProfile() {
+    return {
+        personality: {
+            courage: 0,
+            ambition: 0,
+            loyalty: 0,
+            curiosity: 0
+        },
+        house: null,
+        ceremonyCompleted: false,
+        assignedAt: new Date().toISOString()
+    };
+}
+
+
+// HOGWARTS HOUSE NAMEPLATES
+const houseNameplates = new Map();
+
+const HOUSE_PLATE_STYLES = {
+    Gryffindor: {
+        crest: "[G]",
+        accent: "#D7A34A",
+        plate: "#401A19"
+    },
+    Slytherin: {
+        crest: "[S]",
+        accent: "#A9C9B5",
+        plate: "#102B25"
+    },
+    Ravenclaw: {
+        crest: "[R]",
+        accent: "#83B8D9",
+        plate: "#14283E"
+    },
+    Hufflepuff: {
+        crest: "[H]",
+        accent: "#E6C45E",
+        plate: "#382B13"
+    }
+};
+
+function updateHouseNameplate(player, character) {
+    if (!player || !player.connected || !character) return;
+
+    const first = String(character.first || "").trim();
+    const last = String(character.last || "").trim();
+    const fullName = `${first} ${last}`.trim().slice(0, 64);
+    if (!fullName) return;
+
+    const assignedHouse =
+        character.sorting?.ceremonyCompleted === true &&
+        HOUSE_PLATE_STYLES[character.sorting.house]
+            ? character.sorting.house
+            : null;
+
+    const isAuror = fullName.toLowerCase() === "daemon hawthorn";
+
+    const accent = isAuror
+        ? "#FFFFFF"
+        : assignedHouse
+            ? HOUSE_PLATE_STYLES[assignedHouse].accent
+            : "#B9A77D";
+
+    const plate = isAuror
+        ? "#202020"
+        : assignedHouse
+            ? HOUSE_PLATE_STYLES[assignedHouse].plate
+            : "#25232A";
+
+    const heading = isAuror
+        ? "AUROR"
+        : assignedHouse || "AWAITING SORTING";
+
+    const safeName = fullName.replaceAll("{", "{{");
+    const created = [];
+
+    try {
+        // Small heading above the main name plaque.
+        const headingLabel = TextLabel.create(0, 0, 0, heading, {
+            markup: false,
+            attachTo: player,
+            offset: { x: 0, y: 0, z: 54 },
+            anchor: "bottom",
+            fontSize: 13,
+            color: accent,
+            style: "none",
+            shadow: {
+                offsetX: 1,
+                offsetY: 2,
+                blur: 2,
+                color: "#99000000"
+            },
+            drawDistance: 3500,
+            fadeDistance: 2600,
+            occlusion: true
+        });
+        created.push(headingLabel);
+
+        // Main character name plaque.
+        const nameLabel = TextLabel.create(0, 0, 0, safeName, {
+            markup: true,
+            attachTo: player,
+            offset: { x: 0, y: 0, z: 48 },
+            anchor: "bottom",
+            fontSize: 18,
+            color: "#FFFFFF",
+            style: "none",
+            shadow: {
+                offsetX: 1,
+                offsetY: 2,
+                blur: 2,
+                color: "#99000000"
+            },
+            drawDistance: 3500,
+            fadeDistance: 2600,
+            occlusion: true
+        });
+        created.push(nameLabel);
+
+        const previous = houseNameplates.get(player.id);
+        if (Array.isArray(previous)) {
+            previous.forEach(label => label?.destroy());
+        } else {
+            previous?.destroy();
+        }
+
+        houseNameplates.set(player.id, created);
+
+        player.setNametagVisible(false);
+        player.setNametagHealthVisible(false);
+
+        console.log(
+            "[academy-characters] TWO-PART NAMEPLATE UPDATED:",
+            player.nickname,
+            heading
+        );
+    } catch (error) {
+        created.forEach(label => label?.destroy());
+        console.error(
+            "[academy-characters] NAMEPLATE ERROR:",
+            player.nickname,
+            error
+        );
+    }
+}
+
+
+// RESTORE LAST OVERLAND SPAWN BEFORE THE JOINING LOAD BEGINS
+const pendingCharacterSpawns = new Map();
+
+Events.on("playerConnecting", async (connection) => {
+    const account = String(connection.nickname || "").trim().toLowerCase();
+    const file = getCharacterFile(account);
+    if (!file) return;
+
+    try {
+        const saved = JSON.parse(await fs.readFile(file, "utf8"));
+        const last = saved?.lastLocation;
+
+        if (
+            last?.areaId === "Overland" &&
+            [last.x, last.y, last.z, last.yaw].every(Number.isFinite) &&
+            !(last.x === 0 && last.y === 0 && last.z === 0)
+        ) {
+            pendingCharacterSpawns.set(account, last);
+        } else if (last?.areaId === "Overland") {
+            console.warn("[academy-characters] INVALID SAVED SPAWN IGNORED:", account, JSON.stringify(last));
+        }
+    } catch (error) {
+        if (error.code !== "ENOENT") {
+            console.error("[academy-characters] LAST SPAWN LOAD ERROR:", error);
+        }
+    }
+});
+
+Events.on("playerConnect", (player) => {
+    const account = String(player.nickname || "").trim().toLowerCase();
+    const last = pendingCharacterSpawns.get(account);
+    pendingCharacterSpawns.delete(account);
+
+    if (!last) return;
+
+    try {
+        player.setSpawn({
+            position: { x: last.x, y: last.y, z: last.z },
+            yaw: last.yaw
+        });
+        console.log("[academy-characters] LAST LOCATION SPAWN SET:", account);
+    } catch (error) {
+        console.error("[academy-characters] LAST SPAWN SET ERROR:", error);
+    }
+});
+
+Events.on("playerDisconnect", async (player) => {
+    const nickname = String(player.nickname || "").trim();
+    const labels = houseNameplates.get(player.id);
+
+    if (Array.isArray(labels)) {
+        labels.forEach(label => label?.destroy());
+    } else {
+        labels?.destroy();
+    }
+
+    houseNameplates.delete(player.id);
+
+    try {
+        const position = player.position;
+        const location = player.location();
+        const rotation = player.rotation;
+        const euler = rotation?.toEuler?.();
+
+        const yaw = Number.isFinite(location?.yaw)
+            ? location.yaw
+            : Number.isFinite(euler?.z)
+                ? euler.z * (180 / Math.PI)
+                : null;
+
+        console.log(
+            "[academy-characters] DISCONNECT SPAWN DATA:",
+            nickname,
+            "LOCATION:", JSON.stringify(location),
+            "POSITION:", JSON.stringify(position),
+            "ROTATION:", JSON.stringify(rotation),
+            "EULER:", JSON.stringify(euler),
+            "YAW:", yaw
+        );
+
+        if (
+            position &&
+            [position.x, position.y, position.z].every(Number.isFinite) &&
+            yaw !== null
+        ) {
+            const saved = await loadCharacter(nickname);
+
+            if (saved?.look) {
+                saved.lastLocation = {
+                    areaId: location?.areaId || "Overland",
+                    x: position.x,
+                    y: position.y,
+                    z: position.z,
+                    yaw
+                };
+
+                await saveCharacter(nickname, saved);
+
+                console.log(
+                    "[academy-characters] LAST LOCATION SAVED:",
+                    nickname,
+                    JSON.stringify(saved.lastLocation)
+                );
+            }
+        }
+    } catch (error) {
+        console.error(
+            "[academy-characters] LAST LOCATION SAVE ERROR:",
+            error?.stack || error?.message || String(error),
+            JSON.stringify(error)
+        );
+    }
+});
+
+Events.on("loadingFinished", async (player) => {
+    console.log("[academy-characters] CHECKING CHARACTER:", player.nickname);
+
+
+    const saved = await loadCharacter(player.nickname);
+
+    if (!player.connected) return;
+    sendHunger(player, saved ? saved.hunger : 0);
+
+    if (saved && saved.look) {
+        player.emit("academy:characters:select", JSON.stringify({
+            first: saved.first || "",
+            last: saved.last || "",
+            age: saved.age || null,
+            house: saved.sorting?.ceremonyCompleted ? saved.sorting.house : "Unaffiliated",
+            lastLocation: saved.lastLocation || null
+        }));
+        console.log("[academy-characters] CHARACTER SELECTION OPENED:", player.nickname);
+        return;
+    }
+
+    console.log("[academy-characters] NEW CHARACTER REQUIRED:", player.nickname);
+
+    player.emit("academy:characters:inspect", "{}");
+});
+
+
+Events.onClient("academy:characters:play", async (player) => {
+    try {
+        const saved = await loadCharacter(player.nickname);
+
+        if (!player.connected || !saved?.look) {
+            if (player.connected) {
+                player.sendChat("Your saved character could not be loaded. Contact staff.");
+            }
+            return;
+        }
+
+        player.setLook(saved.look, (error) => {
+            if (!player.connected) return;
+
+            if (error) {
+                console.error("[academy-characters] SELECTED CHARACTER RESTORE FAILED:", error.code);
+                player.sendChat("Your character appearance could not be restored.");
+                return;
+            }
+
+            if (saved.first && saved.last) {
+                player.setNametagText(`${saved.first} ${saved.last}`);
+            }
+
+            if (
+                saved.sorting?.ceremonyCompleted &&
+                ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"].includes(saved.sorting.house)
+            ) {
+                player.house = saved.sorting.house;
+            }
+
+            updateHouseNameplate(player, saved);
+            player.emit("academy:characters:entered", "{}");
+            console.log("[academy-characters] PLAYER ENTERED AS:", player.nickname);
+        });
+    } catch (error) {
+        console.error("[academy-characters] CHARACTER SELECTION ERROR:", error);
+    }
+});
+
+Events.onClient("academy:characters:save", async (player, data) => {
+    try {
+        if (!data || typeof data !== "object") return;
+
+        const first = String(data.first || "").trim();
+        const last = String(data.last || "").trim();
+        const age = Number(data.age);
+        const look = data.look;
+
+        if (!first || first.length > 24) return;
+        if (!last || last.length > 24) return;
+        if (!Number.isInteger(age) || age < 11 || age > 100) return;
+
+        if (!look || typeof look !== "object") return;
+        if (look.format !== "arcanemp-look") return;
+        if (!look.presets || typeof look.presets !== "object") return;
+        if (Object.keys(look.presets).length === 0) return;
+
+        // Never overwrite an existing character or generate a replacement house.
+        const existing = await loadCharacter(player.nickname);
+
+        if (existing && existing.look) {
+            console.log("[academy-characters] EXISTING CHARACTER PROTECTED:", player.nickname);
+            return;
+        }
+
+        const sorting = createSortingProfile();
+
+        await saveCharacter(player.nickname, {
+            first,
+            last,
+            age,
+            look,
+            sorting,
+            hunger: 0,
+            createdAt: new Date().toISOString()
+        });
+
+        updateHouseNameplate(player, {
+            first,
+            last,
+            sorting,
+        });
+        console.log("[academy-characters] CHARACTER NAMEPLATE SET:", first, last);
+        console.log("[academy-characters] CHARACTER SAVED:", player.nickname);
+
+    } catch (error) {
+        console.error("[academy-characters] SAVE ERROR:", error);
+    }
+});
+
+
+Events.onClient("academy:hunger:request", async (player) => {
+    try {
+        const saved = await loadCharacter(player.nickname);
+        sendHunger(player, saved ? saved.hunger : 0);
+    } catch (error) {
+        console.error("[academy-characters] HUNGER LOAD ERROR:", error);
+    }
+});
+
+Events.onClient("academy:hunger:eat", async (player) => {
+    try {
+        if (!player.connected || player.location()?.regionId !== "HOG_GreatHall") return;
+
+        if (!foodIsServed()) {
+            player.sendChat("There is no food being served in the Great Hall right now.");
+            return;
+        }
+
+        const account = String(player.nickname || "").trim().toLowerCase();
+        const now = Date.now();
+        const lastMeal = hungerEatCooldowns.get(account) || 0;
+        if (!account || now - lastMeal < HUNGER_EAT_COOLDOWN_MS) return;
+
+        const saved = await loadCharacter(player.nickname);
+        if (!saved) {
+            sendHunger(player, 0);
+            return;
+        }
+
+        const current = clampHunger(saved.hunger);
+        if (current >= HUNGER_MAX) {
+            sendHunger(player, current);
+            player.sendChat("You are full.");
+            return;
+        }
+
+        hungerEatCooldowns.set(account, now);
+        saved.hunger = Math.min(HUNGER_MAX, current + HUNGER_PER_MEAL);
+        await saveCharacter(player.nickname, saved);
+
+        sendHunger(player, saved.hunger);
+        player.sendChat("You enjoy a meal. Hunger: " + saved.hunger + "%.");
+    } catch (error) {
+        console.error("[academy-characters] HUNGER UPDATE ERROR:", error);
+    }
+});

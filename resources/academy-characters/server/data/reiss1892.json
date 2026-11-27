@@ -1,0 +1,66 @@
+{
+  "first": "Cornelius",
+  "last": "Blackthorne",
+  "age": 24,
+  "look": {
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHairColor": "#1c1410",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Cornelius",
+      "last": "Blackthorne"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale007",
+      "browShape": "EyebrowMale004",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "FaceMale006",
+      "hairColour": "HairColorMale010",
+      "hairStyle": "SunghoonShaved",
+      "marking0": "MarkingMale000d",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    },
+    "wandStyle": "T003_M00_H001_M01"
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": "Slytherin",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-26T22:24:31.880Z",
+    "formerStudent": true,
+    "completedAt": "2026-11-26T22:24:31.883Z"
+  },
+  "hunger": 96,
+  "createdAt": "2026-11-26T22:24:31.880Z",
+  "occupation": "Auror",
+  "backstory": "",
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 368211.25,
+    "y": -451606,
+    "z": -81909.75,
+    "yaw": -98.19448781025511
+  },
+  "heightRoll": 5
+}

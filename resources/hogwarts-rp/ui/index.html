@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Hogwarts RP</title>
+</head>
+<body>
+<main id="hud" class="hud">
+  <div class="crest">✦</div><div class="vitals"><div><span>HEALTH</span><b id="healthText">—</b><i><em id="healthBar"></em></i></div><div><span>HUNGER</span><b id="hungerText">—</b><i><em id="hungerBar" class="gold"></em></i></div></div>
+  <section class="schedule"><div class="eyebrow">HOGWARTS · TIMETABLE</div><strong id="clock">--:--</strong><div>NOW <b id="currentPeriod">Loading</b></div><div>NEXT <b id="nextPeriod">—</b></div></section>
+  <div class="spellslots" id="spellslots"></div>
+</main>
+<div id="toast" class="toast"></div>
+<section id="sortingCeremony" class="sorting-ceremony hidden"></section>
+<section id="radial" class="radial hidden"><div class="ring"><div class="radialTitle">HOGWARTS<br><small>hold TAB · release to close</small></div><button data-page="spellbook" class="r1">SPELLBOOK</button><button data-page="floo" class="r2">FLOO NETWORK</button><button data-page="inventory" class="r3">INVENTORY</button><button data-page="map" class="r4">MAP</button><button data-page="character" class="r5">CHARACTER</button><button data-page="ministry" class="r6">MINISTRY</button></div></section>
+<section id="panel" class="panel hidden"><header><div><div class="eyebrow">WIZARDING ACADEMY ROLEPLAY</div><h1 id="heading">The Academy</h1></div><button id="close" class="close">✕</button></header>
+  <nav id="tabs"><button data-tab="players">Players <kbd>P</kbd></button><button data-tab="spellbook">Spellbook</button><button data-tab="inventory">Inventory</button><button data-tab="map">Map <kbd>M</kbd></button><button data-tab="floo">Floo Network</button><button data-tab="train">Hogwarts Express</button><button data-tab="character">Character</button><button data-tab="ministry">Ministry</button><button data-tab="teaching" class="staff hidden">Teaching</button><button data-tab="points" class="staff hidden">House points</button></nav>
+  <div id="content"></div>
+</section>
+<script src="app.js"></script>
+</body></html>

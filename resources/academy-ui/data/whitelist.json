@@ -1,0 +1,39 @@
+{
+  "allowed": {
+    "flamingdelta": {
+      "by": "existing player",
+      "at": "2026-11-26T21:11:26.935Z"
+    },
+    "mortica_": {
+      "by": "existing player",
+      "at": "2026-11-26T21:11:26.935Z"
+    },
+    "reiss1892": {
+      "by": "existing player",
+      "at": "2026-11-26T21:11:26.935Z"
+    },
+    "theretroholic": {
+      "by": "existing player",
+      "at": "2026-11-26T21:11:26.935Z"
+    },
+    "startedcoast": {
+      "by": "existing player",
+      "at": "2026-11-26T21:11:26.935Z"
+    },
+    "talktome2352": {
+      "by": "existing player",
+      "at": "2026-11-26T21:11:26.935Z"
+    },
+    "sivbrit": {
+      "by": "reiss1892",
+      "at": "2026-11-27T13:47:31.811Z",
+      "via": "code"
+    },
+    "player": {
+      "by": "reiss1892",
+      "at": "2026-11-27T14:17:18.677Z",
+      "via": "code"
+    }
+  },
+  "pending": {}
+}
