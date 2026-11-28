@@ -1250,3 +1250,38 @@ Events.on("chatCommand", (player, message, command) => {
     adminData = function (player) { return Object.assign(baseAdminData2(player), { whitelist: wlData() }); };
 }
 console.log("[academy-whitelist] " + (WHITELIST_ENABLED ? "On" : "OFF") + ": " + Object.keys(whitelist.allowed).length + " whitelisted, " + wlData().pending.length + " waiting.");
+
+// ===== WL_WEB_V1: lets the web whitelist panel use this same whitelist =====
+// The panel drops requests in /opt/arcanemp/whitelist-web/inbox; they run through wlApprove/wlRemove/wlDeny here,
+// exactly like the F6 -> WHITELIST tab, and the answer goes to outbox. state.json is a live copy for the panel.
+{
+    const WLW_DIR = "/opt/arcanemp/whitelist-web";
+    const WLW_IN = path.join(WLW_DIR, "inbox"), WLW_OUT = path.join(WLW_DIR, "outbox");
+    const wlwWrite = (file, text) => { const tmp = file + ".tmp"; fs.writeFileSync(tmp, text); fs.renameSync(tmp, file); };
+    const wlwTick = () => {
+        try {
+            if (!fs.existsSync(WLW_IN)) return;
+            for (const f of fs.readdirSync(WLW_IN).sort()) {
+                if (!/^[A-Za-z0-9_-]+\.json$/.test(f)) continue;
+                const p = path.join(WLW_IN, f);
+                let d = null;
+                try { d = JSON.parse(fs.readFileSync(p, "utf8")); } catch (_) { d = null; }
+                try { fs.unlinkSync(p); } catch (_) {}
+                if (!d) continue;
+                const by = "web:" + String(d.by || "staff").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 32);
+                const v = String(d.value || "").slice(0, 64);
+                let r;
+                try {
+                    r = d.action === "approve" ? wlApprove(v, by)
+                      : d.action === "remove" ? wlRemove(v, by)
+                      : d.action === "deny" ? wlDeny(v, by)
+                      : { ok: false, message: "Unknown action." };
+                } catch (e) { console.error("[academy-whitelist] web action failed:", e); r = { ok: false, message: "That didn't work. Check the server log." }; }
+                try { wlwWrite(path.join(WLW_OUT, f), JSON.stringify(r)); } catch (_) {}
+            }
+            wlwWrite(path.join(WLW_DIR, "state.json"), JSON.stringify(Object.assign(wlData(), { at: Date.now() })));
+        } catch (e) { /* panel not installed or folder not writable */ }
+    };
+    setInterval(wlwTick, 1000);
+    console.log("[academy-whitelist] Web panel bridge on.");
+}
