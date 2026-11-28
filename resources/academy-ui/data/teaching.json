@@ -172,12 +172,15 @@
       "Spell_Incendio",
       "Spell_Levioso",
       "Spell_Lumos",
-      "Spell_Petrificus",
       "Spell_Protego",
       "Spell_Reparo",
       "Spell_Revelio",
       "Spell_TransformationOverland",
-      "Spell_Wingardium"
+      "Spell_Wingardium",
+      "Spell_Imperius",
+      "Spell_Crucio",
+      "Spell_AvadaKedavra",
+      "Spell_Petrificus"
     ],
     "thorleif_odinson": [
       "Spell_Accio",
@@ -214,6 +217,41 @@
     ]
   },
   "history": [
+    {
+      "student": "mortica_",
+      "spell": "Spell_Petrificus",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T13:54:38.588Z"
+    },
+    {
+      "student": "mortica_",
+      "spell": "Spell_Petrificus",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T13:54:36.611Z"
+    },
+    {
+      "student": "mortica_",
+      "spell": "Spell_AvadaKedavra",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T13:53:31.959Z"
+    },
+    {
+      "student": "mortica_",
+      "spell": "Spell_Crucio",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T13:53:31.959Z"
+    },
+    {
+      "student": "mortica_",
+      "spell": "Spell_Imperius",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T13:53:31.959Z"
+    },
     {
       "student": "mortica_",
       "spell": "Spell_Imperius",
@@ -1575,41 +1613,6 @@
     {
       "student": "thorleif_odinson",
       "spell": "Spell_Disillusionment",
-      "teacher": "thorleif_odinson",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T03:51:58.337Z"
-    },
-    {
-      "student": "thorleif_odinson",
-      "spell": "Spell_Conjuration",
-      "teacher": "thorleif_odinson",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T03:51:58.337Z"
-    },
-    {
-      "student": "thorleif_odinson",
-      "spell": "Spell_AvadaKedavra",
-      "teacher": "thorleif_odinson",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T03:51:58.337Z"
-    },
-    {
-      "student": "thorleif_odinson",
-      "spell": "Spell_Alohomora_L3",
-      "teacher": "thorleif_odinson",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T03:51:58.337Z"
-    },
-    {
-      "student": "thorleif_odinson",
-      "spell": "Spell_TransformationOverland",
-      "teacher": "thorleif_odinson",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T03:51:58.337Z"
-    },
-    {
-      "student": "thorleif_odinson",
-      "spell": "Spell_Protego",
       "teacher": "thorleif_odinson",
       "lesson": "Admin Menu",
       "time": "2026-11-28T03:51:58.337Z"
