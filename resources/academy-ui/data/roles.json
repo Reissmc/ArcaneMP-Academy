@@ -1,13 +1,13 @@
 {
   "reiss1892": {
     "roles": [
+      "Headmaster",
       "Admin",
-      "Auror",
       "Graduate"
     ],
     "legacy": "admin",
     "updatedBy": "reiss1892",
-    "updatedAt": "2026-11-28T13:55:33.728Z"
+    "updatedAt": "2026-11-28T15:45:00.232Z"
   },
   "talktome2352": {
     "roles": [

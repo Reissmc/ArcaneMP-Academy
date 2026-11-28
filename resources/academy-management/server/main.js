@@ -773,12 +773,12 @@ const ADMIN_ROLES_FILE = path.join(DATA, "roles.json");
 const ADMIN_OWNER = "reiss1892";
 const ADMIN_YEARS = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6", "Year 7"];
 const ADMIN_ROLE_GROUPS = [
-    ["Staff", ["Gamemaster", "Admin"]],
+    ["Staff", ["Headmaster", "Gamemaster", "Admin"]],
     ["Faction", ["Professor", "Auror", "Head Auror", "Head of Auror Office"]],
     ["Student", ADMIN_YEARS.concat(["Prefect", "Graduate"])],
 ];
 const ADMIN_ALL_ROLES = ADMIN_ROLE_GROUPS.flatMap(g => g[1]);
-const ADMIN_STAFF = ["Gamemaster", "Admin"];
+const ADMIN_STAFF = ["Headmaster", "Gamemaster", "Admin"];
 const ADMIN_ALWAYS_SPELLS = ["Spell_Stupefy"];   // applySpells always gives Stupefy
 
 let adminRoles = load(ADMIN_ROLES_FILE, {});
@@ -915,7 +915,12 @@ Events.onClient("academy:admin:apply", (player, raw) => {
         const by = key(nickname(player));
         const target = findOnline(acct);
         if (!acct || !target) { reply(false, "That player isn't connected any more."); return; }
-        const wantRoles = Array.isArray(d.roles) ? d.roles.map(String) : [];
+        let wantRoles = Array.isArray(d.roles) ? d.roles.map(String) : [];
+        // HEADMASTER_V1: only the character Daemon Hawthorn can be Headmaster
+        if (wantRoles.includes("Headmaster") && !adminRolesOf(acct).includes("Headmaster") && !__hmIsDaemon(acct)) {
+            wantRoles = wantRoles.filter(r => r !== "Headmaster");
+            try { player.emit("academy:notice", JSON.stringify({ message: "Headmaster can only be given to Daemon Hawthorn." })); } catch (_) {}
+        }
         const wantSpells = Array.isArray(d.spells) ? d.spells.map(String) : [];
 
         const before = adminRolesOf(acct);
@@ -1284,4 +1289,14 @@ console.log("[academy-whitelist] " + (WHITELIST_ENABLED ? "On" : "OFF") + ": " +
     };
     setInterval(wlwTick, 1000);
     console.log("[academy-whitelist] Web panel bridge on.");
+}
+
+
+// HEADMASTER_V1: is this account currently playing Daemon Hawthorn?
+function __hmIsDaemon(acct) {
+    try {
+        const f = path.join(__dirname, "..", "..", "academy-characters", "server", "data", String(acct).toLowerCase().replace(/[^a-z0-9_-]/g, "") + ".json");
+        const ch = JSON.parse(fs.readFileSync(f, "utf8"));
+        return String(ch.first || "").trim().toLowerCase() === "daemon" && String(ch.last || "").trim().toLowerCase() === "hawthorn";
+    } catch (_) { return false; }
 }

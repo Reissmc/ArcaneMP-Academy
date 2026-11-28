@@ -1086,6 +1086,9 @@ function nameplateTitle(nick) {
     const legacy = (read("permissions.json") || {})[k];
     const entry = (read("roles.json") || {})[k];
     const roles = entry && Array.isArray(entry.roles) ? entry.roles : [];
+    if (roles.includes("Headmaster")) {   // HEADMASTER_V1: only while playing Daemon Hawthorn
+        try { const ch = JSON.parse(fsSync.readFileSync(getCharacterFile(k), "utf8")); if (String(ch.first || "").toLowerCase() === "daemon" && String(ch.last || "").toLowerCase() === "hawthorn") return "Headmaster"; } catch (_) {}
+    }
     if (legacy === "headprofessor") return "Head Professor";
     if (legacy === "professor" || roles.includes("Professor")) return "Professor";
     if (roles.includes("Head of Auror Office")) return "Head of Auror Office";
