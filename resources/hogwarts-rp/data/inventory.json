@@ -2313,7 +2313,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -2339,6 +2339,86 @@
       "stats": null
     },
     {
+      "itemId": "Face_009_Basic",
+      "holder": "ActorBackpack",
+      "variation": "e562590402b441bdb4487dd6c9b97369",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Hand_007_Basic",
+      "holder": "ActorBackpack",
+      "variation": "a298a52b8e1946c2a71d0be2bc40d74c",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Head_009_Common",
+      "holder": "ActorBackpack",
+      "variation": "313b6dc7c3e44e04b457af165246a3bb",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Neck_014_Basic",
+      "holder": "ActorBackpack",
+      "variation": "8efa92b9a1954c44b96c49a124c2eb82",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Outfit_067_Common",
       "holder": "ActorBackpack",
       "variation": "c355df18453349878f79b80ab35927e4",
@@ -2347,6 +2427,26 @@
       "unique": true,
       "identified": true,
       "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_100_Basic",
+      "holder": "ActorBackpack",
+      "variation": "54d847fd943946dd93aed516303a21eb",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
