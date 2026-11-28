@@ -452,20 +452,32 @@ if (typeof callEvent === "function") callEvent("academy:ready", null);
 </script>
 <!-- /SPELL ICONS -->
 <script id="HUD_SCALE">
-// HUD_SCALE: makes the on-screen HUD smaller. 1 = original size, 0.8 = 80%.
+// HUD_SCALE v2: shrinks HUD blocks toward the corner/edge they sit on, measured by what's actually visible.
+// Sizes: 1 = original. Change a number to resize that block.
 (function () {
-  const SCALE = 0.75, IDS = ["schedule-panel", "bottom-left", "spell-panel", "wf-hud"];
+  const SCALES = { "schedule-panel": 0.8, "bottom-left": 0.8, "wf-hud": 0.8, "spell-panel": 0.95 };
+  function visible(el) {
+    let L = Infinity, T = Infinity, R = -Infinity, B = -Infinity;
+    for (const n of [el, ...el.querySelectorAll("*")]) {
+      const r = n.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+      L = Math.min(L, r.left); T = Math.min(T, r.top); R = Math.max(R, r.right); B = Math.max(B, r.bottom);
+    }
+    return L === Infinity ? el.getBoundingClientRect() : { left: L, top: T, right: R, bottom: B };
+  }
   function apply() {
-    for (const id of IDS) {
+    for (const [id, scale] of Object.entries(SCALES)) {
       const el = document.getElementById(id); if (!el) continue;
       el.style.scale = "1";
-      const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
-      const ox = cx < W / 3 ? "left" : cx > W * 2 / 3 ? "right" : "center", oy = cy < H / 2 ? "top" : "bottom";
-      el.style.transformOrigin = ox + " " + oy;   // shrink toward the corner/edge it sits on
-      el.style.scale = String(SCALE);
+      const box = el.getBoundingClientRect(), v = visible(el), W = innerWidth, H = innerHeight;
+      const cx = (v.left + v.right) / 2, cy = (v.top + v.bottom) / 2;
+      const x = cx < W / 3 ? v.left : cx > W * 2 / 3 ? v.right : cx;
+      const y = cy < H / 2 ? v.top : v.bottom;
+      el.style.transformOrigin = (x - box.left) + "px " + (y - box.top) + "px";
+      el.style.scale = String(scale);
     }
   }
-  addEventListener("load", () => setTimeout(apply, 300)); addEventListener("resize", apply); setTimeout(apply, 1500);
+  addEventListener("load", () => setTimeout(apply, 300)); addEventListener("resize", apply);
+  setTimeout(apply, 1500); setTimeout(apply, 5000);
 })();
 </script>
 </body>
