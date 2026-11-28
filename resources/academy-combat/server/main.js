@@ -54,7 +54,7 @@ function applyRules() {
             who: "everyone",
             defeat: "kneel",
             kneelSeconds: 0,   // the downed timer below stands players up
-            curses: cfg.curses ? "on" : "off"
+            curses: "on"   // AUROR_CURSES_V1: always on at game level; the policy below decides who they work for
         });
     } catch (e) { console.error("[academy-combat] Pvp.configure failed:", e.message); }
     try { World.setEncounterPolicy(cfg.pve ? "server" : "suppressed"); } catch (e) { console.error("[academy-combat] encounter policy failed:", e.message); }
@@ -65,10 +65,29 @@ function zoneAt(pos) {
     for (const z of cfg.zones) { if (Math.hypot(pos.x - z.x, pos.y - z.y, pos.z - z.z) <= z.r) return z; }
     return null;
 }
+// AUROR_CURSES_V1: Unforgivables work for Aurors and staff; for everyone only when /pvp curses on.
+const CURSE_RE = /AvadaKedavra|Avada_Kedavra|Crucio|Imperius|Imperio/i;
+let curseKeysLogged = false;
+function isCurseHit(hit) {
+    for (const v of Object.values(hit || {})) if (typeof v === "string" && CURSE_RE.test(v)) {
+        if (!curseKeysLogged) { curseKeysLogged = true; console.log("[academy-combat] curse hit fields: " + Object.keys(hit).join(",")); }
+        return true;
+    }
+    return false;
+}
+function canCurse(player) {
+    try { if (isStaff(player)) return true; } catch (_) {}
+    try {
+        const f = require("path").join(__dirname, "..", "..", "academy-menu", "data", "occupations.json");
+        const occ = JSON.parse(require("fs").readFileSync(f, "utf8"))[String(player.nickname || "").trim().toLowerCase()];
+        return /auror/i.test(typeof occ === "string" ? occ : (occ && (occ.name || occ.occupation)) || "");
+    } catch (_) { return false; }
+}
 Pvp.setPolicy((hit) => {
     const a = byId(hit.casterId), v = byId(hit.victimId);
     if (!a || !v) return false;
     if (zoneAt(a.position) || zoneAt(v.position)) return false;   // no fighting in safe zones
+    if (!cfg.curses && isCurseHit(hit) && !canCurse(a)) return false;   // only Aurors (and staff) unless /pvp curses on
     return undefined;
 });
 

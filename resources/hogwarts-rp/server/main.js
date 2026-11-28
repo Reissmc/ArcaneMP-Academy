@@ -105,8 +105,17 @@ function setCharacterName(player) {
   if (c && c.first && c.last) player.setNametagText((c.first + " " + c.last).slice(0, 64));
   if (c && validHouse(c.house)) player.house = c.house;
 }
+function isAurorForSpells(player) {
+  try {
+    const occ = JSON.parse(fs.readFileSync(path.join(ROOT, "../academy-menu/data/occupations.json"), "utf8"))[account(player)];
+    const name = typeof occ === "string" ? occ : (occ && (occ.name || occ.occupation)) || "";
+    return /auror/i.test(name);
+  } catch (_) { return false; }
+}
 function applySpellPolicy(player) {
-  const learned = [...new Set(["Spell_Stupefy", ...(state.teaching[account(player)] || [])])];
+  // UNFORGIVABLES_V1: Aurors (and staff) have all three Unforgivable Curses unlocked.
+  const curses = (isAurorForSpells(player) || isStaff(player)) ? ["Spell_AvadaKedavra", "Spell_Crucio", "Spell_Imperius"] : [];
+  const learned = [...new Set(["Spell_Stupefy", ...curses, ...(state.teaching[account(player)] || [])])];
   const unlocked = new Set(learned);
   send(player, "hogwarts-rp:spell-policy", {
     unlocked: learned,

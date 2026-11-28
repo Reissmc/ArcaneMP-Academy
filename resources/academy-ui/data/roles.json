@@ -32,11 +32,12 @@
   "theretroholic": {
     "roles": [
       "Admin",
-      "Professor"
+      "Professor",
+      "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "viking0355",
-    "updatedAt": "2026-11-26T21:24:03.827Z"
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-11-28T00:46:34.207Z"
   },
   "mortica_": {
     "roles": [
