@@ -1,11 +1,41 @@
 {
  "totals": {
   "Gryffindor": 0,
-  "Hufflepuff": 10,
+  "Hufflepuff": -10,
   "Ravenclaw": 0,
   "Slytherin": 0
  },
  "log": [
+  {
+   "at": "2026-11-28T02:16:33.571Z",
+   "house": "Hufflepuff",
+   "amount": -10,
+   "target": null,
+   "targetNick": null,
+   "by": "Robert Thorsby",
+   "byNick": "flamingdelta",
+   "reason": "dark forrest"
+  },
+  {
+   "at": "2026-11-28T02:16:30.293Z",
+   "house": "Hufflepuff",
+   "amount": 10,
+   "target": "Robert Thorsby",
+   "targetNick": "flamingdelta",
+   "by": "Cornelius Blackthorne",
+   "byNick": "reiss1892",
+   "reason": "Good"
+  },
+  {
+   "at": "2026-11-28T02:16:21.037Z",
+   "house": "Hufflepuff",
+   "amount": -20,
+   "target": "Robert Thorsby",
+   "targetNick": "flamingdelta",
+   "by": "Cornelius Blackthorne",
+   "byNick": "reiss1892",
+   "reason": "Bye"
+  },
   {
    "at": "2026-11-27T14:22:27.956Z",
    "house": "Hufflepuff",
