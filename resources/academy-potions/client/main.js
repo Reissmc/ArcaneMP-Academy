@@ -1,7 +1,7 @@
 // academy-potions client: F at a cauldron opens the brewing screen.
 const URL = "fw://resources/academy-potions/ui/index.html";
-const RANGE = 300;   // cm
-let view = null, open = false, cauldrons = [], prompt = false;
+const RANGE = 170;   // cm  (PROMPT_NEAREST_V2: only the cauldron you are standing at)
+let view = null, open = false, cauldrons = [], prompt = false, promptId = null;
 const parse = (raw) => { if (raw && typeof raw === "object") return raw; try { return JSON.parse(raw); } catch (_) { return null; } };
 
 try { view = Web.createView(URL, { visible: false, focus: false, zIndex: 6200 }); } catch (e) { console.log("[academy-potions] view failed: " + e); }
@@ -13,7 +13,7 @@ function near() {
     cauldrons.forEach(c => { const d = Math.hypot(c.x - p.x, c.y - p.y, (c.z - p.z) * 0.6); if (d < bd) { bd = d; best = c; } });
     return best && bd <= RANGE ? best : null;
 }
-function hidePrompt() { if (prompt) { try { Hud.hidePrompt(); } catch (_) {} prompt = false; } }
+function hidePrompt() { if (prompt) { try { Hud.hidePrompt(); } catch (_) {} prompt = false; promptId = null; } }
 function show() {
     if (!view || open) return;
     open = true; hidePrompt();
@@ -47,6 +47,8 @@ Key.bind("f", () => { if (open || !view) return; if (near()) { try { Events.emit
 setInterval(() => {
     if (open || !cauldrons.length) { if (!open) hidePrompt(); return; }
     const c = near();
-    if (c && !prompt) { try { Hud.showPrompt(Key.getLabel("f"), "Brew a potion", c.x, c.y, c.z + 110); prompt = true; } catch (_) {} }
-    else if (!c) hidePrompt();
-}, 300);
+    if (!c) { hidePrompt(); return; }
+    if (promptId !== c.id) {
+        try { if (prompt) Hud.hidePrompt(); Hud.showPrompt(Key.getLabel("f"), "Brew a potion", c.x, c.y, c.z + 110); prompt = true; promptId = c.id; } catch (_) {}
+    }
+}, 250);
