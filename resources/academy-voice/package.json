@@ -1,0 +1,9 @@
+{
+  "name": "academy-voice",
+  "version": "1.0.0",
+  "mafiahub": {
+    "clientScripts": ["client/main.js"],
+    "serverScripts": ["server/main.js"],
+    "files": ["ui/**"]
+  }
+}

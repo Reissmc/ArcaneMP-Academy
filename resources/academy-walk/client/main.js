@@ -20,3 +20,25 @@ setInterval(() => {
     const g = gait(); if (!g) return;
     try { if (g.get() === "jog") g.set("walk"); } catch (_) {}
 }, 1000);
+
+// VOICEPROBE (client half)
+Events.on("academy:walk:voiceprobe", () => {
+    const names = (o) => { try { const k = new Set(); let p = o; while (p && p !== Object.prototype) { Object.getOwnPropertyNames(p).forEach(x => k.add(x)); p = Object.getPrototypeOf(p); } return [...k].filter(x => x !== "constructor").sort(); } catch (_) { return []; } };
+    const RE = /voice|talk|mic|speak|proxim|radio|whisper|shout/i, lines = [];
+    for (const g of names(globalThis)) if (RE.test(g)) lines.push("game " + g + ": " + names(globalThis[g]).join(", "));
+    lines.push("LocalPlayer voice-ish: " + names(LocalPlayer).filter(n => RE.test(n)).join(", "));
+    if (typeof Audio !== "undefined") lines.push("Audio: " + names(Audio).join(", "));
+    lines.push("all game globals: " + names(globalThis).filter(n => /^[A-Z]/.test(n)).join(", "));
+    Events.emitServer("academy:walk:report", JSON.stringify({ lines: lines.map(l => "VOICE " + l) }));
+});
+
+// VOICEPROBE2: the full Voice list and its current settings
+Events.on("academy:walk:voiceprobe", () => {
+    const names = (o) => { try { const k = new Set(); let p = o; while (p && p !== Object.prototype) { Object.getOwnPropertyNames(p).forEach(x => k.add(x)); p = Object.getPrototypeOf(p); } return [...k].filter(x => x !== "constructor").sort(); } catch (_) { return []; } };
+    const r = (f) => { try { const v = f(); return v === undefined ? "ok" : JSON.stringify(v).slice(0, 240); } catch (e) { return "ERR " + String(e).slice(0, 160); } };
+    const all = names(Voice), lines = [];
+    for (let i = 0; i < all.length; i += 12) lines.push("V2 Voice: " + all.slice(i, i + 12).join(", "));
+    for (const k of all) if (/^(get|is|has|list|tiers)/.test(k) && typeof Voice[k] === "function") lines.push("V2   " + k + "() = " + r(() => Voice[k]()));
+    lines.push("V2 _speakerProbe: " + r(() => LocalPlayer._speakerProbe()));
+    Events.emitServer("academy:walk:report", JSON.stringify({ lines }));
+});

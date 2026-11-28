@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap');
+html,body{margin:0;background:transparent;overflow:hidden;pointer-events:none;font-family:'Cormorant Garamond',Georgia,serif}
+#vc{position:fixed;left:18px;top:18px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;min-width:210px;
+  background:linear-gradient(160deg,rgba(26,18,30,.86),rgba(12,9,15,.86));border:1px solid rgba(198,164,94,.45);border-radius:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.5);color:#f3e6c4;transition:opacity .3s}
+#vc.hide{opacity:0}
+.mic{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle at 50% 40%,#3a2c40,#1a1220);border:2px solid #6b5a3a;transition:border-color .12s,box-shadow .12s}
+.mic svg{width:22px;height:22px;fill:none;stroke:#b9a780;stroke-width:2;stroke-linecap:round;transition:stroke .12s}
+#vc.talking .mic{border-color:#8ee09a;box-shadow:0 0 0 3px rgba(142,224,154,.18),0 0 16px rgba(142,224,154,.55)}
+#vc.talking .mic svg{stroke:#c9f5cf}
+.ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(142,224,154,.0);transition:border-color .1s}
+#vc.off .mic{border-color:#7a3a34}#vc.off .mic svg{stroke:#c26a5f}
+.txt{display:flex;flex-direction:column;gap:3px}
+.mode{font-family:'Cinzel',serif;font-weight:700;font-size:15px;letter-spacing:.18em;color:#ead49b}
+.pips{display:flex;gap:4px;margin-left:8px}.pips i{width:16px;height:4px;border-radius:2px;background:rgba(198,164,94,.25)}
+.pips i.on{background:#e0b85a;box-shadow:0 0 6px rgba(224,184,90,.6)}
+.row{display:flex;align-items:center}
+.sub{font-size:14px;font-style:italic;color:#b9a780}
+.level{height:3px;width:100%;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;margin-top:2px}
+.level b{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fc47e,#c9f5cf);transition:width .1s}
+.flash{animation:flash .5s ease}
+@keyframes flash{0%{border-color:#f2d58a;box-shadow:0 0 22px rgba(242,213,138,.6)}100%{}}
+</style>
+</head>
+<body>
+<div id="vc" class="hide">
+  <div class="mic"><div class="ring"></div><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></div>
+  <div class="txt">
+    <div class="row"><span class="mode" id="mode">TALK</span><span class="pips"><i></i><i></i><i></i></span></div>
+    <div class="sub" id="sub">Heard up to 25 m</div>
+    <div class="level"><b id="lvl"></b></div>
+    <div class="sub" id="keys" style="font-size:12px;font-style:normal;letter-spacing:.04em;color:#8a7a5a">L change · hold Mouse 4 to talk</div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const NAMES = ["WHISPER", "TALK", "SHOUT"];
+let last = -1;
+window.addEventListener("academy:voice:state", (e) => {
+  const d = e.detail || {}, vc = $("vc");
+  vc.classList.toggle("hide", !!d.hidden);
+  vc.classList.toggle("off", !d.enabled || !d.mic);
+  vc.classList.toggle("talking", !!d.talking);
+  const t = Math.max(0, Math.min(2, d.tier | 0));
+  $("mode").textContent = !d.mic ? "NO MIC" : !d.enabled ? "MUTED" : NAMES[t];
+  document.querySelectorAll(".pips i").forEach((p, i) => p.classList.toggle("on", i <= t));
+  $("sub").textContent = d.range ? "Heard up to " + Math.round(d.range / 100) + " m" : "";
+  $("lvl").style.width = Math.min(100, Math.round((d.level || 0) * 180)) + "%";
+  $("keys").textContent = "L change · " + (d.mode === "pushToTalk" ? "hold " + (d.ptt || "push-to-talk") + " to talk" : "open mic");
+  if (d.tier !== last) { if (last !== -1) { vc.classList.remove("flash"); void vc.offsetWidth; vc.classList.add("flash"); } last = d.tier; }
+});
+</script>
+</body>
+</html>
