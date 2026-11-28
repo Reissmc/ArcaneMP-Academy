@@ -1339,6 +1339,26 @@
       }
     },
     {
+      "itemId": "Head_019_Common",
+      "holder": "ActorBackpack",
+      "variation": "dc3d9de64be74baf8b6253074341abf1",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Head_022_Basic",
       "holder": "ActorBackpack",
       "variation": "e7c9168a8d2f474c995b7df116aff5a4",
@@ -1426,7 +1446,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1446,7 +1466,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1559,6 +1579,26 @@
       }
     },
     {
+      "itemId": "Outfit_104_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "232562c4efb5434e811f8a2274589a0a",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Outfit_110_Rare",
       "holder": "ActorBackpack",
       "variation": "b7d6841e67464c3fbf8dd1bc1a13d218",
@@ -1582,6 +1622,26 @@
       "itemId": "Outfit_111_Rare",
       "holder": "ActorBackpack",
       "variation": "723a0528abae4362b8fe04ca90111f67",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_117_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "14f1ae3b561349fcb8ec7bdfb1bc6d04",
       "count": 1,
       "kind": "gear",
       "unique": true,
