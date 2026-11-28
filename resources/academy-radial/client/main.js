@@ -424,3 +424,11 @@ try {
     console.log("[academy-radial] exams bridge failed: " + error);
 }
 // ===== /EXAMS_BRIDGE_V1 =====
+
+// ===== TIMETABLE_BRIDGE_V1: ESC timetable talks to academy-menu =====
+try {
+    Web.on(radialView, "tt:request", () => { try { Events.emitServer("academy:timetable:request", {}); } catch (_) {} });
+    Web.on(radialView, "tt:save", (d) => { try { Events.emitServer("academy:timetable:save", typeof d === "string" ? d : JSON.stringify(d || {})); } catch (_) {} });
+    Web.on(radialView, "tt:remove", (d) => { try { Events.emitServer("academy:timetable:remove", typeof d === "string" ? d : JSON.stringify(d || {})); } catch (_) {} });
+    Events.on("academy:timetable:data", (payload) => { try { Web.emit(radialView, "tt:data", payload); } catch (_) {} });
+} catch (error) { console.log("[academy-radial] timetable bridge failed: " + error); }

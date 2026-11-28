@@ -243,3 +243,51 @@ function houseCupData() {
     }));
     return { standings, recent, since: (hp && hp.since) || null };
 }
+
+// ===== TIMETABLE_V1: the ESC timetable grid; staff book lessons into its squares =====
+const TT_ROWS = [[360,390,"Wake Up"],[390,420,"Morning Routine"],[420,450,"Breakfast"],[450,480,"Free / Prep"],[480,540,"Period 1"],[540,600,"Period 2"],[600,630,"Break"],[630,690,"Period 3"],[690,750,"Period 4"],[750,780,"Lunch"],[780,810,"Free Period"],[810,870,"Period 5"],[870,930,"Period 6"],[930,990,"Period 7"],[990,1050,"Clubs / Quidditch"],[1050,1080,"Free Time"],[1080,1140,"Dinner"],[1140,1200,"Evening Study"],[1200,1260,"Astronomy / Detention"],[1260,1320,"Common Room"],[1320,1380,"Prefect Patrol"],[1380,1440,"Curfew"],[0,360,"Lights Out"]];
+function ttIsStaff(player) {
+    const acc = account(player);
+    const ui = (f) => { const file = findFile(path.join("academy-ui", "data", f)); return (file && readJson(file, {})) || {}; };
+    if (["admin", "headprofessor", "professor"].includes(ui("permissions.json")[acc])) return true;
+    const e = ui("roles.json")[acc];
+    return !!(e && Array.isArray(e.roles) && e.roles.some(r => /^(admin|gamemaster|professor|head ?professor|headmaster)$/i.test(r)));
+}
+function ttFile() { return findFile(path.join("academy-ui", "data", "lessons.json")) || path.join(__dirname, "..", "..", "academy-ui", "data", "lessons.json"); }
+function ttRaw() { const l = readJson(ttFile(), []); return Array.isArray(l) ? l : []; }
+function ttSend(p) {
+    try { p.emit("academy:timetable:data", JSON.stringify({ staff: ttIsStaff(p), today: gameWeekday(), now: (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0), rows: TT_ROWS, lessons: lessons() })); } catch (_) {}
+}
+const ttAll = () => { try { (PlayerManager.getAll() || []).forEach(ttSend); } catch (_) {} };
+const ttParse = (raw) => { if (raw && typeof raw === "object") return raw; try { return JSON.parse(raw); } catch (_) { return {}; } };
+const ttClean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, n);
+Events.onClient("academy:timetable:request", (p) => ttSend(p));
+Events.onClient("academy:timetable:save", (p, raw) => {
+    if (!ttIsStaff(p)) return;
+    const d = ttParse(raw), row = TT_ROWS.find(r => r[0] === Number(d.start)), day = Number(d.day), subject = ttClean(d.subject, 60);
+    if (!row || !(day >= 0 && day <= 6) || !subject) return;
+    const list = ttRaw();
+    list.push({ id: "tt" + Date.now().toString(36), subject, room: ttClean(d.room, 60), professor: p.nickname, description: ttClean(d.description, 200),
+        startMinute: row[0], duration: (row[1] > row[0] ? row[1] : 1440) - row[0], days: [day], createdBy: p.nickname, createdAt: new Date().toISOString() });
+    writeJson(ttFile(), list);
+    try { Events.emit("academy:lessons:changed"); } catch (_) {}
+    console.log("[academy-menu] " + p.nickname + " booked " + subject + " on day " + day + " at " + row[0]);
+    ttAll();
+});
+Events.onClient("academy:timetable:remove", (p, raw) => {
+    if (!ttIsStaff(p)) return;
+    const d = ttParse(raw), row = TT_ROWS.find(r => r[0] === Number(d.start)), day = Number(d.day);
+    if (!row) return;
+    const end = row[1] > row[0] ? row[1] : 1440;
+    const list = ttRaw().map(l => {
+        const st = Number(l.startMinute) || 0;
+        if (st >= row[0] && st < end && String(l.subject) === String(d.subject) && Array.isArray(l.days) && l.days.map(Number).includes(day)) {
+            return Object.assign({}, l, { days: l.days.map(Number).filter(x => x !== day) });
+        }
+        return l;
+    }).filter(l => !Array.isArray(l.days) || l.days.length);
+    writeJson(ttFile(), list);
+    try { Events.emit("academy:lessons:changed"); } catch (_) {}
+    console.log("[academy-menu] " + p.nickname + " removed " + d.subject + " on day " + day + " at " + row[0]);
+    ttAll();
+});

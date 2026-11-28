@@ -2184,6 +2184,116 @@ callEvent("radial:ready", null);
 </script>
 <!-- /EXAMS_TAB_V1 -->
 
+<!-- TIMETABLE_UI_V1 -->
+<style>
+#amSchedule.tt-on #amDays,#amSchedule.tt-on #amLessons{display:none!important}
+#ttWrap{position:relative;width:min(100%,1000px);margin:0 auto 18px}
+#ttIn{position:absolute;left:0;top:0;width:1344px;height:1792px;transform-origin:0 0;background:url(timetable.jpg) 0 0/1344px 1792px no-repeat}
+.tt-band{position:absolute;pointer-events:none;background:linear-gradient(90deg,rgba(255,200,90,.42),rgba(255,200,90,.18));box-shadow:0 0 0 2px rgba(200,140,40,.85),0 0 18px rgba(255,190,80,.55);mix-blend-mode:multiply}
+.tt-nowtag{position:absolute;pointer-events:none;font:700 15px 'Cinzel',Georgia,serif;letter-spacing:1.5px;color:#fff3c8;background:#8e1b2a;padding:2px 8px;border:1px solid #e2b874;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.tt-col{position:absolute;pointer-events:none;box-shadow:inset 0 0 0 3px rgba(190,130,30,.75);background:rgba(255,205,110,.10)}
+.tt-cell{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2px 4px}
+.tt-cell.staff{cursor:pointer}.tt-cell.staff:hover{background:rgba(190,140,60,.18);box-shadow:inset 0 0 0 2px rgba(150,100,30,.6)}
+.tt-cell.full{cursor:pointer;background:linear-gradient(180deg,#efe2c2,#e4d3ab);box-shadow:inset 0 0 0 1px rgba(110,75,30,.5),inset 0 0 12px rgba(150,110,50,.25)}
+.tt-cell.full:hover{filter:brightness(1.05)}
+.tt-cell.now.full{background:linear-gradient(180deg,#f8e2a6,#eccb7c)}
+.tt-cell b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;font:700 18px 'Cormorant Garamond',Georgia,serif;line-height:1.02;color:#2e1a08;overflow:hidden}
+.tt-cell small{display:block;max-width:100%;font:italic 600 14px 'Cormorant Garamond',Georgia,serif;color:#6a4a24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-cell .more{font:700 12px Georgia,serif;color:#8e1b2a}
+.tt-pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:640px;padding:26px 30px 24px;z-index:5;color:#2e1d0c;
+ background:radial-gradient(ellipse at 30% 20%,#f4e8ca,transparent 60%),linear-gradient(180deg,#ece0bf,#dfcda2);border:2px solid #3a2410;box-shadow:0 0 0 3px #8a6a34,0 0 0 6px #1a1208,0 30px 60px rgba(0,0,0,.75)}
+.tt-pop h3{margin:0 0 4px;font:700 30px 'Cinzel',Georgia,serif;letter-spacing:2px;color:#3e260c}
+.tt-pop .sub{font:italic 600 21px 'Cormorant Garamond',Georgia,serif;color:#6a4a24;margin-bottom:14px}
+.tt-pop label{display:block;margin:12px 0 5px;font:700 14px 'Cinzel',Georgia,serif;letter-spacing:2px;color:#5a3e1e}
+.tt-pop input{width:100%;padding:9px 12px;font:600 22px 'Cormorant Garamond',Georgia,serif;color:#24160a;background:rgba(255,250,235,.7);border:1.5px solid #8a6a34;outline:none}
+.tt-pop input:focus{border-color:#3e260c}
+.tt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tt-chips span{padding:4px 10px;font:600 17px 'Cormorant Garamond',Georgia,serif;border:1px solid #8a6a34;cursor:pointer;background:rgba(255,250,235,.5)}
+.tt-chips span:hover{background:#d9bf86}
+.tt-pop .btns{display:flex;gap:12px;margin-top:20px}
+.tt-pop button{flex:1;height:52px;cursor:pointer;font:600 22px 'Cormorant Garamond',Georgia,serif;letter-spacing:1px;color:#f2e2bc;background:linear-gradient(180deg,#4a3420,#2a1c10);border:2px solid #1a0f06;box-shadow:inset 0 0 0 2px #8a6a3a}
+.tt-pop button.gold{color:#3a240c;background:linear-gradient(180deg,#e4c37c,#b48a44);box-shadow:inset 0 0 0 2px #f6dc98}
+.tt-pop button.red{color:#ffe1da;background:linear-gradient(180deg,#a8483a,#6e2419);box-shadow:inset 0 0 0 2px #f3b4a5}
+.tt-pop .entry{padding:10px 0;border-bottom:1px solid rgba(110,80,40,.3);font:600 21px 'Cormorant Garamond',Georgia,serif}
+.tt-pop .entry b{font-size:24px;color:#24160a}.tt-pop .entry i{display:block;color:#6a4a24}
+.tt-pop .entry button{float:right;flex:none;width:auto;height:40px;padding:0 16px;font-size:18px;margin-top:4px}
+.tt-hint{position:absolute;left:0;right:0;top:300px;text-align:center;font:italic 600 22px 'Cormorant Garamond',Georgia,serif;color:#f2dca8;text-shadow:0 2px 4px #000;pointer-events:none}
+</style>
+<script>
+(function(){
+  const sched=document.getElementById("amSchedule"); if(!sched)return;
+  sched.classList.add("tt-on");
+  const wrap=document.createElement("div");wrap.id="ttWrap";wrap.innerHTML='<div id="ttIn"></div>';sched.appendChild(wrap);
+  const inn=wrap.firstChild;
+  const call=(n,d)=>{try{if(typeof callEvent==="function")callEvent(n,JSON.stringify(d||{}));}catch(_){}};
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const hhmm=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+":"+String(mm).padStart(2,"0")+(h<12?" AM":" PM");};
+  // positions measured from the picture (1344 x 1792)
+  const ROWY=[418,488,550,614,678,734,787,840,893,946,997,1046,1096,1144,1194,1245,1298,1349,1402,1454,1506,1557,1610,1665];
+  const COLX=[405,523,647,762,878,1000,1127,1250];
+  const DAYS=[1,2,3,4,5,6,0], DAYNAME=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const SUBJECTS=["Charms","Transfiguration","Potions","Herbology","Defence Against the Dark Arts","Astronomy","History of Magic","Magical Theory","Flying","Care of Magical Creatures","Ancient Runes","Divination","Arithmancy","Quidditch Practice","Duelling Club","Detention"];
+  let D=null,pop=null;
+  function fit(){const w=wrap.clientWidth||900,s=w/1344;inn.style.transform="scale("+s+")";wrap.style.height=Math.round(1792*s)+"px";}
+  addEventListener("resize",fit);
+  function rowIndex(now){return D.rows.findIndex(r=>r[1]>r[0]?(now>=r[0]&&now<r[1]):(now>=r[0]&&now<(r[1]||1440)));}
+  function inRow(l,r){const end=r[1]>r[0]?r[1]:1440;return l.start>=r[0]&&l.start<end;}
+  function render(){
+    fit(); if(!D){inn.innerHTML="";return;}
+    const ri=rowIndex(D.now), ci=DAYS.indexOf(D.today);
+    let h="";
+    if(ci>=0)h+='<div class="tt-col" style="left:'+COLX[ci]+'px;top:345px;width:'+(COLX[ci+1]-COLX[ci])+'px;height:'+(1665-345)+'px"></div>';
+    if(ri>=0){h+='<div class="tt-band" style="left:92px;top:'+ROWY[ri]+'px;width:'+(1250-92)+'px;height:'+(ROWY[ri+1]-ROWY[ri])+'px"></div>';
+      h+='<div class="tt-nowtag" style="left:20px;top:'+(ROWY[ri]+(ROWY[ri+1]-ROWY[ri])/2-12)+'px">NOW</div>';}
+    D.rows.forEach((r,i)=>DAYS.forEach((d,j)=>{
+      const ls=(D.lessons||[]).filter(l=>l.days.includes(d)&&inRow(l,r));
+      const st='left:'+(COLX[j]+2)+'px;top:'+(ROWY[i]+2)+'px;width:'+(COLX[j+1]-COLX[j]-4)+'px;height:'+(ROWY[i+1]-ROWY[i]-4)+'px';
+      if(ls.length){const l=ls[0];h+='<div class="tt-cell full'+(i===ri&&d===D.today?" now":"")+'" data-r="'+i+'" data-d="'+d+'" style="'+st+'"><b>'+esc(l.subject)+'</b>'+(l.professor?'<small>'+esc(l.professor)+'</small>':"")+(ls.length>1?'<span class="more">+'+(ls.length-1)+' more</span>':"")+'</div>';}
+      else if(D.staff)h+='<div class="tt-cell staff" data-r="'+i+'" data-d="'+d+'" title="Book a lesson" style="'+st+'"></div>';
+    }));
+    h+='<div class="tt-hint">'+(D.staff?"Click a + to book a lesson. Click a booked lesson to see or remove it.":"Click a lesson for details.")+'</div>';
+    inn.innerHTML=h; pop=null;
+  }
+  function closePop(){if(pop){pop.remove();pop=null;}}
+  function stopKeys(el){el.querySelectorAll("input").forEach(t=>t.addEventListener("keydown",ev=>{if(ev.key!=="Escape")ev.stopPropagation();if(ev.key==="Enter"){const b=el.querySelector(".gold");b&&b.click();}}));}
+  function openCell(i,d){
+    closePop(); const r=D.rows[i], ls=(D.lessons||[]).filter(l=>l.days.includes(d)&&inRow(l,r));
+    pop=document.createElement("div");pop.className="tt-pop";
+    const when=DAYNAME[d]+" · "+hhmm(r[0])+" · "+r[2];
+    if(ls.length&&!pop.dataset.add){
+      pop.innerHTML='<h3>'+esc(r[2].toUpperCase())+'</h3><div class="sub">'+esc(when)+'</div>'+ls.map((l,k)=>'<div class="entry">'+(D.staff?'<button class="red" data-rm="'+k+'">Remove</button>':"")+'<b>'+esc(l.subject)+'</b><i>'+esc([l.professor,l.room,hhmm(l.start)+" – "+hhmm((l.start+l.duration)%1440)].filter(Boolean).join(" · "))+'</i>'+(l.description?'<i>'+esc(l.description)+'</i>':"")+'</div>').join("")+
+        '<div class="btns">'+(D.staff?'<button class="gold" id="ttAdd">Book another</button>':"")+'<button id="ttClose">Close</button></div>';
+      inn.appendChild(pop);
+      pop.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const l=ls[+b.dataset.rm];call("tt:remove",{start:r[0],day:d,subject:l.subject});closePop();});
+      const a=pop.querySelector("#ttAdd");if(a)a.onclick=()=>{closePop();editor(i,d);};
+      pop.querySelector("#ttClose").onclick=closePop;return;
+    }
+    closePop(); if(D.staff) editor(i,d);
+  }
+  function editor(i,d){
+    const r=D.rows[i];pop=document.createElement("div");pop.className="tt-pop";
+    pop.innerHTML='<h3>BOOK A LESSON</h3><div class="sub">'+esc(DAYNAME[d]+" · "+hhmm(r[0])+" · "+r[2])+'</div>'+
+      '<label>SUBJECT</label><input id="ttS" maxlength="60" placeholder="e.g. Charms"><div class="tt-chips">'+SUBJECTS.map(s=>'<span>'+esc(s)+'</span>').join("")+'</div>'+
+      '<label>ROOM (OPTIONAL)</label><input id="ttR" maxlength="60" placeholder="e.g. Charms Classroom">'+
+      '<label>NOTE (OPTIONAL)</label><input id="ttN" maxlength="200" placeholder="e.g. Bring your wand. Years 1 to 3.">'+
+      '<div class="btns"><button class="gold" id="ttOk">Book it</button><button id="ttX">Cancel</button></div>';
+    inn.appendChild(pop);stopKeys(pop);
+    pop.querySelectorAll(".tt-chips span").forEach(c=>c.onclick=()=>{pop.querySelector("#ttS").value=c.textContent;});
+    pop.querySelector("#ttOk").onclick=()=>{const s=pop.querySelector("#ttS").value.trim();if(!s){pop.querySelector("#ttS").focus();return;}
+      call("tt:save",{start:r[0],day:d,subject:s,room:pop.querySelector("#ttR").value,description:pop.querySelector("#ttN").value});closePop();};
+    pop.querySelector("#ttX").onclick=closePop;setTimeout(()=>{const f=pop&&pop.querySelector("#ttS");f&&f.focus();},50);
+  }
+  inn.addEventListener("click",e=>{if(e.target.closest(".tt-pop"))return;const c=e.target.closest(".tt-cell");if(c)openCell(+c.dataset.r,+c.dataset.d);else closePop();});
+  const request=()=>call("tt:request");
+  window.addEventListener("tt:data",ev=>{try{D=typeof ev.detail==="string"?JSON.parse(ev.detail):ev.detail;}catch(_){return;}const keep=pop&&pop.querySelector("input");if(!keep)render();});
+  window.addEventListener("menu:data",request);
+  document.addEventListener("click",e=>{if(e.target.closest('[data-am-sub="schedule"],[data-am-tab="student"]'))setTimeout(()=>{request();fit();},30);});
+  setInterval(()=>{if(sched.classList.contains("active")&&!(pop&&pop.querySelector("input")))request();},60000);
+  setTimeout(fit,100);
+})();
+</script>
+<!-- /TIMETABLE_UI_V1 -->
+
 </body>
 </html>
 <!-- TAB_WHEEL_V2 -->
