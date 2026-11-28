@@ -34,5 +34,29 @@
   "core": "Dragon Heartstring",
   "flex": "Unyielding",
   "length": "13"
+ },
+ "thorleif_odinson": {
+  "style": "T015_M02_H011_M02",
+  "bought": "2026-11-28T04:26:08.717Z",
+  "wood": 15,
+  "woodFinish": 2,
+  "handle": 11,
+  "handleFinish": 2,
+  "loreWood": "Alder",
+  "core": "Phoenix Feather",
+  "flex": "Quite Bendy",
+  "length": "14½"
+ },
+ "flamingdelta": {
+  "style": "T026_M02_H011_M01",
+  "bought": "2026-11-28T04:25:28.701Z",
+  "wood": 26,
+  "woodFinish": 2,
+  "handle": 11,
+  "handleFinish": 1,
+  "loreWood": "Cherry",
+  "core": "Dragon Heartstring",
+  "flex": "Quite Bendy",
+  "length": "14"
  }
 }

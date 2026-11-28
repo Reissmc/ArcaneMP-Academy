@@ -233,7 +233,8 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T026_M02_H011_M01"
     },
     "createdAt": "2026-11-25T02:06:29.761Z",
     "migratedFrom": "academy-characters"
@@ -365,11 +366,13 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T006_M02_H010_M02"
     },
     "createdAt": "2026-11-28T03:42:56.039Z",
     "migratedFrom": "academy-characters"
