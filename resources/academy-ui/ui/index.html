@@ -456,7 +456,7 @@ if (typeof callEvent === "function") callEvent("academy:ready", null);
 // HUD_SCALE v2: shrinks HUD blocks toward the corner/edge they sit on, measured by what's actually visible.
 // Sizes: 1 = original. Change a number to resize that block.
 (function () {
-  const SCALES = { "schedule-panel": 0.8, "bottom-left": 0.8, "wf-hud": 0.8, "spell-panel": 0.95 };
+  const SCALES = { "schedule-panel": 0.89, "bottom-left": 0.8, "wf-hud": 0.8, "spell-panel": 0.95 };
   function visible(el) {
     let L = Infinity, T = Infinity, R = -Infinity, B = -Infinity;
     for (const n of [el, ...el.querySelectorAll("*")]) {
@@ -549,5 +549,6 @@ const seal=document.createElement("span");seal.className="sc2-seal";seal.innerHT
 </script>
 <!-- /SCHEDULE_STYLE_V2 -->
 
+<!-- SCHEDULE_BIGGER_V1 -->
 </body>
 </html>

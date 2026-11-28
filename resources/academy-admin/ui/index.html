@@ -461,5 +461,86 @@ textarea,select,.mini-in{border:1.5px solid #8a6630;border-radius:2px;background
 </script>
 <!-- /ADMIN_STYLE_V2 -->
 
+<!-- FIXSELECT_V1: the game can't draw normal dropdown lists, so every <select> gets a themed one that works in-game -->
+<style>
+.fs-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-width:120px;min-height:34px;padding:6px 12px;cursor:pointer;
+  font:inherit;font-size:16px;color:#f1e4c4;text-align:left;border:1.5px solid #8a6630;border-radius:2px;background:linear-gradient(180deg,rgba(30,21,15,.95),rgba(14,10,8,.95));
+  box-shadow:inset 0 0 8px rgba(0,0,0,.5)}
+.fs-btn:hover,.fs-btn.open{border-color:#e6bf6a;box-shadow:0 0 0 1px rgba(230,191,106,.35),inset 0 0 8px rgba(0,0,0,.5)}
+.fs-btn.dis{opacity:.5;cursor:default}
+.fs-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-btn i{font-style:normal;color:#e0b45e;font-size:11px;transition:transform .15s}
+.fs-btn.open i{transform:rotate(180deg)}
+.fs-list{position:fixed;z-index:2147483000;max-height:300px;overflow-y:auto;box-sizing:border-box;padding:4px;
+  border:1.5px solid #b38a45;border-radius:2px;background:linear-gradient(180deg,#1d1519,#0e0a0c);
+  box-shadow:0 0 0 2px #0d0a0c,0 0 0 3px #7d5d2c,0 12px 30px rgba(0,0,0,.75);font-family:'Cormorant Garamond',Georgia,serif}
+.fs-list::-webkit-scrollbar{width:7px}.fs-list::-webkit-scrollbar-thumb{background:rgba(208,166,86,.45);border-radius:3px}
+.fs-opt{padding:7px 12px;font-size:16px;color:#e9dcc0;cursor:pointer;border-radius:1px;white-space:nowrap}
+.fs-opt:hover,.fs-opt.hi{background:linear-gradient(90deg,rgba(208,166,86,.28),rgba(208,166,86,.06));color:#fff3cf}
+.fs-opt.sel{color:#1f1408;background:linear-gradient(180deg,#fbeec6,#e8cf8e 55%,#cdaa62);font-weight:700}
+.fs-opt.dis{opacity:.4;cursor:default}
+.fs-grp{padding:6px 10px 2px;font:700 10px 'Cinzel',Georgia,serif;letter-spacing:2px;color:#c99a4c}
+</style>
+<script>
+(function(){
+  if(window.__fixSelect)return;window.__fixSelect=true;
+  let openList=null,openSel=null;
+  function label(sel){const o=sel.options[sel.selectedIndex];return o?o.textContent:"";}
+  function close(){if(openList){openList.remove();openList=null;}if(openSel&&openSel.__fsBtn)openSel.__fsBtn.classList.remove("open");openSel=null;}
+  function choose(sel,i){
+    if(sel.selectedIndex!==i){sel.selectedIndex=i;sel.dispatchEvent(new Event("input",{bubbles:true}));sel.dispatchEvent(new Event("change",{bubbles:true}));}
+    sync(sel);close();
+  }
+  function open(sel){
+    if(openSel===sel){close();return;}close();if(sel.disabled)return;
+    const btn=sel.__fsBtn,r=btn.getBoundingClientRect(),list=document.createElement("div");list.className="fs-list";
+    let lastGroup=null;
+    Array.from(sel.options).forEach((o,i)=>{
+      if(o.hidden)return;
+      const g=o.parentElement&&o.parentElement.tagName==="OPTGROUP"?o.parentElement:null;
+      if(g&&g!==lastGroup){const h=document.createElement("div");h.className="fs-grp";h.textContent=g.label;list.appendChild(h);}lastGroup=g;
+      const d=document.createElement("div");d.className="fs-opt"+(i===sel.selectedIndex?" sel":"")+(o.disabled?" dis":"");d.textContent=o.textContent;
+      if(!o.disabled)d.addEventListener("mousedown",e=>{e.preventDefault();e.stopPropagation();choose(sel,i);});
+      list.appendChild(d);
+    });
+    document.body.appendChild(list);
+    list.style.minWidth=r.width+"px";list.style.left=r.left+"px";
+    const below=innerHeight-r.bottom-8,h=Math.min(list.scrollHeight,300);
+    if(below<h&&r.top>below){list.style.top=Math.max(8,r.top-h-4)+"px";}else{list.style.top=(r.bottom+4)+"px";}
+    if(r.left+list.offsetWidth>innerWidth-8)list.style.left=Math.max(8,innerWidth-8-list.offsetWidth)+"px";
+    const cur=list.querySelector(".sel");if(cur)cur.scrollIntoView({block:"nearest"});
+    openList=list;openSel=sel;btn.classList.add("open");
+  }
+  function sync(sel){
+    const b=sel.__fsBtn;if(!b)return;
+    const t=label(sel);if(b.__t!==t){b.firstChild.textContent=t;b.__t=t;}
+    b.classList.toggle("dis",!!sel.disabled);
+    if(sel.style.display!=="none")sel.style.setProperty("display","none","important");
+  }
+  function wrap(sel){
+    if(sel.__fsBtn||sel.multiple||sel.size>1)return;
+    const cs=getComputedStyle(sel),b=document.createElement("button");b.type="button";
+    b.className="fs-btn "+(sel.className||"");b.innerHTML="<span></span><i>▼</i>";
+    if(sel.id)b.dataset.for=sel.id;
+    const w=sel.style.width||(cs.width&&cs.width!=="auto"&&parseFloat(cs.width)>40?cs.width:"");
+    if(w)b.style.width=w;if(cs.display==="block"||sel.style.width==="100%")b.style.display="flex";
+    if(cs.flex&&cs.flex!=="0 1 auto")b.style.flex=cs.flex;
+    sel.__fsBtn=b;sel.__fsHid=true;sel.insertAdjacentElement("afterend",b);
+    sel.style.setProperty("display","none","important");
+    b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open(sel);});
+    b.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();let i=sel.selectedIndex+(e.key==="ArrowDown"?1:-1);while(sel.options[i]&&sel.options[i].disabled)i+=e.key==="ArrowDown"?1:-1;if(sel.options[i])choose(sel,i);}});
+    sync(sel);
+  }
+  function scan(root){(root.querySelectorAll?root:document).querySelectorAll("select").forEach(wrap);if(root.tagName==="SELECT")wrap(root);}
+  new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);}));}).observe(document.documentElement,{childList:true,subtree:true});
+  setInterval(()=>{document.querySelectorAll(".fs-btn").forEach(b=>{const sel=b.previousElementSibling;if(!sel||sel.tagName!=="SELECT"||sel.__fsBtn!==b){b.remove();return;}sync(sel);});},250);
+  document.addEventListener("mousedown",e=>{if(openList&&!openList.contains(e.target)&&!(openSel&&openSel.__fsBtn.contains(e.target)))close();},true);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openList){e.stopPropagation();close();}},true);
+  addEventListener("resize",close);document.addEventListener("scroll",e=>{if(openList&&!openList.contains(e.target))close();},true);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>scan(document));else scan(document);
+})();
+</script>
+<!-- /FIXSELECT_V1 -->
+
 </body>
 </html>
