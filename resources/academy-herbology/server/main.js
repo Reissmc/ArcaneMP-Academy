@@ -53,12 +53,33 @@ function placeRec(r) {
 }
 const unplace = (uid) => { try { Herbology.remove(Number(uid)); } catch (e) {} };
 
+// A plain pot model for pots added on bare ground (no game interaction of its own).
+function woCatalog() { for (const fn of ["catalog", "models", "list", "meshes"]) { try { if (typeof WorldObject[fn] === "function") { const l = WorldObject[fn](); if (Array.isArray(l) && l.length) return l; } } catch (e) {} } return []; }
+const woText = (e) => typeof e === "string" ? e : [e.name, e.path, e.model, e.id, e.category].filter((v) => v != null).join(" ");
+const woModel = (e) => typeof e === "string" ? e : (e.path || e.model || e.id);
+function potModel() {
+  const m = String(cfg.potModel || "auto"); if (m === "none") return null;
+  if (m !== "auto") return /^\d+$/.test(m) ? Number(m) : m;
+  const l = woCatalog().filter((e) => /pot/i.test(woText(e)) && !/potion|spot|teapot|pothole|potter|potnr/i.test(woText(e)));
+  const pref = l.find((e) => /(flower|plant|herb|planter|clay|terracotta).{0,12}pot|pot.{0,12}(plant|flower|herb)/i.test(woText(e))) || l[0];
+  return pref ? woModel(pref) : null;
+}
+function spawnPot(uid, r) {
+  const key = "academy-herbology:pot:" + uid; try { WorldObject.destroy(key); } catch (e) {}
+  if (r.pot === false) return; const m = potModel(); if (m == null) return;
+  try { const o = WorldObject.create(key, m, { x: r.x, y: r.y, z: r.z, yaw: r.yaw || 0, scale: cfg.potScale || 1, streamRange: 8000 });
+    if (o && r.map && o.setVirtualWorld) o.setVirtualWorld(0, r.map); if (!o) console.log(TAG + " pot model refused " + m);
+  } catch (e) { console.log(TAG + " pot spawn failed " + m + " " + e); }
+}
+const despawnPot = (uid) => { try { WorldObject.destroy("academy-herbology:pot:" + uid); } catch (e) {} };
+
 (async () => {
   try { fs = await import("node:fs"); } catch (e) { console.log(TAG + " no fs " + e); }
   try { if (fs && fs.existsSync(CFG)) cfg = Object.assign(cfg, JSON.parse(fs.readFileSync(CFG, "utf8"))); } catch (e) { console.log(TAG + " plants.json bad " + e); }
   try { if (fs && fs.existsSync(DATA)) { const d = JSON.parse(fs.readFileSync(DATA, "utf8")); db.plots = {}; for (const [k, r] of Object.entries(d.plots || {})) if (r.manual) db.plots[k] = r; } } catch (e) { console.log(TAG + " load failed " + e); }
   buildPlants();
-  const fresh = {}; for (const r of Object.values(db.plots)) { const uid = placeRec(r); if (uid) fresh[uid] = r; } db.plots = fresh;
+  const fresh = {}; for (const r of Object.values(db.plots)) { const uid = placeRec(r); if (uid) { fresh[uid] = r; spawnPot(uid, r); } }
+  console.log(TAG + " pot model: " + String(potModel())); db.plots = fresh;
   console.log(TAG + " v2 ready, " + Object.keys(db.plots).length + " pots");
   save(); broadcast();
 })();
@@ -125,9 +146,10 @@ Events.onClient("academy:herb:aimed", (player, p) => {
   if (dist(p, player.position) > 1500) return say(player, "Too far away, get closer.");
   for (const r of Object.values(db.plots)) if (dist(r, p) < 60) return say(player, "There's already a pot there.");
   let map; try { map = player.location()?.areaId; } catch (e) {}
-  const r = { size: /small/.test(want) ? "Small_Plant" : /med/.test(want) ? "Medium_Plant" : "Large_Plant", x: p.x, y: p.y, z: p.z, map: map || "", manual: true, seed: "", gardener: "" };
+  const r = { size: /small/.test(want) ? "Small_Plant" : /med/.test(want) ? "Medium_Plant" : "Large_Plant", x: p.x, y: p.y, z: p.z, map: map || "", manual: true, seed: "", gardener: "", pot: !/soil|nopot|existing/.test(want) };
+  try { r.yaw = player.location()?.yaw || 0; } catch (e) {}
   const uid = Herbology.uidAt(p.x, p.y, p.z);
-  db.plots[uid] = r; save(); broadcast();
+  db.plots[uid] = r; save(); broadcast(); spawnPot(uid, r);
   console.log(TAG + " " + player.nickname + " added pot " + uid + " at " + Math.round(p.x) + "," + Math.round(p.y) + "," + Math.round(p.z));
   say(player, "Pot added. Walk up to it and press F.");
 });
@@ -156,11 +178,17 @@ Events.on("chatCommand", (player, message, command, args) => {
   const sub = String(args[0] || "").toLowerCase();
   if (sub === "add") { pendingAdd.set(player.id, String(args[1] || "large").toLowerCase()); player.emit("academy:herb:aim", JSON.stringify({})); return; }
   if (sub === "list") { const v = view(); return say(player, v.length + " pots: " + v.filter((x) => x.plant && !x.ready).length + " growing, " + v.filter((x) => x.ready).length + " ready."); }
+  if (sub === "model") { cfg.potModel = args.slice(1).join(" ") || "auto"; writeJson(CFG, cfg); for (const [u, r] of Object.entries(db.plots)) spawnPot(u, r); return say(player, "Pot model: " + cfg.potModel + " -> " + String(potModel())); }
+  if (sub === "scale") { cfg.potScale = Math.max(0.2, Math.min(5, parseFloat(args[1]) || 1)); writeJson(CFG, cfg); for (const [u, r] of Object.entries(db.plots)) spawnPot(u, r); return say(player, "Pot size " + cfg.potScale); }
+  if (sub === "find") { const w = args.slice(1).join(" ") || "pot", l = woCatalog(); if (!l.length) return say(player, "This server has no object catalog. Use /herbpot model <asset path>.");
+    const re = new RegExp(w.replace(/[^a-z0-9_ ]/gi, ""), "i"), h = l.filter((e) => re.test(woText(e))).slice(0, 10);
+    if (!h.length) return say(player, "Nothing matches " + w); h.forEach((e) => say(player, String(woModel(e)) + "  -  " + woText(e).slice(0, 90))); return; }
   const n = nearest(player);
   if (!n) return say(player, "No pot within 10 m. Commands: /herbpot add | list | grow | clear | remove, /herbseeds [word], /herbseed <player> <seedId> [n]");
   const [uid, r] = n;
+  if (sub === "nopot") { r.pot = r.pot === false; spawnPot(uid, r); save(); return say(player, r.pot === false ? "No pot model here (soil only)." : "Pot model shown here."); }
   if (sub === "grow") { if (!r.seed) return say(player, "That pot is empty."); r.ready = true; try { Herbology.setGrowth(uid, 1, 0.99); } catch (e) {} save(); broadcast(); return say(player, "Ready to harvest."); }
   if (sub === "clear") { unplace(uid); r.seed = ""; r.ready = false; r.gardener = ""; save(); broadcast(); return say(player, "Pot emptied."); }
-  if (sub === "remove") { unplace(uid); delete db.plots[uid]; save(); broadcast(); return say(player, "Pot removed."); }
+  if (sub === "remove") { unplace(uid); despawnPot(uid); delete db.plots[uid]; save(); broadcast(); return say(player, "Pot removed."); }
   return say(player, "Pot " + uid + ": " + (r.seed ? (cfg.plants[r.seed]?.name || r.seed) + " " + Math.floor(progress(r) * 100) + "% by " + r.gardener : "empty"));
 });

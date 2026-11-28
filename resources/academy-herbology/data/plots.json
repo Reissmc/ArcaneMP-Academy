@@ -1,144 +1,196 @@
 {
  "plots": {
-  "15147771": {
+  "9314838": {
    "size": "Large_Plant",
-   "x": 358209.9375,
-   "y": -472184.21875,
-   "z": -86799.9609375,
+   "x": 354205.9375,
+   "y": -473601.28125,
+   "z": -86709.109375,
    "map": "Overland",
    "manual": true,
    "seed": "",
-   "gardener": ""
+   "gardener": "",
+   "pot": false,
+   "yaw": -58.69424057006836
   },
-  "120048061": {
+  "33263181": {
    "size": "Large_Plant",
-   "x": 356917.15625,
-   "y": -475701.125,
+   "x": 356279.5625,
+   "y": -474223.375,
+   "z": -86709.109375,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": -26.58991241455078
+  },
+  "140448412": {
+   "size": "Large_Plant",
+   "x": 353136.53125,
+   "y": -474395.96875,
+   "z": -86714.015625,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": -93.79438781738281
+  },
+  "297860513": {
+   "size": "Large_Plant",
+   "x": 354434.84375,
+   "y": -473478.5625,
+   "z": -86709.109375,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": -78.28033447265625
+  },
+  "506325636": {
+   "size": "Large_Plant",
+   "x": 356662.46875,
+   "y": -475517.1875,
+   "z": -86749.4453125,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": -100.46440124511719
+  },
+  "1188950121": {
+   "size": "Large_Plant",
+   "x": 356386.84375,
+   "y": -474390.25,
+   "z": -86709.109375,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": 30.08856773376465
+  },
+  "1503547069": {
+   "size": "Large_Plant",
+   "x": 356090.28125,
+   "y": -475131.5625,
+   "z": -86764.8046875,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": -177.45216369628906
+  },
+  "1568895162": {
+   "size": "Large_Plant",
+   "x": 356859.65625,
+   "y": -473604.125,
    "z": -86800,
    "map": "Overland",
    "manual": true,
    "seed": "",
-   "gardener": ""
+   "gardener": "",
+   "pot": false,
+   "yaw": 12.486405372619629
   },
-  "136893098": {
+  "2185581908": {
    "size": "Large_Plant",
-   "x": 356860.40625,
-   "y": -473631.375,
+   "x": 354048.84375,
+   "y": -474001.875,
+   "z": -86709.1328125,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": 93.91751861572266
+  },
+  "2324566285": {
+   "size": "Large_Plant",
+   "x": 354546.46875,
+   "y": -473743.6875,
+   "z": -86709.1328125,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": 73.35903930664062
+  },
+  "2331498460": {
+   "size": "Large_Plant",
+   "x": 353811.8125,
+   "y": -474117.1875,
+   "z": -86709.1328125,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": 93.72817993164062
+  },
+  "2875168232": {
+   "size": "Large_Plant",
+   "x": 353927.21875,
+   "y": -473749.25,
+   "z": -86709.109375,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": "",
+   "pot": false,
+   "yaw": -5.861939907073975
+  },
+  "3059709182": {
+   "size": "Large_Plant",
+   "x": 357423.78125,
+   "y": -475343.9375,
    "z": -86800,
    "map": "Overland",
    "manual": true,
    "seed": "",
-   "gardener": ""
+   "gardener": "",
+   "pot": false,
+   "yaw": -38.21570587158203
   },
-  "384506778": {
+  "3287322081": {
    "size": "Large_Plant",
-   "x": 353665.15625,
-   "y": -474561.5,
-   "z": -86799.9609375,
+   "x": 354325.9375,
+   "y": -473864.65625,
+   "z": -86709.1328125,
    "map": "Overland",
    "manual": true,
    "seed": "",
-   "gardener": ""
+   "gardener": "",
+   "pot": false,
+   "yaw": 109.47272491455078
   },
-  "568793810": {
+  "3310174015": {
    "size": "Large_Plant",
-   "x": 354608.53125,
-   "y": -474162.78125,
-   "z": -86799.9609375,
+   "x": 352902.625,
+   "y": -473797.875,
+   "z": -86700.453125,
    "map": "Overland",
    "manual": true,
    "seed": "",
-   "gardener": ""
+   "gardener": "",
+   "pot": false,
+   "yaw": 157.73797607421875
   },
-  "1722624453": {
+  "3823973524": {
    "size": "Large_Plant",
-   "x": 355995.40625,
-   "y": -473299.125,
-   "z": -86800,
+   "x": 355152.375,
+   "y": -473951.1875,
+   "z": -86764.8125,
    "map": "Overland",
    "manual": true,
    "seed": "",
-   "gardener": ""
-  },
-  "1876109761": {
-   "size": "Large_Plant",
-   "x": 358430.375,
-   "y": -474229.21875,
-   "z": -86799.9609375,
-   "map": "Overland",
-   "manual": true,
-   "seed": "",
-   "gardener": ""
-  },
-  "2039286972": {
-   "size": "Large_Plant",
-   "x": 358269.40625,
-   "y": -473917.9375,
-   "z": -86799.9609375,
-   "map": "Overland",
-   "manual": true,
-   "seed": "",
-   "gardener": ""
-  },
-  "2502591466": {
-   "size": "Large_Plant",
-   "x": 359499.65625,
-   "y": -474239.40625,
-   "z": -86799.9609375,
-   "map": "Overland",
-   "manual": true,
-   "seed": "",
-   "gardener": ""
-  },
-  "2802183538": {
-   "size": "Large_Plant",
-   "x": 353102.5625,
-   "y": -473888.625,
-   "z": -86799.9609375,
-   "map": "Overland",
-   "manual": true,
-   "seed": "",
-   "gardener": ""
-  },
-  "2839274876": {
-   "size": "Large_Plant",
-   "x": 353406.96875,
-   "y": -474483.21875,
-   "z": -86799.9609375,
-   "map": "Overland",
-   "manual": true,
-   "seed": "",
-   "gardener": ""
-  },
-  "3276826738": {
-   "size": "Large_Plant",
-   "x": 359484,
-   "y": -473928.9375,
-   "z": -86799.9609375,
-   "map": "Overland",
-   "manual": true,
-   "seed": "",
-   "gardener": ""
-  },
-  "4117348923": {
-   "size": "Large_Plant",
-   "x": 359045.9375,
-   "y": -474494.78125,
-   "z": -86799.9609375,
-   "map": "Overland",
-   "manual": true,
-   "seed": "",
-   "gardener": ""
-  },
-  "4199429315": {
-   "size": "Large_Plant",
-   "x": 358704.59375,
-   "y": -474511.875,
-   "z": -86799.9609375,
-   "map": "Overland",
-   "manual": true,
-   "seed": "",
-   "gardener": ""
+   "gardener": "",
+   "pot": false,
+   "yaw": -19.192306518554688
   }
  }
 }
