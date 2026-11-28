@@ -68,7 +68,7 @@ function choose() {
 document.addEventListener("wheel", e => { e.preventDefault(); if (!opts.length) return; sel = (sel + (e.deltaY > 0 ? 1 : -1) + opts.length) % opts.length; render(); }, { passive: false });
 document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
-  if (k === "alt") { e.preventDefault(); if (!e.repeat && Date.now() - openedAt > 400) send("academy:actions:close"); return; }
+  if (k === "alt") { e.preventDefault(); send("academy:actions:held"); return; }
   if (k === "f" || k === "enter") { e.preventDefault(); if (!e.repeat) choose(); return; }
   if (k === "escape") { send("academy:actions:close"); return; }
   if (k === "arrowdown" || k === "s") { sel = (sel + 1) % opts.length; render(); }
@@ -154,5 +154,8 @@ window.addEventListener("academy:actions:list", e => { d = Object.assign({ activ
 </script>
 <!-- /ALTMENU_STYLE_V2 -->
 
+<!-- ALT_HOLD_V1 -->
+<script>(function(){var t=0;function h(e){if(!e.altKey)return;var n=Date.now();if(n-t<100)return;t=n;if(typeof callEvent==="function")callEvent("academy:actions:held","{}");}
+["mousemove","wheel","mousedown","keydown"].forEach(function(ev){document.addEventListener(ev,h,true);});})();</script>
 </body>
 </html>

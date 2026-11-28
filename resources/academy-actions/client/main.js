@@ -18,7 +18,7 @@ function ensureView() {
         setOpen(false);
     });
 }
-function setOpen(open) {
+function __ahSetOpenOrig(open) {
     ensureView();
     if (open === listOpen) return;
     listOpen = open;
@@ -65,3 +65,26 @@ Events.on("academy:intro:labels", (raw) => {
     }
     for (const id of Array.from(introShown.keys())) if (!keep.has(id)) { try { Nametags.clearLabel(id); } catch (_) {} introShown.delete(id); }
 });
+
+// ALT_HOLD_V2: tap does nothing, menu only stays while Alt is held
+var __ahOpen = false, __ahOpenedAt = 0, __ahPhase = 0, __ahMiss = 0;
+function setOpen(v) {
+    __ahOpen = !!v; __ahMiss = 0;
+    const r = __ahSetOpenOrig.apply(this, arguments);
+    if (v) {
+        __ahOpenedAt = Date.now(); __ahPhase = 1;
+        try { Web.focusView(listView, false); } catch (_) {}   // keep keys with the game while we check for a tap
+    } else __ahPhase = 0;
+    return r;
+}
+setInterval(() => {
+    try {
+        if (!__ahOpen) return;
+        const held = altHeld();
+        if (__ahPhase === 1) { if (!held) { if (++__ahMiss >= 2) { setOpen(false); return; } } else __ahMiss = 0; }
+        if (__ahPhase === 1 && Date.now() - __ahOpenedAt > 300) {
+            __ahPhase = 2;
+            try { Web.focusView(listView, true); } catch (_) {}  // still held: hand control to the menu
+        }
+    } catch (_) {}
+}, 30);
