@@ -1,6 +1,57 @@
 {
  "exams": [
   {
+   "id": "mx0shnwxsbn6",
+   "by": "flamingdelta",
+   "byName": "Robert Thorsby",
+   "created": "2026-11-28T19:14:40.593Z",
+   "open": false,
+   "course": "Magical Theory",
+   "title": "Magical Theory 102: The Principles of Spellcasting – Understanding Intention and",
+   "year": 1,
+   "questions": [
+    {
+     "q": "What is the meaning of intention when performing a spell?",
+     "type": "mc",
+     "options": [
+      "Moving your wand as quickly as possible",
+      "Knowing what you want your spell to accomplish",
+      "Memorizing the spell's incantation",
+      "Casting a spell without preparation"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Why is concentration important when casting a spell?",
+     "type": "mc",
+     "options": [
+      "It makes the spell last forever",
+      "It allows you to cast without a wand",
+      "It helps you maintain focus and avoid distractions",
+      "It makes every spell more powerful"
+     ],
+     "correct": 1
+    },
+    {
+     "q": "What might happen if a wizard has a clear intention but loses concentration while casting?",
+     "type": "mc",
+     "options": [
+      "The spell may become inconsistent or fail",
+      "The spell automatically becomes stronger",
+      "The spell changes into a different spell",
+      "Nothing can affect the spell"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Explain in your own words why intention is important when performing magic."
+    },
+    {
+     "q": "How do intention and concentration work together to help produce a successful spell?"
+    }
+   ]
+  },
+  {
    "id": "mx0sg34icbtx",
    "by": "flamingdelta",
    "byName": "Robert Thorsby",
@@ -21,7 +72,8 @@
      ],
      "correct": 0
     }
-   ]
+   ],
+   "deleted": true
   },
   {
    "id": "mx0s2et2ft4e",
@@ -31,7 +83,7 @@
    "open": false,
    "course": "Magical Theory",
    "title": "Magical Theory 101: The Introduction to Magic",
-   "year": null,
+   "year": 1,
    "questions": [
     {
      "q": "What is magical energy?",
@@ -42,7 +94,7 @@
       "A type of wand movement",
       "Energy that only professors can use"
      ],
-     "correct": 0
+     "correct": 1
     },
     {
      "q": "Which of the following describes intention in magic?",
@@ -53,7 +105,7 @@
       "Knowing exactly what you want your magic to accomplish",
       "Practicing a spell repeatedly without focus"
      ],
-     "correct": 0
+     "correct": 2
     },
     {
      "q": "Why is magical control important when performing a spell?",

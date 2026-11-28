@@ -1086,6 +1086,8 @@ function nameplateTitle(nick) {
     const legacy = (read("permissions.json") || {})[k];
     const entry = (read("roles.json") || {})[k];
     const roles = entry && Array.isArray(entry.roles) ? entry.roles : [];
+    // CHAR_TITLES_V1: a title saved for the character being played wins over the account's F6 roles.
+    try { const ch = JSON.parse(fsSync.readFileSync(getCharacterFile(k), "utf8")); const t = __charTitles()[(String(ch.first || "") + " " + String(ch.last || "")).trim().toLowerCase()]; if (t) return t; } catch (_) {}
     if (roles.includes("Headmaster")) {   // HEADMASTER_V1: only while playing Daemon Hawthorn
         try { const ch = JSON.parse(fsSync.readFileSync(getCharacterFile(k), "utf8")); if (String(ch.first || "").toLowerCase() === "daemon" && String(ch.last || "").toLowerCase() === "hawthorn") return "Headmaster"; } catch (_) {}
     }
@@ -1462,3 +1464,29 @@ console.log("[academy-characters] /editcharacter, clothing and house robes ready
     Events.on("academy:character:created", __loShow);
     Events.on("playerDisconnect", (p) => __loHidden.delete(p.id));
 }
+
+
+// ===== CHAR_TITLES_V1: nameplate titles per character (not per account) =====
+const __CT_FILE = path.join(__dirname, "data", "character-titles.json");
+function __charTitles() {
+    try { return JSON.parse(fsSync.readFileSync(__CT_FILE, "utf8")) || {}; }
+    catch (_) { const d = { "cornelius blackthorne": "Auror", "daemon hawthorn": "Headmaster" }; try { fsSync.writeFileSync(__CT_FILE, JSON.stringify(d, null, 1)); } catch (_) {} return d; }
+}
+Events.on("chatCommand", (player, message, command, argsIn) => {
+    if (String(command || "").toLowerCase() !== "chartitle") return;
+    const k = String(player.nickname || "").trim().toLowerCase();
+    const read = (f) => { try { return JSON.parse(fsSync.readFileSync(path.join(TITLE_UI, f), "utf8")) || {}; } catch (_) { return {}; } };
+    const e = read("roles.json")[k];
+    const admin = read("permissions.json")[k] === "admin" || !!(e && Array.isArray(e.roles) && e.roles.some(r => r === "Admin" || r === "Headmaster"));
+    if (!admin) { player.sendChat("Only admins can use /chartitle."); return; }
+    const parts = String(message || "").trim().split(/\s+/).filter(Boolean);
+    const args = (Array.isArray(argsIn) && argsIn.length) ? argsIn.map(String) : (parts.length && /^\/?chartitle$/i.test(parts[0]) ? parts.slice(1) : parts);
+    let ch; try { ch = JSON.parse(fsSync.readFileSync(getCharacterFile(k), "utf8")); } catch (_) { player.sendChat("Couldn't read your character."); return; }
+    const full = (String(ch.first || "") + " " + String(ch.last || "")).trim().toLowerCase();
+    const t = __charTitles(), title = args.join(" ").replace(/[<>]/g, "").trim().slice(0, 32);
+    if (!title) { player.sendChat(ch.first + " " + ch.last + "'s title: " + (t[full] || "none (uses your F6 roles)") + ". Use /chartitle <title> or /chartitle clear."); return; }
+    if (title.toLowerCase() === "clear") delete t[full]; else t[full] = title;
+    try { fsSync.writeFileSync(__CT_FILE, JSON.stringify(t, null, 1)); } catch (_) {}
+    refreshNameplateFor(player.nickname);
+    player.sendChat(title.toLowerCase() === "clear" ? "Title removed - " + ch.first + " uses your F6 roles again." : ch.first + " " + ch.last + " is now titled " + title + ".");
+});
