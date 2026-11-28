@@ -1,4 +1,6 @@
 {
-  "active": 2,
-  "creating": null
+  "active": 1,
+  "creating": {
+    "from": 2
+  }
 }

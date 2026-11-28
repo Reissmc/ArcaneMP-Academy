@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 875
+  "xp": 620
  },
  "startedcoast": {
   "xp": 105
@@ -10,9 +10,6 @@
  },
  "flamingdelta": {
   "xp": 455
- },
- "reiss1892#slot1": {
-  "xp": 620
  },
  "theretroholic": {
   "xp": 55
@@ -33,9 +30,12 @@
   "xp": 0
  },
  "thorleif_odinson": {
-  "xp": 55
+  "xp": 75
  },
  "thorleif_odinson#slot2": {
   "xp": 0
+ },
+ "reiss1892#slot2": {
+  "xp": 875
  }
 }

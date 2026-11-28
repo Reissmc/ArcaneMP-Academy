@@ -1,39 +1,46 @@
-// academy-sorting: the Sorting Ceremony.
-// A new student is met outside the main entrance by a guide, walked to a Great Hall full of
-// students, sits beneath the Sorting Hat and answers 8 questions. Each student gets a private copy.
+// academy-sorting v2: the new student's arrival, from Hogsmeade Station to the Sorting Hat.
 //
-// Staff setup (stand where you want each thing, then type):
-//   /sortpoint start   where the new student appears (outside the main entrance)
-//   /sortpoint guide   where the guide waits for them
-//   /sortpath add      a point on the walk to the Great Hall (repeat along the route)
-//   /sortpath clear    start the route again        /sortpath list   show it
-//   /sortpoint stool   where the student sits for the Sorting (face the hall)
-//   /sortpoint aside   where the guide stands to watch the Sorting
-// Staff: /sort <player> runs the ceremony for someone (re-sorts them). /sortcancel <player> stops it.
+//  1. Hogsmeade Station: Cornelius Blackthorne (Auror) meets them, introduces himself and points to a portkey.
+//  2. The portkey takes them to Diagon Alley with a wand voucher. They hand it over at Ollivanders for their wand.
+//  3. Outside the shop Cornelius is waiting with a second portkey to the Hogwarts boathouse.
+//  4. They follow Cornelius on foot from the boathouse up to the Great Hall (full control).
+//  5. In the Great Hall, in front of everyone, they sit on the stool and the Sorting Hat goes on their head.
+// Everything up to the Great Hall is private to the student; the Sorting itself is watched by the whole Hall.
+//
+// Staff setup: stand where each thing goes, facing the right way, and type /sortpoint <name>:
+//   station    where the new student appears at Hogsmeade Station
+//   cornelius  where Cornelius waits at the station          portkey   the first portkey (next to him)
+//   diagon     where they arrive in Diagon Alley              ollivander  Mr Ollivander behind his counter
+//   outside    where Cornelius waits outside Ollivanders     portkey2  the second portkey (next to him)
+//   boathouse  where they arrive at the Hogwarts boathouse   guide     where Cornelius waits at the boathouse
+//   stool      where the student sits in the Great Hall (face the hall)
+//   aside      where Cornelius stands to watch the Sorting (optional)
+// Then walk from the boathouse to the stool typing /sortpath add every few steps (/sortpath undo | clear).
+// /sortstatus shows what's missing.  /sort <player> runs it for someone.  /sortcancel <player> stops it.
+// /sortmodel stool|portkey <asset path or catalog id | auto | none>   /sortadjust hat|seat|stool <cm>
+// /sortfind <word>  searches the game's object catalog (e.g. /sortfind stool)
 const fs = require("fs");
 const path = require("path");
 const HERE = typeof __dirname === "string" ? __dirname : "/opt/arcanemp/ArcaneMP-1.15.1/server-linux/resources/academy-sorting/server";
-const POINTS_FILE = path.join(HERE, "..", "data", "points.json");
-const PERMISSIONS_FILE = path.join(HERE, "../../academy-ui/data/permissions.json");
+const DATA = path.join(HERE, "..", "data");
+const POINTS_FILE = path.join(DATA, "points.json");
+const PROGRESS_FILE = path.join(DATA, "progress.json");
+const UI_DATA = path.join(HERE, "../../academy-ui/data");
 const CHARACTERS_DIR = path.join(HERE, "../../academy-characters/server/data");
 
+const OVERLAND = "/Game/Levels/Overland/Overland";
+const DIAGON = "/Sil_LondonDungeon/Maps/Sil_LondonDungeon_DungeonMap";   // CurseForge 1520949 (on the server's mod list)
+const MIST_FX = "/Game/VFX/Niagara/AmbientFX/VFX_NS_BreathMist_Single_Heavy.VFX_NS_BreathMist_Single_Heavy";
+const POP_FX = "/Game/VFX/Particles/Magic/Apparition/P_Apparition_In.P_Apparition_In";
+
 const SETTINGS = {
-    guideId: "MatildaWeasley",
-    guideName: "Professor Weasley",
-    studentIds: ["SebastianSallow", "OminisGaunt", "NatsaiOnai", "PoppySweeting", "GarrethWeasley", "EverettClopton",
-        "LeanderPrewett", "ImeldaReyes", "DuncanHobhouse", "LucanBrattleby", "AndrewLarson", "AdelaideOakes",
-        "ClaireBeaumont", "CressidaBlume", "NellieOggspire", "SamanthaDale", "NoraTreadwell", "ZenobiaNoke", "SacharissaTugwood"],
-    ghosts: ["NearlyHeadlessNick", "FatFriar"],
-    // Great Hall tables (centre x, centre y) and how far from the centre line the benches are.
-    tables: [{ x: 368031.7, y: -450974.2 }, { x: 368522.8, y: -451064.6 }, { x: 369017.4, y: -451147.1 }],
-    floorZ: -82000,
-    benchOffset: 130,
-    seatSpacing: 125,
-    studentSitClip: "/Game/Animation/Human/Stations/Sitting/HUF_STN_SIT_Bench_Idle_EatingApple_ANM.HUF_STN_SIT_Bench_Idle_EatingApple_ANM",
-    studentStandZ: 90,      // a character's position is a player's (about 90 cm above the floor)
-    hatOnStoolZ: 0,         // the hat's height above the stool point while it waits
-    hatOnHeadZ: 95,         // the hat's height above the stool point once the student is seated
-    worldBase: 70000,       // private worlds start here
+    cornelius: { first: "Cornelius", last: "Blackthorne", fallbackId: "MatildaWeasley", label: "Cornelius Blackthorne" },
+    ollivanderId: "GerboldOllivander",
+    sitClip: "/Game/Animation/Human/Stations/Sitting/HUF_STN_SIT_Bench_Idle_EatingApple_ANM.HUF_STN_SIT_Bench_Idle_EatingApple_ANM",
+    hall: "HOG_GreatHall",
+    worldBase: 70000,
+    followNear: 650,       // cm: Cornelius walks on once the student is this close to him
+    useRange: 350,         // cm: how close you must be to press F on something
 };
 const QUESTIONS = [
     { q: "Dawn or dusk?", a: [
@@ -78,48 +85,140 @@ const QUESTIONS = [
         ["To become someone the world will not forget.", "S"] ] },
 ];
 
+
 const HOUSE = { G: "Gryffindor", H: "Hufflepuff", R: "Ravenclaw", S: "Slytherin" };
 
 function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch (_) { return fallback; } }
-const points = Object.assign({ start: null, guide: null, stool: null, aside: null, path: [] }, readJson(POINTS_FILE, {}));
-function savePoints() {
-    try {
-        fs.mkdirSync(path.dirname(POINTS_FILE), { recursive: true });
-        fs.writeFileSync(POINTS_FILE + ".tmp", JSON.stringify(points, null, 1));
-        fs.renameSync(POINTS_FILE + ".tmp", POINTS_FILE);
-    } catch (error) { console.error("[academy-sorting] Save failed:", error.message); }
+function writeJson(file, v) {
+    try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file + ".tmp", JSON.stringify(v, null, 1)); fs.renameSync(file + ".tmp", file); }
+    catch (error) { console.error("[academy-sorting] Save failed:", error.message); }
 }
-const ready = () => !!(points.start && points.guide && points.stool && points.path.length);
+const points = Object.assign({ path: [] }, readJson(POINTS_FILE, {}));
+if (!points.tune) points.tune = { hat: 95, seat: -90, stool: -90 };
+if (!points.models) points.models = { stool: "auto", portkey: "auto" };
+const savePoints = () => writeJson(POINTS_FILE, points);
+const progress = readJson(PROGRESS_FILE, {}) || {};
+const saveProgress = () => writeJson(PROGRESS_FILE, progress);
+
+const NEEDED = ["station", "cornelius", "portkey", "diagon", "ollivander", "outside", "portkey2", "boathouse", "guide", "stool"];
+const ALL_POINTS = NEEDED.concat(["aside"]);
+const missing = () => NEEDED.filter(n => !points[n]).concat(points.path.length ? [] : ["route (/sortpath add)"]);
+const ready = () => missing().length === 0;
 
 const key = (n) => String(n || "").trim().toLowerCase();
-const isStaff = (p) => ["admin", "headprofessor", "professor"].includes((readJson(PERMISSIONS_FILE, {}) || {})[key(p.nickname)] || "student");
-function say(p, text) { try { p.sendChat("[Sorting] " + text); } catch (_) {} }
+function isStaff(p) {
+    const k = key(p.nickname);
+    if (["admin", "headprofessor", "professor"].includes((readJson(path.join(UI_DATA, "permissions.json"), {}) || {})[k])) return true;
+    const e = (readJson(path.join(UI_DATA, "roles.json"), {}) || {})[k];
+    return !!(e && Array.isArray(e.roles) && e.roles.some(r => /^(admin|gamemaster)$/i.test(r)));
+}
+function say(p, text) { try { p.emit("academy:chat:local", "[Sorting] " + text); } catch (_) { try { p.sendChat("[Sorting] " + text); } catch (_) {} } }
 function send(p, ev, data) { try { p.emit(ev, JSON.stringify(data || {})); } catch (_) {} }
 function online() { try { return (PlayerManager.getAll() || []).filter(p => p && p.connected !== false); } catch (_) { return []; } }
 function findOnline(name) { const k = key(name); return online().find(p => key(p.nickname) === k) || null; }
 function character(nick) { return readJson(path.join(CHARACTERS_DIR, key(nick).replace(/[^a-z0-9_-]/g, "") + ".json"), null); }
+function areaOf(player) { try { const l = player.location(); return (l && l.areaId) || "Overland"; } catch (_) { return "Overland"; } }
+function regionOf(player) { try { const l = player.location(); return (l && l.regionId) || ""; } catch (_) { return ""; } }
 function here(player) {
     const p = player.position;
     if (!p || ![p.x, p.y, p.z].every(Number.isFinite)) return null;
     let yaw = 0;
     try { const e = player.rotation && player.rotation.toEuler && player.rotation.toEuler(); if (e && Number.isFinite(e.z)) yaw = e.z * 180 / Math.PI; } catch (_) {}
-    return { x: p.x, y: p.y, z: p.z, yaw: Math.round(yaw) };
+    return { x: p.x, y: p.y, z: p.z, yaw: Math.round(yaw), map: areaOf(player) };
 }
+function posOf(player) { try { const p = player.position; return p && Number.isFinite(p.x) ? { x: p.x, y: p.y, z: p.z } : null; } catch (_) { return null; } }
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-const dist2d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const yawTo = (a, b) => Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, (a.z - b.z) * 0.5);
+const yawTo = (a, b) => Math.round(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI);
+const mapPath = (area) => (!area || area === "Overland") ? OVERLAND : (/^Sil_/i.test(area) ? DIAGON : OVERLAND);
+
+// ---------- Cornelius looks exactly like the real Cornelius Blackthorne character ----------
+let corneliusLook = null, corneliusLookAt = 0;
+function findCornelius() {
+    if (corneliusLook && Date.now() - corneliusLookAt < 300000) return corneliusLook;
+    const want = (c) => c && c.look && key(c.first) === key(SETTINGS.cornelius.first) && key(c.last) === key(SETTINGS.cornelius.last);
+    try {
+        for (const f of fs.readdirSync(CHARACTERS_DIR)) {
+            if (!f.endsWith(".json")) continue;
+            const c = readJson(path.join(CHARACTERS_DIR, f), null);
+            if (want(c)) { corneliusLook = c.look; corneliusLookAt = Date.now(); return corneliusLook; }
+        }
+        const alts = path.join(CHARACTERS_DIR, "alts");
+        for (const acct of fs.readdirSync(alts)) {
+            for (const f of fs.readdirSync(path.join(alts, acct))) {
+                const b = readJson(path.join(alts, acct, f), null);
+                if (b && want(b.character)) { corneliusLook = b.character.look; corneliusLookAt = Date.now(); return corneliusLook; }
+            }
+        }
+    } catch (_) {}
+    return null;
+}
+
+// ---------- props: the stool and the portkeys ----------
+function catalogEntries() {
+    for (const fn of ["catalog", "models", "list", "meshes"]) {
+        try { if (typeof WorldObject[fn] === "function") { const l = WorldObject[fn](); if (Array.isArray(l) && l.length) return l; } } catch (_) {}
+    }
+    return [];
+}
+function entryText(e) { return typeof e === "string" ? e : [e.name, e.path, e.model, e.id, e.category].filter(v => v != null).join(" "); }
+function entryModel(e) { return typeof e === "string" ? e : (e.path || e.model || e.id); }
+function findModel(re) { const hit = catalogEntries().find(e => re.test(entryText(e))); return hit ? entryModel(hit) : null; }
+function modelFor(kind) {
+    const m = points.models[kind];
+    if (m === "none") return null;
+    if (m && m !== "auto") return /^\d+$/.test(String(m)) ? Number(m) : m;
+    return kind === "stool" ? findModel(/stool/i) : findModel(/boot|portkey|old_?shoe|kettle|tin_?can/i);
+}
+function placeObject(k, kind, at, opts, world) {
+    const model = modelFor(kind);
+    if (model == null) return null;
+    try {
+        const o = WorldObject.create(k, model, Object.assign({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0, collision: false, streamRange: 20000 }, opts || {}));
+        if (o && world != null) { try { o.setVirtualWorld(world, at.map || "Overland"); } catch (_) {} }
+        return o;
+    } catch (error) { console.error("[academy-sorting] " + kind + " model failed:", error.message); return null; }
+}
+function fx(k, p, at, world, scale, ttl) {
+    try {
+        const e = Fx.create(k, p, { x: at.x, y: at.y, z: at.z, scale: scale || 1, ttl: ttl || undefined, streamRange: 20000 });
+        if (e && world != null) { try { e.setVirtualWorld(world, at.map || "Overland"); } catch (_) {} }
+        return e;
+    } catch (_) { return null; }
+}
+
+// ---------- the public Hall: the stool and the Sorting Hat stay there for everyone ----------
+let hallBusy = null;   // nick of whoever is being sorted right now
+function hatAt(z, extra) {
+    if (!points.stool) return;
+    try { Character.destroy("academy-sorting:hat"); } catch (_) {}
+    try {
+        Character.create("academy-sorting:hat", "SortingHat", Object.assign({ x: points.stool.x, y: points.stool.y, z, yaw: Math.round(points.stool.yaw || 0), label: "The Sorting Hat" }, extra || {}));
+    } catch (error) { console.error("[academy-sorting] Hat failed:", error.message); }
+}
+function setupHall() {
+    try { WorldObject.destroy("academy-sorting:stool"); } catch (_) {}
+    if (!points.stool) return;
+    const s = points.stool;
+    placeObject("academy-sorting:stool", "stool", { x: s.x, y: s.y, z: s.z + points.tune.stool, yaw: s.yaw, map: s.map }, { streamRange: 15000 }, null);
+    hatAt(s.z + points.tune.stool + 70);   // the Hat waits on the stool
+}
+function audience(except) {
+    return online().filter(p => p !== except && regionOf(p) === SETTINGS.hall && !(p.virtualWorld > 0));
+}
+function toHall(s, speaker, text, ms, extra) {
+    for (const p of audience(s.player)) send(p, "academy:ceremony:watch", Object.assign({ speaker, text, ms }, extra || {}));
+}
 
 // ---------- sessions ----------
 const sessions = new Map(); // player.id -> session
 let worldCounter = 0;
-
 class Cancelled extends Error {}
 
 function makeSession(player) {
     const s = {
         player, id: player.id, nick: player.nickname, world: SETTINGS.worldBase + (++worldCounter % 20000),
-        keys: [], cancelled: false, answers: [], waiters: new Map(),
-        map: (() => { try { const l = player.location(); return (l && l.areaId) || "Overland"; } catch (_) { return "Overland"; } })(),
+        keys: [], objects: [], effects: [], cancelled: false, waiters: new Map(),
     };
     s.check = () => { if (s.cancelled || player.connected === false || sessions.get(player.id) !== s) throw new Cancelled(); };
     s.wait = (name, ms) => new Promise((resolve) => {
@@ -129,25 +228,39 @@ function makeSession(player) {
     s.fire = (name, v) => { const f = s.waiters.get(name); if (f) f(v); };
     return s;
 }
-
-function spawn(s, k, id, opts) {
+function spawn(s, k, id, opts, at, world) {
     const full = "academy-sorting:" + s.id + ":" + k;
     let c = null;
-    try { c = Character.create(full, id, opts); } catch (error) { console.error("[academy-sorting] Could not create " + id + ":", error.message); return null; }
+    try { c = Character.create(full, id, opts); }
+    catch (error) {
+        if (opts && opts.look) { const o = Object.assign({}, opts); delete o.look; try { c = Character.create(full, id, o); } catch (_) {} }
+        if (!c) { console.error("[academy-sorting] Could not create " + id + ":", error.message); return null; }
+    }
     if (c) {
-        try { c.setVirtualWorld(s.world, s.map); } catch (_) {}
+        try { c.setVirtualWorld(world == null ? s.world : world, (at && at.map) || "Overland"); } catch (_) {}
         if (!s.keys.includes(full)) s.keys.push(full);
     }
     return c;
 }
-
+function spawnCornelius(s, k, at, world) {
+    const look = findCornelius();
+    const opts = { x: at.x, y: at.y, z: at.z, yaw: Math.round(at.yaw || 0), label: SETTINGS.cornelius.label };
+    if (look) opts.look = look;
+    const c = spawn(s, k, look ? "GerboldOllivander" : SETTINGS.cornelius.fallbackId, opts, at, world);
+    if (c) { try { c.setWand(true); } catch (_) {} }
+    return c;
+}
+function unspawn(s, k) { const full = "academy-sorting:" + s.id + ":" + k; try { Character.destroy(full); } catch (_) {} s.keys = s.keys.filter(x => x !== full); }
 function cleanup(s) {
     for (const k of s.keys) { try { Character.destroy(k); } catch (_) {} }
-    s.keys = [];
-    for (const f of s.waiters.values()) { try { f(null); } catch (_) {} }
+    for (const k of s.objects) { try { WorldObject.destroy(k); } catch (_) {} }
+    for (const k of s.effects) { try { Fx.destroy(k); } catch (_) {} }
+    s.keys = []; s.objects = []; s.effects = [];
+    for (const f of [...s.waiters.values()]) { try { f(null); } catch (_) {} }
 }
 
-async function say_line(s, speaker, text, extra) {
+const C = "Cornelius Blackthorne", O = "Mr Ollivander", H = "The Sorting Hat";
+async function line(s, speaker, text, extra) {
     s.check();
     const ms = Math.min(9000, 1600 + text.length * 48);
     send(s.player, "academy:ceremony:line", Object.assign({ speaker, text, ms }, extra || {}));
@@ -155,117 +268,177 @@ async function say_line(s, speaker, text, extra) {
     s.check();
 }
 function shot(s, name, data) { send(s.player, "academy:ceremony:camera", Object.assign({ shot: name }, data || {})); }
+function hold(s, on) { send(s.player, "academy:tour:hold", { on: !!on }); }
+function hint(s, text) { send(s.player, "academy:ceremony:hint", { text }); }
 
-async function walkBoth(s, guide, wp, idx, total) {
+// Something they walk up to and press F on.
+async function useAt(s, id, at, text, waitMs) {
     s.check();
-    // The guide walks a little ahead; the student walks to just behind the point.
-    const prev = idx === 0 ? points.guide : points.path[idx - 1];
-    const yaw = yawTo(prev, wp) * Math.PI / 180;
-    const behind = { x: wp.x - Math.cos(yaw) * 170, y: wp.y - Math.sin(yaw) * 170, z: wp.z };
-    try { guide && guide.moveTo(wp.x, wp.y, wp.z, { gait: "walk" }); } catch (_) {}
-    let moved = false;
-    try { moved = s.player.moveTo(behind.x, behind.y, behind.z, { owner: "academy-sorting:walk", acceptRadius: 120, ttlMs: 40000 }); } catch (_) {}
-    if (!moved) { try { s.player.teleport(behind.x, behind.y, behind.z, { yaw: Math.round(yaw * 180 / Math.PI) }); } catch (_) {} return; }
-    const result = await s.wait("walked", 42000);
+    send(s.player, "academy:tour:prompt", { id, x: at.x, y: at.y, z: at.z, text, range: SETTINGS.useRange });
+    const r = await s.wait("use:" + id, waitMs || 900000);
+    send(s.player, "academy:tour:prompt", { id: null });
     s.check();
-    if (result !== "arrived") {
-        // Stuck on something: put them where they should be.
-        try { s.player.teleport(behind.x, behind.y, behind.z, { yaw: Math.round(yaw * 180 / Math.PI) }); } catch (_) {}
-        await sleep(600);
-    }
+    if (!r) throw new Cancelled();
 }
-
-Events.on("playerMoveEnded", (player, owner, reason) => {
-    if (owner !== "academy-sorting:walk") return;
-    const s = sessions.get(player.id);
-    if (s) s.fire("walked", reason);
+Events.onClient("academy:tour:use", (player, data) => {
+    const s = sessions.get(player.id); if (!s || !data) return;
+    s.fire("use:" + String(data.id || ""), true);
 });
 
-function fillHall(s) {
-    const ids = SETTINGS.studentIds.filter(id => { try { return Character.isAllowed(id); } catch (_) { return false; } });
-    const seats = [];
-    for (const t of SETTINGS.tables) {
-        for (const side of [-1, 1]) {
-            for (let i = -3; i <= 3; i++) seats.push({ x: t.x + side * SETTINGS.benchOffset, y: t.y + i * SETTINGS.seatSpacing, yaw: side > 0 ? 180 : 0 });
-        }
+// Moving them: same map = teleport, another map = load it.
+async function goTo(s, at) {
+    s.check();
+    send(s.player, "academy:ceremony:fade", { to: 1 });
+    await sleep(1100);
+    try { s.player.setVirtualWorld(s.world); } catch (_) {}
+    if (areaOf(s.player) === (at.map || "Overland")) {
+        try { s.player.teleport(at.x, at.y, at.z, { yaw: Math.round(at.yaw || 0) }); } catch (_) {}
+        await sleep(1800);
+    } else {
+        try { s.player.travelToMap(mapPath(at.map), { position: { x: at.x, y: at.y, z: at.z }, yaw: Math.round(at.yaw || 0) }); }
+        catch (error) { console.error("[academy-sorting] travel failed:", error.message); }
+        const r = await s.wait("travelled", 90000);
+        s.check();
+        if (r === 3) { say(s.player, "Diagon Alley isn't installed on your game yet. Rejoin the server so it downloads."); throw new Cancelled(); }
+        try { s.player.setVirtualWorld(s.world); } catch (_) {}
+        await sleep(1500);
     }
-    // Shuffle the seats and give each student one.
-    for (let i = seats.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [seats[i], seats[j]] = [seats[j], seats[i]]; }
-    ids.forEach((id, n) => {
-        const seat = seats[n];
-        if (!seat) return;
-        const c = spawn(s, "student" + n, id, { x: seat.x, y: seat.y, z: SETTINGS.floorZ + SETTINGS.studentStandZ, yaw: seat.yaw });
-        if (c) setTimeout(() => { try { c.playClip(SETTINGS.studentSitClip, { loop: true, rate: 0.8 + Math.random() * 0.4 }); } catch (_) {} }, 400 + n * 60);
-    });
-    // Ghosts drifting along the aisles.
-    SETTINGS.ghosts.forEach((id, n) => {
-        const t1 = SETTINGS.tables[n % SETTINGS.tables.length], t2 = SETTINGS.tables[(n + 1) % SETTINGS.tables.length];
-        const ax = (t1.x + t2.x) / 2, ay = (t1.y + t2.y) / 2, z = SETTINGS.floorZ + SETTINGS.studentStandZ;
-        const g = spawn(s, "ghost" + n, id, { x: ax, y: ay - 400, z, yaw: 90 });
-        try { g && g.moveAlong([{ x: ax, y: ay + 400, z, wait: 3 }, { x: ax, y: ay - 400, z, wait: 3 }], { loop: "loop", speed: 70 }); } catch (_) {}
-    });
+    s.check();
+}
+Events.on("playerMapTravelComplete", (player, requestId, status) => { const s = sessions.get(player.id); if (s) s.fire("travelled", status); });
+
+// A portkey next to Cornelius: touch it and it whisks you away.
+async function portkey(s, k, at, to, text) {
+    const pk = { x: at.x, y: at.y, z: at.z - 80, yaw: at.yaw, map: at.map };
+    const ok = "academy-sorting:" + s.id + ":" + k;
+    if (placeObject(ok, "portkey", pk, { scale: 1 }, s.world)) s.objects.push(ok);
+    const fk = ok + ":glow"; if (fx(fk, MIST_FX, { x: at.x, y: at.y, z: at.z - 40, map: at.map }, s.world, 1.2)) s.effects.push(fk);
+    await useAt(s, k, at, text);
+    fx(ok + ":pop", POP_FX, { x: at.x, y: at.y, z: at.z, map: at.map }, s.world, 2, 4);
+    try { Audio.playSoundAt("spell_apparate_out", at.x, at.y, at.z, { range: 2500, virtualWorld: s.world }); } catch (_) {}
+    hold(s, true);
+    await sleep(500);
+    await goTo(s, to);
+    fx(ok + ":land", POP_FX, { x: to.x, y: to.y, z: to.z, map: to.map }, s.world, 2, 4);
+    try { s.player.setVirtualWorld(s.world); } catch (_) {}
 }
 
+// Talking scene: camera on the two of them, controls held.
+async function scene(s, a, b, lines) {
+    hold(s, true);
+    shot(s, "talk", { a, b });
+    send(s.player, "academy:ceremony:fade", { to: 0 });
+    for (const [who, text] of lines) await line(s, who, text);
+    shot(s, "follow");
+    hold(s, false);
+}
+function firstName(nick) { const c = character(nick) || {}; return String(c.first || "").trim() || "there"; }
+
+// ================= THE JOURNEY =================
 async function runCeremony(player, startedBy) {
     if (sessions.has(player.id)) return;
     const s = makeSession(player);
     sessions.set(player.id, s);
-    console.log("[academy-sorting] Ceremony started for " + player.nickname + (startedBy ? " by " + startedBy : ""));
-    const G = SETTINGS.guideName;
+    const nick = key(player.nickname), first = firstName(player.nickname);
+    progress[nick] = progress[nick] || {};
+    console.log("[academy-sorting] Arrival started for " + player.nickname + (startedBy ? " by " + startedBy : ""));
     try {
-        const c = character(player.nickname) || {};
-        const first = String(c.first || "").trim() || "young one";
-
-        // ---- 1. Outside the main entrance ----
         send(player, "academy:ceremony:begin", { stool: points.stool });
         await sleep(900);
-        try { player.setVirtualWorld(s.world); } catch (_) {}
-        try { player.teleport(points.start.x, points.start.y, points.start.z, { yaw: Math.round(yawTo(points.start, points.guide)) }); } catch (_) {}
-        await sleep(2500);
-        s.check();
-        const guide = spawn(s, "guide", SETTINGS.guideId, { x: points.guide.x, y: points.guide.y, z: points.guide.z, yaw: Math.round(yawTo(points.guide, points.start)), label: G });
-        fillHall(s);
-        await sleep(1200);
-        shot(s, "talk", { a: points.start, b: points.guide });
-        send(player, "academy:ceremony:fade", { to: 0 });
-        await sleep(1200);
-        await say_line(s, G, "Ah, there you are! Welcome to Hogwarts School of Witchcraft and Wizardry, " + first + ".");
-        await say_line(s, G, "I am Professor Weasley, Deputy Headmistress. Before you may join your classmates, you must be Sorted into your House.");
-        await say_line(s, G, "There are four: Gryffindor, Hufflepuff, Ravenclaw and Slytherin. Your House will be something like your family while you are here.");
-        await say_line(s, G, "Now, follow me. The Great Hall is waiting.");
 
-        // ---- 2. The walk ----
-        shot(s, "follow");
-        const lines = [
-            [Math.floor(points.path.length / 3), "Your triumphs will earn your House points. Any rule-breaking, and you will lose them."],
-            [Math.floor(points.path.length * 2 / 3), "The whole school has gathered for you this evening. No need to be nervous… well, not too nervous."],
-        ];
-        for (let i = 0; i < points.path.length; i++) {
-            const line = lines.find(l => l[0] === i && i > 0);
-            if (line) send(player, "academy:ceremony:line", { speaker: G, text: line[1], ms: 6000 });
-            await walkBoth(s, guide, points.path[i], i, points.path.length);
+        if (!progress[nick].wand) {
+            // ---- 1. Hogsmeade Station ----
+            await goTo(s, points.station);
+            spawnCornelius(s, "cornelius", points.cornelius);
+            await sleep(800);
+            await scene(s, points.station, points.cornelius, [
+                [C, "Ah, you must be " + first + ". Welcome to Hogsmeade. Mind the gap - and the luggage trolley."],
+                [C, "Cornelius Blackthorne, Auror, Ministry of Magic. The school asked me to see you safely to Hogwarts."],
+                [C, "Before anything else, every new witch and wizard needs a wand. And you'll be wanting a proper one."],
+                [C, "Here - a voucher from the school. Take it to Ollivanders in Diagon Alley and he'll find the wand that's right for you."],
+            ]);
+            send(player, "academy:tour:item", { name: "Wand Voucher", text: "Redeem at Ollivanders, Diagon Alley" });
+            await line(s, C, "That old boot beside me is a portkey. Just touch it. Bit of a lurch behind the navel, but you'll be fine.");
+            hint(s, "Touch the portkey beside Cornelius");
+            await portkey(s, "portkey", points.portkey, points.diagon, "Touch the portkey");
+            unspawn(s, "cornelius");
+
+            // ---- 2. Diagon Alley: Ollivanders ----
+            const oli = spawn(s, "ollivander", SETTINGS.ollivanderId, { x: points.ollivander.x, y: points.ollivander.y, z: points.ollivander.z, yaw: Math.round(points.ollivander.yaw || 0), label: "Mr Ollivander" }, points.ollivander);
+            send(player, "academy:ceremony:fade", { to: 0 });
+            hold(s, false);
+            send(player, "academy:ceremony:line", { speaker: "Diagon Alley", text: "Find Ollivanders - Makers of Fine Wands since 382 B.C. - and hand over your voucher.", ms: 7000 });
+            hint(s, "Take your voucher to Mr Ollivander");
+            await useAt(s, "ollivander", points.ollivander, "Hand Mr Ollivander your wand voucher");
+            await scene(s, here(player) || points.ollivander, points.ollivander, [
+                [O, "Ah, a voucher from Hogwarts. I wondered when I'd be seeing you, " + first + "."],
+                [O, "Every Ollivander wand has a core of a powerful magical substance. No two are the same."],
+                [O, "Hmm... no... no... ah. Yes. This one. Curious how these things work out."],
+            ]);
+            try { oli && oli.setWand(true); } catch (_) {}
+            await line(s, O, "Remember: it is the wand that chooses the wizard. Look after it, and it will look after you.");
+            send(player, "academy:tour:item", { name: "Your Wand", text: "From Ollivanders - the voucher has been used" });
+            progress[nick].wand = new Date().toISOString(); saveProgress();
+            try { Events.emit("academy:wand:collected", player.nickname); } catch (_) {}
+
+            // ---- 3. Outside Ollivanders ----
+            spawnCornelius(s, "cornelius", points.outside);
+            hint(s, "Head back outside - Cornelius is waiting");
+            await waitNear(s, points.outside, 450, 600000);
+            await scene(s, here(player) || points.outside, points.outside, [
+                [C, "There you are. Let's have a look - oh, that's a fine wand. It suits you."],
+                [C, "Right then, let's head to Hogwarts and get you in a house."],
+                [C, "Another portkey. This one goes straight to the school boathouse. After you."],
+            ]);
+            hint(s, "Touch the portkey to go to Hogwarts");
+            await portkey(s, "portkey2", points.portkey2, points.boathouse, "Touch the portkey");
+            unspawn(s, "cornelius"); unspawn(s, "ollivander");
+        } else {
+            await goTo(s, points.boathouse);
         }
 
-        // ---- 3. The Great Hall ----
-        const last = points.path[points.path.length - 1];
-        shot(s, "hall", { from: last, stool: points.stool });
-        await say_line(s, G, "Here we are: the Great Hall.");
-        await say_line(s, G, "The Sorting Hat is waiting for you at the front. Go on, take your seat beneath it.");
-        if (points.aside && guide) { try { guide.moveTo(points.aside.x, points.aside.y, points.aside.z, { gait: "walk" }); } catch (_) {} }
-        spawn(s, "hat", "SortingHat", { x: points.stool.x, y: points.stool.y, z: points.stool.z + SETTINGS.hatOnStoolZ, yaw: Math.round(points.stool.yaw || 0), label: "The Sorting Hat", promptText: "[F] Sit beneath the Sorting Hat", promptRange: 300 });
-        send(player, "academy:ceremony:free", { stool: points.stool });
-        const sat = await s.wait("sat", 180000);
-        s.check();
-        if (!sat) { send(player, "academy:ceremony:seat", { stool: points.stool }); await sleep(800); }
+        // ---- 4. Boathouse -> Great Hall, following Cornelius ----
+        const guide = spawnCornelius(s, "guide", points.guide);
+        send(player, "academy:ceremony:fade", { to: 0 });
+        await scene(s, points.boathouse, points.guide, [
+            [C, "Welcome to Hogwarts. Every first-year comes up this way - it's tradition."],
+            [C, "Stay close and follow me. Up through the castle to the Great Hall."],
+        ]);
+        const talk = [
+            [Math.floor(points.path.length / 3), "Four houses: Gryffindor, Hufflepuff, Ravenclaw and Slytherin. Whichever you get, wear it with pride."],
+            [Math.floor(points.path.length * 2 / 3), "The whole school will be watching. Don't worry - the Hat's never put anyone in the wrong place. Not that I've heard of."],
+        ];
+        hint(s, "Follow Cornelius to the Great Hall");
+        for (let i = 0; i < points.path.length; i++) {
+            const t = talk.find(l => l[0] === i && i > 0);
+            if (t) send(player, "academy:ceremony:line", { speaker: C, text: t[1], ms: 7000 });
+            await lead(s, guide, points.path[i]);
+        }
 
-        // ---- 4. Under the Hat ----
-        spawn(s, "hat", "SortingHat", { x: points.stool.x, y: points.stool.y, z: points.stool.z + SETTINGS.hatOnHeadZ, yaw: Math.round(points.stool.yaw || 0) });
+        // ---- 5. The Great Hall, in front of everyone ----
+        unspawn(s, "guide");
+        try { player.setVirtualWorld(0); } catch (_) {}
+        const aside = points.aside || points.path[points.path.length - 1];
+        spawnCornelius(s, "aside", aside, 0);
+        if (hallBusy && hallBusy !== nick) {
+            send(player, "academy:ceremony:line", { speaker: C, text: "Hang on - someone's under the Hat already. We'll wait our turn.", ms: 6000 });
+            const t0 = Date.now();
+            while (hallBusy && hallBusy !== nick && Date.now() - t0 < 600000) { await sleep(1500); s.check(); }
+        }
+        hallBusy = nick;
+        toHall(s, C, "Make way, everyone - a new student for the Sorting.", 5000);
+        await line(s, C, "Go on, then. Take a seat on the stool. The Hat won't bite.");
+        hint(s, "Sit on the stool");
+        await useAt(s, "stool", points.stool, "Sit on the stool beneath the Sorting Hat");
+        send(player, "academy:ceremony:seat", { stool: points.stool, z: points.stool.z + points.tune.seat });
+        hold(s, true);
+        await sleep(900);
+        hatAt(points.stool.z + points.tune.hat);
         shot(s, "hat", { stool: points.stool });
         await sleep(1200);
-        const H = "The Sorting Hat";
-        await say_line(s, H, "Hmm… what have we here? Another head for me to look inside.");
-        await say_line(s, H, "Difficult. Very difficult. Plenty of courage, I see. Not a bad mind, either. There's talent, oh yes…");
-        await say_line(s, H, "Answer me truthfully, " + first + ", and we shall see where you belong.");
+        const hatLine = async (text, extra) => { toHall(s, H, text, Math.min(9000, 1600 + text.length * 48), extra); await line(s, H, text, extra); };
+        await hatLine("Hmm... what have we here? Another head for me to look inside.");
+        await hatLine("Difficult. Very difficult. Answer me truthfully, " + first + ", and we shall see where you belong.");
         const tally = { G: 0, H: 0, R: 0, S: 0 };
         let lastPick = null;
         for (let i = 0; i < QUESTIONS.length; i++) {
@@ -276,42 +449,68 @@ async function runCeremony(player, startedBy) {
             s.check();
             const n = Number(pick);
             if (!Number.isInteger(n) || !q.a[n]) throw new Cancelled();
-            tally[q.a[n][1]] += 1;
-            lastPick = q.a[n][1];
-            s.answers.push(n);
+            tally[q.a[n][1]] += 1; lastPick = q.a[n][1];
         }
         const best = Math.max(...Object.values(tally));
         const top = Object.keys(tally).filter(k => tally[k] === best);
         const letter = top.length === 1 ? top[0] : (top.includes(lastPick) ? lastPick : top[Math.floor(Math.random() * top.length)]);
         const house = HOUSE[letter];
-
-        await say_line(s, H, top.length > 1 ? "Hmm… torn, truly torn. But I think… yes, I know just where to put you." : "Ah, there's no doubt about it. I know exactly where you belong.");
-        await say_line(s, H, "Better be…");
+        await hatLine(top.length > 1 ? "Torn, truly torn... but no, I know just where to put you." : "Ah, there's no doubt about it at all.");
+        await hatLine("Better be...");
         send(player, "academy:ceremony:house", { house });
-        await say_line(s, H, house.toUpperCase() + "!", { shout: true, house });
-        await sleep(2500);
+        for (const p of audience(player)) send(p, "academy:ceremony:watchhouse", { house, name: first });
+        await hatLine(house.toUpperCase() + "!", { shout: true, house });
+        for (const p of audience(player)) say(p, first + " has been sorted into " + house + "!");
+        await sleep(2000);
 
-        // ---- 5. Save it and hand back control ----
         await Events.emit("academy:sorting:finalize", player.nickname, house);
-        await sleep(400);
-        await say_line(s, G, "Congratulations! Welcome to " + house + ". Your new housemates will show you the way.");
-        send(player, "academy:ceremony:fade", { to: 1 });
-        await sleep(1300);
-        cleanup(s);
-        try { player.setVirtualWorld(0); } catch (_) {}
+        progress[nick].sorted = house; saveProgress();
+        await line(s, C, "Congratulations, " + first + ". " + house + " - good choice. Go on, your new housemates are waiting.");
+        hatAt(points.stool.z + points.tune.stool + 70);
         send(player, "academy:ceremony:end", { house });
-        await sleep(600);
-        send(player, "academy:ceremony:fade", { to: 0 });
+        hallBusy = null;
+        await sleep(6000);
         console.log("[academy-sorting] " + player.nickname + " sorted into " + house + " " + JSON.stringify(tally));
     } catch (error) {
-        if (!(error instanceof Cancelled)) console.error("[academy-sorting] Ceremony error:", error && error.stack || error);
-        cleanup(s);
+        if (!(error instanceof Cancelled)) console.error("[academy-sorting] Arrival error:", error && error.stack || error);
         if (player.connected !== false) {
-            try { player.setVirtualWorld(0); } catch (_) {}
+            try { if (player.virtualWorld === s.world) player.setVirtualWorld(0); } catch (_) {}
             send(player, "academy:ceremony:end", { cancelled: true });
         }
     } finally {
+        if (hallBusy === nick) { hallBusy = null; hatAt(points.stool ? points.stool.z + points.tune.stool + 70 : 0); }
+        cleanup(s);
         if (sessions.get(player.id) === s) sessions.delete(player.id);
+    }
+}
+
+// Wait for the student to reach a spot.
+async function waitNear(s, at, range, ms) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) {
+        s.check();
+        const p = posOf(s.player);
+        if (p && dist(p, at) <= range) return true;
+        await sleep(500);
+    }
+    return false;
+}
+// Cornelius walks to the next point, then waits there until the student catches up.
+async function lead(s, guide, wp) {
+    s.check();
+    try { guide && guide.moveTo(wp.x, wp.y, wp.z, { gait: "walk" }); } catch (_) {}
+    const t0 = Date.now(); let nagged = 0;
+    while (true) {
+        await sleep(500); s.check();
+        const p = posOf(s.player);
+        if (p && dist(p, wp) <= SETTINGS.followNear) return;
+        const waited = Date.now() - t0;
+        if (waited > 45000 && Date.now() - nagged > 30000) { nagged = Date.now(); send(s.player, "academy:ceremony:line", { speaker: C, text: "This way - keep up!", ms: 3500 }); }
+        if (waited > 240000) {   // lost: bring them to him
+            try { s.player.teleport(wp.x, wp.y, wp.z, { yaw: Math.round(wp.yaw || 0) }); } catch (_) {}
+            await sleep(1500);
+            return;
+        }
     }
 }
 
@@ -324,10 +523,8 @@ function cancel(player) {
 }
 
 // ---------- from the student's game ----------
-Events.onClient("academy:ceremony:sit", (player) => { const s = sessions.get(player.id); if (s) s.fire("sat", true); });
 Events.onClient("academy:ceremony:answer", (player, data) => { const s = sessions.get(player.id); if (s) s.fire("answer", data && data.index); });
 Events.onClient("academy:ceremony:skip", (player) => { const s = sessions.get(player.id); if (s) s.fire("skip", true); });
-
 Events.on("playerDisconnect", (player) => { cancel(player); });
 
 // ---------- when it starts ----------
@@ -336,7 +533,7 @@ function maybeStart(player, delay) {
     setTimeout(() => {
         if (!player || player.connected === false || sessions.has(player.id)) return;
         if (!unsorted(player.nickname)) return;
-        if (!ready()) { console.log("[academy-sorting] " + player.nickname + " needs sorting, but the ceremony points aren't set yet."); return; }
+        if (!ready()) { console.log("[academy-sorting] " + player.nickname + " needs sorting, but these points aren't set: " + missing().join(", ")); return; }
         runCeremony(player, null);
     }, delay);
 }
@@ -346,43 +543,69 @@ Events.on("academy:player:entered", (nick) => { const p = findOnline(nick); if (
 // ---------- staff commands ----------
 Events.on("chatCommand", (player, message, command) => {
     const cmd = String(command || "").toLowerCase();
-    if (!["sortpoint", "sortpath", "sort", "sortcancel", "sortstatus"].includes(cmd)) return;
+    if (!["sortpoint", "sortpath", "sort", "sortcancel", "sortstatus", "sortmodel", "sortadjust", "sortfind"].includes(cmd)) return;
     if (!isStaff(player)) { say(player, "Only staff can use /" + cmd + "."); return; }
-    const args = String(message || "").trim().split(/\s+/).slice(1);
+    let args = String(message || "").trim().split(/\s+/).filter(Boolean);
+    if (args.length && key(args[0]).replace(/^\//, "") === cmd) args = args.slice(1);
     if (cmd === "sortpoint") {
-        const name = String(args[0] || "").toLowerCase();
-        if (!["start", "guide", "stool", "aside"].includes(name)) { say(player, "Usage: /sortpoint start | guide | stool | aside"); return; }
+        const name = key(args[0]);
+        if (!ALL_POINTS.includes(name)) { say(player, "Usage: /sortpoint " + ALL_POINTS.join(" | ")); return; }
         const pos = here(player);
         if (!pos) { say(player, "Couldn't read your position."); return; }
         points[name] = pos; savePoints();
-        say(player, "Saved the '" + name + "' point." + (ready() ? " The ceremony is ready." : ""));
+        if (name === "stool") setupHall();
+        say(player, "Saved '" + name + "' (" + pos.map + ")." + (ready() ? " Everything is set - the arrival is ready." : " Still to set: " + missing().join(", ")));
         return;
     }
     if (cmd === "sortpath") {
-        const sub = String(args[0] || "").toLowerCase();
-        if (sub === "add") {
-            const pos = here(player);
-            if (!pos) { say(player, "Couldn't read your position."); return; }
-            points.path.push(pos); savePoints();
-            say(player, "Route point " + points.path.length + " added.");
-        } else if (sub === "clear") { points.path = []; savePoints(); say(player, "Route cleared."); }
+        const sub = key(args[0]);
+        if (sub === "add") { const pos = here(player); if (!pos) { say(player, "Couldn't read your position."); return; } points.path.push(pos); savePoints(); say(player, "Route point " + points.path.length + " added."); }
+        else if (sub === "clear") { points.path = []; savePoints(); say(player, "Route cleared."); }
         else if (sub === "undo") { points.path.pop(); savePoints(); say(player, "Removed the last route point. " + points.path.length + " left."); }
         else say(player, "Route has " + points.path.length + " points. Use /sortpath add | undo | clear");
         return;
     }
     if (cmd === "sortstatus") {
-        const miss = ["start", "guide", "stool"].filter(n => !points[n]);
-        if (!points.path.length) miss.push("route (/sortpath add)");
-        say(player, miss.length ? "Still to set: " + miss.join(", ") : "Ready. Route: " + points.path.length + " points" + (points.aside ? "" : " (no 'aside' point, the guide will stay at the front)") + ".");
+        const m = missing();
+        say(player, m.length ? "Still to set: " + m.join(", ") : "Ready. Route: " + points.path.length + " points.");
+        say(player, "Stool model: " + (modelFor("stool") || "none found - use /sortfind stool then /sortmodel stool <id>") + " | Portkey model: " + (modelFor("portkey") || "none found (glow only)"));
+        say(player, "Cornelius look: " + (findCornelius() ? "found (your Cornelius Blackthorne character)" : "not found - he'll use a stand-in look"));
+        return;
+    }
+    if (cmd === "sortfind") {
+        const word = args.join(" ");
+        const list = catalogEntries();
+        if (!list.length) { say(player, "This server doesn't expose an object catalog. Use /sortmodel stool <asset path> instead."); return; }
+        const hits = list.filter(e => new RegExp(word.replace(/[^a-z0-9_ ]/gi, ""), "i").test(entryText(e))).slice(0, 12);
+        if (!hits.length) { say(player, "Nothing matches '" + word + "'."); return; }
+        hits.forEach(e => say(player, String(entryModel(e)) + "  -  " + entryText(e).slice(0, 90)));
+        return;
+    }
+    if (cmd === "sortmodel") {
+        const kind = key(args[0]), v = args[1];
+        if (!["stool", "portkey"].includes(kind) || !v) { say(player, "Usage: /sortmodel stool|portkey <asset path | catalog id | auto | none>"); return; }
+        points.models[kind] = v; savePoints();
+        if (kind === "stool") setupHall();
+        say(player, kind + " model set to " + v + ". Now using: " + (modelFor(kind) || "none"));
+        return;
+    }
+    if (cmd === "sortadjust") {
+        const what = key(args[0]), cm = Number(args[1]);
+        if (!["hat", "seat", "stool"].includes(what) || !Number.isFinite(cm)) { say(player, "Usage: /sortadjust hat|seat|stool <cm>  (now hat " + points.tune.hat + ", seat " + points.tune.seat + ", stool " + points.tune.stool + ")"); return; }
+        points.tune[what] = cm; savePoints(); setupHall();
+        say(player, "Set " + what + " to " + cm + " cm.");
         return;
     }
     const target = args[0] ? findOnline(args[0]) : player;
     if (!target) { say(player, "That player isn't online."); return; }
-    if (cmd === "sortcancel") { say(player, cancel(target) ? "Stopped " + target.nickname + "'s ceremony." : "They aren't in a ceremony."); return; }
-    if (!ready()) { say(player, "Set the points first. Type /sortstatus to see what's missing."); return; }
-    if (sessions.has(target.id)) { say(player, "They're already in the ceremony."); return; }
-    say(player, "Starting the Sorting Ceremony for " + target.nickname + ".");
+    if (cmd === "sortcancel") { say(player, cancel(target) ? "Stopped " + target.nickname + "'s arrival." : "They aren't in it."); return; }
+    if (!ready()) { say(player, "Set the points first. Still to set: " + missing().join(", ")); return; }
+    if (sessions.has(target.id)) { say(player, "They're already in it."); return; }
+    if (key(args[1]) === "full") { delete (progress[key(target.nickname)] || {}).wand; saveProgress(); }
+    say(player, "Starting the arrival for " + target.nickname + (progress[key(target.nickname)] && progress[key(target.nickname)].wand ? " (wand already collected - from the boathouse; add 'full' to start at the station)." : "."));
     runCeremony(target, player.nickname);
 });
 
-console.log("[academy-sorting] Loaded. Ceremony " + (ready() ? "ready (" + points.path.length + " route points)." : "NOT set up yet: type /sortstatus in game."));
+setTimeout(setupHall, 4000);
+Events.on("resourceStop", (name) => { if (name === "academy-sorting") { try { Character.destroy("academy-sorting:hat"); WorldObject.destroy("academy-sorting:stool"); } catch (_) {} } });
+console.log("[academy-sorting] v2 loaded. Arrival " + (ready() ? "ready (" + points.path.length + " route points)." : "NOT set up yet - still to set: " + missing().join(", ")));

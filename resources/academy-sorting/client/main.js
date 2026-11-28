@@ -1,7 +1,7 @@
 // academy-sorting client: cameras, seating and the dialogue/question screen for the Sorting Ceremony.
 const URL = "fw://resources/academy-sorting/ui/index.html";
 const SIT_CLIP = "/Game/Animation/Human/Stations/Sitting/HUF_STN_SIT_Bench_Idle_EatingApple_ANM.HUF_STN_SIT_Bench_Idle_EatingApple_ANM";
-let view = null, active = false, free = false, seated = false, stool = null, promptOn = false, held = false;
+let view = null, active = false, free = false, seated = false, stool = null, promptOn = false, held = false, tourPrompt = null, seatZ = null, watchT = null;
 const parse = (v) => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch (_) { return null; } };
 
 try { view = Web.createView(URL, { visible: false, focus: false, zIndex: 7000 }); }
@@ -10,6 +10,7 @@ catch (error) { console.log("[academy-sorting] Could not create view: " + error)
 function hold(on) {
     if (on && !held) { try { LocalPlayer.stopPlayerInput(); } catch (_) {} held = true; }
     if (!on && held) { try { LocalPlayer.restorePlayerInput(); } catch (_) {} held = false; }
+    if (view) Web.emit(view, "ceremony:cine", { on: !!on });
 }
 function rot(from, to) {
     const dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z;
@@ -32,12 +33,12 @@ function seat() {
     hidePrompt();
     hold(true);
     const yaw = Number(stool.yaw) || 0;
-    try { LocalPlayer.anchor({ x: stool.x, y: stool.y, z: stool.z - 90, yaw, camera: false }); } catch (_) {}
+    try { LocalPlayer.anchor({ x: stool.x, y: stool.y, z: Number.isFinite(seatZ) ? seatZ : stool.z - 90, yaw, camera: false }); } catch (_) {}
     try { LocalPlayer.playClip(SIT_CLIP, { loop: false, hold: true }); } catch (_) {}
 }
 
 function finish() {
-    active = false; free = false; seated = false;
+    active = false; free = false; seated = false; tourPrompt = null;
     hidePrompt();
     try { if (LocalPlayer.getAnchor()) LocalPlayer.releaseAnchor(true); } catch (_) {}
     try { LocalPlayer.stopEmote(); } catch (_) {}
@@ -94,7 +95,7 @@ Events.on("academy:ceremony:free", (raw) => {
     free = true;
     if (view) Web.emit(view, "ceremony:hint", { text: "Walk to the Sorting Hat and press F to sit." });
 });
-Events.on("academy:ceremony:seat", (raw) => { const d = parse(raw) || {}; stool = d.stool || stool; seat(); });
+Events.on("academy:ceremony:seat", (raw) => { const d = parse(raw) || {}; stool = d.stool || stool; seatZ = Number(d.z); seat(); });
 
 Events.on("academy:ceremony:question", (raw) => {
     if (!view) return;
@@ -111,6 +112,37 @@ if (view) {
 
 Events.on("academy:ceremony:end", () => finish());
 
+// ===== ARRIVAL_V2: things to press F on, held/free control, items, the Hall watching =====
+Events.on("academy:tour:hold", (raw) => { const d = parse(raw) || {}; hold(!!d.on); if (!d.on) restoreCamera(0.8); });
+Events.on("academy:tour:prompt", (raw) => { const d = parse(raw) || {}; tourPrompt = d.id ? d : null; hidePrompt(); });
+Events.on("academy:tour:item", (raw) => { if (view) Web.emit(view, "ceremony:item", parse(raw)); });
+Events.on("academy:ceremony:hint", (raw) => { if (view) Web.emit(view, "ceremony:hint", parse(raw)); });
+function nearPrompt() {
+    if (!tourPrompt) return false;
+    const p = LocalPlayer.getPosition();
+    return !!(p && Math.hypot(p.x - tourPrompt.x, p.y - tourPrompt.y, (p.z - tourPrompt.z) * 0.5) <= (tourPrompt.range || 350));
+}
+Key.bind("f", () => {
+    if (!active || held || !nearPrompt()) return;
+    const id = tourPrompt.id; tourPrompt = null; hidePrompt();
+    try { Events.emitServer("academy:tour:use", { id }); } catch (_) {}
+});
+setInterval(() => {
+    if (!active || held || !tourPrompt) { if (!(active && free)) hidePrompt(); return; }
+    const near = nearPrompt();
+    if (near && !promptOn) { try { Hud.showPrompt(Key.getLabel("f"), tourPrompt.text || "Interact", tourPrompt.x, tourPrompt.y, tourPrompt.z + 60); promptOn = true; } catch (_) {} }
+    else if (!near && promptOn) hidePrompt();
+}, 250);
+// Players in the Great Hall see the Sorting's lines and the house as it happens.
+function watchShow(ms) {
+    if (!view || active) return;
+    Web.showView(view); clearTimeout(watchT);
+    watchT = setTimeout(() => { if (!active && view) { Web.emit(view, "ceremony:reset", {}); Web.hideView(view); } }, ms);
+}
+Events.on("academy:ceremony:watch", (raw) => { const d = parse(raw) || {}; if (!view || active) return; Web.emit(view, "ceremony:line", d); watchShow((d.ms || 4000) + 300); });
+Events.on("academy:ceremony:watchhouse", (raw) => { if (!view || active) return; Web.emit(view, "ceremony:house", parse(raw)); watchShow(7000); });
+// ===== /ARRIVAL_V2 =====
+
 Key.bind("f", () => {
     if (!active || !free || seated || !stool) return;
     const p = LocalPlayer.getPosition();
@@ -118,7 +150,7 @@ Key.bind("f", () => {
     seat();
     try { Events.emitServer("academy:ceremony:sit", {}); } catch (_) {}
 });
-Key.bind("space", () => { if (active && !free) { try { Events.emitServer("academy:ceremony:skip", {}); } catch (_) {} } });
+Key.bind("space", () => { if (active && held) { try { Events.emitServer("academy:ceremony:skip", {}); } catch (_) {} } });
 
 setInterval(() => {
     if (!active || !free || seated || !stool) { hidePrompt(); return; }

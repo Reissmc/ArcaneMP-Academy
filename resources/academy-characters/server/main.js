@@ -319,7 +319,7 @@ function updateHouseNameplate(player, character) {
             ? character.sorting.house
             : null;
 
-    const isAuror = fullName.toLowerCase() === "daemon hawthorn" || /Auror/.test(nameplateTitle(player.nickname) || "");
+    const isAuror = /Auror/.test(nameplateTitle(player.nickname) || "");
 
     const accent = isAuror
         ? "#FFFFFF"

@@ -93,39 +93,7 @@
       "Spell_Imperius",
       "Spell_AvadaKedavra"
     ],
-    "reiss1892": [
-      "Spell_Accio",
-      "Spell_Alohomora",
-      "Spell_Alohomora_L2",
-      "Spell_Alohomora_L3",
-      "Spell_Transformation",
-      "Spell_Oppugno",
-      "Spell_ArrestoMomentum",
-      "Spell_AvadaKedavra",
-      "Spell_Expulso",
-      "Spell_Confringo",
-      "Spell_Crucio",
-      "Spell_Conjuration",
-      "Spell_Depulso",
-      "Spell_Descendo",
-      "Spell_Diffindo",
-      "Spell_Disillusionment",
-      "Spell_Vanishment",
-      "Spell_Expelliarmus",
-      "Spell_FiendFyre",
-      "Spell_Flipendo",
-      "Spell_Glacius",
-      "Spell_Imperius",
-      "Spell_Incendio",
-      "Spell_Levioso",
-      "Spell_Lumos",
-      "Spell_Petrificus",
-      "Spell_Protego",
-      "Spell_Reparo",
-      "Spell_Revelio",
-      "Spell_TransformationOverland",
-      "Spell_Wingardium"
-    ],
+    "reiss1892": [],
     "talktome2352": [
       "Spell_Accio",
       "Spell_Alohomora",
@@ -184,39 +152,473 @@
     ],
     "thorleif_odinson": [
       "Spell_Accio",
-      "Spell_Transformation",
-      "Spell_Expulso",
-      "Spell_Depulso",
-      "Spell_Vanishment",
-      "Spell_Glacius",
-      "Spell_Lumos",
-      "Spell_Revelio",
       "Spell_Alohomora",
-      "Spell_Oppugno",
-      "Spell_Confringo",
-      "Spell_Descendo",
-      "Spell_Expelliarmus",
-      "Spell_Imperius",
-      "Spell_Petrificus",
       "Spell_Alohomora_L2",
-      "Spell_ArrestoMomentum",
-      "Spell_Crucio",
-      "Spell_Diffindo",
-      "Spell_FiendFyre",
-      "Spell_Incendio",
-      "Spell_Protego",
-      "Spell_TransformationOverland",
       "Spell_Alohomora_L3",
-      "Spell_AvadaKedavra",
+      "Spell_Transformation",
+      "Spell_Oppugno",
+      "Spell_ArrestoMomentum",
+      "Spell_Expulso",
+      "Spell_Confringo",
+      "Spell_Crucio",
       "Spell_Conjuration",
+      "Spell_Depulso",
+      "Spell_Descendo",
+      "Spell_Diffindo",
       "Spell_Disillusionment",
+      "Spell_Vanishment",
+      "Spell_Expelliarmus",
+      "Spell_FiendFyre",
       "Spell_Flipendo",
+      "Spell_Glacius",
+      "Spell_Imperius",
+      "Spell_Incendio",
       "Spell_Levioso",
+      "Spell_Lumos",
+      "Spell_Petrificus",
+      "Spell_Protego",
       "Spell_Reparo",
-      "Spell_Wingardium"
+      "Spell_Revelio",
+      "Spell_TransformationOverland",
+      "Spell_Wingardium",
+      "Spell_AvadaKedavra"
     ]
   },
   "history": [
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_AvadaKedavra",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Wingardium",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_TransformationOverland",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Revelio",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Reparo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Protego",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Petrificus",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Lumos",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Levioso",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Incendio",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Imperius",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Glacius",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Flipendo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_FiendFyre",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Expelliarmus",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Vanishment",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Disillusionment",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Diffindo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Descendo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Depulso",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Conjuration",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Crucio",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Confringo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Expulso",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_ArrestoMomentum",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Oppugno",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Transformation",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Alohomora_L3",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Alohomora_L2",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Alohomora",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Accio",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T15:19:02.882Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Wingardium",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Reparo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Levioso",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Flipendo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Disillusionment",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Conjuration",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_AvadaKedavra",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Alohomora_L3",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_TransformationOverland",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Protego",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Incendio",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_FiendFyre",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Diffindo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Crucio",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_ArrestoMomentum",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Alohomora_L2",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Petrificus",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Imperius",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Expelliarmus",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Descendo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Confringo",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Oppugno",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Alohomora",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Revelio",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Lumos",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Glacius",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Vanishment",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Depulso",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Expulso",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Transformation",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
+    {
+      "student": "thorleif_odinson",
+      "spell": "Spell_Accio",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T15:18:54.579Z"
+    },
     {
       "student": "viking0355",
       "spell": "Spell_AvadaKedavra",
@@ -1182,445 +1584,43 @@
       "teacher": "reiss1892",
       "lesson": "Admin Menu (revoked)",
       "time": "2026-11-28T13:27:02.755Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Accio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T13:27:02.755Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Wingardium",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_TransformationOverland",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Revelio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Reparo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Protego",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Petrificus",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Lumos",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Levioso",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Incendio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Imperius",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Glacius",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Flipendo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_FiendFyre",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Expelliarmus",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Vanishment",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Disillusionment",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Diffindo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Descendo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Depulso",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Conjuration",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Crucio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Confringo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Expulso",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_AvadaKedavra",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_ArrestoMomentum",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Oppugno",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Transformation",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Alohomora_L3",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Alohomora_L2",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Alohomora",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Accio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:21:36.082Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Wingardium",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_TransformationOverland",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Revelio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Reparo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Protego",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Petrificus",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Lumos",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Levioso",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Incendio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Imperius",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Glacius",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Flipendo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_FiendFyre",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Expelliarmus",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Vanishment",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Disillusionment",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Diffindo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Descendo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Depulso",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Conjuration",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Crucio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Confringo",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Expulso",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_AvadaKedavra",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_ArrestoMomentum",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Oppugno",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Transformation",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Alohomora_L3",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Alohomora_L2",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Alohomora",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
     }
   ],
   "alts": {
     "reiss1892": {
-      "1": []
+      "2": [
+        "Spell_Accio",
+        "Spell_Alohomora",
+        "Spell_Alohomora_L2",
+        "Spell_Alohomora_L3",
+        "Spell_Transformation",
+        "Spell_Oppugno",
+        "Spell_ArrestoMomentum",
+        "Spell_AvadaKedavra",
+        "Spell_Expulso",
+        "Spell_Confringo",
+        "Spell_Crucio",
+        "Spell_Conjuration",
+        "Spell_Depulso",
+        "Spell_Descendo",
+        "Spell_Diffindo",
+        "Spell_Disillusionment",
+        "Spell_Vanishment",
+        "Spell_Expelliarmus",
+        "Spell_FiendFyre",
+        "Spell_Flipendo",
+        "Spell_Glacius",
+        "Spell_Imperius",
+        "Spell_Incendio",
+        "Spell_Levioso",
+        "Spell_Lumos",
+        "Spell_Petrificus",
+        "Spell_Protego",
+        "Spell_Reparo",
+        "Spell_Revelio",
+        "Spell_TransformationOverland",
+        "Spell_Wingardium"
+      ]
     },
     "flamingdelta": {
       "2": []

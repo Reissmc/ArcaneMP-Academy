@@ -11,18 +11,6 @@
   "flex": "Quite Inflexible",
   "length": "12"
  },
- "reiss1892": {
-  "style": "T003_M00_H001_M01",
-  "bought": "2026-11-26T21:46:30.933Z",
-  "wood": 3,
-  "woodFinish": 0,
-  "handle": 1,
-  "handleFinish": 1,
-  "loreWood": "Fir",
-  "core": "Unicorn Hair",
-  "flex": "Unyielding",
-  "length": "14"
- },
  "theretroholic": {
   "style": "T000_M02_H002_M02",
   "bought": "2026-11-26T21:54:34.186Z",
@@ -57,6 +45,18 @@
   "loreWood": "Cherry",
   "core": "Dragon Heartstring",
   "flex": "Quite Bendy",
+  "length": "14"
+ },
+ "reiss1892#slot2": {
+  "style": "T003_M00_H001_M01",
+  "bought": "2026-11-26T21:46:30.933Z",
+  "wood": 3,
+  "woodFinish": 0,
+  "handle": 1,
+  "handleFinish": 1,
+  "loreWood": "Fir",
+  "core": "Unicorn Hair",
+  "flex": "Unyielding",
   "length": "14"
  }
 }

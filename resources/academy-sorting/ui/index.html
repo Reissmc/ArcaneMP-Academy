@@ -44,11 +44,17 @@ body.cine .bar{height:9vh}
 /* hint */
 #hint{position:fixed;top:14vh;left:50%;transform:translateX(-50%);padding:12px 26px;background:rgba(12,9,16,.85);border:1px solid var(--line);border-radius:4px;font-size:22px;opacity:0;transition:opacity .4s;z-index:2}
 #hint.on{opacity:1}
+#item{position:fixed;right:4vw;top:24vh;padding:16px 24px 14px;min-width:260px;background:linear-gradient(170deg,rgba(32,22,38,.95),rgba(12,9,16,.96));border:1px solid var(--gold);border-radius:4px;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s;z-index:3;box-shadow:0 0 24px rgba(198,164,94,.25)}
+#item.on{opacity:1;transform:none}
+#item small{display:block;font:600 11px 'Cinzel',serif;letter-spacing:4px;color:var(--gold)}
+#itemName{font:700 22px 'Cinzel',serif;color:var(--gold-hi);margin:4px 0 2px}
+#itemText{font-style:italic;font-size:18px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="bar top"></div><div class="bar bottom"></div>
 <div id="hint"></div>
+<div id="item"><small>RECEIVED</small><div id="itemName"></div><div id="itemText"></div></div>
 <div id="house"><div id="houseName"></div></div>
 <div id="line"><div id="speaker"></div><div id="text"></div><div class="skip">SPACE TO CONTINUE</div></div>
 <div id="question"><div class="card"><div class="qk" id="qk"></div><div class="qt" id="qt"></div><div class="opts" id="opts"></div><div class="dots" id="dots"></div></div></div>
@@ -59,7 +65,6 @@ const COLORS={Gryffindor:"#e0483a",Hufflepuff:"#f1c232",Ravenclaw:"#5b86e5",Slyt
 let typing=null,hideT=null,hintT=null,answered=false;
 function line(d){
   if(!d||!d.text)return;
-  document.body.classList.add("cine");
   $("question").classList.remove("on");
   const L=$("line");
   L.classList.toggle("hat",/hat/i.test(d.speaker||""));
@@ -87,6 +92,8 @@ window.addEventListener("ceremony:question",e=>{
 window.addEventListener("keydown",e=>{if(!$("question").classList.contains("on"))return;const n="1234abcd".indexOf(e.key.toLowerCase());if(n>=0){const b=$("opts").children[n%4];if(b)b.click();}});
 window.addEventListener("ceremony:house",e=>{const d=parse(e.detail)||{};$("houseName").textContent=String(d.house||"").toUpperCase();$("houseName").style.color=COLORS[d.house]||"#ead49b";setTimeout(()=>$("house").classList.add("on"),900);setTimeout(()=>$("house").classList.remove("on"),6500);});
 window.addEventListener("ceremony:hint",e=>{const d=parse(e.detail)||{};document.body.classList.remove("cine");$("hint").textContent=d.text||"";$("hint").classList.add("on");clearTimeout(hintT);hintT=setTimeout(()=>$("hint").classList.remove("on"),7000);});
+window.addEventListener("ceremony:cine",e=>{const d=parse(e.detail)||{};document.body.classList.toggle("cine",!!d.on);});
+window.addEventListener("ceremony:item",e=>{const d=parse(e.detail)||{};const t=$("item");$("itemName").textContent=d.name||"";$("itemText").textContent=d.text||"";t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),6000);});
 window.addEventListener("ceremony:reset",()=>{document.body.classList.remove("cine");["line","question","house","hint"].forEach(id=>$(id).classList.remove("on"));clearInterval(typing);});
 </script>
 </body>
