@@ -11,7 +11,8 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_110",
+        "GA_Back_096",
+        "GA_Hand_020",
         "GA_Outfit_072"
       ],
       "gender": "male",
@@ -59,8 +60,11 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_114",
+        "GA_Hand_043",
+        "GA_Head_035",
+        "GA_Neck_065",
+        "GA_Outfit_104"
       ],
       "gender": "male",
       "hood": false,
@@ -88,8 +92,7 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T009_M00_H007_M02"
+      }
     },
     "createdAt": "2026-11-25T02:12:35.593Z",
     "migratedFrom": "academy-characters"
@@ -104,8 +107,9 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_106",
+        "GA_Hand_037",
+        "GA_Outfit_109"
       ],
       "gender": "female",
       "hood": false,
@@ -197,8 +201,11 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_Hidden",
+        "GA_Hand_038",
+        "GA_Head_034",
+        "GA_Neck_066",
+        "GA_Outfit_110"
       ],
       "gender": "male",
       "hood": false,
@@ -242,8 +249,10 @@
       "faceGear": "GA_Face_008",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_132",
-        "GA_Outfit_002"
+        "GA_Back_102",
+        "GA_Hand_007",
+        "GA_Head_014",
+        "GA_Outfit_056"
       ],
       "gender": "male",
       "hood": false,
