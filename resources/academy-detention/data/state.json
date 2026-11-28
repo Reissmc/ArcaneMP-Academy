@@ -16,6 +16,15 @@
  "active": {},
  "log": [
   {
+   "at": "2026-11-28T02:16:57.954Z",
+   "type": "points",
+   "target": "Robert Thorsby",
+   "by": "Cornelius Blackthorne",
+   "amount": 10,
+   "house": "Hufflepuff",
+   "reason": "Good"
+  },
+  {
    "at": "2026-11-28T02:16:33.571Z",
    "type": "points",
    "target": "Hufflepuff",

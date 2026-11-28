@@ -1899,6 +1899,104 @@ callEvent("radial:ready", null);
 })();
 </script>
 <!-- /NOTEBOOK_STYLE_V2 -->
+<!-- SPELLBOOK_STYLE_V2 -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap');
+#spellbookScreen.active { background: radial-gradient(ellipse at 50% 45%, rgba(30,18,24,.5), rgba(4,2,4,.9) 80%) !important; }
+#spellbookScreen .spellbook-panel { position: relative; width: min(1180px, 92vw) !important; max-width: none !important; height: min(960px, 92vh) !important; margin: 3vh auto 0 !important;
+  padding: 56px 70px 40px !important; overflow: hidden !important; display: flex; flex-direction: column; border-radius: 10px !important;
+  background:
+    radial-gradient(ellipse 55% 45% at 55% 55%, rgba(120,90,140,.10), transparent 70%),
+    linear-gradient(160deg, #2d2433, #1f1824 45%, #18121c) !important;
+  border: 3px solid #6b4f2a !important;
+  box-shadow: inset 0 0 0 2px #120c10, inset 0 0 0 4px #b38a46, inset 0 0 0 6px #241a14, inset 0 0 90px rgba(0,0,0,.6), 0 30px 80px rgba(0,0,0,.7) !important; }
+.sb2-seal { position: absolute; left: 50%; top: 52%; width: 620px; height: 620px; transform: translate(-40%, -50%); opacity: .08; pointer-events: none; }
+.sb2-top { position: absolute; left: 50%; top: 4px; width: 260px; height: 46px; transform: translateX(-50%); pointer-events: none; }
+.sb2-corner { position: absolute; width: 110px; height: 110px; pointer-events: none; }
+.sb2-corner.tl { left: 0; top: 0; } .sb2-corner.tr { right: 0; top: 0; transform: scaleX(-1); } .sb2-corner.bl { left: 0; bottom: 0; transform: scaleY(-1); } .sb2-corner.br { right: 0; bottom: 0; transform: scale(-1,-1); }
+.sb2-ember { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 6px 2px rgba(255,150,50,.6); opacity: 0; animation: sb2rise linear infinite; pointer-events: none; }
+@keyframes sb2rise { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: .9 } 100% { transform: translate(30px, -420px); opacity: 0 } }
+#spellbookScreen h1 { position: relative; margin: 0 !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 700 !important; font-size: 56px !important; letter-spacing: 1px !important; text-align: left !important;
+  background: linear-gradient(180deg, #fbe4b8, #d9a066 50%, #9a5a26); -webkit-background-clip: text; background-clip: text; color: transparent !important; filter: drop-shadow(0 3px 2px rgba(0,0,0,.7)); }
+#spellbookScreen .subtitle { position: relative; margin-top: 10px !important; font-family: 'Cinzel', Georgia, serif !important; font-size: 15px !important; letter-spacing: 2px !important; color: #d9b98a !important; text-align: left !important; }
+#spellbookScreen .divider { position: relative; height: 26px !important; margin: 14px 0 16px !important; background: none !important; border: 0 !important; }
+#spellbookScreen .divider::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: linear-gradient(90deg, #c99a4a, #8a6428 40%, #8a6428 60%, #c99a4a); }
+.sb2-mid { position: absolute; left: 50%; top: -4px; width: 140px; height: 34px; transform: translateX(-50%); }
+#spellbookScreen .section { position: relative; margin: 10px 0 14px !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 600 !important; font-size: 17px !important; letter-spacing: 1.5px !important; color: #e0c48e !important; text-align: left !important; }
+#spellbookScreen .spellbook-back { position: absolute !important; right: 46px !important; top: 34px !important; z-index: 3; padding: 12px 18px !important; font-family: 'Cinzel', Georgia, serif !important; font-weight: 700; font-size: 14px !important; letter-spacing: 1px !important; color: #2a1608 !important;
+  background: linear-gradient(180deg, #ecd6a6, #cdb07a) !important; border: 2px solid #7a5626 !important; border-radius: 3px !important; box-shadow: inset 0 0 0 1px #f6e6c0, inset 0 0 0 3px #a37b3a, 0 3px 8px rgba(0,0,0,.6) !important; cursor: pointer; }
+/* parchment card with gold corner frame */
+#spellbookScreen .spell-slot, #spellbookScreen .spellbook-card { position: relative; overflow: visible !important; cursor: pointer;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,248,225,.5), transparent 70%),
+    linear-gradient(160deg, #e9d6a8, #d6bb84 45%, #e4cf9c 75%, #c6a46a) !important;
+  border: 3px solid #5a3a16 !important; border-radius: 6px !important;
+  box-shadow: inset 0 0 0 2px #c79a4a, inset 0 0 0 4px #4a2e10, inset 0 0 22px rgba(90,50,15,.45), 0 4px 12px rgba(0,0,0,.55) !important;
+  color: #24140a !important; transition: transform .12s, box-shadow .12s, filter .12s; }
+#spellbookScreen .spell-slot::after, #spellbookScreen .spellbook-card::after { content: ""; position: absolute; inset: -6px; pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 10px, #e7bd68 0 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #e7bd68 0 4px, transparent 5px),
+    radial-gradient(circle at 10px calc(100% - 10px), #e7bd68 0 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #e7bd68 0 4px, transparent 5px); }
+#spellbookScreen .spell-slot:hover, #spellbookScreen .spellbook-card:hover { transform: translateY(-2px); filter: brightness(1.05); }
+#spellbookScreen .spellbook-card.selected, #spellbookScreen .spell-slot.target { box-shadow: inset 0 0 0 2px #f3cf7a, inset 0 0 0 4px #4a2e10, inset 0 0 22px rgba(90,50,15,.4), 0 0 18px rgba(255,200,90,.65) !important; }
+#spellbookScreen .spellbook-slots { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 22px !important; margin-bottom: 18px !important; }
+#spellbookScreen .spell-slot { height: 92px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 2px !important; padding: 6px !important; }
+#spellbookScreen .spell-slot span { font-family: 'Cinzel', Georgia, serif !important; font-size: 18px !important; color: #2e1a08 !important; line-height: 1; }
+#spellbookScreen .spell-slot strong { font-family: 'IM Fell English', Georgia, serif !important; font-style: italic; font-weight: 400 !important; font-size: 22px !important; letter-spacing: 0 !important; text-transform: none !important; color: #24140a !important; }
+.sb2-ic { width: 34px; height: 30px; display: block; margin: 0 auto 2px; }
+#spellbookScreen .spell-slot .sb2-ic { position: absolute; left: 18px; top: 50%; width: 44px; height: 36px; transform: translateY(-50%); }
+#spellbookScreen .spellbook-list { flex: 1; min-height: 0; overflow-y: auto !important; display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 22px !important; padding: 6px 18px 10px 4px !important; align-content: start; }
+#spellbookScreen .spellbook-list::-webkit-scrollbar { width: 14px; } #spellbookScreen .spellbook-list::-webkit-scrollbar-track { background: #120c10; border: 1px solid #6b4f2a; border-radius: 7px; }
+#spellbookScreen .spellbook-list::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #8a6428, #e7bd68, #8a6428); border-radius: 7px; }
+#spellbookScreen .spellbook-card { height: 118px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 8px !important; }
+#spellbookScreen .spell-symbol { display: none !important; }
+#spellbookScreen .spellbook-card .sb2-ic { width: 46px; height: 40px; }
+#spellbookScreen .spell-name { font-family: 'IM Fell English', Georgia, serif !important; font-style: italic; font-size: 28px !important; letter-spacing: 0 !important; text-transform: none !important; color: #24140a !important; }
+#spellbookScreen .spellbook-count { grid-column: 1 / -1; text-align: center; font-family: 'Cinzel', Georgia, serif !important; font-size: 13px !important; letter-spacing: 2px; color: #c9a86a !important; margin-top: 4px; }
+</style>
+<script>
+(() => {
+  const G = 'stroke="#3a2410" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const STAR = '<svg class="sb2-ic" viewBox="0 0 46 40"><g ' + G + '><path d="M23 3l4 12 12 5-12 5-4 12-4-12-12-5 12-5z"/><path d="M23 11l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path d="M9 6l3 3M37 6l-3 3M9 34l3-3M37 34l-3-3"/></g></svg>';
+  const FLAME = '<svg class="sb2-ic" viewBox="0 0 46 40"><g ' + G + '><path d="M23 37c-8 0-12-6-10-13 1-5 6-8 5-15 5 3 8 8 7 13 2-2 3-4 3-7 4 4 7 10 5 15-1 4-5 7-10 7z"/><path d="M23 37c-3 0-5-2-4-6 1-3 3-4 3-7 3 2 5 5 4 8 0 3-1 5-3 5z"/></g></svg>';
+  const WAND = '<svg class="sb2-ic" viewBox="0 0 46 40"><g ' + G + '><path d="M6 34L34 10"/><path d="M34 10l3-3"/><path d="M38 4c-5 6 0 10 4 8M30 4c-1 4 1 6 4 6"/><path d="M40 18l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></g></svg>';
+  const SHIELD = '<svg class="sb2-ic" viewBox="0 0 46 40"><g ' + G + '><path d="M23 3l14 5v10c0 10-7 16-14 19C16 34 9 28 9 18V8z"/><path d="M23 11l2 6 6 1-5 3 2 6-5-4-5 4 2-6-5-3 6-1z"/></g></svg>';
+  const MOON = '<svg class="sb2-ic" viewBox="0 0 46 40"><g ' + G + '><path d="M28 5a15 15 0 1 0 10 25A13 13 0 1 1 28 5z"/><path d="M36 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></g></svg>';
+  const SKULL = '<svg class="sb2-ic" viewBox="0 0 46 40"><g ' + G + '><path d="M23 4c-9 0-14 6-14 13 0 5 3 8 6 10v6h16v-6c3-2 6-5 6-10 0-7-5-13-14-13z"/><circle cx="17" cy="18" r="3"/><circle cx="29" cy="18" r="3"/><path d="M20 33v-4M26 33v-4M23 23l-2 4h4z"/></g></svg>';
+  function iconFor(name) {
+    const n = String(name || "").toLowerCase();
+    if (/incendio|confringo|bombarda|expulso/.test(n)) return FLAME;
+    if (/protego|repar|disillusion/.test(n)) return SHIELD;
+    if (/lumos|nox/.test(n)) return MOON;
+    if (/avada|crucio|imperi/.test(n)) return SKULL;
+    if (/accio|levioso|depulso|wingardium|descendo|flipendo|arresto|glacius|transform|conjur/.test(n)) return WAND;
+    return STAR;
+  }
+  const TOP = '<svg viewBox="0 0 260 46"><g fill="none" stroke="#c99a4a" stroke-width="2" stroke-linecap="round"><path d="M10 30c40 0 60-20 100-14M250 30c-40 0-60-20-100-14"/><path d="M110 16c-10-8-26-6-28 4 10-4 18 0 20 8M150 16c10-8 26-6 28 4-10-4-18 0-20 8"/></g><g fill="#c99a4a"><path d="M130 4l5 10 10 5-10 5-5 10-5-10-10-5 10-5z"/><path d="M96 38a6 6 0 1 0 5-10 5 5 0 1 1-5 10z"/></g></svg>';
+  const MID = '<svg viewBox="0 0 140 34"><g fill="none" stroke="#c99a4a" stroke-width="2" stroke-linecap="round"><path d="M70 17c-12-12-34-10-40 0M70 17c12-12 34-10 40 0M70 17c-12 12-34 10-40 0M70 17c12 12 34 10 40 0"/></g><circle cx="70" cy="17" r="5" fill="#e7bd68"/></svg>';
+  const CORNER = '<svg viewBox="0 0 110 110"><g fill="none" stroke="#b88a3a" stroke-width="2.4" stroke-linecap="round"><path d="M6 104V6h98"/><path d="M6 6c26 2 38 16 32 34-4 12-22 10-20-2 2-8 14-6 12 2M6 6c2 26 16 38 34 32 12-4 10-22-2-20-8 2-6 14 2 12"/></g><path d="M30 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#d9ae5c"/></svg>';
+  const SEAL = '<svg viewBox="0 0 300 300"><g fill="none" stroke="#e8d8ff" stroke-width="2"><circle cx="150" cy="150" r="144"/><circle cx="150" cy="150" r="120"/><circle cx="150" cy="150" r="66"/><path d="M150 30l104 180H46zM150 270L46 90h208z"/><path d="M150 6v288M6 150h288"/></g><g fill="#e8d8ff" font-family="serif" font-size="18">' + ["ᚠ","ᚢ","ᚦ","ᚨ","ᚱ","ᚲ","ᚷ","ᚹ","ᚺ","ᚾ","ᛁ","ᛃ"].map((r, i) => { const a = i / 12 * Math.PI * 2; return '<text x="' + (144 + Math.cos(a) * 132).toFixed(0) + '" y="' + (156 + Math.sin(a) * 132).toFixed(0) + '">' + r + '</text>'; }).join("") + '</g></svg>';
+  function dress() {
+    const p = document.querySelector("#spellbookScreen .spellbook-panel"); if (!p) return;
+    if (!p.dataset.sb2) {
+      p.dataset.sb2 = "1";
+      const add = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; p.prepend(d); return d; };
+      add("sb2-seal", SEAL); add("sb2-top", TOP);
+      for (const c of ["tl", "tr", "bl", "br"]) add("sb2-corner " + c, CORNER);
+      for (let i = 0; i < 26; i++) { const e = document.createElement("i"); e.className = "sb2-ember"; e.style.left = (Math.random() < .5 ? Math.random() * 12 : 88 + Math.random() * 12) + "%"; e.style.bottom = (Math.random() * 40) + "%"; e.style.animationDuration = (6 + Math.random() * 8) + "s"; e.style.animationDelay = (-Math.random() * 12) + "s"; p.prepend(e); }
+      const dv = p.querySelector(".divider"); if (dv) { const m = document.createElement("div"); m.className = "sb2-mid"; m.innerHTML = MID; dv.append(m); }
+    }
+    p.querySelectorAll(".spellbook-card").forEach(c => { const n = (c.querySelector(".spell-name") || {}).textContent || ""; if (c.dataset.sb2 !== n) { c.dataset.sb2 = n; c.querySelectorAll(".sb2-ic").forEach(x => x.remove()); c.insertAdjacentHTML("afterbegin", iconFor(n)); } });
+    p.querySelectorAll(".spell-slot").forEach(s => { const n = (s.querySelector("strong") || {}).textContent || ""; if (s.dataset.sb2 !== n) { s.dataset.sb2 = n; s.querySelectorAll(".sb2-ic").forEach(x => x.remove()); if (n && n !== "EMPTY") s.insertAdjacentHTML("afterbegin", iconFor(n)); } });
+  }
+  const start = () => { dress(); const p = document.getElementById("spellbookScreen"); if (p) new MutationObserver(() => dress()).observe(p, { childList: true, subtree: true, characterData: true }); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+<!-- /SPELLBOOK_STYLE_V2 -->
+
 </body>
 </html>
 <!-- TAB_WHEEL_V2 -->

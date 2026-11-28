@@ -1,11 +1,21 @@
 {
  "totals": {
   "Gryffindor": 0,
-  "Hufflepuff": -10,
+  "Hufflepuff": 0,
   "Ravenclaw": 0,
   "Slytherin": 0
  },
  "log": [
+  {
+   "at": "2026-11-28T02:16:57.954Z",
+   "house": "Hufflepuff",
+   "amount": 10,
+   "target": "Robert Thorsby",
+   "targetNick": "flamingdelta",
+   "by": "Cornelius Blackthorne",
+   "byNick": "reiss1892",
+   "reason": "Good"
+  },
   {
    "at": "2026-11-28T02:16:33.571Z",
    "house": "Hufflepuff",
