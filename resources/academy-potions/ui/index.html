@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Potions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:#f1e4c4;font-family:'Cormorant Garamond',Georgia,serif;user-select:none}
+#shade{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(10,7,10,.55),rgba(5,4,6,.86))}
+#shade.on{display:flex}
+.win{position:relative;width:min(1480px,96vw);height:min(880px,94vh);display:grid;grid-template-columns:330px minmax(0,1fr) 200px;grid-template-rows:auto minmax(0,1fr);border:2px solid #b38a45;
+  background:radial-gradient(ellipse at 50% 70%,rgba(70,110,60,.18),transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(110,60,25,.25),transparent 55%),linear-gradient(160deg,#1b1420,#100c12 55%,#0b080b);
+  box-shadow:0 0 0 6px #0d0a0c,0 0 0 7.5px #7d5d2c,inset 0 0 0 5px rgba(13,10,12,.7),inset 0 0 0 6px rgba(208,166,86,.45),0 30px 90px rgba(0,0,0,.75)}
+header{grid-column:1/4;display:flex;align-items:center;gap:20px;padding:20px 52px 14px;border-bottom:1px solid rgba(208,166,86,.5);background:linear-gradient(180deg,rgba(0,0,0,.3),transparent)}
+header small{display:block;font:600 11px 'Cinzel',serif;letter-spacing:5px;color:#d9be86}
+header b{font:700 30px 'Cinzel',serif;letter-spacing:3px;background:linear-gradient(180deg,#fbe5aa,#d8a74e 55%,#9e7128);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.8))}
+header .sp{flex:1}
+#qual{font:700 12px 'Cinzel',serif;letter-spacing:2px;color:#e2c07a;display:none;align-items:center;gap:10px}
+#qual .bar{width:180px;height:8px;border:1px solid #8a6630;background:rgba(0,0,0,.5)}
+#qual .bar i{display:block;height:100%;background:linear-gradient(90deg,#b8604c,#e2b45c 50%,#9fe0b3);transition:width .3s}
+.x{width:38px;height:38px;border:1.5px solid #8a6630;border-radius:2px;background:rgba(0,0,0,.35);color:#e6cf9a;font-size:18px;cursor:pointer}
+.x:hover{border-color:#e6bf6a;color:#fff3cf}
+/* recipe book */
+aside{min-height:0;border-right:1px solid rgba(208,166,86,.45);padding:22px 20px;overflow-y:auto;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.08))}
+aside::-webkit-scrollbar{width:7px}aside::-webkit-scrollbar-thumb{background:rgba(208,166,86,.4)}
+h3{margin:0 0 10px;font:700 12px 'Cinzel',serif;letter-spacing:3px;color:#e2c07a}
+.rec{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:7px;padding:7px 12px;border:1.5px solid #8a6630;border-radius:2px;cursor:pointer;text-align:left;font:inherit;color:#2b1c0c;
+  background:linear-gradient(180deg,#e9d6a8,#cfb47b 55%,#b9995c);box-shadow:0 0 0 1.5px #140e0a}
+.rec:hover{filter:brightness(1.06)}
+.rec.on{border-color:#f0cd7c;background:linear-gradient(180deg,#fbeec6,#e8cf8e 55%,#cdaa62);box-shadow:0 0 0 1.5px #140e0a,0 0 0 3px #d9ad55,0 0 12px rgba(240,195,100,.45)}
+.rec .vial{width:22px;height:30px;flex:none}
+.rec b{display:block;font-size:17px}.rec small{font-style:italic;color:#5b4424;font-size:13px;display:block;line-height:1.15}
+.rec[disabled]{opacity:.55;cursor:default;filter:none}
+#steps{margin-top:18px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;font-size:16.5px;color:#cdb98e;border-left:2px solid transparent}
+.step i{flex:none;width:20px;height:20px;margin-top:2px;border:1.5px solid #8a6630;transform:rotate(45deg) scale(.72);display:grid;place-items:center;font-style:normal}
+.step i span{transform:rotate(-45deg);font-size:13px;color:#9fe0b3}
+.step.done{color:#8f8064;text-decoration:line-through rgba(143,128,100,.6)}
+.step.done i{background:rgba(159,224,179,.15);border-color:#6fae82}
+.step.now{color:#fff3cf;border-left-color:#e0b45e;background:linear-gradient(90deg,rgba(208,166,86,.2),transparent)}
+.step.now i{border-color:#f3d796;box-shadow:0 0 8px rgba(255,214,120,.7)}
+#desc{font-style:italic;color:#cdb98e;font-size:16px;margin:4px 0 4px}
+.go{display:block;width:100%;margin-top:16px;padding:12px;border:1.5px solid #e6bf6a;border-radius:2px;cursor:pointer;font:700 13px 'Cinzel',serif;letter-spacing:3px;color:#f6e0a4;
+  background:linear-gradient(180deg,#3d2814,#1c120a);box-shadow:0 0 0 2px #120c09,0 0 0 3px #b38a45,0 0 16px rgba(240,190,90,.3)}
+.go:hover{filter:brightness(1.15)}.go[disabled]{opacity:.45;cursor:default;filter:none}
+#err{min-height:20px;margin-top:10px;color:#f0a090;font-style:italic;font-size:15px}
+/* centre */
+main{min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 20px 18px}
+#hint{margin-top:8px;min-height:34px;font:italic 600 22px 'Cormorant Garamond',serif;color:#f3d796;text-align:center;text-shadow:0 2px 6px #000}
+#pot{position:relative;width:min(560px,90%);flex:1;min-height:0;cursor:grab}
+#pot.stirring{cursor:grabbing}
+#pot svg{width:100%;height:100%}
+#stirInfo{position:absolute;left:50%;top:6%;transform:translateX(-50%);font:700 13px 'Cinzel',serif;letter-spacing:3px;color:#e2c07a;text-shadow:0 2px 4px #000;white-space:nowrap}
+#shelf{flex:none;display:grid;grid-template-columns:repeat(6,76px);justify-content:center;gap:7px;max-width:100%;padding:12px 14px;border:1.5px solid #8a6630;background:linear-gradient(180deg,rgba(40,28,22,.9),rgba(18,12,10,.92));box-shadow:0 0 0 1.5px #120d09,0 0 0 2.5px rgba(138,102,48,.55)}
+.jar{position:relative;width:76px;padding:4px 3px 4px;border:1px solid rgba(208,166,86,.35);border-radius:2px;background:rgba(0,0,0,.3);cursor:pointer;text-align:center;font:inherit;color:#e9dcc0;transition:transform .12s}
+.jar:hover{transform:translateY(-3px);border-color:#e6bf6a;background:rgba(208,166,86,.12)}
+.jar svg{width:32px;height:37px;display:block;margin:0 auto 2px}
+.jar span{display:block;font-size:12px;line-height:1.05;min-height:25px}
+.jar em{position:absolute;right:4px;top:3px;font:700 11px 'Cinzel',serif;color:#f3d796;font-style:normal}
+.jar.out{opacity:.35;cursor:default;transform:none}
+.jar.want{border-color:#f3d796;box-shadow:0 0 12px rgba(255,214,120,.55)}
+.flying{position:fixed;z-index:50;pointer-events:none;transition:all .55s cubic-bezier(.3,.1,.5,1)}
+/* thermometer */
+.heat{min-height:0;border-left:1px solid rgba(208,166,86,.45);display:flex;flex-direction:column;align-items:center;padding:20px 10px 26px;gap:8px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.08))}
+.heat h3{text-align:center}
+#temp{font:700 30px 'Cinzel',serif;background:linear-gradient(180deg,#fff0c4,#e2b45c 60%,#a9792f);-webkit-background-clip:text;background-clip:text;color:transparent}
+#thermo{flex:1;min-height:0;width:100%}
+.hbtn{width:150px;padding:9px 6px;border:1.5px solid #8a6630;border-radius:2px;cursor:pointer;font:700 11px 'Cinzel',serif;letter-spacing:2px;color:#2b1c0c;background:linear-gradient(180deg,#e9d6a8,#cfb47b 55%,#b9995c);box-shadow:0 0 0 1.5px #140e0a}
+.hbtn:hover{filter:brightness(1.07)}
+#flame{font:600 13px 'Cinzel',serif;letter-spacing:2px;color:#e8957f}
+/* result */
+#result{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,4,6,.7);z-index:20}
+#result.on{display:flex}
+.card{min-width:440px;padding:30px 40px;text-align:center;border:2px solid #b38a45;background:linear-gradient(160deg,#241a1c,#100b0d);box-shadow:0 0 0 5px #0d0a0c,0 0 0 6.5px #7d5d2c,0 20px 60px rgba(0,0,0,.7)}
+.card svg{width:90px;height:120px}
+.card h2{margin:6px 0 4px;font:700 28px 'Cinzel',serif;background:linear-gradient(180deg,#fbe5aa,#d8a74e 60%,#a37529);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{margin:6px 0;font-size:19px;color:#e3d3b0}
+.card .g{font:700 14px 'Cinzel',serif;letter-spacing:3px;color:#9fe0b3}
+.card.bad .g{color:#f0a090}
+.corner{position:absolute;width:96px;height:96px;color:#d1a654;pointer-events:none;filter:drop-shadow(0 0 4px rgba(240,190,90,.35))}
+</style>
+</head>
+<body>
+<div id="shade">
+ <div class="win">
+  <header><div><small>POTIONS CLASSROOM</small><b>THE CAULDRON</b></div><div class="sp"></div>
+   <div id="qual">BREW QUALITY <div class="bar"><i id="qbar" style="width:100%"></i></div></div>
+   <button class="x" id="close" title="Close">✕</button></header>
+  <aside>
+   <h3>RECIPE BOOK</h3>
+   <div id="recipes"></div>
+   <div id="steps"></div>
+   <button class="go" id="begin" disabled>BEGIN BREWING</button>
+   <div id="err"></div>
+  </aside>
+  <main>
+   <div id="hint">Choose a recipe from the book</div>
+   <div id="pot"><div id="stirInfo"></div><svg id="potsvg" viewBox="0 0 500 420"></svg></div>
+   <div id="shelf"></div>
+  </main>
+  <section class="heat">
+   <h3>TEMPERATURE</h3>
+   <div id="temp">20°</div>
+   <svg id="thermo" viewBox="0 0 120 420" preserveAspectRatio="xMidYMid meet"></svg>
+   <div id="flame">FLAME: LOW</div>
+   <button class="hbtn" id="up">▲ STOKE FIRE</button>
+   <button class="hbtn" id="down">▼ COOL DOWN</button>
+  </section>
+  <div id="result"><div class="card" id="card"></div></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const send=(n,d)=>{ if(typeof callEvent==="function") callEvent(n,JSON.stringify(d||{})); };
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D=null, sel=null, brewing=false, session=null, step=0, quality=100, T=20, level=1, holdT=0, stirAcc=0, wrongAcc=0, liquid="#4b4a36", boilT=0, lastMsg=0, finished=false, shelf=[];
+const LEVEL_NAMES=["OUT","LOW","LOW","GENTLE","GENTLE","MEDIUM","MEDIUM","HIGH","HIGH","ROARING","ROARING"];
+const MAX_LEVEL=10;
+
+// ---------- art ----------
+function vial(colour){return `<svg viewBox="0 0 22 30"><path d="M8 2h6v6l5 6v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V14l5-6z" fill="rgba(255,255,255,.08)" stroke="#e2c07a" stroke-width="1.2"/><path d="M4 17h14v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="${colour}"/><rect x="7" y="0.5" width="8" height="2.5" rx="1" fill="#8a6630"/></svg>`;}
+const GLYPH={
+ drop:c=>`<path d="M20 8C14 18 11 23 11 28a9 9 0 0 0 18 0c0-5-3-10-9-20z" fill="${c}" stroke="#2a1a0a" stroke-width="1"/>`,
+ wing:c=>`<path d="M20 26C10 14 6 18 8 24s8 6 12 2zM20 26c10-12 14-8 12-2s-8 6-12 2z" fill="${c}" opacity=".85" stroke="#2a1a0a"/><ellipse cx="20" cy="27" rx="2" ry="6" fill="#3a2a1a"/>`,
+ leaf:c=>`<path d="M10 34C10 18 20 10 32 10c0 14-8 24-22 24z" fill="${c}" stroke="#2a1a0a"/><path d="M12 32L28 14" stroke="#2a3a1a"/>`,
+ egg:c=>`<ellipse cx="15" cy="26" rx="6" ry="8" fill="${c}" stroke="#2a1a0a"/><ellipse cx="25" cy="24" rx="6" ry="8" fill="${c}" stroke="#2a1a0a"/><ellipse cx="21" cy="31" rx="5" ry="6" fill="${c}" stroke="#2a1a0a"/>`,
+ fur:c=>`<path d="M8 32c4-14 8-18 12-20 4 2 8 6 12 20-6-4-8-4-12 0-4-4-6-4-12 0z" fill="${c}" stroke="#2a1a0a"/>`,
+ fang:c=>`<path d="M14 10h12l-3 14-3 12-3-12z" fill="${c}" stroke="#2a1a0a"/>`,
+ gem:c=>`<path d="M20 8l10 10-10 18-10-18z" fill="${c}" stroke="#2a1a0a"/><path d="M10 18h20M20 8v28" stroke="rgba(255,255,255,.5)"/>`,
+ fig:c=>`<path d="M20 10c-2 2 0 4 0 4-8 2-11 9-9 15 2 6 16 6 18 0 2-6-1-13-9-15" fill="${c}" stroke="#2a1a0a"/>`,
+ skull:c=>`<path d="M12 22a8 8 0 0 1 16 0v4h-3v4h-10v-4h-3z" fill="${c}" stroke="#2a1a0a"/><circle cx="17" cy="22" r="2" fill="#1a1a1a"/><circle cx="23" cy="22" r="2" fill="#1a1a1a"/>`,
+};
+function jarSvg(g,c){return `<svg viewBox="0 0 40 46"><path d="M8 8h24v4c4 2 5 6 5 10v16a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V22c0-4 1-8 5-10z" fill="rgba(200,220,255,.07)" stroke="#c99a4c" stroke-width="1.2"/><rect x="7" y="3" width="26" height="6" rx="1.5" fill="#6f5228" stroke="#c99a4c" stroke-width=".8"/><g transform="translate(0,4) scale(1)">${(GLYPH[g]||GLYPH.drop)(c)}</g></svg>`;}
+
+function drawPot(){
+  const hot=Math.max(0,Math.min(1,(T-20)/80)), bub=Math.round(4+hot*14), steam=T>60;
+  let bubbles="";
+  for(let i=0;i<bub;i++){const x=150+((i*67)%200),d=(1.6-hot*1.1+((i*13)%7)/10).toFixed(2),r=3+(i%4)*1.5;bubbles+=`<circle cx="${x}" cy="186" r="${r}" fill="rgba(255,255,255,.35)"><animate attributeName="cy" values="200;172" dur="${d}s" begin="${(i*0.17).toFixed(2)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="${d}s" begin="${(i*0.17).toFixed(2)}s" repeatCount="indefinite"/></circle>`;}
+  let st="";
+  if(steam)for(let i=0;i<5;i++){st+=`<path d="M${170+i*40} 150 q-14 -30 4 -60 q16 -26 0 -54" stroke="rgba(230,230,220,${(0.08+hot*0.18).toFixed(2)})" stroke-width="${10+i%3*4}" fill="none" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0" dur="${2.4+i*0.4}s" begin="${i*0.5}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 10;0 -20" dur="${2.4+i*0.4}s" begin="${i*0.5}s" repeatCount="indefinite"/></path>`;}
+  const fl=Math.max(0,level)/MAX_LEVEL;let flames="";
+  if(level>0)for(let i=0;i<7;i++){const x=175+i*25,h=20+fl*60*(0.6+((i*37)%10)/25);flames+=`<path d="M${x-12} 392 q4 ${-h*0.6} 12 ${-h} q8 ${h*0.4} 12 ${h}z" fill="url(#fire)"><animateTransform attributeName="transform" type="scale" values="1 1;1 .85;1 1.08;1 1" dur="${0.5+i%3*0.15}s" repeatCount="indefinite" additive="sum"/></path>`;}
+  $("potsvg").innerHTML=`<defs>
+    <radialGradient id="iron" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#4a4446"/><stop offset=".6" stop-color="#1e1a1c"/><stop offset="1" stop-color="#0a0809"/></radialGradient>
+    <radialGradient id="liq" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${liquid}" stop-opacity="1"/><stop offset="1" stop-color="${shade(liquid,-0.45)}"/></radialGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a1a"/><stop offset=".6" stop-color="#ffb43a"/><stop offset="1" stop-color="#fff2b0" stop-opacity=".2"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${liquid}" stop-opacity=".55"/><stop offset="1" stop-color="${liquid}" stop-opacity="0"/></radialGradient></defs>
+   <ellipse cx="250" cy="395" rx="150" ry="16" fill="rgba(0,0,0,.5)"/>
+   <g>${flames}</g>
+   <path d="M150 360 l-18 34 M350 360 l18 34 M250 372 v24" stroke="#2a2426" stroke-width="10" stroke-linecap="round"/>
+   <path d="M88 190 C78 300 150 375 250 375 C350 375 422 300 412 190 Z" fill="url(#iron)" stroke="#000" stroke-width="2"/>
+   <path d="M110 230 C120 300 170 345 220 352" stroke="rgba(255,255,255,.07)" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <ellipse cx="250" cy="190" rx="172" ry="44" fill="#141012" stroke="#3a3436" stroke-width="10"/>
+   <ellipse cx="250" cy="194" rx="156" ry="34" fill="url(#liq)"/>
+   <ellipse cx="250" cy="194" rx="190" ry="70" fill="url(#glow)" style="mix-blend-mode:screen"/>
+   <g id="swirl" opacity=".35"><ellipse cx="250" cy="194" rx="110" ry="22" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="40 30"><animateTransform attributeName="transform" type="rotate" from="0 250 194" to="${stirDirVis}360 250 194" dur="6s" repeatCount="indefinite"/></ellipse></g>
+   ${bubbles}${st}
+   <g id="rod"></g>
+   <ellipse cx="250" cy="190" rx="172" ry="44" fill="none" stroke="#5a5254" stroke-width="3"/>
+   <path d="M78 186 q-20 0 -20 18 M422 186 q20 0 20 18" stroke="#2a2426" stroke-width="8" fill="none"/>`;
+  drawRod();
+}
+let rodAngle=-Math.PI/4, stirDirVis="";
+function drawRod(){
+  const g=document.getElementById("rod"); if(!g) return;
+  const cx=250+Math.cos(rodAngle)*95, cy=194+Math.sin(rodAngle)*22;
+  g.innerHTML=`<line x1="${cx}" y1="${cy}" x2="${cx+40}" y2="${cy-170}" stroke="#5a3a1c" stroke-width="12" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+40}" y2="${cy-170}" stroke="#8a5a2c" stroke-width="5" stroke-linecap="round"/><circle cx="${cx+40}" cy="${cy-172}" r="9" fill="#c99a4c" stroke="#3a2410" stroke-width="2"/><ellipse cx="${cx}" cy="${cy+2}" rx="14" ry="5" fill="rgba(255,255,255,.25)"/>`;
+}
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(amt<0?v*(1+amt):v+(255-v)*amt)));return "#"+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,"0")).join("");}
+function mix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const c=[16,8,0].map(s=>Math.round(((A>>s)&255)*(1-t)+((B>>s)&255)*t));return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");}
+
+function drawThermo(){
+  const cur=brewing?curStep():null, band=cur&&cur.heat?cur.heat:(sel&&!brewing?null:null);
+  const y=t=>380-(Math.max(0,Math.min(110,t))/110)*330;
+  let marks="";for(let t=0;t<=100;t+=10){marks+=`<line x1="72" x2="${t%50?82:88}" y1="${y(t)}" y2="${y(t)}" stroke="#c99a4c" stroke-width="${t%50?1:1.6}"/>`;if(t%20===0)marks+=`<text x="92" y="${y(t)+4}" fill="#d9c69c" font-size="12" font-family="Cinzel,serif">${t}</text>`;}
+  const bandSvg=band?`<rect x="36" y="${y(band[1])}" width="48" height="${y(band[0])-y(band[1])}" fill="rgba(159,224,179,.22)" stroke="#9fe0b3" stroke-width="1.2" stroke-dasharray="4 3"/>`:"";
+  const hotCol=T>100?"#ff4a3a":T>75?"#ff7a3a":T>45?"#f0a03a":"#5aa0e0";
+  $("thermo").innerHTML=`${bandSvg}${marks}<rect x="46" y="40" width="28" height="350" rx="14" fill="rgba(0,0,0,.55)" stroke="#c99a4c" stroke-width="2"/><rect x="53" y="${y(T)}" width="14" height="${390-y(T)}" rx="7" fill="${hotCol}"/><circle cx="60" cy="396" r="20" fill="${hotCol}" stroke="#c99a4c" stroke-width="2"/><circle cx="54" cy="390" r="5" fill="rgba(255,255,255,.35)"/>`;
+  $("temp").textContent=Math.round(T)+"°";
+  $("flame").textContent="FLAME: "+LEVEL_NAMES[level];
+}
+
+// ---------- recipe book ----------
+function renderRecipes(){
+  $("recipes").innerHTML=D.recipes.map(r=>`<button class="rec${sel&&sel.key===r.key?" on":""}" data-k="${r.key}" ${brewing?"disabled":""}><span class="vial">${vial(r.colour)}</span><span><b>${esc(r.name)}</b><small>Year ${r.year} · ${esc(r.desc)}</small></span></button>`).join("");
+  $("recipes").querySelectorAll(".rec").forEach(b=>b.onclick=()=>{if(brewing)return;sel=D.recipes.find(r=>r.key===b.dataset.k);renderRecipes();renderSteps();renderShelf();$("begin").disabled=!sel;$("err").textContent="";hint("Read the method, then press Begin Brewing");});
+}
+function stepText(s){
+  if(s.add)return "Add <b>"+esc(s.add)+"</b>";
+  if(s.stir)return "Stir <b>"+(s.stir==="cw"?"clockwise":"anti-clockwise")+"</b> "+s.turns+" time"+(s.turns>1?"s":"");
+  if(s.heat)return (s.hold?"Hold":"Bring")+" the heat to <b>"+s.heat[0]+"–"+s.heat[1]+"°</b>"+(s.hold?" for "+s.hold+"s":"");
+  return "";
+}
+function renderSteps(){
+  if(!sel){$("steps").innerHTML="";return;}
+  const need=Object.entries(sel.needs).map(([n,c])=>c+"× "+esc(n)).join(", ");
+  $("steps").innerHTML=`<h3>METHOD</h3><div id="desc">Needs: ${need}${D.supplies==="free"?" (from the class stores)":""}</div>`+sel.steps.map((s,i)=>`<div class="step${brewing&&i<step?" done":brewing&&i===step?" now":""}"><i>${brewing&&i<step?"<span>✓</span>":""}</i><div>${stepText(s)}</div></div>`).join("");
+}
+function renderShelf(){
+  const want=brewing&&curStep()&&curStep().add;
+  $("shelf").innerHTML=shelf.map(s=>`<button class="jar${s.count===0?" out":""}${want===s.name?" want":""}" data-n="${esc(s.name)}">${s.count!=null?`<em>${s.count}</em>`:""}${jarSvg(s.glyph,s.colour)}<span>${esc(s.name)}</span></button>`).join("");
+  $("shelf").querySelectorAll(".jar").forEach(j=>j.onclick=()=>addIngredient(j.dataset.n,j));
+}
+const curStep=()=>sel&&sel.steps[step];
+function hint(t){$("hint").innerHTML=t;}
+function setQuality(q,msg){
+  quality=Math.max(0,Math.min(100,q));$("qbar").style.width=quality+"%";
+  if(msg&&Date.now()-lastMsg>1200){lastMsg=Date.now();hint(msg);}
+  if(quality<=0)fail("The brew has turned to sludge.");
+}
+
+// ---------- brewing ----------
+$("begin").onclick=()=>{if(!sel||brewing)return;$("begin").disabled=true;$("err").textContent="";send("potions:start",{recipe:sel.key});};
+function beginBrew(){
+  brewing=true;finished=false;step=0;quality=100;stirAcc=0;wrongAcc=0;holdT=0;boilT=0;liquid="#4b4a36";
+  $("qual").style.display="flex";setQuality(100);renderRecipes();renderSteps();renderShelf();announceStep();drawPot();
+}
+function announceStep(){const s=curStep();if(!s)return;hint(stepText(s).replace(/<\/?b>/g,""));$("stirInfo").textContent=s.stir?(s.stir==="cw"?"↻ CLOCKWISE":"↺ ANTI-CLOCKWISE")+" · 0 / "+s.turns:"";}
+function advance(){
+  step++;stirAcc=0;wrongAcc=0;holdT=0;
+  liquid=mix("#4b4a36",sel.colour,Math.min(1,step/sel.steps.length));
+  drawPot();renderSteps();renderShelf();
+  if(step>=sel.steps.length){done();return;}
+  announceStep();
+}
+function addIngredient(name,el){
+  if(!brewing||finished)return;
+  const s=shelf.find(x=>x.name===name);if(s&&s.count===0)return;
+  // fly the jar into the pot
+  const r=el.getBoundingClientRect(),p=$("pot").getBoundingClientRect(),f=el.querySelector("svg").cloneNode(true);
+  f.classList.add("flying");f.style.left=r.left+20+"px";f.style.top=r.top+"px";f.style.width="40px";document.body.appendChild(f);
+  requestAnimationFrame(()=>{f.style.left=(p.left+p.width/2-20)+"px";f.style.top=(p.top+p.height*0.38)+"px";f.style.opacity="0";f.style.transform="scale(.5) rotate(140deg)";});
+  setTimeout(()=>f.remove(),600);
+  if(s&&s.count!=null)s.count--;
+  const cur=curStep();
+  setTimeout(()=>{
+    if(cur&&cur.add===name){advance();}
+    else{setQuality(quality-20,"✗ "+esc(name)+" wasn't next. The brew hisses angrily!");liquid=shade(liquid,-0.2);drawPot();}
+    renderShelf();
+  },450);
+}
+// stirring with the mouse
+let dragging=false,lastAng=null;
+function angleAt(e){const r=$("pot").getBoundingClientRect();const cx=r.left+r.width*0.5,cy=r.top+r.height*0.46;return Math.atan2((e.clientY-cy)*2.4,e.clientX-cx);}
+$("pot").addEventListener("mousedown",e=>{if(!brewing||finished)return;dragging=true;lastAng=angleAt(e);$("pot").classList.add("stirring");});
+window.addEventListener("mouseup",()=>{dragging=false;lastAng=null;$("pot").classList.remove("stirring");});
+window.addEventListener("mousemove",e=>{
+  if(!dragging)return;const a=angleAt(e);let d=a-lastAng;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;lastAng=a;
+  if(Math.abs(d)>1.2)return;rodAngle=a;drawRod();
+  const s=curStep(),turn=d/(2*Math.PI);   // + = clockwise on screen
+  if(s&&s.stir){
+    const want=s.stir==="cw"?1:-1;
+    if(turn*want>0){stirAcc+=Math.abs(turn);wrongAcc=Math.max(0,wrongAcc-Math.abs(turn)*0.5);}
+    else{wrongAcc+=Math.abs(turn);if(wrongAcc>0.5){wrongAcc=0;setQuality(quality-10,"✗ Wrong way! Stir "+(s.stir==="cw"?"clockwise ↻":"anti-clockwise ↺"));}}
+    $("stirInfo").textContent=(s.stir==="cw"?"↻ CLOCKWISE":"↺ ANTI-CLOCKWISE")+" · "+Math.min(s.turns,Math.floor(stirAcc))+" / "+s.turns;
+    if(stirAcc>=s.turns)advance();
+  }else{
+    wrongAcc+=Math.abs(turn);if(wrongAcc>1){wrongAcc=0;setQuality(quality-5,"Don't stir yet, that's not the next step.");}
+  }
+});
+// heat controls
+$("up").onclick=()=>{level=Math.min(MAX_LEVEL,level+1);drawThermo();drawPot();};
+$("down").onclick=()=>{level=Math.max(0,level-1);drawThermo();drawPot();};
+$("thermo").addEventListener("wheel",e=>{e.preventDefault();level=Math.max(0,Math.min(MAX_LEVEL,level+(e.deltaY<0?1:-1)));drawThermo();drawPot();},{passive:false});
+let lastTick=performance.now(),potRedraw=0;
+setInterval(()=>{
+  const now=performance.now(),dt=Math.min(0.3,(now-lastTick)/1000);lastTick=now;
+  if(!$("shade").classList.contains("on"))return;
+  const target=18+level*9.2, before=Math.round(T);
+  T+=(target-T)*Math.min(1,dt*0.55);
+  if(brewing&&!finished){
+    const s=curStep();
+    if(T>101){boilT+=dt;if(boilT>1.5){boilT=0;setQuality(quality-15,"⚠ It's boiling over! Cool it down!");}}else boilT=0;
+    if(s&&s.heat){
+      const inBand=T>=s.heat[0]&&T<=s.heat[1];
+      if(inBand){holdT+=dt;const need=s.hold||0.8;if(holdT>=need)advance();else if(s.hold)hint("Hold it there… "+Math.ceil(need-holdT)+"s");}
+      else{holdT=0;}
+    }else if(s&&step>0){
+      // keep the heat near the last temperature the recipe set
+      const prev=[...sel.steps.slice(0,step)].reverse().find(x=>x.heat);
+      if(prev&&(T<prev.heat[0]-15||T>prev.heat[1]+15))setQuality(quality-dt*3,"Keep the heat steady near "+prev.heat[0]+"–"+prev.heat[1]+"°");
+    }
+  }
+  drawThermo();
+  if(Math.round(T/6)!==Math.round(before/6)||++potRedraw>20){potRedraw=0;if(!dragging)drawPot();}
+},100);
+function done(){finished=true;hint("The potion is ready! Bottling…");send("potions:finish",{session,success:true,quality:Math.round(quality)});}
+function fail(reason){if(finished)return;finished=true;hint(esc(reason));send("potions:finish",{session,success:false,quality:Math.round(quality),reason});}
+function reset(){brewing=false;finished=false;session=null;step=0;$("qual").style.display="none";$("stirInfo").textContent="";if(D){renderRecipes();renderSteps();renderShelf();}$("begin").disabled=!sel;liquid="#4b4a36";drawPot();}
+
+// ---------- events ----------
+window.addEventListener("potions:open",e=>{D=e.detail||{};shelf=D.shelf||[];sel=null;brewing=false;$("result").classList.remove("on");$("shade").classList.add("on");T=20;level=1;reset();hint("Choose a recipe from the book");$("err").textContent="";drawThermo();});
+window.addEventListener("potions:started",e=>{const d=e.detail||{};if(!d.ok){$("err").textContent=d.error||"Couldn't start.";$("begin").disabled=!sel;return;}session=d.session;if(d.shelf)shelf=d.shelf;beginBrew();});
+window.addEventListener("potions:result",e=>{const d=e.detail||{};
+  if(d.error&&!d.name){$("err").textContent=d.error;return;}
+  const card=$("card");card.className="card"+(d.ok?"":" bad");
+  card.innerHTML=d.ok?`${vial(d.colour||"#9fe0b3").replace('viewBox="0 0 22 30"','viewBox="0 0 22 30" width="90" height="120"')}<h2>${esc(d.name)}</h2><div class="g">${esc(d.grade).toUpperCase()} · ${d.quality}%</div><p>${d.given?"Bottled and placed in your satchel.":"Bottled! (This potion couldn't be added to your satchel on this server.)"}</p><button class="go" id="again">BREW ANOTHER</button>`
+    :`<h2>RUINED</h2><div class="g">THE BREW FAILED</div><p>${esc(d.reason||"The potion was ruined.")}</p><button class="go" id="again">TRY AGAIN</button>`;
+  $("result").classList.add("on");
+  $("again").onclick=()=>{$("result").classList.remove("on");reset();hint(sel?"Press Begin Brewing to try again":"Choose a recipe from the book");};
+});
+$("close").onclick=()=>{$("shade").classList.remove("on");send("potions:close",{});};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("shade").classList.contains("on")){$("shade").classList.remove("on");send("potions:close",{});}});
+// corners
+(function(){const w=document.querySelector(".win");const C='<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 93V14Q3 3 14 3H93" stroke-width="2"/><path d="M10 93V20Q10 10 20 10H93" stroke-width="1" opacity=".7"/><path d="M16 52C16 31 29 18 50 16" stroke-width="1.3"/><path d="M22 38C28 23 45 23 45 33C45 41 34 41 34 34" stroke-width="1.3"/><path d="M38 22C23 28 23 45 33 45C41 45 41 34 34 34" stroke-width="1.3"/><circle cx="6" cy="6" r="3.2" fill="currentColor" stroke="none"/></svg>';
+[["left","top",""],["right","top","scaleX(-1)"],["left","bottom","scaleY(-1)"],["right","bottom","scale(-1,-1)"]].forEach(([x,y,t])=>{const s=document.createElement("span");s.className="corner";s.innerHTML=C;s.style[x]="-9px";s.style[y]="-9px";s.style.transform=t;w.appendChild(s);});})();
+drawPot();drawThermo();
+</script>
+</body>
+</html>
