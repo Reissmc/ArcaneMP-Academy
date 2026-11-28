@@ -35,6 +35,7 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -241,7 +242,7 @@
       "faceGear": "GA_Face_008",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
+        "GA_Back_132",
         "GA_Outfit_002"
       ],
       "gender": "male",
@@ -265,6 +266,7 @@
         "skin": "SkinColorMale021"
       },
       "pronoun": "wizard",
+      "scale": 1.2000000476837158,
       "version": 7,
       "voice": {
         "pitch": 0,

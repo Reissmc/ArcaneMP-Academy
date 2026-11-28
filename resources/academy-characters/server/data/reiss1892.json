@@ -51,16 +51,16 @@
     "formerStudent": true,
     "completedAt": "2026-11-26T22:24:31.883Z"
   },
-  "hunger": 92,
+  "hunger": 87,
   "createdAt": "2026-11-26T22:24:31.880Z",
   "occupation": "Auror",
   "backstory": "",
   "lastLocation": {
     "areaId": "Overland",
-    "x": 365977,
-    "y": -451188.25,
-    "z": -82082,
-    "yaw": -98.48959296353469
+    "x": 391974,
+    "y": -519332.5,
+    "z": -82051,
+    "yaw": 149.85568910715708
   },
   "heightRoll": 9
 }
