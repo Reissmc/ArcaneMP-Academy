@@ -1,0 +1,77 @@
+// academy-teleport: staff teleports. /tp <name>, /bring <name>, /send <name> <name>, /back
+// Names: account name or part of a character's name. Also used by the admin menu (academy:tp:* events).
+"use strict";
+const fs = require("fs"), path = require("path");
+const RES = path.join(__dirname, "..", "..");
+const UI_DATA = path.join(RES, "academy-ui", "data"), CHAR_DIR = path.join(RES, "academy-characters", "server", "data");
+const key = (n) => String(n || "").trim().toLowerCase();
+const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (_) { return fb; } };
+const say = (p, t) => { try { p.sendChat("[Teleport] " + t); } catch (_) {} };
+const online = () => { try { return PlayerManager.getAll() || []; } catch (_) { return []; } };
+function isStaff(p) {
+    const k = key(p.nickname);
+    if ((readJson(path.join(UI_DATA, "permissions.json"), {}) || {})[k] === "admin") return true;
+    const e = (readJson(path.join(UI_DATA, "roles.json"), {}) || {})[k];
+    return !!(e && Array.isArray(e.roles) && e.roles.some(r => r === "Admin" || r === "Gamemaster"));
+}
+function charName(p) { const c = readJson(path.join(CHAR_DIR, key(p.nickname).replace(/[^a-z0-9_-]/g, "") + ".json"), {}) || {}; return ((c.first || "") + " " + (c.last || "")).trim(); }
+function find(q) {
+    q = key(q); if (!q) return null;
+    const all = online();
+    return all.find(p => key(p.nickname) === q) || all.find(p => key(charName(p)) === q)
+        || all.find(p => key(p.nickname).startsWith(q)) || all.find(p => key(charName(p)).split(" ").some(w => w.startsWith(q))) || null;
+}
+const label = (p) => { const n = charName(p); return n ? n + " (" + p.nickname + ")" : p.nickname; };
+function where(p) { try { const q = p.position; return q && Number.isFinite(q.x) ? { x: q.x, y: q.y, z: q.z } : null; } catch (_) { return null; } }
+let method = null, logged = false;
+function moveTo(p, pos) {
+    if (!logged) { logged = true; try { const k = new Set(); let o = p; while (o && o !== Object.prototype) { Object.getOwnPropertyNames(o).forEach(x => k.add(x)); o = Object.getPrototypeOf(o); } console.log("[academy-teleport] player has: " + [...k].filter(x => /pos|tele|spawn|loc|move|world/i.test(x)).join(", ")); } catch (_) {} }
+    const tries = { teleport: () => p.teleport(pos), setPosition: () => p.setPosition(pos), position: () => { p.position = pos; } };
+    const order = method ? [method, ...Object.keys(tries).filter(m => m !== method)] : Object.keys(tries);
+    for (const m of order) {
+        if (m !== "position" && typeof p[m] !== "function") continue;
+        try { tries[m](); if (method !== m) { method = m; console.log("[academy-teleport] using player." + m); } return true; } catch (e) { console.log("[academy-teleport] " + m + " failed: " + e.message); }
+    }
+    return false;
+}
+const backs = new Map();   // player id -> position before their last teleport
+function teleport(who, to, by) {
+    const dest = where(to), from = where(who);
+    if (!dest) { if (by) say(by, "Couldn't find where " + label(to) + " is."); return false; }
+    const pos = { x: dest.x + 120, y: dest.y, z: dest.z + 20 };   // beside them, not inside them
+    if (!moveTo(who, pos)) { if (by) say(by, "The server wouldn't move " + label(who) + " (see the log)."); return false; }
+    if (from) backs.set(who.id, from);
+    console.log("[academy-teleport] " + (by ? by.nickname : "?") + ": " + who.nickname + " -> " + to.nickname);
+    return true;
+}
+function handle(player, cmd, args) {
+    if (!isStaff(player)) { say(player, "Only staff can teleport."); return; }
+    if (cmd === "tp") {
+        const t = find(args[0]); if (!t) { say(player, "No one online called \"" + (args[0] || "") + "\"."); return; }
+        if (t === player) { say(player, "You're already there."); return; }
+        if (teleport(player, t, player)) say(player, "Teleported to " + label(t) + ". /back to return.");
+    } else if (cmd === "bring") {
+        const t = find(args[0]); if (!t) { say(player, "No one online called \"" + (args[0] || "") + "\"."); return; }
+        if (t === player) { say(player, "You can't bring yourself."); return; }
+        if (teleport(t, player, player)) { say(player, "Brought " + label(t) + " to you. /back " + t.nickname + " sends them back."); say(t, "A member of staff brought you to them."); }
+    } else if (cmd === "send") {
+        const a = find(args[0]), b = find(args[1]);
+        if (!a || !b) { say(player, "Use /send <who> <to whom> (both online)."); return; }
+        if (teleport(a, b, player)) { say(player, "Sent " + label(a) + " to " + label(b) + "."); say(a, "A member of staff moved you to " + label(b) + "."); }
+    } else if (cmd === "back") {
+        const t = args[0] ? find(args[0]) : player; if (!t) { say(player, "No one online called \"" + args[0] + "\"."); return; }
+        const pos = backs.get(t.id); if (!pos) { say(player, (t === player ? "You haven't" : label(t) + " hasn't") + " been teleported."); return; }
+        if (moveTo(t, pos)) { backs.delete(t.id); say(player, t === player ? "Back where you were." : label(t) + " is back where they were."); if (t !== player) say(t, "A member of staff returned you to where you were."); }
+    }
+}
+Events.on("chatCommand", (player, message, command) => {
+    const cmd = key(command); if (!["tp", "bring", "send", "back"].includes(cmd)) return;
+    handle(player, cmd, String(message || "").trim().split(/\s+/).slice(1));
+});
+// For the admin menu: Events.emitServer("academy:tp", { action: "tp"|"bring"|"back", name })
+Events.onClient("academy:tp", (player, raw) => {
+    let d = raw; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = {}; }
+    if (d && ["tp", "bring", "back", "send"].includes(d.action)) handle(player, d.action, [d.name, d.to].filter(Boolean));
+});
+Events.on("playerDisconnect", (p) => backs.delete(p.id));
+console.log("[academy-teleport] Ready: /tp /bring /send /back");

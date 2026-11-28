@@ -1,0 +1,1 @@
+{ "name": "academy-teleport", "version": "1.0.0", "mafiahub": { "serverScripts": ["server/main.js"] } }

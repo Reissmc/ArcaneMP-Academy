@@ -17,17 +17,17 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Slytherin",
+      "house": "Unaffiliated",
       "name": {
         "first": "Cornelius",
         "last": "Blackthorne"
       },
       "presets": {
         "browColour": "EyebrowColorMale007",
-        "browShape": "EyebrowMale004",
+        "browShape": "EyebrowMale006",
         "eyeColour": "EyeColorMale008",
-        "faceShape": "FaceMale006",
-        "hairColour": "HairColorMale010",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale008",
         "hairStyle": "SunghoonShaved",
         "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
@@ -36,7 +36,6 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -204,7 +203,6 @@
       "gear": [
         "GA_Back_006",
         "GA_Hand_038",
-        "GA_Neck_066",
         "GA_Outfit_021"
       ],
       "gender": "male",
@@ -246,7 +244,6 @@
     "sortingProfile": 0.8125,
     "hunger": 0,
     "look": {
-      "faceGear": "GA_Face_008",
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_102",
@@ -257,24 +254,21 @@
       "gender": "male",
       "hood": false,
       "house": "Slytherin",
-      "name": {
-        "first": "Professor",
-        "last": "Vixen"
-      },
       "presets": {
-        "browColour": "EyebrowColorMale013",
-        "browShape": "EyebrowMale006",
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
         "eyeColour": "EyeColorMale008",
-        "faceShape": "RomanHead",
-        "hairColour": "HairColorMale013",
-        "hairStyle": "GarryShort",
-        "marking0": "MarkingMale000a",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
+        "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale021"
+        "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
