@@ -33,15 +33,12 @@
       "by": "mortica_",
       "at": "2026-11-28T03:12:40.897Z",
       "via": "code"
+    },
+    "logistco": {
+      "by": "web:reiss",
+      "at": "2026-11-28T18:10:24.679Z",
+      "via": "code"
     }
   },
-  "pending": {
-    "RSSGNB": {
-      "account": "logistco",
-      "at": "2026-11-28T18:00:09.506Z",
-      "last": "2026-11-28T18:07:50.696Z",
-      "tries": 2,
-      "hwid": "1711846478"
-    }
-  }
+  "pending": {}
 }

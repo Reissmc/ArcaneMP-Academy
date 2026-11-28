@@ -1,6 +1,46 @@
 {
   "reiss1892": [
     {
+      "itemId": "Back_084_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "354f77660c7347f293aa68bb4a4f9d52",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_085_Rare",
+      "holder": "ActorBackpack",
+      "variation": "1bf81254cf454099ba956c1b555b8acf",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Back_096_Rare",
       "holder": "ActorBackpack",
       "variation": "b12c40f1990f445bbf94d34b14b063d9",
@@ -24,6 +64,26 @@
       "itemId": "Back_110_Legendary",
       "holder": "CostumeStorage",
       "variation": "a9aac71fb8484ba2b1e73d13eb3ae4c3",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_126_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "dc1fc31ac73f4a12afdf2d5cd58f6dc1",
       "count": 1,
       "kind": "gear",
       "unique": true,
@@ -174,7 +234,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -194,7 +254,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
