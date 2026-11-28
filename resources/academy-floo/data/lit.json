@@ -70,7 +70,8 @@
   "FT_HW_DadaClass",
   "FT_HW_TransfigurationClass",
   "FT_HW_PotionsClass",
-  "FT_HW_RoomOfRequirement"
+  "FT_HW_RoomOfRequirement",
+  "FT_Hogsmeade_South"
  ],
  "flamingdelta": [
   "FT_HW_GreatHall",
