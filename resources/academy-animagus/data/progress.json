@@ -2,122 +2,122 @@
  "daemon hawthorn": {
   "name": "Daemon Hawthorn",
   "nick": "",
-  "started": 0,
-  "stage": 5,
+  "started": 1795909672306,
+  "stage": 7,
   "obj": {
    "journal": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909672306
    },
    "lore1": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "lore2": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "lore3": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "lore4": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "exam": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "leaf": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "phial": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "spoon": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "chrysalis": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "meditate": {
     "done": true,
     "count": 3,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "keepleaf": {
     "done": true,
     "count": 4,
     "last": 0,
-    "at": 1795909614202
+    "at": 1795909675103
    },
    "moon": {
-    "done": false,
+    "done": true,
     "count": 0,
     "last": 0,
-    "at": 0
+    "at": 1795909675103
    },
    "dew": {
-    "done": false,
-    "count": 0,
+    "done": true,
+    "count": 2,
     "last": 0,
-    "at": 0
+    "at": 1795909675103
    },
    "hide": {
-    "done": false,
+    "done": true,
     "count": 0,
     "last": 0,
-    "at": 0
+    "at": 1795909675103
    },
    "brew": {
-    "done": false,
+    "done": true,
     "count": 0,
     "last": 0,
-    "at": 0
+    "at": 1795909675103
    },
    "drink": {
-    "done": false,
+    "done": true,
     "count": 0,
     "last": 0,
-    "at": 0
+    "at": 1795909675103
    },
    "control": {
-    "done": false,
-    "count": 0,
+    "done": true,
+    "count": 2,
     "last": 0,
-    "at": 0
+    "at": 1795909675103
    },
    "quiz": {
-    "done": false,
+    "done": true,
     "count": 0,
     "last": 0,
-    "at": 0
+    "at": 1795909675103
    }
   },
   "lore": [
@@ -127,9 +127,147 @@
    "lore3",
    "lore4",
    "leaf",
-   "chrysalis"
+   "chrysalis",
+   "moon",
+   "hide",
+   "drink"
   ],
   "history": [
+   {
+    "at": 1795909901556,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909901556,
+    "text": "Staff set the animal to Lynx",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909900915,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909900915,
+    "text": "Staff set the animal to Hare",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909892394,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909892394,
+    "text": "Staff set the animal to Lynx",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909869614,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909869614,
+    "text": "Staff set the animal to Cat",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909868285,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909868285,
+    "text": "Staff set the animal to Deer",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909857269,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909857269,
+    "text": "Staff set the animal to Cat",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909830253,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909830253,
+    "text": "Staff set the animal to Dog",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909794518,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909794518,
+    "text": "Staff set the animal to Otter",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909705713,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909705713,
+    "text": "Staff set the animal to Badger",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909683954,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909683954,
+    "text": "Staff set the animal to Hawk",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909675103,
+    "text": "Staff completed the whole process (Snake)",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909672306,
+    "text": "Stage unlocked: Research",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909672306,
+    "text": "Stage complete: Discovery",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909672306,
+    "text": "Staff completed: Find the forgotten journal",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909672306,
+    "text": "Staff began the journey for them.",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909657014,
+    "text": "Staff reset all progress.",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909639946,
+    "text": "Staff began the journey for them.",
+    "by": "Daemon Hawthorn"
+   },
    {
     "at": 1795909614202,
     "text": "Staff moved them to stage 6: Transformation Preparation",
@@ -236,10 +374,14 @@
     "by": "Daemon Hawthorn"
    }
   ],
-  "animal": null,
+  "animal": {
+   "name": "Lynx",
+   "at": 1795909901556,
+   "how": "staff"
+  },
   "quiz": null,
-  "completed": false,
-  "last": 1795909614202
+  "completed": true,
+  "last": 1795909901556
  },
  "evangeline west": {
   "name": "Evangeline West",
@@ -283,5 +425,68 @@
   "quiz": null,
   "completed": false,
   "last": 1795909271938
+ },
+ "robert thorsby": {
+  "name": "Robert Thorsby",
+  "nick": "",
+  "started": 1795909734966,
+  "stage": 1,
+  "obj": {
+   "journal": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909734966
+   },
+   "quiz": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909741171
+   }
+  },
+  "lore": [
+   "journal"
+  ],
+  "history": [
+   {
+    "at": 1795909864202,
+    "text": "Staff set the animal to Horse",
+    "by": "Robert Thorsby"
+   },
+   {
+    "at": 1795909741171,
+    "text": "Staff set the animal to Otter",
+    "by": "Robert Thorsby"
+   },
+   {
+    "at": 1795909734966,
+    "text": "Stage unlocked: Research",
+    "by": "Robert Thorsby"
+   },
+   {
+    "at": 1795909734966,
+    "text": "Stage complete: Discovery",
+    "by": "Robert Thorsby"
+   },
+   {
+    "at": 1795909734966,
+    "text": "Staff completed: Find the forgotten journal",
+    "by": "Robert Thorsby"
+   },
+   {
+    "at": 1795909734966,
+    "text": "Staff began the journey for them.",
+    "by": "Robert Thorsby"
+   }
+  ],
+  "animal": {
+   "name": "Horse",
+   "at": 1795909864202,
+   "how": "staff"
+  },
+  "quiz": null,
+  "completed": false,
+  "last": 1795909864202
  }
 }

@@ -22,10 +22,11 @@
       "eyeColour": "PevieECFemale05",
       "faceShape": "Eluvia",
       "hairColour": "HairColorFemale001",
-      "hairStyle": "FemaleHair_HalfLoose_w_Tails",
+      "hairStyle": "FemaleHair_StraightLoose",
       "marking0": "MarkingFemale000a",
       "marking1": "MarkingFemale001a",
       "marking2": "MarkingFemale002a",
+      "marking3": "MarkingMale003a",
       "skin": "AlbinoFemale"
     },
     "pronoun": "wizard",
@@ -55,9 +56,9 @@
   "heightRoll": 7,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 392016.75,
-    "y": -519164,
-    "z": -82058,
-    "yaw": 143.58795235491652
+    "x": 394898.5,
+    "y": -518518.5,
+    "z": -82096.75,
+    "yaw": 73.21346024171616
   }
 }
