@@ -54,7 +54,8 @@
   "FT_HW_FigClass",
   "FT_HW_DadaClass",
   "FT_HW_TransfigurationClass",
-  "FT_Hogsmeade_North"
+  "FT_Hogsmeade_North",
+  "FT_HW_FlyingClass"
  ],
  "reiss1892#slot1": [
   "FT_HW_GreatHall",
