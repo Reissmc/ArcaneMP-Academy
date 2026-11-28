@@ -11,18 +11,18 @@
     ],
     "gender": "male",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Slytherin",
     "name": {
       "first": "Professor",
       "last": "Vixen"
     },
     "presets": {
-      "browColour": "PevieEYCMale06",
+      "browColour": "EyebrowColorMale013",
       "browShape": "EyebrowMale006",
       "eyeColour": "EyeColorMale008",
-      "faceShape": "FaceMale009",
-      "hairColour": "PevieHCMale06",
-      "hairStyle": "GarryLong",
+      "faceShape": "RomanHead",
+      "hairColour": "HairColorMale013",
+      "hairStyle": "GarryShort",
       "marking0": "MarkingMale000a",
       "marking1": "MarkingMale001a",
       "marking2": "MarkingMale002a",
@@ -56,10 +56,10 @@
   "backstory": "",
   "lastLocation": {
     "areaId": "Overland",
-    "x": 392251.5,
-    "y": -519231.25,
-    "z": -82047.25,
-    "yaw": -87.34641937041485
+    "x": 392019.5,
+    "y": -519190.5,
+    "z": -82051,
+    "yaw": -97.38651741257763
   },
-  "heightRoll": 10
+  "heightRoll": 9
 }

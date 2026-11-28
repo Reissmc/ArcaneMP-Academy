@@ -51,12 +51,12 @@
   "createdAt": "2026-11-27T14:19:47.861Z",
   "occupation": "Professor",
   "backstory": "",
-  "heightRoll": 10,
+  "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 392017.25,
-    "y": -519111.75,
-    "z": -82047.25,
-    "yaw": 174.74715240510966
+    "x": 392258,
+    "y": -519132.5,
+    "z": -82051,
+    "yaw": -68.64736266834676
   }
 }
