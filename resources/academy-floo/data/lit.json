@@ -41,11 +41,15 @@
   "FT_HW_FlyingClass",
   "FT_HW_GreatHall",
   "FT_HW_Greenhouses",
-  "FT_HW_MagicalCreatures"
+  "FT_HW_MagicalCreatures",
+  "FT_Hogsmeade_North",
+  "FT_HW_FigClass"
  ],
  "flamingdelta": [
   "FT_HW_GreatHall",
-  "FT_HW_HospitalWing"
+  "FT_HW_HospitalWing",
+  "FT_Hogsmeade_West",
+  "FT_HW_FigClass"
  ],
  "reiss1892#slot1": [
   "FT_HW_GreatHall",
@@ -90,7 +94,9 @@
  ],
  "mortica_": [
   "FT_HW_GreatHall",
-  "FT_HW_SouthExitHogwarts"
+  "FT_HW_SouthExitHogwarts",
+  "FT_Hogsmeade_West",
+  "FT_HW_FigClass"
  ],
  "flamingdelta#slot2": []
 }

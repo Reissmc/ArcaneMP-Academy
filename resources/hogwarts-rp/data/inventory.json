@@ -516,7 +516,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -616,7 +616,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -818,7 +818,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -838,7 +838,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1133,7 +1133,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1153,7 +1153,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1326,6 +1326,19 @@
       }
     },
     {
+      "itemId": "Back_098_Rare",
+      "holder": "ActorBackpack",
+      "variation": "bd61b4a269fb4792b93beaee68c54eab",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Back_104_Legendary",
       "holder": "CostumeStorage",
       "variation": "7bc29ef8eb274df4ae950b642d933efe",
@@ -1344,6 +1357,19 @@
         "upgrades": 0,
         "traits": []
       }
+    },
+    {
+      "itemId": "Back_106_Rare",
+      "holder": "ActorBackpack",
+      "variation": "54a118f379a649059c39b9ebd68e3ecd",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
     },
     {
       "itemId": "Back_117_Common",
