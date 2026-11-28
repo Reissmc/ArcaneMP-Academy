@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Professor's Desk</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:#f1e4c4;font-family:'Cormorant Garamond',Georgia,serif}
+#shade{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(10,7,10,.55),rgba(5,4,6,.86))}
+#shade.on{display:flex}
+.win{position:relative;width:min(1440px,95vw);height:min(880px,93vh);display:flex;flex-direction:column;border:2px solid #b38a45;
+  background:radial-gradient(ellipse at 70% 15%,rgba(60,40,70,.35),transparent 60%),radial-gradient(ellipse at 12% 88%,rgba(110,60,25,.25),transparent 55%),linear-gradient(160deg,#1b1420,#100c12 55%,#0b080b);
+  box-shadow:0 0 0 6px #0d0a0c,0 0 0 7.5px #7d5d2c,inset 0 0 0 5px rgba(13,10,12,.7),inset 0 0 0 6px rgba(208,166,86,.45),0 30px 90px rgba(0,0,0,.75)}
+header{display:flex;align-items:center;gap:26px;padding:20px 52px 0;border-bottom:1px solid rgba(208,166,86,.5);background:linear-gradient(180deg,rgba(0,0,0,.3),transparent)}
+.brand{padding-bottom:14px}.brand small{display:block;font:600 11px 'Cinzel',serif;letter-spacing:5px;color:#d9be86}
+.brand b{font:700 28px 'Cinzel',serif;letter-spacing:3px;background:linear-gradient(180deg,#fbe5aa,#d8a74e 55%,#9e7128);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:flex;gap:6px;flex:1;padding-bottom:12px}
+.tab{padding:9px 18px;border:1.5px solid transparent;border-radius:2px;background:none;color:#c7b38a;font:700 12px 'Cinzel',serif;letter-spacing:2.5px;cursor:pointer}
+.tab:hover{color:#f3d796;border-color:rgba(208,166,86,.35)}
+.tab.on{color:#24170a;border-color:#9c7638;background:linear-gradient(180deg,#efdcae,#d3b77c 60%,#bc9c5e);box-shadow:0 0 0 2px #120d09,0 0 0 3px #8a6630}
+.x{margin-bottom:12px;width:38px;height:38px;border:1.5px solid #8a6630;border-radius:2px;background:rgba(0,0,0,.35);color:#e6cf9a;font-size:18px;cursor:pointer}
+.body{flex:1;min-height:0;display:flex}
+.page{display:none;flex:1;min-height:0;gap:22px;padding:24px 44px 18px}.page.on{display:flex}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;padding-right:6px}
+.col::-webkit-scrollbar{width:7px}.col::-webkit-scrollbar-thumb{background:rgba(208,166,86,.4)}
+h3{margin:4px 0 2px;font:700 12px 'Cinzel',serif;letter-spacing:3px;color:#e2c07a}
+.note{font-style:italic;color:#bba982;font-size:15.5px;margin:0}
+.card{padding:14px 16px;border:1.5px solid #8a6630;border-radius:2px;background:linear-gradient(170deg,rgba(40,28,22,.88),rgba(18,12,10,.9));box-shadow:0 0 0 1.5px #120d09,0 0 0 2.5px rgba(138,102,48,.5)}
+.card b{font-size:19px;color:#f3e6c4}.card small{display:block;color:#bba982;font-style:italic;font-size:15px;margin-top:2px}
+.card.sel{border-color:#f0cd7c;box-shadow:0 0 0 1.5px #120d09,0 0 0 3px #d9ad55,0 0 14px rgba(240,195,100,.3)}
+.card.click{cursor:pointer}.card.click:hover{border-color:#e6bf6a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{padding:6px 12px;border:1.5px solid #8a6630;border-radius:2px;cursor:pointer;font:600 15px 'Cormorant Garamond',serif;color:#2b1c0c;background:linear-gradient(180deg,#e9d6a8,#cfb47b 55%,#b9995c);box-shadow:0 0 0 1.5px #140e0a}
+.chip:hover{filter:brightness(1.06)}
+.chip.on{color:#1f1408;border-color:#f0cd7c;background:linear-gradient(180deg,#fbeec6,#e8cf8e 55%,#cdaa62);box-shadow:0 0 0 1.5px #140e0a,0 0 0 3px #d9ad55}
+.chip.dark{color:#e9d6a8;background:rgba(0,0,0,.35)}
+.chip.dark.on{color:#1f1408;background:linear-gradient(180deg,#fbeec6,#e8cf8e 55%,#cdaa62)}
+.btn{padding:11px 20px;border:1.5px solid #e6bf6a;border-radius:2px;cursor:pointer;font:700 12px 'Cinzel',serif;letter-spacing:2.5px;color:#f6e0a4;background:linear-gradient(180deg,#3d2814,#1c120a);box-shadow:0 0 0 2px #120c09,0 0 0 3px #b38a45}
+.btn:hover{filter:brightness(1.15)}.btn[disabled]{opacity:.4;cursor:default;filter:none}
+.btn.alt{color:#2b1c0c;border-color:#8a6630;background:linear-gradient(180deg,#e9d6a8,#cfb47b 55%,#b9995c);box-shadow:0 0 0 1.5px #140e0a}
+.btn.red{color:#ffe1da;border-color:#f3b4a5;background:linear-gradient(180deg,#a8483a,#6e2419);box-shadow:0 0 0 1.5px #140e0a,0 0 0 2.5px #8f3426}
+.btn.green{color:#0f2a17;border-color:#9fe0b3;background:linear-gradient(180deg,#d7f0dc,#9fd3ad 55%,#6fae82);box-shadow:0 0 0 1.5px #140e0a}
+input,textarea{width:100%;padding:9px 12px;border:1.5px solid #8a6630;border-radius:2px;background:rgba(0,0,0,.45);color:#f1e4c4;font:500 17px 'Cormorant Garamond',serif;outline:none}
+input:focus,textarea:focus{border-color:#e6bf6a}
+textarea{resize:vertical;min-height:60px}
+.q{display:flex;gap:10px;align-items:flex-start}
+.q .n{flex:none;width:30px;height:30px;display:grid;place-items:center;font:700 13px 'Cinzel',serif;color:#1f1408;background:linear-gradient(180deg,#fbeec6,#cdaa62);margin-top:6px}
+.q button{flex:none;margin-top:6px;width:32px;height:32px;border:1.5px solid #8a6630;background:rgba(0,0,0,.35);color:#e8957f;cursor:pointer}
+.badge{display:inline-block;padding:2px 8px;margin-left:8px;font:700 10px 'Cinzel',serif;letter-spacing:1.5px;border-radius:2px;vertical-align:middle}
+.badge.open{background:#2e6b43;color:#d9f5e0}.badge.closed{background:rgba(255,255,255,.1);color:#bba982}.badge.need{background:#8f3426;color:#ffe1da}
+.ans{padding:10px 14px;border-left:2px solid #c99a4c;background:rgba(0,0,0,.3);white-space:pre-wrap;font-size:17px;color:#f6ead0}
+.qq{font-weight:700;color:#e2c07a;font-size:17px;margin-top:8px}
+.grade{width:54px;height:54px;font:700 22px 'Cinzel',serif}
+#notice{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:9px 22px;border:1px solid rgba(208,166,86,.6);border-radius:2px;background:rgba(12,9,15,.92);font-style:italic;font-size:18px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:5}
+#notice.on{opacity:1}
+.empty{padding:20px;text-align:center;color:#a8977a;font-style:italic;font-size:17px}
+.corner{position:absolute;width:96px;height:96px;color:#d1a654;pointer-events:none;filter:drop-shadow(0 0 4px rgba(240,190,90,.35))}
+</style>
+</head>
+<body>
+<div id="shade">
+ <div class="win">
+  <header>
+   <div class="brand"><small>STAFF ONLY</small><b>PROFESSOR'S DESK</b></div>
+   <div class="tabs"><button class="tab on" data-t="practice">SPELL PRACTICE</button><button class="tab" data-t="exams">EXAMS</button></div>
+   <button class="x" id="close">✕</button>
+  </header>
+  <div class="body">
+   <section class="page on" id="p-practice">
+    <div class="col" style="flex:1">
+     <h3>RECENTLY TAUGHT</h3>
+     <p class="note">Spells you've given out from the F7 panel. Open practice for the whole group in one click.</p>
+     <div id="taught"></div>
+     <h3 style="margin-top:12px">WAITING TO PRACTISE</h3><div id="pending"></div>
+     <h3 style="margin-top:12px">RECENTLY PRACTISED</h3><div id="donel"></div>
+    </div>
+    <div class="col" style="flex:1.2">
+     <h3>OPEN PRACTICE FOR CHOSEN STUDENTS</h3>
+     <div class="card"><h3>1 · SPELL</h3><div class="row" id="spellChips" style="margin-top:8px"></div></div>
+     <div class="card"><h3>2 · STUDENTS</h3><p class="note">Pick a class to select its students, or tap students who are online.</p>
+      <div class="row" id="lessonChips" style="margin-top:8px"></div><div class="row" id="studentChips" style="margin-top:10px"></div></div>
+     <button class="btn" id="openPractice">OPEN PRACTICE</button>
+    </div>
+   </section>
+   <section class="page" id="p-exams">
+    <div class="col" style="flex:0 0 340px">
+     <button class="btn" id="newExam">+ NEW EXAM</button>
+     <div id="examList"></div>
+    </div>
+    <div class="col" style="flex:1" id="examPane"></div>
+   </section>
+  </div>
+  <div id="notice"></div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const send=(n,d)=>{if(typeof callEvent==="function")callEvent(n,JSON.stringify(d||{}));};
+const act=(d)=>send("desk:action",d);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D=null,pSpell=null,pStudents=new Set(),pLesson="",selExam=null,mode="edit",draft=null,paper=null,gradePick=null;
+const fmtDay=s=>{try{return new Date(s).toLocaleDateString(undefined,{day:"numeric",month:"short"});}catch(_){return s||"";}};
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+t.dataset.t));});
+$("close").onclick=()=>{$("shade").classList.remove("on");send("desk:close",{});};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("shade").classList.contains("on")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){$("close").click();}});
+let nt=null;function notice(m){$("notice").textContent=m;$("notice").classList.add("on");clearTimeout(nt);nt=setTimeout(()=>$("notice").classList.remove("on"),3200);}
+
+// ---------- practice ----------
+function renderPractice(){
+  $("taught").innerHTML=D.teaching.length?D.teaching.map((g,i)=>`<div class="card"><b>${esc(g.spellName)}</b><small>${esc(g.lesson||"Individual teaching")} · ${fmtDay(g.time)} · ${g.students.length} student${g.students.length===1?"":"s"}: ${esc(g.names.slice(0,6).join(", "))}${g.names.length>6?"…":""}</small><div class="row" style="margin-top:10px"><button class="btn alt" data-g="${i}">OPEN PRACTICE FOR THIS GROUP</button></div></div>`).join(""):`<div class="empty">No spells taught yet.</div>`;
+  $("taught").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=D.teaching[+b.dataset.g];act({action:"practice",spell:g.spell,students:g.students,lesson:g.lesson});});
+  $("pending").innerHTML=D.pending.length?D.pending.map(p=>`<div class="card"><div class="row" style="justify-content:space-between"><div><b>${esc(p.name)}</b><small>${esc(p.spells.join(", "))}</small></div><button class="btn red" data-c="${esc(p.student)}">CLEAR</button></div></div>`).join(""):`<div class="empty">Nobody is waiting to practise.</div>`;
+  $("pending").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>act({action:"practice:cancel",student:b.dataset.c}));
+  $("donel").innerHTML=D.done.length?D.done.map(x=>`<div class="card"><b>${esc(x.name)}</b><small>${esc(x.spell)} · ${x.score}% · ${fmtDay(x.at)}</small></div>`).join(""):`<div class="empty">Nothing yet.</div>`;
+  $("spellChips").innerHTML=D.spells.map(s=>`<button class="chip${pSpell===s.id?" on":""}" data-s="${s.id}">${esc(s.name)}</button>`).join("");
+  $("spellChips").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{pSpell=b.dataset.s;renderPractice();});
+  $("lessonChips").innerHTML=D.lessons.map(l=>`<button class="chip dark${pLesson===l.id?" on":""}" data-l="${l.id}">${esc(l.subject)} (${l.students.length})</button>`).join("")||`<span class="note">No classes on the timetable.</span>`;
+  $("lessonChips").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const l=D.lessons.find(x=>x.id===b.dataset.l);pLesson=l.id;pStudents=new Set(l.students);renderPractice();});
+  const people=new Map();D.online.forEach(o=>people.set(o.nick,o.name));D.lessons.filter(l=>l.id===pLesson).forEach(l=>l.students.forEach((s,i)=>people.set(s,l.names[i])));
+  $("studentChips").innerHTML=[...people].map(([n,name])=>`<button class="chip${pStudents.has(n)?" on":""}" data-p="${esc(n)}">${esc(name)}</button>`).join("")||`<span class="note">No students online.</span>`;
+  $("studentChips").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const n=b.dataset.p;pStudents.has(n)?pStudents.delete(n):pStudents.add(n);renderPractice();});
+  $("openPractice").disabled=!pSpell||!pStudents.size;
+}
+$("openPractice").onclick=()=>{const l=D.lessons.find(x=>x.id===pLesson);act({action:"practice",spell:pSpell,students:[...pStudents],lesson:l?l.subject:""});};
+
+// ---------- exams ----------
+function renderExamList(){
+  $("examList").innerHTML=D.exams.length?D.exams.map(e=>{const need=e.papers.filter(p=>!p.grade).length;return `<div class="card click${selExam===e.id?" sel":""}" data-e="${e.id}"><b>${esc(e.title)}</b><span class="badge ${e.open?"open":"closed"}">${e.open?"OPEN":"CLOSED"}</span>${need?`<span class="badge need">${need} TO MARK</span>`:""}<small>${esc(e.course)} · ${e.year?"Year "+e.year:"All years"} · ${e.questions.length} question${e.questions.length===1?"":"s"} · ${e.papers.length} handed in</small></div>`;}).join(""):`<div class="empty">No exams yet. Press + New Exam.</div>`;
+  $("examList").querySelectorAll("[data-e]").forEach(c=>c.onclick=()=>{selExam=c.dataset.e;const e=D.exams.find(x=>x.id===selExam);draft=toDraft(e);mode=e.papers.length?"mark":"edit";paper=null;renderExams();});
+}
+const toDraft=e=>e?{id:e.id,course:e.course,title:e.title,year:e.year||0,questions:e.questions.map(q=>q.q)}:{id:null,course:"",title:"",year:0,questions:[""]};
+$("newExam").onclick=()=>{selExam=null;draft=toDraft(null);mode="edit";renderExams();};
+function renderExams(){
+  renderExamList();
+  const e=selExam?D.exams.find(x=>x.id===selExam):null,pane=$("examPane");
+  if(!draft){pane.innerHTML=`<div class="empty" style="margin-top:80px">Choose an exam on the left, or make a new one.</div>`;return;}
+  const head=e?`<div class="row"><button class="chip dark${mode==="edit"?" on":""}" id="mEdit">EDIT EXAM</button><button class="chip dark${mode==="mark"?" on":""}" id="mMark">MARK PAPERS (${e.papers.length})</button><span style="flex:1"></span>${e.open?`<button class="btn red" id="closeEx">CLOSE EXAM</button>`:`<button class="btn green" id="openEx">OPEN EXAM</button>`}</div>`:`<h3>NEW EXAM</h3>`;
+  if(mode==="edit"||!e){
+    pane.innerHTML=head+`<div class="card"><h3>COURSE</h3><div class="row" style="margin-top:8px">${D.courses.map(c=>`<button class="chip${draft.course===c?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>
+     <div class="card"><h3>TITLE</h3><input id="ttl" placeholder="e.g. Charms - End of Term Exam" value="${esc(draft.title)}" style="margin-top:8px">
+      <h3 style="margin-top:14px">WHO SITS IT</h3><div class="row" style="margin-top:8px">${[0,1,2,3,4,5,6,7].map(y=>`<button class="chip dark${draft.year===y?" on":""}" data-y="${y}">${y?"Year "+y:"All years"}</button>`).join("")}</div></div>
+     <div class="card"><h3>QUESTIONS</h3><div id="qs" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">${draft.questions.map((q,i)=>`<div class="q"><span class="n">${i+1}</span><textarea data-q="${i}" placeholder="Write question ${i+1}…">${esc(q)}</textarea><button data-rm="${i}" title="Remove">✕</button></div>`).join("")}</div>
+      <div class="row" style="margin-top:10px"><button class="btn alt" id="addQ">+ ADD QUESTION</button></div></div>
+     <div class="row"><button class="btn" id="saveEx">SAVE EXAM</button>${e?`<button class="btn red" id="delEx">DELETE</button>`:""}</div>`;
+    pane.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sync();draft.course=b.dataset.c;if(!draft.title)draft.title=b.dataset.c+" Exam";renderExams();});
+    pane.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{sync();draft.year=+b.dataset.y;renderExams();});
+    pane.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{sync();draft.questions.splice(+b.dataset.rm,1);if(!draft.questions.length)draft.questions.push("");renderExams();});
+    $("addQ").onclick=()=>{sync();draft.questions.push("");renderExams();setTimeout(()=>{const t=pane.querySelectorAll("textarea");t[t.length-1]&&t[t.length-1].focus();},30);};
+    $("saveEx").onclick=()=>{sync();act({action:"exam:save",id:draft.id,course:draft.course,title:draft.title,year:draft.year,questions:draft.questions});};
+    if($("delEx"))$("delEx").onclick=()=>{if($("delEx").dataset.sure){act({action:"exam:delete",id:e.id});selExam=null;draft=null;}else{$("delEx").dataset.sure=1;$("delEx").textContent="PRESS AGAIN TO DELETE";}};
+  }else{
+    const papers=e.papers;
+    if(!paper&&papers.length)paper=(papers.find(p=>!p.grade)||papers[0]).nick;
+    const p=papers.find(x=>x.nick===paper);
+    pane.innerHTML=head+`<div class="row">${papers.map(x=>`<button class="chip${x.nick===paper?" on":""}" data-pp="${esc(x.nick)}">${esc(x.name)} ${x.grade?"· "+x.grade:"· ✎"}</button>`).join("")||`<span class="note">Nobody has handed this exam in yet.</span>`}</div>`+
+     (p?`<div class="card"><b>${esc(p.name)}</b><small>Handed in ${fmtDay(p.at)}</small>${e.questions.map((q,i)=>`<div class="qq">${i+1}. ${esc(q.q)}</div><div class="ans">${esc(p.answers[i]||"(no answer)")}</div>`).join("")}</div>
+       <div class="card"><h3>GRADE</h3><div class="row" style="margin-top:10px">${D.grades.map(g=>`<button class="chip grade${(gradePick||p.grade)===g.g?" on":""}" data-g="${g.g}" title="${esc(g.name)}">${g.g}</button>`).join("")}<span class="note" style="margin-left:10px" id="gname">${esc((D.grades.find(g=>g.g===(gradePick||p.grade))||{}).name||"Pick a grade")}</span></div>
+       <h3 style="margin-top:14px">COMMENT FOR THE STUDENT (OPTIONAL)</h3><textarea id="cm" style="margin-top:8px" placeholder="Well argued, but…">${esc(p.comment||"")}</textarea>
+       <div class="row" style="margin-top:12px"><button class="btn" id="saveG">${p.grade?"UPDATE GRADE":"SAVE GRADE"}</button></div></div>`:"");
+    pane.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{paper=b.dataset.pp;gradePick=null;renderExams();});
+    pane.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{gradePick=b.dataset.g;pane.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("on",x===b));$("gname").textContent=(D.grades.find(g=>g.g===gradePick)||{}).name;});
+    if($("saveG"))$("saveG").onclick=()=>{const g=gradePick||p.grade;if(!g){notice("Pick a grade first.");return;}act({action:"exam:grade",id:e.id,student:p.nick,grade:g,comment:$("cm").value});gradePick=null;};
+  }
+  if($("mEdit"))$("mEdit").onclick=()=>{mode="edit";renderExams();};
+  if($("mMark"))$("mMark").onclick=()=>{mode="mark";renderExams();};
+  if($("openEx"))$("openEx").onclick=()=>act({action:"exam:open",id:e.id});
+  if($("closeEx"))$("closeEx").onclick=()=>act({action:"exam:close",id:e.id});
+}
+function sync(){if(!draft)return;const t=$("ttl");if(t)draft.title=t.value;document.querySelectorAll("#qs textarea").forEach(x=>draft.questions[+x.dataset.q]=x.value);}
+
+window.addEventListener("desk:open",()=>{$("shade").classList.add("on");});
+window.addEventListener("desk:data",e=>{D=e.detail||{};
+  if(draft&&!draft.id&&D.exams.length&&mode==="edit"){const m=D.exams.find(x=>x.title===(draft.title||"")&&x.course===draft.course);if(m){selExam=m.id;draft=toDraft(m);}}
+  if(selExam&&!D.exams.find(x=>x.id===selExam)){selExam=null;draft=null;}
+  if(selExam&&mode==="mark"){/* keep paper */}
+  renderPractice();renderExams();});
+window.addEventListener("desk:notice",e=>notice((e.detail||{}).message||""));
+(function(){const w=document.querySelector(".win");const C='<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 93V14Q3 3 14 3H93" stroke-width="2"/><path d="M10 93V20Q10 10 20 10H93" stroke-width="1" opacity=".7"/><path d="M16 52C16 31 29 18 50 16" stroke-width="1.3"/><path d="M22 38C28 23 45 23 45 33C45 41 34 41 34 34" stroke-width="1.3"/><path d="M38 22C23 28 23 45 33 45C41 45 41 34 34 34" stroke-width="1.3"/><circle cx="6" cy="6" r="3.2" fill="currentColor" stroke="none"/></svg>';
+[["left","top",""],["right","top","scaleX(-1)"],["left","bottom","scaleY(-1)"],["right","bottom","scale(-1,-1)"]].forEach(([x,y,t])=>{const s=document.createElement("span");s.className="corner";s.innerHTML=C;s.style[x]="-9px";s.style[y]="-9px";s.style.transform=t;w.appendChild(s);});})();
+</script>
+</body>
+</html>

@@ -2102,6 +2102,79 @@ callEvent("radial:ready", null);
 </script>
 <!-- /ESC_STYLE_V2 -->
 
+<!-- EXAMS_TAB_V1 -->
+<style>
+#amExams .ex-grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+#amExams .ex-g{display:flex;align-items:center;gap:14px;padding:12px 16px}
+#amExams .ex-g .c{flex:1}.ex-g .c b{display:block;font-size:19px;color:#f3e6c4}.ex-g .c small{color:#b9a780;font-style:italic;font-size:15px}
+.ex-badge{flex:none;width:46px;height:46px;display:grid;place-items:center;font:700 22px 'Cinzel',Georgia,serif;transform:rotate(45deg);border:1.5px solid #f0cd7c;box-shadow:0 0 0 2px #120d09}
+.ex-badge span{transform:rotate(-45deg)}
+.ex-badge.O{background:linear-gradient(135deg,#fff0c2,#d9a94f);color:#2a1a08}.ex-badge.E{background:linear-gradient(135deg,#d7f0dc,#6fae82);color:#0f2a17}
+.ex-badge.A{background:linear-gradient(135deg,#d6e4f7,#6f94c8);color:#0d1d33}.ex-badge.P{background:linear-gradient(135deg,#f3dcc0,#c98a4a);color:#2a1608}
+.ex-badge.D{background:linear-gradient(135deg,#f3d0c6,#b8604c);color:#2a0d08}.ex-badge.T{background:linear-gradient(135deg,#c9a0a0,#6e2419);color:#fff0ea}
+#amExams .ex-row{display:flex;align-items:center;gap:16px;padding:14px 20px}
+#amExams .ex-row .c{flex:1}#amExams .ex-row b{font-size:20px;color:#f3e6c4}#amExams .ex-row small{display:block;color:#b9a780;font-style:italic;font-size:15.5px}
+#amExams .ex-tag{font:700 10px 'Cinzel',Georgia,serif;letter-spacing:1.5px;padding:4px 10px;border-radius:2px}
+#amExams .ex-tag.open{background:#2e6b43;color:#d9f5e0}#amExams .ex-tag.wait{background:rgba(255,255,255,.08);color:#b9a780}
+#amExams .ex-btn{padding:10px 20px;border:1.5px solid #e6bf6a;border-radius:2px;cursor:pointer;font:700 12px 'Cinzel',Georgia,serif;letter-spacing:2.5px;color:#f6e0a4;background:linear-gradient(180deg,#3d2814,#1c120a);box-shadow:0 0 0 2px #120c09,0 0 0 3px #b38a45}
+#amExams .ex-btn:hover{filter:brightness(1.15)}
+#amExams .ex-btn.alt{color:#2b1c0c;border-color:#8a6630;background:linear-gradient(180deg,#e9d6a8,#cfb47b 55%,#b9995c);box-shadow:0 0 0 1.5px #140e0a}
+#amExams .ex-comment{margin-top:6px;padding:8px 12px;border-left:2px solid #c99a4c;background:rgba(0,0,0,.25);font-size:16px;color:#e3d3b0;font-style:italic}
+#amExams .ex-q{padding:16px 20px}#amExams .ex-q b{display:block;font-size:19px;color:#f3e6c4;margin-bottom:8px}
+#amExams textarea{width:100%;min-height:110px;padding:10px 12px;border:1.5px solid #8a6630;border-radius:2px;background:rgba(0,0,0,.45);color:#f1e4c4;font:500 18px 'Cormorant Garamond',Georgia,serif;resize:vertical;outline:none}
+#amExams textarea:focus{border-color:#e6bf6a}
+#amExams .ex-h{font:700 12px 'Cinzel',Georgia,serif;letter-spacing:3px;color:#e2c07a;margin:6px 0 0}
+</style>
+<script>
+(function(){
+  const stu=document.getElementById("amStudent"); if(!stu)return;
+  const tabs=stu.querySelector(".am-subtabs"); if(!tabs)return;
+  const btn=document.createElement("button");btn.className="am-subtab";btn.dataset.exSub="1";btn.textContent="EXAMS";tabs.appendChild(btn);
+  const page=document.createElement("div");page.className="am-subpage";page.id="amExams";stu.appendChild(page);
+  const call=(n,d)=>{try{if(typeof callEvent==="function")callEvent(n,JSON.stringify(d||{}));}catch(_){}};
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  let data=null,taking=null,sure=false;
+  function activate(){
+    stu.querySelectorAll(".am-subtab").forEach(b=>b.classList.toggle("active",b===btn));
+    stu.querySelectorAll(".am-subpage").forEach(p=>p.classList.toggle("active",p===page));
+    taking=null;render();call("exams:request");
+  }
+  btn.onclick=activate;
+  tabs.querySelectorAll("[data-am-sub]").forEach(b=>b.addEventListener("click",()=>{btn.classList.remove("active");page.classList.remove("active");}));
+  window.addEventListener("pause:show",()=>call("exams:request"));
+  function render(){
+    if(!data){page.innerHTML='<div class="am-empty">Loading your exams…</div>';return;}
+    if(taking){
+      const e=data.exams.find(x=>x.id===taking);
+      if(!e||e.status!=="open"){taking=null;return render();}
+      page.innerHTML=`<div><div class="am-eyebrow">${esc(e.course)}${e.year?" · YEAR "+e.year:""}</div><h1 class="am-h1">${esc(e.title)}</h1><p class="am-note">Set by ${esc(e.by||"your professor")}. Answer every question, then hand it in. You only get one go.</p></div>`+
+        e.questions.map((q,i)=>`<div class="am-card ex-q"><b>${i+1}. ${esc(q.q)}</b><textarea data-a="${i}" placeholder="Your answer…"></textarea></div>`).join("")+
+        `<div style="display:flex;gap:12px"><button class="ex-btn" id="exHand">HAND IN EXAM</button><button class="ex-btn alt" id="exBack">BACK</button></div>`;
+      let saved=[];try{saved=JSON.parse(sessionStorage.getItem("exd-"+e.id)||"[]");}catch(_){}
+      page.querySelectorAll("textarea").forEach(t=>{t.addEventListener("keydown",ev=>{if(ev.key==="Tab"||ev.key==="Escape")ev.stopPropagation();});t.value=saved[+t.dataset.a]||"";t.oninput=()=>{const a=[...page.querySelectorAll("textarea")].map(x=>x.value);try{sessionStorage.setItem("exd-"+e.id,JSON.stringify(a));}catch(_){}};});
+      sure=false;
+      page.querySelector("#exHand").onclick=()=>{
+        const answers=[...page.querySelectorAll("textarea")].map(x=>x.value.trim());
+        if(!sure){sure=true;const blank=answers.filter(a=>!a).length;page.querySelector("#exHand").textContent=(blank?blank+" BLANK · ":"")+"PRESS AGAIN TO HAND IN";return;}
+        call("exams:submit",{id:e.id,answers});try{sessionStorage.removeItem("exd-"+e.id);}catch(_){}taking=null;page.innerHTML='<div class="am-empty">Handing in…</div>';
+      };
+      page.querySelector("#exBack").onclick=()=>{taking=null;render();};
+      return;
+    }
+    const graded=data.grades||[],list=data.exams||[];
+    page.innerHTML=`<div class="ex-h">YOUR GRADES</div>`+(graded.length?`<div class="ex-grades">${graded.map(g=>`<div class="am-card ex-g"><div class="c"><b>${esc(g.course)}</b><small>${esc(g.title)}</small></div><div class="ex-badge ${g.grade}" title="${esc(g.gradeName)}"><span>${g.grade}</span></div></div>`).join("")}</div>`:`<div class="am-note">No grades yet. They'll appear here once your professors mark your exams.</div>`)+
+      `<div class="ex-h" style="margin-top:14px">EXAMS</div>`+
+      (list.length?list.map(e=>`<div class="am-card ex-row"><div class="c"><b>${esc(e.course)}</b><small>${esc(e.title)}${e.year?" · Year "+e.year:""} · set by ${esc(e.by||"")}</small>${e.status==="graded"&&e.comment?`<div class="ex-comment">“${esc(e.comment)}”</div>`:""}</div>`+
+        (e.status==="open"?`<span class="ex-tag open">OPEN NOW</span><button class="ex-btn" data-take="${e.id}">SIT EXAM</button>`:
+         e.status==="submitted"?`<span class="ex-tag wait">HANDED IN · AWAITING MARKING</span>`:
+         e.status==="graded"?`<span class="am-note">${esc(e.gradeName)}</span><div class="ex-badge ${e.grade}"><span>${e.grade}</span></div>`:`<span class="ex-tag wait">CLOSED</span>`)+`</div>`).join(""):`<div class="am-empty">No exams have been set for you yet.</div>`);
+    page.querySelectorAll("[data-take]").forEach(b=>b.onclick=()=>{taking=b.dataset.take;render();page.scrollTop=0;});
+  }
+  window.addEventListener("exams:mine",ev=>{try{data=typeof ev.detail==="string"?JSON.parse(ev.detail):ev.detail;}catch(_){data={exams:[],grades:[]};}if(page.classList.contains("active")||!taking)render();});
+})();
+</script>
+<!-- /EXAMS_TAB_V1 -->
+
 </body>
 </html>
 <!-- TAB_WHEEL_V2 -->

@@ -413,3 +413,14 @@ function watchTabHold() {
 Events.on("academy:wardrobe:unlock", () => { try { Game.setPauseMenuEnabled(true); } catch (_) {} });
 Events.on("academy:wardrobe:relock", () => { try { Game.setPauseMenuEnabled(false); } catch (_) {} });
 // /WARDROBE_V1
+
+
+// ===== EXAMS_BRIDGE_V1: ESC > Student > Exams talks to academy-classwork =====
+try {
+    Web.on(radialView, "exams:request", () => { try { Events.emitServer("academy:exams:request", {}); } catch (_) {} });
+    Web.on(radialView, "exams:submit", (d) => { try { Events.emitServer("academy:exams:submit", typeof d === "string" ? d : JSON.stringify(d || {})); } catch (_) {} });
+    Events.on("academy:exams:mine", (payload) => { try { Web.emit(radialView, "exams:mine", payload); } catch (_) {} });
+} catch (error) {
+    console.log("[academy-radial] exams bridge failed: " + error);
+}
+// ===== /EXAMS_BRIDGE_V1 =====
