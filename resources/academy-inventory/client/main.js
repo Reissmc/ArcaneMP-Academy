@@ -44,7 +44,7 @@ function setOpen(open, tab) {
     invOpen = open;
     Web.emit(invView, "academy:inv:visibility", { visible: open, tab: tab || "" });
     Web.focusView(invView, open);
-    if (open) makePreview(); else dropPreview();
+    dropPreview();   // SATCHEL_V3: the new satchel screen has no live character preview
     try { Events.emit("academy:menu:visible", open); } catch (_) {}
     Events.emitServer(open ? "academy:inv:open" : "academy:inv:closed", {});
 }
