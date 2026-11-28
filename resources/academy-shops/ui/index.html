@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--acc:#c9a95c;--acc2:#e8c877;--bg1:#191510;--bg2:#0f0c09}
+body.honeydukes{--acc:#d88aa6;--acc2:#f2b9cc;--bg1:#22141a;--bg2:#140b0f}
+body.zonkos{--acc:#e08a3c;--acc2:#f5b36b;--bg1:#1c1426;--bg2:#100a17}
+body.pippins{--acc:#6fb38a;--acc2:#a5dbb8;--bg1:#0f1d17;--bg2:#08110d}
+body.neep{--acc:#a8b85a;--acc2:#d1df8a;--bg1:#1a1a10;--bg2:#0f0f08}
+html,body{margin:0;height:100%;font-family:"Cormorant Garamond","Palatino Linotype",Georgia,serif;color:#efe4c8;overflow:hidden}
+body{background:radial-gradient(ellipse at 40% 40%,rgba(10,10,10,.72),rgba(0,0,0,.9))}
+.win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1040px;height:640px;display:flex;flex-direction:column;
+ background:linear-gradient(var(--bg1),var(--bg2));border:1px solid var(--acc);box-shadow:0 0 0 5px rgba(0,0,0,.5),0 0 0 6px color-mix(in srgb,var(--acc) 40%,transparent),0 30px 80px #000}
+.head{display:flex;align-items:center;justify-content:space-between;padding:18px 28px 14px;border-bottom:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.head h1{margin:0;font-size:38px;font-weight:500;letter-spacing:.08em;color:var(--acc2);text-shadow:0 2px 4px #000}
+.head .tag{font-style:italic;color:#b9ab8c;font-size:17px;margin-top:2px}
+.purse{display:flex;align-items:center;gap:10px;font-size:24px;color:#f3d98a}
+.coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#d4a62a 55%,#8a6512);box-shadow:0 0 6px rgba(255,210,90,.5)}
+.body{flex:1;display:flex;min-height:0}
+.grid{flex:1;padding:18px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;overflow:auto;align-content:start}
+.card{position:relative;background:rgba(0,0,0,.35);border:1px solid #3e3526;padding:12px 8px 10px;text-align:center;cursor:pointer;transition:.12s}
+.card:hover{border-color:var(--acc)}.card.sel{border-color:var(--acc2);box-shadow:0 0 14px color-mix(in srgb,var(--acc2) 45%,transparent)}
+.card.owned{opacity:.55}
+.card .nm{font-size:17px;line-height:1.15;margin-top:6px;min-height:40px;display:flex;align-items:center;justify-content:center}
+.card .pr{font-size:16px;color:#f3d98a;margin-top:4px}
+.badge{position:absolute;top:6px;right:8px;font-size:12px;letter-spacing:.06em;color:var(--acc2)}
+.side{width:330px;border-left:1px solid color-mix(in srgb,var(--acc) 35%,transparent);padding:20px 22px;display:flex;flex-direction:column}
+.side h2{margin:6px 0 4px;font-size:28px;font-weight:500;color:var(--acc2)}
+.side .ds{font-size:18px;color:#cdbf9f;font-style:italic;min-height:50px}
+.side .eff{font-size:16px;color:#a9d49a;margin-top:6px}
+.qty{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:20px}
+.qty button{width:34px;height:34px;padding:0;font-size:22px}
+.total{font-size:20px;margin-bottom:12px}
+button{font:inherit;font-size:19px;letter-spacing:.06em;padding:10px 14px;background:rgba(0,0,0,.4);color:#efe4c8;border:1px solid color-mix(in srgb,var(--acc) 70%,#000);cursor:pointer}
+button:hover{border-color:var(--acc2);color:#fff}button:disabled{opacity:.35;cursor:default}
+.buy{width:100%;font-size:22px;background:color-mix(in srgb,var(--acc) 25%,#000)}
+.pk{border-top:1px solid color-mix(in srgb,var(--acc) 35%,transparent);padding:10px 20px 12px;display:flex;align-items:center;gap:10px;min-height:56px;overflow-x:auto}
+.pk .lbl{font-size:16px;color:#b9ab8c;letter-spacing:.08em;white-space:nowrap}
+.chip{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 10px;border:1px solid #3e3526;background:rgba(0,0,0,.35);white-space:nowrap;font-size:16px}
+.chip button{font-size:14px;padding:4px 9px}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;border-top:1px solid color-mix(in srgb,var(--acc) 35%,transparent);font-size:18px}
+.msg{min-height:22px;color:#a9d49a}.msg.bad{color:#e49a8a}
+.key{display:inline-block;min-width:30px;padding:2px 6px;margin-right:6px;text-align:center;font:bold 13px Arial,sans-serif;background:#e9e4d8;color:#222;border-radius:4px;box-shadow:0 2px 0 #888}
+.close{cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;font-style:italic;color:#9b8f74;font-size:20px;padding-top:60px}
+</style></head><body><div class="win">
+<div class="head"><div><h1 id="name">Shop</h1><div class="tag" id="tag"></div></div><div class="purse"><div class="coin"></div><span id="gal">0</span>&nbsp;Galleons</div></div>
+<div class="body"><div class="grid" id="grid"></div>
+<div class="side" id="side"><h2 id="sn"></h2><div class="ds" id="sd"></div><div class="eff" id="se"></div>
+<div style="flex:1"></div>
+<div class="qty" id="qbox"><button id="qm">&minus;</button><span id="qv">1</span><button id="qp">+</button></div>
+<div class="total" id="tot"></div><button class="buy" id="buy">BUY</button></div></div>
+<div class="pk" id="pk"></div>
+<div class="foot"><div class="msg" id="msg"></div><div class="close" id="close"><span class="key">Esc</span>LEAVE</div></div>
+</div>
+<script>
+let D=null,sel=null,qty=1;
+const $=(i)=>document.getElementById(i);
+const send=(n,p)=>callEvent(n,p==null?null:JSON.stringify(p));
+function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h;}
+function icon(it){const h=hue(it.id),c="hsl("+h+",55%,55%)",d="hsl("+h+",50%,30%)";
+ if(it.kind==="native"&&/Seed/.test(it.id))return '<svg width="70" height="70" viewBox="0 0 92 96"><path d="M30 22 Q46 30 62 22 L58 34 Q86 46 82 72 Q78 92 46 92 Q14 92 10 72 Q6 46 34 34 Z" fill="#9a6a3e" stroke="#3b2414" stroke-width="2"/><path d="M28 20 Q46 12 64 20 L62 26 Q46 32 30 26 Z" fill="#7a4e2c" stroke="#3b2414" stroke-width="2"/><circle cx="40" cy="64" r="5" fill="'+c+'"/><circle cx="52" cy="62" r="5" fill="'+c+'"/><circle cx="46" cy="72" r="5" fill="'+c+'"/></svg>';
+ if(it.kind==="native")return '<svg width="70" height="70" viewBox="0 0 60 70"><rect x="24" y="4" width="12" height="10" rx="2" fill="#8a6a44"/><path d="M22 14h16v12l12 18a14 14 0 0 1-12 22H22a14 14 0 0 1-12-22l12-18z" fill="rgba(255,255,255,.12)" stroke="#d9cfb8" stroke-width="2"/><path d="M12 46h36a14 14 0 0 1-10 18H22a14 14 0 0 1-10-18z" fill="'+c+'" opacity=".85"/><circle cx="24" cy="54" r="2.5" fill="#fff" opacity=".6"/></svg>';
+ if(it.kind==="sweet")return '<svg width="70" height="70" viewBox="0 0 80 60"><path d="M4 18l16 12-16 12zM76 18L60 30l16 12z" fill="'+d+'"/><ellipse cx="40" cy="30" rx="22" ry="17" fill="'+c+'" stroke="'+d+'" stroke-width="2"/><path d="M28 22q12-8 24 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></svg>';
+ return '<svg width="70" height="70" viewBox="0 0 70 70"><polygon points="35,4 43,25 66,25 47,39 54,62 35,48 16,62 23,39 4,25 27,25" fill="'+c+'" stroke="'+d+'" stroke-width="2"/><circle cx="35" cy="34" r="7" fill="'+d+'"/></svg>';}
+function eff(it){return it.kind==="sweet"?"Fills hunger by "+it.hunger+"%":it.kind==="joke"?(it.target?"Use it on someone next to you":"Everyone nearby will notice"):/Seed/.test(it.id)?"Yours forever. Plant as often as you like.":"Goes into your satchel";}
+function pick(it){sel=it;qty=1;document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===it.id));
+ $("sn").textContent=it.name;$("sd").textContent=it.desc||"";$("se").textContent=eff(it);$("qbox").style.display=it.once?"none":"flex";upd();}
+function upd(){if(!sel)return;$("qv").textContent=qty;const t=sel.price*qty;$("tot").textContent="Total: "+t+" Galleon"+(t===1?"":"s");
+ $("buy").disabled=sel.owned||t>D.galleons;$("buy").textContent=sel.owned?"ALREADY OWNED":t>D.galleons?"NOT ENOUGH GALLEONS":"BUY";}
+function render(){document.body.className=D.shop||"";$("name").textContent=D.name;$("tag").textContent=D.tagline||"";$("gal").textContent=D.galleons;
+ const g=$("grid");g.innerHTML="";const shopMode=D.mode==="shop";$("side").style.display=shopMode?"flex":"none";
+ if(shopMode){D.items.forEach(it=>{const c=document.createElement("div");c.className="card"+(it.owned?" owned":"");c.dataset.id=it.id;
+  c.innerHTML=(it.owned?'<span class="badge">OWNED</span>':"")+icon(it)+'<div class="nm">'+it.name+'</div><div class="pr">'+it.price+' G</div>';c.onclick=()=>pick(it);g.appendChild(c);});
+  const again=sel&&D.items.find(x=>x.id===sel.id);pick(again||D.items[0]);}
+ else{if(!D.pockets.length)g.innerHTML='<div class="empty">Your pockets are empty.</div>';
+  D.pockets.forEach(it=>{const c=document.createElement("div");c.className="card";c.innerHTML='<span class="badge">x'+it.count+'</span>'+icon(it)+'<div class="nm">'+it.name+'</div><div class="pr" style="color:#cdbf9f;font-size:14px">'+eff(it)+'</div>';
+   const b=document.createElement("button");b.textContent=it.kind==="sweet"?"EAT":"USE";b.style.marginTop="8px";b.onclick=(e)=>{e.stopPropagation();send("shop:use",{item:it.id});};c.appendChild(b);g.appendChild(c);});}
+ const pk=$("pk");pk.innerHTML="";pk.style.display=shopMode&&D.pockets.length?"flex":"none";
+ if(shopMode&&D.pockets.length){pk.innerHTML='<span class="lbl">YOUR POCKETS</span>';D.pockets.forEach(it=>{const ch=document.createElement("div");ch.className="chip";ch.innerHTML=it.name+' x'+it.count+' ';
+  const b=document.createElement("button");b.textContent=it.kind==="sweet"?"Eat":"Use";b.onclick=()=>send("shop:use",{item:it.id});ch.appendChild(b);pk.appendChild(ch);});}
+ $("msg").textContent=D.message||"";$("msg").className="msg"+(D.ok===false?" bad":"");}
+window.addEventListener("shop:data",(e)=>{D=e.detail;render();});
+$("qm").onclick=()=>{if(qty>1){qty--;upd();}};$("qp").onclick=()=>{if(qty<10){qty++;upd();}};
+$("buy").onclick=()=>sel&&send("shop:buy",{item:sel.id,qty});
+$("close").onclick=()=>send("shop:close",null);
+window.addEventListener("keydown",(e)=>{if(e.key==="Escape")send("shop:close",null);});
+send("shop:ready",null);
+</script></body></html>

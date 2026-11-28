@@ -125,9 +125,9 @@ Events.onClient("academy:herb:plant", (player, p) => {
   const uid = Number(p && p.uid), r = db.plots[uid], seed = String(p && p.seed || "");
   if (!r || r.seed || !cfg.plants[seed] || dist(r, player.position) > REACH) return;
   if (!player.inventory.has(seed, 1)) return say(player, "You don't have that seed any more.");
-  player.inventory.remove(seed, 1, {}, (err) => {
+  ((done) => done(null))((err) => { // seeds are permanent unlocks in this game: planting never uses them up
     if (err) return say(player, "Couldn't use the seed (" + err.code + ").");
-    if (r.seed) { player.inventory.give(seed, 1, {}, () => {}); return say(player, "Someone planted there first."); }
+    if (r.seed) return say(player, "Someone planted there first.");
     r.seed = seed; r.ready = false; r.gardener = player.nickname; r.plantedAt = Date.now();
     const ok = placeRec(r) !== Herbology.uidAt(r.x, r.y, r.z) ? "moved" : Herbology.get(uid) ? "yes" : "no";
     save(); broadcast();
