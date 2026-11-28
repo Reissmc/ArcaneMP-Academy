@@ -1300,3 +1300,17 @@ function __hmIsDaemon(acct) {
         return String(ch.first || "").trim().toLowerCase() === "daemon" && String(ch.last || "").trim().toLowerCase() === "hawthorn";
     } catch (_) { return false; }
 }
+
+// ===== LAUNCHER_STATUS_V1: tells The Academy RP launcher how many players are online =====
+{
+    const __lsFs = require("fs");
+    const __lsTick = () => {
+        try {
+            const n = (PlayerManager.getAll() || []).length;
+            const f = "/opt/arcanemp/whitelist-web/status.json";
+            __lsFs.writeFileSync(f + ".tmp", JSON.stringify({ online: n, at: Date.now() }));
+            __lsFs.renameSync(f + ".tmp", f);
+        } catch (_) { /* panel folder missing */ }
+    };
+    setInterval(__lsTick, 15000); setTimeout(__lsTick, 3000);
+}
