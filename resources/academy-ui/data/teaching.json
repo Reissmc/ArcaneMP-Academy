@@ -215,6 +215,20 @@
   },
   "history": [
     {
+      "student": "mortica_",
+      "spell": "Spell_Imperius",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T13:30:28.014Z"
+    },
+    {
+      "student": "mortica_",
+      "spell": "Spell_Imperius",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T13:30:21.559Z"
+    },
+    {
       "student": "reiss1892",
       "spell": "Spell_Wingardium",
       "teacher": "reiss1892",
@@ -1596,20 +1610,6 @@
     {
       "student": "thorleif_odinson",
       "spell": "Spell_FiendFyre",
-      "teacher": "thorleif_odinson",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T03:51:58.337Z"
-    },
-    {
-      "student": "thorleif_odinson",
-      "spell": "Spell_Diffindo",
-      "teacher": "thorleif_odinson",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T03:51:58.337Z"
-    },
-    {
-      "student": "thorleif_odinson",
-      "spell": "Spell_Crucio",
       "teacher": "thorleif_odinson",
       "lesson": "Admin Menu",
       "time": "2026-11-28T03:51:58.337Z"

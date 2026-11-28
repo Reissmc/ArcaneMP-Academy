@@ -108,7 +108,9 @@
   "FT_HW_TransfigurationClass",
   "FT_HW_BellTowerCourtyard",
   "FT_HW_PotionsClass",
-  "FT_HW_TransfigurationCourtyard"
+  "FT_HW_TransfigurationCourtyard",
+  "FT_HW_HospitalWing",
+  "FT_OL_Forbidden_Forest_Entrance_HN_AV"
  ],
  "flamingdelta#slot2": [],
  "mortica_#slot2": [],
