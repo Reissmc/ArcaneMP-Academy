@@ -468,13 +468,16 @@ if (typeof callEvent === "function") callEvent("academy:ready", null);
   function apply() {
     for (const [id, scale] of Object.entries(SCALES)) {
       const el = document.getElementById(id); if (!el) continue;
-      el.style.scale = "1";
+      el.style.scale = "1"; el.style.translate = "0px 0px";
       const box = el.getBoundingClientRect(), v = visible(el), W = innerWidth, H = innerHeight;
       const cx = (v.left + v.right) / 2, cy = (v.top + v.bottom) / 2;
       const x = cx < W / 3 ? v.left : cx > W * 2 / 3 ? v.right : cx;
       const y = cy < H / 2 ? v.top : v.bottom;
       el.style.transformOrigin = (x - box.left) + "px " + (y - box.top) + "px";
       el.style.scale = String(scale);
+      // CENTRE_ON_CREST: put the crest itself in the middle of the screen
+      const crest = id === "wf-hud" && document.getElementById("wf-crest");
+      if (crest) { const c = crest.getBoundingClientRect(); if (c.width > 1) el.style.translate = Math.round(W / 2 - (c.left + c.right) / 2) + "px 0px"; }
     }
   }
   addEventListener("load", () => setTimeout(apply, 300)); addEventListener("resize", apply);
