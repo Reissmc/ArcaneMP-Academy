@@ -40,5 +40,13 @@
       "via": "code"
     }
   },
-  "pending": {}
+  "pending": {
+    "M2YZ4B": {
+      "account": "mightysatsuma48",
+      "at": "2026-11-28T18:29:11.033Z",
+      "last": "2026-11-28T18:31:17.533Z",
+      "tries": 6,
+      "hwid": "314951844"
+    }
+  }
 }
