@@ -61,10 +61,12 @@
   },
   "thorleif_odinson": {
     "roles": [
-      "Admin"
+      "Admin",
+      "Professor",
+      "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "flamingdelta",
-    "updatedAt": "2026-11-28T03:45:02.980Z"
+    "updatedBy": "thorleif_odinson",
+    "updatedAt": "2026-11-28T03:51:58.337Z"
   }
 }

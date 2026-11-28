@@ -5,12 +5,12 @@
   "look": {
     "format": "arcanemp-look",
     "gear": [
-      "GA_Outfit_003",
-      "GA_Back_015"
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Gryffindor",
     "name": {
       "first": "Thorleif",
       "last": "Odinson"
@@ -46,7 +46,7 @@
     "ceremonyCompleted": true,
     "assignedAt": "2026-11-28T03:42:56.039Z",
     "formerStudent": true,
-    "completedAt": "2026-11-28T03:42:56.044Z"
+    "completedAt": "2026-11-28T03:48:36.501Z"
   },
   "hunger": 0,
   "createdAt": "2026-11-28T03:42:56.039Z",
@@ -55,9 +55,9 @@
   "heightRoll": 4,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 367974,
-    "y": -455445.25,
+    "x": 368627.5,
+    "y": -451501.25,
     "z": -81914.25,
-    "yaw": 76.41432594340509
+    "yaw": -128.0389584074908
   }
 }

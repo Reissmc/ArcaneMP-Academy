@@ -484,5 +484,45 @@ if (typeof callEvent === "function") callEvent("academy:ready", null);
   setTimeout(apply, 1500); setTimeout(apply, 5000);
 })();
 </script>
+<!-- SPELL_DIAMOND_BORDER_V2 -->
+<style>
+.spell-slots{gap:40px;margin-top:6px}
+#spell-set{margin-bottom:12px;margin-right:-14px}
+/* gold bevelled frame behind each diamond */
+.spell-slots .spell-slot::before{content:"";position:absolute;left:50%;top:24px;width:44px;height:44px;z-index:0;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(45deg);border:2.5px solid transparent;border-radius:2px;
+  background:linear-gradient(145deg,#1c140d,#0b0806) padding-box,
+             linear-gradient(135deg,#fff0c2 0%,#d9a94f 22%,#7c5520 45%,#f2d27f 62%,#a8772d 80%,#ffe7a8 100%) border-box;
+  box-shadow:0 0 0 1px rgba(10,7,5,.9),0 3px 10px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,226,160,.18)}
+/* little gold studs on the four points */
+.spell-slots .spell-slot::after{content:"";position:absolute;left:50%;top:24px;width:56px;height:56px;z-index:0;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:
+   linear-gradient(135deg,#fff3c8,#c99642) 0 0/6px 6px no-repeat,
+   linear-gradient(135deg,#fff3c8,#c99642) 100% 0/6px 6px no-repeat,
+   linear-gradient(135deg,#fff3c8,#c99642) 0 100%/6px 6px no-repeat,
+   linear-gradient(135deg,#fff3c8,#c99642) 100% 100%/6px 6px no-repeat;
+  filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.spell-slots .spell-slot .diamond{z-index:1;box-shadow:0 0 0 1px rgba(0,0,0,.85),inset 0 0 8px rgba(198,164,94,.2),inset 0 0 0 1px rgba(255,255,255,.06)}
+/* category colour glows faintly through the frame */
+.spell-slots .spell-slot:not(.empty)::before{box-shadow:0 0 0 1px rgba(10,7,5,.9),0 3px 10px rgba(0,0,0,.8),0 0 9px -1px var(--cat,#c6a45e),inset 0 0 0 1px rgba(255,226,160,.18)}
+/* selected slot: brighter frame + soft pulsing halo */
+.spell-slots .spell-slot.active::before{
+  background:linear-gradient(145deg,#2a1d10,#110b07) padding-box,
+             linear-gradient(135deg,#fffbe6 0%,#f4cf72 25%,#b88a35 48%,#fff0b8 64%,#d6a648 82%,#fff6d6 100%) border-box;
+  animation:sdbPulse 1.8s ease-in-out infinite}
+.spell-slots .spell-slot.active::after{filter:drop-shadow(0 0 4px rgba(255,215,120,.9))}
+.spell-slots .spell-slot.active .diamond{box-shadow:0 0 0 1px rgba(0,0,0,.85),inset 0 0 10px rgba(234,212,155,.35)}
+@keyframes sdbPulse{0%,100%{box-shadow:0 0 0 1px rgba(10,7,5,.9),0 0 10px 1px rgba(255,214,120,.45)}50%{box-shadow:0 0 0 1px rgba(10,7,5,.9),0 0 18px 4px rgba(255,214,120,.7)}}
+/* empty slots: dull bronze frame */
+.spell-slots .spell-slot.empty::before{background:linear-gradient(145deg,#15100b,#0a0705) padding-box,linear-gradient(135deg,#8c7448,#4a3a20 50%,#7d6640) border-box}
+.spell-slots .spell-slot.empty::after{opacity:.5}
+.spell-slots .spell-slot .cooldown{z-index:1}
+.spell-slots .spell-slot label,.spell-slots .spell-slot small,.spell-slots .spell-slot i{z-index:3}
+.spell-slots .spell-slot label{margin-bottom:-12px}
+.spell-slots .spell-slot small{top:-14px;right:-8px}
+</style>
+<!-- /SPELL_DIAMOND_BORDER_V2 -->
+
 </body>
 </html>
