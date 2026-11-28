@@ -66,6 +66,18 @@ function zoneAt(pos) {
     return null;
 }
 // AUROR_CURSES_V1: Unforgivables work for Aurors and staff; for everyone only when /pvp curses on.
+// CURSE_COOLDOWN_V1: after an Unforgivable lands, that caster's curses do nothing for CURSE_COOLDOWN_S seconds.
+const CURSE_COOLDOWN_S = 30;
+const lastCurse = new Map(), lastCurseNote = new Map();
+function curseReady(player) {
+    const id = player.id, now = Date.now(), last = lastCurse.get(id) || 0, left = Math.ceil((last + CURSE_COOLDOWN_S * 1000 - now) / 1000);
+    if (left > 0) {
+        if (now - (lastCurseNote.get(id) || 0) > 2000) { lastCurseNote.set(id, now); try { say(player, "Your curse isn't ready yet (" + left + "s)."); } catch (_) {} }
+        return false;
+    }
+    lastCurse.set(id, now);
+    return true;
+}
 const CURSE_RE = /AvadaKedavra|Avada_Kedavra|Crucio|Imperius|Imperio/i;
 let curseKeysLogged = false;
 function isCurseHit(hit) {
@@ -88,6 +100,7 @@ Pvp.setPolicy((hit) => {
     if (!a || !v) return false;
     if (zoneAt(a.position) || zoneAt(v.position)) return false;   // no fighting in safe zones
     if (!cfg.curses && isCurseHit(hit) && !canCurse(a)) return false;   // only Aurors (and staff) unless /pvp curses on
+    if (isCurseHit(hit) && !curseReady(a)) return false;   // CURSE_COOLDOWN_V1
     return undefined;
 });
 

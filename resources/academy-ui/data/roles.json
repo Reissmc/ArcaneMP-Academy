@@ -26,8 +26,8 @@
       "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "viking0355",
-    "updatedAt": "2026-11-26T21:20:04.940Z"
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-11-28T00:52:09.418Z"
   },
   "theretroholic": {
     "roles": [
@@ -37,7 +37,7 @@
     ],
     "legacy": "admin",
     "updatedBy": "reiss1892",
-    "updatedAt": "2026-11-28T00:46:34.207Z"
+    "updatedAt": "2026-11-28T00:52:14.383Z"
   },
   "mortica_": {
     "roles": [
@@ -46,7 +46,7 @@
     ],
     "legacy": "professor",
     "updatedBy": "reiss1892",
-    "updatedAt": "2026-11-28T00:20:47.182Z"
+    "updatedAt": "2026-11-28T00:52:04.286Z"
   },
   "flamingdelta": {
     "roles": [
@@ -56,6 +56,6 @@
     ],
     "legacy": "admin",
     "updatedBy": "reiss1892",
-    "updatedAt": "2026-11-27T14:38:53.182Z"
+    "updatedAt": "2026-11-28T00:52:18.233Z"
   }
 }

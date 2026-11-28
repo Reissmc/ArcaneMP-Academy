@@ -7,21 +7,28 @@
     "sortingProfile": 0.9661388628865325,
     "hunger": 0,
     "look": {
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_096",
+        "GA_Hand_020",
+        "GA_Outfit_093"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Slytherin",
+      "name": {
+        "first": "Cornelius",
+        "last": "Blackthorne"
+      },
       "presets": {
         "browColour": "EyebrowColorMale007",
         "browShape": "EyebrowMale004",
         "eyeColour": "EyeColorMale008",
-        "faceShape": "FaceMale001",
-        "hairColour": "HairColorMale007",
-        "hairStyle": "HairMale001",
+        "faceShape": "FaceMale006",
+        "hairColour": "HairColorMale010",
+        "hairStyle": "SunghoonShaved",
         "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
@@ -29,11 +36,13 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T003_M00_H001_M01"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
@@ -46,28 +55,39 @@
     "sortingProfile": 0.20551922736440809,
     "hunger": 0,
     "look": {
+      "faceGear": "GA_Face_004",
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_132",
+        "GA_Hand_023",
+        "GA_Head_035",
+        "GA_Neck_062",
+        "GA_Outfit_111"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Gryffindor",
+      "name": {
+        "first": "Paul",
+        "last": "Rootwell"
+      },
       "presets": {
-        "browColour": "EyebrowColorMale007",
-        "browShape": "EyebrowMale004",
-        "eyeColour": "EyeColorMale008",
-        "faceShape": "FaceMale001",
-        "hairColour": "HairColorMale007",
-        "hairStyle": "HairMale001",
+        "browColour": "EyebrowColorMale012",
+        "browShape": "EyebrowMale011",
+        "eyeColour": "EyeColorMale011",
+        "faceShape": "RomanHead",
+        "hairColour": "HairColorMale010",
+        "hairStyle": "HairMale045",
         "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale001"
+        "skin": "SkinColorMale006"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -112,6 +132,7 @@
         "skin": "SkinColorFemale021"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -175,28 +196,39 @@
     "sortingProfile": 0.8160010072243189,
     "hunger": 0,
     "look": {
+      "faceGear": "GA_Face_004",
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_091",
+        "GA_Hand_038",
+        "GA_Head_072",
+        "GA_Neck_066",
+        "GA_Outfit_108"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Hufflepuff",
+      "name": {
+        "first": "Robert",
+        "last": "Thorsby"
+      },
       "presets": {
-        "browColour": "EyebrowColorMale007",
-        "browShape": "EyebrowMale004",
-        "eyeColour": "EyeColorMale008",
-        "faceShape": "FaceMale001",
-        "hairColour": "HairColorMale007",
-        "hairStyle": "HairMale001",
-        "marking0": "MarkingMale000d",
-        "marking1": "MarkingMale001a",
+        "browColour": "EyebrowColorMale001",
+        "browShape": "EyebrowMale002",
+        "eyeColour": "PevieECMale05",
+        "faceShape": "FaceMale002",
+        "hairColour": "PevieHCMale10",
+        "hairStyle": "HairMale011",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001j",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale001"
+        "skin": "SkinColorMale002"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -214,33 +246,41 @@
     "sortingProfile": 0.8125,
     "hunger": 0,
     "look": {
+      "faceGear": "GA_Face_008",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_102",
+        "GA_Hand_007",
+        "GA_Head_Hidden",
+        "GA_Outfit_056"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Slytherin",
+      "name": {
+        "first": "Professor",
+        "last": "Vixen"
+      },
       "presets": {
-        "browColour": "EyebrowColorMale007",
-        "browShape": "EyebrowMale004",
+        "browColour": "EyebrowColorMale013",
+        "browShape": "EyebrowMale006",
         "eyeColour": "EyeColorMale008",
-        "faceShape": "FaceMale001",
-        "hairColour": "HairColorMale007",
-        "hairStyle": "HairMale001",
-        "marking0": "MarkingMale000d",
+        "faceShape": "RomanHead",
+        "hairColour": "HairColorMale013",
+        "hairStyle": "GarryShort",
+        "marking0": "MarkingMale000a",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale001"
+        "skin": "SkinColorMale021"
       },
       "pronoun": "wizard",
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T000_M02_H002_M02"
     },
     "createdAt": "2026-11-26T20:09:56.456Z",
     "migratedFrom": "academy-characters"
