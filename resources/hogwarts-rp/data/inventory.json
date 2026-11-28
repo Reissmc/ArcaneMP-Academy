@@ -161,7 +161,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -181,7 +181,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -516,7 +516,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -597,6 +597,26 @@
       "unique": true,
       "identified": true,
       "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Head_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "099cb25d17df47c2a77d84f17f396bf0",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1153,7 +1173,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1273,7 +1293,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1659,7 +1679,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1699,7 +1719,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
