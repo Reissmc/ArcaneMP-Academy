@@ -1,25 +1,53 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-html,body{margin:0;height:100%;background:rgba(5,6,4,.55);font-family:"Cormorant Garamond",Georgia,serif;color:#e8dcc0}
-.box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:440px;background:linear-gradient(#1b1a14,#121109);border:1px solid #8a7444;box-shadow:0 0 0 4px rgba(138,116,68,.15),0 20px 60px #000;padding:22px 24px 18px}
-h1{margin:0 0 2px;font-size:26px;font-weight:500;letter-spacing:.06em;color:#d9bf7f;text-align:center}
-.sub{text-align:center;font-size:14px;color:#a8987a;margin-bottom:14px;font-style:italic}
-.list{max-height:360px;overflow:auto}
-.seed{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;margin:6px 0;border:1px solid #3d3524;background:#191710;cursor:pointer;font-size:19px}
-.seed:hover,.seed.sel{border-color:#c9a95c;background:#262115}
-.meta{font-size:14px;color:#a8987a}
-.btns{display:flex;gap:10px;margin-top:14px}
-button{flex:1;padding:10px;font:inherit;font-size:17px;letter-spacing:.05em;background:#211d12;color:#e8dcc0;border:1px solid #6d5c36;cursor:pointer}
-button:hover{border-color:#c9a95c}button:disabled{opacity:.4;cursor:default}
-</style></head><body><div class="box"><h1>Potting Table</h1><div class="sub">Choose a seed from your satchel</div>
-<div class="list" id="list"></div><div class="btns"><button id="cancel">Cancel</button><button id="plant" disabled>Plant</button></div></div>
+html,body{margin:0;height:100%;font-family:"Cormorant Garamond","Palatino Linotype",Georgia,serif;color:#efe4c8;overflow:hidden}
+body{background:radial-gradient(ellipse at 30% 40%,rgba(14,32,40,.82),rgba(4,10,14,.94))}
+.wrap{position:absolute;left:6%;top:7%;width:620px}
+.banner{position:relative;height:74px;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(#3c5a45,#2a4233);border:2px solid #9c7a46;border-radius:4px 30px 30px 4px;
+ box-shadow:inset 0 0 0 3px #1c2c22,inset 0 0 30px rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.6)}
+.banner:before{content:"";position:absolute;left:-14px;top:-8px;bottom:-8px;width:26px;background:linear-gradient(#a8572f,#7b3b1e);border:2px solid #c99a5a;border-radius:6px}
+.banner h1{margin:0;font-weight:500;font-size:40px;letter-spacing:.12em;color:#f3e7c4;text-shadow:0 2px 3px #000}
+.sub{margin:16px 4px 10px;font-size:18px;font-style:italic;color:#b7a985}
+.grid{display:grid;grid-template-columns:repeat(4,140px);gap:18px 20px;margin-top:6px}
+.card{position:relative;height:178px;background:linear-gradient(#1a2125,#0e1316);border:1px solid #4b4330;cursor:pointer;
+ box-shadow:inset 0 0 0 3px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;transition:.12s}
+.card:hover{border-color:#c9a95c;transform:translateY(-2px)}
+.card.sel{border-color:#e8c877;box-shadow:inset 0 0 0 3px rgba(0,0,0,.5),0 0 16px rgba(232,200,119,.45)}
+.card svg{margin-top:12px}
+.name{font-size:17px;text-align:center;line-height:1.1;padding:2px 6px;min-height:38px;display:flex;align-items:center}
+.meta{font-size:13px;color:#a8987a;letter-spacing:.04em}
+.count{position:absolute;top:6px;right:8px;font-size:15px;color:#e8c877}
+.rule{height:2px;margin:24px 0 16px;background:linear-gradient(90deg,transparent,#9c7a46 8%,#9c7a46 92%,transparent)}
+.foot{display:flex;justify-content:space-between;align-items:center}
+.info{font-size:19px;min-height:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-left:18px;font-size:19px;letter-spacing:.08em;cursor:pointer;color:#efe4c8;opacity:.95}
+.btn:hover{color:#ffe7a3}.btn.off{opacity:.35;cursor:default}
+.key{display:inline-block;min-width:34px;padding:3px 6px;text-align:center;font-size:14px;font-family:Arial,sans-serif;font-weight:bold;
+ background:#e9e4d8;color:#222;border-radius:5px;box-shadow:0 2px 0 #888}
+</style></head><body><div class="wrap">
+<div class="banner"><h1>POTTING TABLE</h1></div>
+<div class="sub">Choose a seed from your satchel to plant</div>
+<div class="grid" id="grid"></div>
+<div class="rule"></div>
+<div class="foot"><div class="info" id="info"></div>
+<div><span class="btn" id="cancel"><span class="key">Esc</span>BACK</span><span class="btn off" id="plant"><span class="key">Enter</span>PLANT</span></div></div>
+</div>
 <script>
-let pick=null;
+let pick=null,seeds=[];
 const send=(n,p)=>callEvent(n,p==null?null:JSON.stringify(p));
-window.addEventListener("herb:seeds",(e)=>{const l=document.getElementById("list");l.innerHTML="";
- (e.detail||[]).forEach((s)=>{const d=document.createElement("div");d.className="seed";
-  d.innerHTML='<span>'+s.name+'</span><span class="meta">x'+s.count+' &middot; '+s.minutes+' min</span>';
-  d.onclick=()=>{document.querySelectorAll(".seed").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");pick=s.id;document.getElementById("plant").disabled=false;};
-  d.ondblclick=()=>send("herb:choose",{seed:s.id});l.appendChild(d);});});
+const hues={Dittany:"#7fa65a",Fluxweed:"#c7b25a",Knotgrass:"#8ba36b",Mallowsweet:"#b98fc2",Shrivelfig:"#a86c4c",Mandrake:"#9a7a50",ChompingCabbage:"#6fa36a",VenomousTentacula:"#7f5aa6"};
+function bag(id){const base=id.replace(/_Seed$/i,"");const c=hues[base]||"#a07a4c";
+ return '<svg width="92" height="96" viewBox="0 0 92 96"><defs><radialGradient id="g'+base+'" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#c8925c"/><stop offset="1" stop-color="#6b4024"/></radialGradient></defs>'+
+ '<path d="M30 22 Q46 30 62 22 L58 34 Q86 46 82 72 Q78 92 46 92 Q14 92 10 72 Q6 46 34 34 Z" fill="url(#g'+base+')" stroke="#3b2414" stroke-width="2"/>'+
+ '<path d="M28 20 Q46 12 64 20 L62 26 Q46 32 30 26 Z" fill="#8a5a34" stroke="#3b2414" stroke-width="2"/>'+
+ '<path d="M33 34 Q46 40 59 34" stroke="#3b2414" stroke-width="3" fill="none"/>'+
+ '<circle cx="40" cy="64" r="5" fill="'+c+'" stroke="#2a1a0e"/><circle cx="52" cy="62" r="5" fill="'+c+'" stroke="#2a1a0e"/><circle cx="46" cy="72" r="5" fill="'+c+'" stroke="#2a1a0e"/></svg>';}
+function select(s,el){pick=s.id;document.querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");
+ document.getElementById("info").textContent=s.name+" — ready in about "+s.minutes+" minutes";document.getElementById("plant").classList.remove("off");}
+window.addEventListener("herb:seeds",(e)=>{seeds=e.detail||[];const g=document.getElementById("grid");g.innerHTML="";
+ seeds.forEach((s,i)=>{const d=document.createElement("div");d.className="card";
+  d.innerHTML='<span class="count">x'+s.count+'</span>'+bag(s.id)+'<div class="name">'+s.name+'</div><div class="meta">'+s.minutes+' MIN</div>';
+  d.onclick=()=>select(s,d);d.ondblclick=()=>send("herb:choose",{seed:s.id});g.appendChild(d);if(i===0)select(s,d);});});
 document.getElementById("plant").onclick=()=>pick&&send("herb:choose",{seed:pick});
 document.getElementById("cancel").onclick=()=>send("herb:close",null);
 window.addEventListener("keydown",(e)=>{if(e.key==="Escape")send("herb:close",null);if(e.key==="Enter"&&pick)send("herb:choose",{seed:pick});});
