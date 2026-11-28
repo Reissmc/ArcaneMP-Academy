@@ -33,14 +33,12 @@
     "theretroholic": [
       "Spell_Confringo",
       "Spell_Incendio",
-      "Spell_Protego",
       "Spell_Expelliarmus",
       "Spell_Expulso",
       "Spell_Accio",
       "Spell_Alohomora_L3",
       "Spell_Levioso",
       "Spell_Lumos",
-      "Spell_Revelio",
       "Spell_Wingardium",
       "Spell_TransformationOverland",
       "Spell_Reparo",
@@ -182,6 +180,20 @@
   },
   "history": [
     {
+      "student": "theretroholic",
+      "spell": "Spell_Revelio",
+      "teacher": "theretroholic",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T01:48:10.940Z"
+    },
+    {
+      "student": "theretroholic",
+      "spell": "Spell_Protego",
+      "teacher": "theretroholic",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-11-28T01:48:10.940Z"
+    },
+    {
       "student": "mortica_",
       "spell": "Spell_Imperius",
       "teacher": "mortica_",
@@ -1563,20 +1575,6 @@
     {
       "student": "reiss1892",
       "spell": "Spell_Levioso",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-26T22:25:32.682Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Incendio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-26T22:25:32.682Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Imperius",
       "teacher": "reiss1892",
       "lesson": "Admin Menu (revoked)",
       "time": "2026-11-26T22:25:32.682Z"
@@ -1590,6 +1588,9 @@
       "2": []
     },
     "viking0355": {
+      "2": []
+    },
+    "mortica_": {
       "2": []
     }
   }
