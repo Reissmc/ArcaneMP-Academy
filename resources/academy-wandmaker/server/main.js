@@ -205,3 +205,7 @@ Events.onClient("academy:wandmaker:aimed", (player, p) => {
 });
 
 console.log(TAG + " Ready. Owner " + shop.owner + ", counter " + (shop.counter ? "set" : "NOT SET") + ", table " + (shop.bench ? "set" : "NOT SET") + ", " + shop.stock.length + " wands for sale.");
+
+// WANDPROBE (temporary)
+Events.on("chatCommand", (p, m, c) => { if (String(c).toLowerCase() === "wandprobe") { p.emit("academy:wandmaker:probe", "{}"); try { console.log("[WANDPROBE] server look " + (p.getLook() || {}).wandStyle); } catch (_) {} } });
+Events.onClient("academy:wandmaker:probed", (p, d) => { console.log("[WANDPROBE] " + d.i + " " + d.t); });

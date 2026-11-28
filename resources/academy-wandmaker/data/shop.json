@@ -13,11 +13,17 @@
  "stock": [],
  "sales": [
   {
+   "at": "2026-11-28T19:00:26.595Z",
+   "buyer": "Daemon Hawthorn",
+   "price": 150,
+   "wand": "14½\" Ebony, Dragon Heartstring"
+  },
+  {
    "at": "2026-11-28T18:55:21.780Z",
    "buyer": "Daemon Hawthorn",
    "price": 200,
    "wand": "14½\" Ebony, Dragon Heartstring"
   }
  ],
- "seq": 1
+ "seq": 2
 }

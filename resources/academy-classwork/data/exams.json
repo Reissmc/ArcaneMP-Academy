@@ -1,0 +1,56 @@
+{
+ "exams": [
+  {
+   "id": "mx0s2et2ft4e",
+   "by": "flamingdelta",
+   "byName": "Robert Thorsby",
+   "created": "2026-11-28T19:02:48.950Z",
+   "open": false,
+   "course": "Magical Theory",
+   "title": "Magical Theory Exam",
+   "year": null,
+   "questions": [
+    {
+     "q": "What is magical energy?",
+     "type": "mc",
+     "options": [
+      "A substance used to create potions",
+      "The force used to produce magical effects",
+      "A type of wand movement",
+      "Energy that only professors can use"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Which of the following describes intention in magic?",
+     "type": "mc",
+     "options": [
+      "Having the ability to move your wand quickly",
+      "Using as much magical energy as possible",
+      "Knowing exactly what you want your magic to accomplish",
+      "Practicing a spell repeatedly without focus"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Why is magical control important when performing a spell?",
+     "type": "mc",
+     "options": [
+      "It helps direct the appropriate amount of magical energy",
+      "It allows you to perform spells without a wand",
+      "It makes every spell more powerful",
+      "It removes the need for concentration"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "What are the three foundations of magic, and briefly explain what each one means?"
+    },
+    {
+     "q": "Why is it important for a witch or wizard to understand magical theory before attempting advanced spells?"
+    }
+   ]
+  }
+ ],
+ "subs": {}
+}

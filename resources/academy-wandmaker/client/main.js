@@ -59,3 +59,11 @@
     Events.emitServer("academy:wandmaker:aimed", hit ? { x: hit.location.x, y: hit.location.y, z: hit.location.z } : {});
   });
 })();
+
+// WANDPROBE (temporary)
+Events.on("academy:wandmaker:probe", () => {
+  const out = {};
+  try { out.ready = FieldGuide.ready(); const c = FieldGuide.collections("WandStyle") || []; out.count = c.length; out.items = c.map(x => x.id + ":" + x.state + (x.subcategory ? ":" + x.subcategory : "")); } catch (e) { out.err = String(e); }
+  try { out.localLook = (LocalPlayer.getLook && (LocalPlayer.getLook() || {}).wandStyle) || null; } catch (e) { out.localLookErr = String(e); }
+  const t = JSON.stringify(out); for (let i = 0; i < t.length; i += 700) Events.emitServer("academy:wandmaker:probed", { i, t: t.slice(i, i + 700) });
+});

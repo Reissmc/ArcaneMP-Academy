@@ -2123,6 +2123,12 @@ callEvent("radial:ready", null);
 #amExams .ex-q{padding:16px 20px}#amExams .ex-q b{display:block;font-size:19px;color:#f3e6c4;margin-bottom:8px}
 #amExams textarea{width:100%;min-height:110px;padding:10px 12px;border:1.5px solid #8a6630;border-radius:2px;background:rgba(0,0,0,.45);color:#f1e4c4;font:500 18px 'Cormorant Garamond',Georgia,serif;resize:vertical;outline:none}
 #amExams textarea:focus{border-color:#e6bf6a}
+/* MC_STUDENT_V1 */
+#amExams .ex-mc{display:flex;flex-direction:column;gap:8px}
+#amExams .ex-opt{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border:1.5px solid #8a6630;border-radius:2px;background:rgba(0,0,0,.35);color:#f1e4c4;font:500 18px 'Cormorant Garamond',Georgia,serif;cursor:pointer}
+#amExams .ex-opt span{flex:none;width:28px;height:28px;display:grid;place-items:center;font:700 13px 'Cinzel',Georgia,serif;border:1.5px solid #8a6630;color:#e6cf9a}
+#amExams .ex-opt:hover{border-color:#e6bf6a}#amExams .ex-opt.on{border-color:#f0cd7c;background:rgba(217,173,85,.18)}
+#amExams .ex-opt.on span{background:linear-gradient(180deg,#fbeec6,#cdaa62);color:#1f1408;border-color:#f0cd7c}
 #amExams .ex-h{font:700 12px 'Cinzel',Georgia,serif;letter-spacing:3px;color:#e2c07a;margin:6px 0 0}
 </style>
 <script>
@@ -2148,13 +2154,16 @@ callEvent("radial:ready", null);
       const e=data.exams.find(x=>x.id===taking);
       if(!e||e.status!=="open"){taking=null;return render();}
       page.innerHTML=`<div><div class="am-eyebrow">${esc(e.course)}${e.year?" · YEAR "+e.year:""}</div><h1 class="am-h1">${esc(e.title)}</h1><p class="am-note">Set by ${esc(e.by||"your professor")}. Answer every question, then hand it in. You only get one go.</p></div>`+
-        e.questions.map((q,i)=>`<div class="am-card ex-q"><b>${i+1}. ${esc(q.q)}</b><textarea data-a="${i}" placeholder="Your answer…"></textarea></div>`).join("")+
+        e.questions.map((q,i)=>q.type==="mc"?`<div class="am-card ex-q"><b>${i+1}. ${esc(q.q)}</b><div class="ex-mc" data-mc="${i}">${q.options.map((o,j)=>`<button class="ex-opt" data-j="${j}"><span>${"ABCDEF"[j]}</span>${esc(o)}</button>`).join("")}</div></div>`:`<div class="am-card ex-q"><b>${i+1}. ${esc(q.q)}</b><textarea data-a="${i}" placeholder="Your answer…"></textarea></div>`).join("")+
         `<div style="display:flex;gap:12px"><button class="ex-btn" id="exHand">HAND IN EXAM</button><button class="ex-btn alt" id="exBack">BACK</button></div>`;
+      const collect=()=>e.questions.map((q,i)=>{if(q.type==="mc"){const s=page.querySelector('[data-mc="'+i+'"] .ex-opt.on');return s?s.dataset.j:"";}const t=page.querySelector('textarea[data-a="'+i+'"]');return t?t.value.trim():"";});
+      const store=()=>{try{sessionStorage.setItem("exd-"+e.id,JSON.stringify(collect()));}catch(_){}};
       let saved=[];try{saved=JSON.parse(sessionStorage.getItem("exd-"+e.id)||"[]");}catch(_){}
-      page.querySelectorAll("textarea").forEach(t=>{t.addEventListener("keydown",ev=>{if(ev.key==="Tab"||ev.key==="Escape")ev.stopPropagation();});t.value=saved[+t.dataset.a]||"";t.oninput=()=>{const a=[...page.querySelectorAll("textarea")].map(x=>x.value);try{sessionStorage.setItem("exd-"+e.id,JSON.stringify(a));}catch(_){}};});
+      page.querySelectorAll("textarea").forEach(t=>{t.addEventListener("keydown",ev=>{if(ev.key==="Tab"||ev.key==="Escape")ev.stopPropagation();});t.value=saved[+t.dataset.a]||"";t.oninput=store;});
+      page.querySelectorAll("[data-mc]").forEach(m=>{const i=+m.dataset.mc;m.querySelectorAll(".ex-opt").forEach(b=>{if(String(saved[i])===b.dataset.j)b.classList.add("on");b.onclick=()=>{m.querySelectorAll(".ex-opt").forEach(x=>x.classList.toggle("on",x===b));store();};});});
       sure=false;
       page.querySelector("#exHand").onclick=()=>{
-        const answers=[...page.querySelectorAll("textarea")].map(x=>x.value.trim());
+        const answers=collect();
         if(!sure){sure=true;const blank=answers.filter(a=>!a).length;page.querySelector("#exHand").textContent=(blank?blank+" BLANK · ":"")+"PRESS AGAIN TO HAND IN";return;}
         call("exams:submit",{id:e.id,answers});try{sessionStorage.removeItem("exd-"+e.id);}catch(_){}taking=null;page.innerHTML='<div class="am-empty">Handing in…</div>';
       };

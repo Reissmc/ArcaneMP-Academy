@@ -53,6 +53,7 @@ function courses() {
     (readJson(path.join(UI_DATA, "lessons.json"), []) || []).forEach(l => { if (l && l.subject) set.add(String(l.subject).replace(/\s*-\s*\d+.*$/, "").trim()); });
     const cur = (readJson(path.join(MENU_DATA, "curriculum.json"), {}) || {}).years || {};
     Object.values(cur).forEach(list => (list || []).forEach(s => s && s.subject && set.add(s.subject)));
+    set.add("Magical Theory");   // MC_EXAMS_V1
     return [...set].filter(Boolean).sort();
 }
 function lessons() { return (readJson(path.join(UI_DATA, "lessons.json"), []) || []).filter(l => l && l.id); }
@@ -110,6 +111,18 @@ const db = Object.assign({ exams: [], subs: {} }, readJson(EXAMS_FILE, {}));
 const saveExams = () => writeJson(EXAMS_FILE, db);
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
+// A question is { q } (written answer) or { q, type: "mc", options: [...], correct: index|null } (multiple choice).
+function normQ(q) {
+    if (typeof q === "string") { const t = clean(q, 600); return t ? { q: t } : null; }
+    if (!q || typeof q !== "object") return null;
+    const t = clean(q.q, 600); if (!t) return null;
+    if (q.type !== "mc") return { q: t };
+    const raw = Array.isArray(q.options) ? q.options.slice(0, 6) : [];
+    const keep = [], map = {};
+    raw.forEach((o, i) => { const v = clean(o, 200); if (v) { map[i] = keep.length; keep.push(v); } });
+    const c = Number(q.correct);
+    return { q: t, type: "mc", options: keep, correct: Number.isInteger(c) && map[c] !== undefined ? map[c] : null };
+}
 
 function examFor(nick) {
     const k = key(nick), y = yearOf(k);
@@ -121,7 +134,7 @@ function studentView(nick) {
         const s = (db.subs[e.id] || {})[k];
         return {
             id: e.id, course: e.course, title: e.title, year: e.year || null, open: !!e.open, by: e.byName,
-            questions: s ? [] : e.questions.map(q => ({ q: q.q })),
+            questions: s ? [] : e.questions.map(q => q.type === "mc" ? { q: q.q, type: "mc", options: q.options } : { q: q.q }),
             status: !s ? (e.open ? "open" : "closed") : s.grade ? "graded" : "submitted",
             grade: s && s.grade ? s.grade : null, gradeName: s && s.grade ? GRADE_NAMES[s.grade] : null,
             comment: s && s.grade ? s.comment || "" : "", submittedAt: s ? s.at : null,
@@ -140,7 +153,9 @@ Events.onClient("academy:exams:submit", (player, raw) => {
     db.subs[e.id] = db.subs[e.id] || {};
     if (db.subs[e.id][k]) { say(player, "You've already handed in this exam."); pushStudent(player); return; }
     const answers = (Array.isArray(d.answers) ? d.answers : []).slice(0, e.questions.length).map(a => clean(a, 4000));
-    db.subs[e.id][k] = { answers, at: new Date().toISOString(), name: charName(k) };
+    let mcR = 0, mcT = 0;
+    e.questions.forEach((q, i) => { if (q.type === "mc" && Number.isInteger(q.correct)) { mcT++; if (String(answers[i]) === String(q.correct)) mcR++; } });
+    db.subs[e.id][k] = Object.assign({ answers, at: new Date().toISOString(), name: charName(k) }, mcT ? { mc: { right: mcR, total: mcT } } : {});
     saveExams();
     say(player, "Your " + e.course + " exam has been handed in. Your professor will mark it.");
     pushStudent(player);
@@ -191,7 +206,9 @@ Events.onClient("academy:classwork:desk:action", (player, raw) => {
         }
         case "exam:save": {
             const course = clean(d.course, 60), title = clean(d.title, 80);
-            const questions = (Array.isArray(d.questions) ? d.questions : []).map(q => clean(q, 600)).filter(Boolean).slice(0, 30).map(q => ({ q }));
+            const questions = (Array.isArray(d.questions) ? d.questions : []).map(normQ).filter(Boolean).slice(0, 30);
+            const thin = questions.findIndex(q => q.type === "mc" && q.options.length < 2);
+            if (thin >= 0) return reply("Question " + (thin + 1) + " is multiple choice, so it needs at least two answers.");
             if (!course) return reply("Choose a course.");
             if (!questions.length) return reply("Add at least one question.");
             const year = Number(d.year) >= 1 && Number(d.year) <= 7 ? Number(d.year) : null;
