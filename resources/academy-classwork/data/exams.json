@@ -1,6 +1,57 @@
 {
  "exams": [
   {
+   "id": "mx0yun6tnhfc",
+   "by": "flamingdelta",
+   "byName": "Robert Thorsby",
+   "created": "2026-11-28T22:12:43.877Z",
+   "open": false,
+   "course": "Magical Theory",
+   "title": "Magical Theory 103: Understanding Magical Energy – Learning to Channel and Contr",
+   "year": 1,
+   "questions": [
+    {
+     "q": "What is the main purpose of magical energy when casting a spell?",
+     "type": "mc",
+     "options": [
+      "To increase the speed of wand movements",
+      "To produce magical effects and make spells work",
+      "To improve a wizard's physical strength",
+      "To prevent other witches and wizards from casting spells"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "What are the three important steps involved in channeling magical energy?",
+     "type": "mc",
+     "options": [
+      "Intention, direction, and control",
+      "Speed, strength, and movement",
+      "Concentration, memorization, and patience",
+      "Power, emotion, and repetition"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "What can happen when a witch or wizard loses control of their magical energy?",
+     "type": "mc",
+     "options": [
+      "Their magic automatically becomes stronger",
+      "Their spells become easier to perform",
+      "Their magic may become unstable or produce unintended results",
+      "Their wand gains additional magical abilities"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Why is magical control just as important as magical power when performing spells?"
+    },
+    {
+     "q": "Imagine you are attempting to cast a spell, but it keeps producing the wrong result. What should you do to regain control of your magical energy?"
+    }
+   ]
+  },
+  {
    "id": "mx0shnwxsbn6",
    "by": "flamingdelta",
    "byName": "Robert Thorsby",
