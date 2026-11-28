@@ -150,7 +150,6 @@
     "sortingProfile": 0.292327953617725,
     "hunger": 0,
     "look": {
-      "faceGear": "GA_Face_008",
       "facialHair": "M_Facial_zBase_FullBeard",
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
@@ -166,15 +165,15 @@
         "last": "Row"
       },
       "presets": {
-        "browColour": "EyebrowColorMale001",
-        "browShape": "EyebrowMale001",
-        "eyeColour": "EyeColorMale005",
-        "faceShape": "FaceMale010",
-        "hairColour": "HairColorMale001",
-        "hairStyle": "HairMale013",
-        "marking0": "MarkingMale000a",
+        "browColour": "EyebrowColorMale033",
+        "browShape": "EyebrowMale006",
+        "eyeColour": "EyeColorMale009",
+        "faceShape": "FaceMale005",
+        "hairColour": "PevieHCMale05",
+        "hairStyle": "GarryLong",
+        "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
-        "marking2": "MarkingMale002b",
+        "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
         "skin": "SkinColorMale022"
       },
