@@ -88,7 +88,10 @@
       "Spell_Glacius",
       "Spell_Petrificus",
       "Spell_Reparo",
-      "Spell_TransformationOverland"
+      "Spell_TransformationOverland",
+      "Spell_Crucio",
+      "Spell_Imperius",
+      "Spell_AvadaKedavra"
     ],
     "reiss1892": [
       "Spell_Accio",
@@ -214,6 +217,27 @@
     ]
   },
   "history": [
+    {
+      "student": "viking0355",
+      "spell": "Spell_AvadaKedavra",
+      "teacher": "viking0355",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T14:23:45.560Z"
+    },
+    {
+      "student": "viking0355",
+      "spell": "Spell_Imperius",
+      "teacher": "viking0355",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T14:23:45.560Z"
+    },
+    {
+      "student": "viking0355",
+      "spell": "Spell_Crucio",
+      "teacher": "viking0355",
+      "lesson": "Admin Menu",
+      "time": "2026-11-28T14:23:45.560Z"
+    },
     {
       "student": "mortica_",
       "spell": "Spell_AvadaKedavra",
@@ -1592,27 +1616,6 @@
       "teacher": "reiss1892",
       "lesson": "Admin Menu (revoked)",
       "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Accio",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T04:21:34.629Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_Wingardium",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:11:04.170Z"
-    },
-    {
-      "student": "reiss1892",
-      "spell": "Spell_TransformationOverland",
-      "teacher": "reiss1892",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T04:11:04.170Z"
     }
   ],
   "alts": {

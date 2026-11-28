@@ -114,23 +114,22 @@
       ],
       "gender": "female",
       "hood": false,
-      "house": "Gryffindor",
+      "house": "Unaffiliated",
       "name": {
         "first": "Evangeline",
         "last": "West"
       },
       "presets": {
-        "browColour": "EyebrowColorFemale001",
-        "browShape": "EyebrowFemale003",
-        "eyeColour": "EyeColorFemale004",
-        "faceShape": "Eluvia",
-        "hairColour": "HairColorFemale001",
-        "hairStyle": "LongHair_Curly",
+        "browColour": "PevieEYCFemale01",
+        "browShape": "EyebrowFemale009",
+        "eyeColour": "PevieECFemale06",
+        "faceShape": "FaceFemale001",
+        "hairColour": "PevieHCFemale01",
+        "hairStyle": "HairFemale014",
         "marking0": "MarkingFemale000a",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
-        "marking3": "MarkingMale003a",
-        "skin": "SkinColorFemale021"
+        "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
       "version": 7,
@@ -307,20 +306,18 @@
         "last": "Woods"
       },
       "presets": {
-        "browColour": "EyebrowColorFemale026",
-        "browShape": "EyebrowFemale007",
-        "eyeColour": "PevieECFemale07",
-        "faceShape": "Face3JawEdit",
+        "browColour": "PevieEYCFemale05",
+        "browShape": "EyebrowFemale003",
+        "eyeColour": "EyeColorFemale016",
+        "faceShape": "Eluvia",
         "hairColour": "Brown_A",
         "hairStyle": "Victorian_Romantic3",
-        "marking0": "MarkingFemale000a",
+        "marking0": "MarkingFemale000c",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
-        "marking3": "MarkingMale003a",
         "skin": "SkinColorFemale021"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
