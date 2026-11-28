@@ -163,7 +163,7 @@
       "identified": true,
       "equipped": true,
       "hoodUp": false,
-      "appearanceOverride": "",
+      "appearanceOverride": "Outfit_119_Legendary",
       "stats": {
         "level": 1,
         "offense": 0,
@@ -1093,7 +1093,7 @@
       "identified": true,
       "equipped": true,
       "hoodUp": false,
-      "appearanceOverride": "",
+      "appearanceOverride": "Outfit_119_Legendary",
       "stats": {
         "level": 1,
         "offense": 0,
