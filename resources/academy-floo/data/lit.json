@@ -27,7 +27,8 @@
   "FT_HW_FacultyTower",
   "FT_HW_TrophyRoom",
   "FT_HW_ViaductCourtyard",
-  "FT_Hogsmeade_North"
+  "FT_Hogsmeade_North",
+  "FT_Hogsmeade_West"
  ],
  "startedcoast": [
   "FT_HW_GreatHall",
