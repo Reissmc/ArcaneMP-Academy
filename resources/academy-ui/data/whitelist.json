@@ -35,5 +35,13 @@
       "via": "code"
     }
   },
-  "pending": {}
+  "pending": {
+    "RWJ27G": {
+      "account": "snailloaf",
+      "at": "2026-11-28T14:57:58.445Z",
+      "last": "2026-11-28T14:57:58.445Z",
+      "tries": 1,
+      "hwid": "2759932718"
+    }
+  }
 }
