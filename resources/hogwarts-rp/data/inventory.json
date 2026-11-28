@@ -670,6 +670,45 @@
       "stats": null
     },
     {
+      "itemId": "ChompingCabbage_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Dittany_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Fluxweed_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Hand_037_Legendary",
       "holder": "CostumeStorage",
       "variation": "a277cc06e6b64e2b8ced76c5e2affca7",
@@ -688,6 +727,45 @@
         "upgrades": 0,
         "traits": []
       }
+    },
+    {
+      "itemId": "Knotgrass_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Mallowsweet_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Mandrake_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
     },
     {
       "itemId": "Outfit_056_Common",
@@ -928,6 +1006,32 @@
         "upgrades": 0,
         "traits": []
       }
+    },
+    {
+      "itemId": "Shrivelfig_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "VenomousTentacula_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
     }
   ],
   "flamingdelta": [
