@@ -40,5 +40,13 @@
       "via": "code"
     }
   },
-  "pending": {}
+  "pending": {
+    "ZG77YF": {
+      "account": "aqumissile",
+      "at": "2026-11-28T05:51:17.916Z",
+      "last": "2026-11-28T05:51:17.916Z",
+      "tries": 1,
+      "hwid": "3161617524"
+    }
+  }
 }
