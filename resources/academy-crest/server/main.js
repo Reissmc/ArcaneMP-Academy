@@ -6,7 +6,10 @@ const CHAR_DIR = path.join(__dirname, "..", "..", "academy-characters", "server"
 const key = (n) => String(n || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
 const last = new Map();
 function houseOf(p) {
-    try { const c = JSON.parse(fs.readFileSync(path.join(CHAR_DIR, key(p.nickname) + ".json"), "utf8")) || {}; return (c.sorting && c.sorting.house) || ""; } catch (_) { return ""; }
+    try { const c = JSON.parse(fs.readFileSync(path.join(CHAR_DIR, key(p.nickname) + ".json"), "utf8")) || {}; // AUROR_CREST_V1: Aurors show the Auror emblem instead of their house.
+        try { const o = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "academy-menu", "data", "occupations.json"), "utf8"))[String(p.nickname || "").trim().toLowerCase()];
+              if (/auror/i.test(typeof o === "string" ? o : (o && (o.name || o.occupation)) || "")) return "auror"; } catch (_) {}
+        return (c.sorting && c.sorting.house) || ""; } catch (_) { return ""; }
 }
 function send(p, force) {
     const h = houseOf(p);

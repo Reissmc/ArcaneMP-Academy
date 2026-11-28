@@ -378,7 +378,8 @@ if (typeof callEvent === "function") callEvent("academy:ready", null);
     gryffindor: { name: "GRYFFINDOR", c: "#7a1018", d: "#2e0408", x: "#a3242c" },
     slytherin:  { name: "SLYTHERIN",  c: "#0f4a2a", d: "#03170c", x: "#1d7a46" },
     ravenclaw:  { name: "RAVENCLAW",  c: "#16316e", d: "#060f2c", x: "#2f5bb7" },
-    hufflepuff: { name: "HUFFLEPUFF", c: "#b8860b", d: "#4a3206", x: "#c99a1c" }
+    hufflepuff: { name: "HUFFLEPUFF", c: "#b8860b", d: "#4a3206", x: "#c99a1c" },
+    auror:      { name: "AUROR",      c: "#1d2c4f", d: "#070b16", x: "#7f9cc9" }   // AUROR_CREST_V1
   };
   const $ = (id) => document.getElementById(id);
   const pct = (el) => { if (!el) return 0; const w = parseFloat(el.style.width); return isNaN(w) ? 0 : Math.max(0, Math.min(100, w)); };
@@ -406,7 +407,7 @@ if (typeof callEvent === "function") callEvent("academy:ready", null);
     const img = $("wf-img");
     img.onload = () => { img.style.display = "block"; $("wf-plain").style.display = "none"; };
     img.onerror = () => { img.style.display = "none"; $("wf-plain").style.display = ""; };
-    img.src = "crests/" + String(house).toLowerCase() + ".png";
+    img.src = "crests/" + String(house).toLowerCase() + (String(house).toLowerCase() === "auror" ? ".svg" : ".png");
   }
   window.addEventListener("academy:house", (event) => {
     let d = event.detail; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = {}; }

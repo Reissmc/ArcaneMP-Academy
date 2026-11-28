@@ -92,7 +92,8 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T009_M00_H007_M02"
     },
     "createdAt": "2026-11-25T02:12:35.593Z",
     "migratedFrom": "academy-characters"
@@ -201,11 +202,10 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_045",
+        "GA_Back_006",
         "GA_Hand_038",
-        "GA_Head_Hidden",
         "GA_Neck_066",
-        "GA_Outfit_108"
+        "GA_Outfit_021"
       ],
       "gender": "male",
       "hood": false,
