@@ -1,0 +1,264 @@
+{
+ "daemon hawthorn": {
+  "name": "Daemon Hawthorn",
+  "nick": "",
+  "started": 1795909174040,
+  "stage": 7,
+  "obj": {
+   "journal": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "lore1": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "lore2": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "lore3": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "lore4": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "exam": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "leaf": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "phial": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "spoon": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "chrysalis": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "meditate": {
+    "done": true,
+    "count": 3,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "keepleaf": {
+    "done": true,
+    "count": 4,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "moon": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "dew": {
+    "done": true,
+    "count": 2,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "hide": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "brew": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "drink": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "control": {
+    "done": true,
+    "count": 2,
+    "last": 0,
+    "at": 1795909276435
+   },
+   "quiz": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909276435
+   }
+  },
+  "lore": [
+   "journal",
+   "lore1",
+   "lore2",
+   "lore3",
+   "lore4",
+   "leaf",
+   "chrysalis",
+   "moon",
+   "hide",
+   "drink"
+  ],
+  "history": [
+   {
+    "at": 1795909277769,
+    "text": "Staff completed the whole process (Bear)",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909276435,
+    "text": "Staff completed the whole process (Bear)",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909250245,
+    "text": "Staff reset the animal quiz.",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909207395,
+    "text": "Staff un-completed: Find the forgotten journal",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909206385,
+    "text": "Stage unlocked: Research",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909206385,
+    "text": "Stage complete: Discovery",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909206385,
+    "text": "Staff completed: Find the forgotten journal",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909200830,
+    "text": "Staff moved them to stage 1: Discovery",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909196533,
+    "text": "Staff allowed a retake of the animal quiz.",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909190823,
+    "text": "Staff reset the animal quiz.",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909182154,
+    "text": "Staff completed the whole process (Horse)",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909174040,
+    "text": "Stage unlocked: Research",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909174040,
+    "text": "Stage complete: Discovery",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909174040,
+    "text": "Staff completed: Find the forgotten journal",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909174040,
+    "text": "Staff began the journey for them.",
+    "by": "Daemon Hawthorn"
+   }
+  ],
+  "animal": {
+   "name": "Bear",
+   "at": 1795909276435,
+   "how": "staff"
+  },
+  "quiz": null,
+  "completed": true,
+  "last": 1795909277769
+ },
+ "evangeline west": {
+  "name": "Evangeline West",
+  "nick": "",
+  "started": 1795909271938,
+  "stage": 1,
+  "obj": {
+   "journal": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795909271938
+   }
+  },
+  "lore": [
+   "journal"
+  ],
+  "history": [
+   {
+    "at": 1795909271938,
+    "text": "Stage unlocked: Research",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909271938,
+    "text": "Stage complete: Discovery",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909271938,
+    "text": "Staff completed: Find the forgotten journal",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909271938,
+    "text": "Staff began the journey for them.",
+    "by": "Daemon Hawthorn"
+   }
+  ],
+  "animal": null,
+  "quiz": null,
+  "completed": false,
+  "last": 1795909271938
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "academy-animagus",
+  "version": "1.0.0",
+  "mafiahub": {
+    "clientScripts": [
+      "client/main.js"
+    ],
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "files": [
+      "ui/**"
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+[
+ {
+  "name": "Wolf",
+  "traits": {
+   "loyalty": 3,
+   "ferocity": 2,
+   "courage": 2,
+   "vigilance": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Fox",
+  "traits": {
+   "cunning": 3,
+   "playfulness": 2,
+   "freedom": 1,
+   "solitude": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Stag",
+  "traits": {
+   "courage": 2,
+   "wisdom": 2,
+   "vigilance": 2,
+   "gentleness": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Deer",
+  "traits": {
+   "gentleness": 3,
+   "vigilance": 2,
+   "freedom": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Cat",
+  "traits": {
+   "solitude": 2,
+   "cunning": 2,
+   "freedom": 2,
+   "playfulness": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Owl",
+  "traits": {
+   "wisdom": 3,
+   "vigilance": 2,
+   "solitude": 2
+  },
+  "species": ""
+ },
+ {
+  "name": "Raven",
+  "traits": {
+   "cunning": 2,
+   "wisdom": 2,
+   "vigilance": 1,
+   "playfulness": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Eagle",
+  "traits": {
+   "freedom": 3,
+   "courage": 2,
+   "vigilance": 1,
+   "ferocity": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Hawk",
+  "traits": {
+   "vigilance": 3,
+   "ferocity": 1,
+   "freedom": 2
+  },
+  "species": ""
+ },
+ {
+  "name": "Snake",
+  "traits": {
+   "cunning": 3,
+   "solitude": 2,
+   "ferocity": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Bear",
+  "traits": {
+   "ferocity": 2,
+   "courage": 2,
+   "loyalty": 2,
+   "solitude": 1,
+   "gentleness": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Badger",
+  "traits": {
+   "loyalty": 3,
+   "courage": 1,
+   "ferocity": 1,
+   "gentleness": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Hare",
+  "traits": {
+   "vigilance": 2,
+   "playfulness": 2,
+   "freedom": 2,
+   "gentleness": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Lynx",
+  "traits": {
+   "solitude": 3,
+   "vigilance": 2,
+   "cunning": 1,
+   "ferocity": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Otter",
+  "traits": {
+   "playfulness": 3,
+   "loyalty": 2,
+   "gentleness": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Horse",
+  "traits": {
+   "freedom": 3,
+   "loyalty": 1,
+   "courage": 1,
+   "gentleness": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Dog",
+  "traits": {
+   "loyalty": 3,
+   "playfulness": 2,
+   "courage": 1
+  },
+  "species": ""
+ },
+ {
+  "name": "Falcon",
+  "traits": {
+   "courage": 2,
+   "freedom": 2,
+   "vigilance": 1,
+   "playfulness": 1
+  },
+  "species": ""
+ }
+]

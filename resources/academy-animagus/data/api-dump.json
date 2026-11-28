@@ -1,0 +1,144 @@
+{
+ "at": "2026-11-28T23:38:13.144Z",
+ "species": [
+  {
+   "id": "Diricawl",
+   "name": "Diricawl",
+   "kind": "beast"
+  },
+  {
+   "id": "DiricawlOffspring",
+   "name": "DiricawlOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Fwooper",
+   "name": "Fwooper",
+   "kind": "beast"
+  },
+  {
+   "id": "FwooperOffspring",
+   "name": "FwooperOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "GiantPurpleToad",
+   "name": "GiantPurpleToad",
+   "kind": "beast"
+  },
+  {
+   "id": "GiantPurpleToadOffspring",
+   "name": "GiantPurpleToadOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Graphorn",
+   "name": "Graphorn",
+   "kind": "beast"
+  },
+  {
+   "id": "GraphornOffspring",
+   "name": "GraphornOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Hippogriff",
+   "name": "Hippogriff",
+   "kind": "beast"
+  },
+  {
+   "id": "HippogriffOffspring",
+   "name": "HippogriffOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Jobberknoll",
+   "name": "Jobberknoll",
+   "kind": "beast"
+  },
+  {
+   "id": "JobberknollOffspring",
+   "name": "JobberknollOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Kneazle",
+   "name": "Kneazle",
+   "kind": "beast"
+  },
+  {
+   "id": "KneazleOffspring",
+   "name": "KneazleOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Mooncalf",
+   "name": "Mooncalf",
+   "kind": "beast"
+  },
+  {
+   "id": "MooncalfOffspring",
+   "name": "MooncalfOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Niffler",
+   "name": "Niffler",
+   "kind": "beast"
+  },
+  {
+   "id": "NifflerOffspring",
+   "name": "NifflerOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Phoenix",
+   "name": "Phoenix",
+   "kind": "beast"
+  },
+  {
+   "id": "Puffskein",
+   "name": "Puffskein",
+   "kind": "beast"
+  },
+  {
+   "id": "PuffskeinOffspring",
+   "name": "PuffskeinOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Thestral",
+   "name": "Thestral",
+   "kind": "beast"
+  },
+  {
+   "id": "ThestralOffspring",
+   "name": "ThestralOffspring",
+   "kind": "beast"
+  },
+  {
+   "id": "Unicorn",
+   "name": "Unicorn",
+   "kind": "beast"
+  },
+  {
+   "id": "UnicornOffspring",
+   "name": "UnicornOffspring",
+   "kind": "beast"
+  }
+ ],
+ "playerMethods": [
+  "setAnimalForm",
+  "getAnimalForm",
+  "setPerch",
+  "getPerch",
+  "beastSeat"
+ ],
+ "globals": {
+  "Beast": [
+   "catalog"
+  ],
+  "World": [],
+  "Character": []
+ }
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2a1a0e;--soft:#5a4130;--faint:#8a6f55;--gold:#c9a25a;--blood:#7c1d1d;
+ --hand:"Segoe Script","Bradley Hand","Lucida Handwriting",cursive;--serif:"Cormorant Garamond","IM Fell English",Georgia,serif;--cap:'Cinzel',Georgia,serif}
+html,body{width:100%;height:100%;overflow:hidden;font-family:var(--serif);color:var(--ink);user-select:none}
+body{background:radial-gradient(ellipse at center,rgba(14,9,5,.6),rgba(3,2,1,.93) 80%)}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer}
+/* ---------- journal ---------- */
+#book{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1500px,95vw);height:min(880px,92vh);display:grid;grid-template-columns:1fr 1.35fr;padding:22px;border-radius:14px;
+ background:linear-gradient(135deg,#4a2c18,#2b180c 55%,#1c0f07);box-shadow:inset 0 0 0 3px #120a04,inset 0 0 0 7px #6b4526,inset 0 0 0 9px #120a04,0 30px 80px rgba(0,0,0,.8)}
+.page{position:relative;overflow:hidden;padding:40px 44px 34px;background:radial-gradient(ellipse at 20% 10%,rgba(120,80,30,.16),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(110,70,30,.24),transparent 50%),radial-gradient(ellipse at center,#efe3c6 50%,#d3bd93 100%);
+ box-shadow:inset 0 0 60px rgba(110,70,30,.35)}
+.page.l{border-radius:6px 0 0 6px;box-shadow:inset -30px 0 40px -20px rgba(70,40,15,.55),inset 0 0 60px rgba(110,70,30,.35)}
+.page.r{border-radius:0 6px 6px 0;box-shadow:inset 30px 0 40px -20px rgba(70,40,15,.55),inset 0 0 60px rgba(110,70,30,.35);display:flex;flex-direction:column}
+.x{position:absolute;right:18px;top:14px;width:40px;height:40px;border:1.5px solid var(--faint);background:none;color:var(--soft);font:700 20px Georgia,serif;z-index:3}
+.x:hover{background:rgba(120,80,40,.15)}
+h1.t{font:700 34px var(--cap);letter-spacing:6px;color:#3a220c;text-align:center}
+.who{text-align:center;font:italic 600 20px var(--serif);color:var(--soft);margin:4px 0 18px}
+.prog{height:12px;border:1.5px solid #6b4a2c;border-radius:7px;overflow:hidden;background:rgba(255,250,235,.4)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#6b1414,#a8302a);transition:width .6s}
+.pct{display:flex;justify-content:space-between;font:600 16px var(--serif);color:var(--faint);margin:6px 0 20px}
+.stages{list-style:none;position:relative}
+.stages:before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:rgba(90,60,30,.3)}
+.st{position:relative;display:flex;align-items:center;gap:16px;padding:9px 10px;border-radius:4px;cursor:pointer}
+.st:hover{background:rgba(120,80,40,.1)} .st.sel{background:rgba(120,80,40,.18)}
+.st b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--cap);border:2px solid #6b4a2c;background:#e9dcbc;color:#6b4a2c;z-index:1}
+.st.done b{background:#6b4a2c;color:#f3e2bc}
+.st.current b{background:var(--blood);border-color:#3a0c0c;color:#fbe3d2;box-shadow:0 0 0 4px rgba(124,29,29,.2)}
+.st.locked{opacity:.45;cursor:default}
+.st span{font:700 21px var(--serif)} .st small{display:block;font:italic 600 15px var(--serif);color:var(--faint)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;padding-right:50px}
+.tabs button{padding:6px 16px;border:1px solid rgba(90,60,30,.45);background:none;font:600 15px var(--cap);letter-spacing:2px;color:var(--soft)}
+.tabs button.on{background:#5a3a22;color:#f3e2bc;border-color:#2a1a0e}
+.scroll{flex:1;overflow-y:auto;padding-right:10px}
+.scroll::-webkit-scrollbar{width:8px}.scroll::-webkit-scrollbar-thumb{background:rgba(110,75,30,.45);border-radius:4px}
+h2{font:700 28px var(--cap);color:#3a220c;letter-spacing:2px}
+.intro{font:italic 600 21px/1.4 var(--serif);color:var(--soft);margin:8px 0 18px}
+.obj{display:grid;grid-template-columns:30px 1fr auto;gap:4px 12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(90,60,30,.22)}
+.box{width:24px;height:24px;border:2px solid #6b4a2c;margin-top:3px;display:grid;place-items:center;font:700 18px Georgia,serif;color:var(--blood)}
+.obj.done .txt{text-decoration:line-through;color:var(--faint)}
+.obj.locked{opacity:.5}
+.txt{font:600 21px/1.3 var(--serif)}
+.meta{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px 14px;font:italic 600 16px var(--serif);color:var(--faint)}
+.meta .warn{color:var(--blood)} .meta .ok{color:#2f6a2a}
+.cnt{font:700 17px var(--cap);color:var(--soft);white-space:nowrap}
+.btn{border:0;border-radius:3px;padding:9px 18px;font:600 17px var(--cap);letter-spacing:1px;color:#f4e1b8;background:linear-gradient(#6b3f22,#3d2212);box-shadow:inset 0 1px 0 rgba(255,220,170,.2),0 2px 4px rgba(0,0,0,.4)}
+.btn:hover{filter:brightness(1.15)} .btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.red{background:linear-gradient(#a8302a,#5e1410)} .btn.gold{color:#3a240c;background:linear-gradient(#e4c37c,#b48a44)}
+.lore{padding:14px 0 18px;border-bottom:1px solid rgba(90,60,30,.22)}
+.lore h3{font:700 20px var(--cap);color:#3a220c;letter-spacing:1px;margin-bottom:6px}
+.lore p{font:500 21px/1.45 var(--hand);color:#2e1d0c;font-size:18px}
+.clock{font:italic 600 16px var(--serif);color:var(--faint);margin-top:10px;text-align:right}
+/* modal for exam / quiz / reveal */
+#modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6);z-index:20}
+.card{width:min(940px,88vw);padding:40px 50px 34px;background:radial-gradient(ellipse at center,#efe3c6 55%,#cdb894 100%);box-shadow:inset 0 0 50px rgba(110,70,30,.35),0 30px 80px rgba(0,0,0,.8);border:2px solid #3a2410;position:relative}
+.card .k{font:600 14px var(--cap);letter-spacing:5px;color:var(--faint)}
+.card .q{font:italic 600 31px/1.3 var(--serif);margin:12px 0 22px}
+.opt{display:flex;gap:16px;align-items:center;width:100%;margin-bottom:10px;padding:13px 18px;text-align:left;border:1.5px solid rgba(90,60,30,.45);background:rgba(255,250,235,.35);font:600 22px var(--serif);color:var(--ink)}
+.opt:hover{background:rgba(200,160,90,.25);border-color:#3a2410}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #6b4a2c;font:700 14px var(--cap)}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:18px}
+.dots i{width:9px;height:9px;transform:rotate(45deg);border:1px solid #6b4a2c}.dots i.d{background:#6b4a2c}.dots i.n{background:var(--blood)}
+.reveal{text-align:center}
+.reveal .big{font:700 80px var(--cap);letter-spacing:10px;color:#5a1010;margin:14px 0;animation:rise 2.4s ease both}
+@keyframes rise{0%{opacity:0;transform:scale(.8);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+.animal{margin-top:20px;padding:24px;text-align:center;border:2px solid #6b4a2c;background:rgba(255,250,235,.35)}
+.animal .big{font:700 52px var(--cap);letter-spacing:8px;color:#5a1010}
+/* ---------- admin ---------- */
+#admin{position:fixed;inset:3vh 3vw;display:grid;grid-template-columns:380px 1fr;grid-template-rows:auto minmax(0,1fr);gap:0;color:#eadcbc;font-family:var(--serif);
+ background:#171009;border:2px solid #4a3020;box-shadow:0 0 0 3px #0c0703,0 30px 80px rgba(0,0,0,.8)}
+#admin header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid #3a2616;background:linear-gradient(#2a1a0e,#1c120a)}
+#admin header h1{font:700 22px var(--cap);letter-spacing:4px;color:#e6c27a;margin-right:auto}
+.ab{border:1px solid #6b4a2c;background:#2e1e12;color:#efd9a8;padding:7px 14px;font:600 16px var(--serif);border-radius:3px}
+.ab:hover{background:#4a3020} .ab.on{background:#c9a25a;color:#1c1006;border-color:#e6c27a} .ab.red{border-color:#8e2a22;color:#ffc9bd} .ab.red:hover{background:#5a1610}
+.ab.sm{padding:3px 9px;font-size:14px}
+#aside{border-right:1px solid #3a2616;overflow-y:auto;padding:14px}
+#amain{overflow-y:auto;padding:20px 26px}
+#aside::-webkit-scrollbar,#amain::-webkit-scrollbar{width:8px}#aside::-webkit-scrollbar-thumb,#amain::-webkit-scrollbar-thumb{background:#4a3020}
+.sec{font:700 13px var(--cap);letter-spacing:3px;color:#b8955a;margin:16px 0 8px}
+.pl{padding:10px 12px;border:1px solid #2e1e12;margin-bottom:6px;cursor:pointer;border-radius:3px;background:#1e140b}
+.pl:hover{border-color:#6b4a2c} .pl.on{border-color:#c9a25a;background:#2a1c10}
+.pl b{font:700 18px var(--serif);color:#f3e2bc} .pl small{display:block;color:#a8916a;font-size:15px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-right:6px}.dot.on{background:#5fbf7a}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.spot{font-size:15px;color:#a8916a}.spot.set{color:#7fcf8f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border:1px solid #3a2616;background:#1c130b;padding:14px 16px;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:7px 6px;border-bottom:1px solid #2e1e12;vertical-align:middle}
+td.n{color:#a8916a;white-space:nowrap}
+.state{font:700 13px var(--cap);letter-spacing:1px}.state.done{color:#7fcf8f}.state.current{color:#e6c27a}.state.locked{color:#6a5a44}
+input.ai{background:#0f0905;border:1px solid #4a3020;color:#f3e2bc;padding:6px 8px;font:600 16px var(--serif);width:70px}
+input.ai.w{width:100%}
+.hist{max-height:300px;overflow-y:auto;font-size:15px}
+.hist div{padding:5px 0;border-bottom:1px solid #2a1c10}.hist time{color:#8a7a5a;margin-right:8px}.hist em{color:#c9a25a}
+.big2{font:700 30px var(--cap);color:#e6c27a;letter-spacing:2px}
+.note{color:#a8916a;font-style:italic;font-size:15px}
+.tr{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:#a8916a}
+</style>
+</head>
+<body>
+<!-- player journal -->
+<div id="book" class="hidden">
+  <div class="page l">
+    <h1 class="t">ANIMAGUS</h1>
+    <div class="who" id="who"></div>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="pct"><span>The path</span><span id="pct"></span></div>
+    <ul class="stages" id="stages"></ul>
+    <div class="clock" id="clock"></div>
+  </div>
+  <div class="page r">
+    <button class="x" id="x">✕</button>
+    <div class="tabs"><button class="on" data-t="path">THE PATH</button><button data-t="lore">DISCOVERIES</button></div>
+    <div class="scroll" id="right"></div>
+  </div>
+</div>
+<div id="modal" class="hidden"><div class="card" id="card"></div></div>
+<!-- admin -->
+<div id="admin" class="hidden">
+  <header><h1>ANIMAGUS · ADMIN</h1><button class="ab" data-v="players">Players</button><button class="ab" data-v="animals">Animal forms</button><button class="ab" id="ax">Close</button></header>
+  <aside id="aside"></aside>
+  <main id="amain"></main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const call=(n,d)=>{if(typeof callEvent==="function")callEvent(n,JSON.stringify(d||{}));else console.log("[mock]",n,d);};
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):v}catch(_){return null}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const left=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);return h>=24?Math.floor(h/24)+"d "+(h%24)+"h "+m+"m":h?h+"h "+m+"m":m+"m "+s+"s";};
+let J=null,sel=null,tab="path",skew=0;
+/* ---------- journal ---------- */
+function drawJ(){
+  if(!J)return;
+  $("who").textContent=J.name;$("bar").style.width=J.percent+"%";$("pct").textContent=J.percent+"%";
+  $("clock").textContent="Time in the castle: "+(J.clock||"");
+  if(sel==null||J.stages[sel].state==="locked")sel=J.stage;
+  $("stages").innerHTML=J.stages.map((s,i)=>'<li class="st '+s.state+(i===sel?" sel":"")+'" data-i="'+i+'"><b>'+(s.state==="done"?"✓":i+1)+'</b><div><span>'+(s.state==="locked"?"? ? ?":esc(s.name))+'</span><small>'+(s.state==="done"?"Complete":s.state==="current"?"In progress":"Not yet revealed")+'</small></div></li>').join("");
+  document.querySelectorAll(".st").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(J.stages[i].state!=="locked"){sel=i;drawJ();}});
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  tab==="lore"?drawLore():drawPath();
+}
+function drawPath(){
+  const s=J.stages[sel];let h="<h2>"+esc(s.name)+"</h2><div class='intro'>"+esc(s.intro||"")+"</div>";
+  for(const o of s.objectives){
+    const now=Date.now()+skew,cd=o.cooldownUntil&&o.cooldownUntil>J.now?o.cooldownUntil:0;
+    h+='<div class="obj'+(o.done?" done":"")+(o.locked&&!o.done?" locked":"")+'"><div class="box">'+(o.done?"✓":"")+'</div><div class="txt">'+esc(o.text)+'</div><div class="cnt">'+(o.progress?esc(o.progress):"")+'</div><div class="meta">';
+    if(!o.done){
+      if(o.locked)h+='<span>Finish the step before first</span>';
+      else{
+        if(o.window)h+='<span class="'+(o.windowOk?"ok":"warn")+'">'+esc(o.window)+(o.windowOk?" (now)":"")+'</span>';
+        if(cd)h+='<span class="warn" data-cd="'+cd+'">Wait '+left(cd-now)+'</span>';
+        if(o.warning)h+='<span class="warn">'+esc(o.warning)+'</span>';
+        if(o.find)h+='<span>Search the world for it</span>';
+      }
+    }
+    h+='</div>';
+    if(!o.done&&!o.locked){
+      if(o.action)h+='<div style="grid-column:2/4;margin-top:6px"><button class="btn" data-act="'+o.id+'"'+(cd?" disabled":"")+'>'+esc(o.action)+'</button></div>';
+      if(o.exam)h+='<div style="grid-column:2/4;margin-top:6px"><button class="btn red" id="doExam">Take the test</button></div>';
+      if(o.quiz&&J.quiz)h+='<div style="grid-column:2/4;margin-top:6px"><button class="btn red" id="doQuiz">Discover your form</button></div>';
+    }
+    h+='</div>';
+  }
+  if(J.completed&&J.animal&&sel===J.stages.length-1)h+='<div class="animal"><div class="k" style="font:600 14px var(--cap);letter-spacing:5px;color:var(--faint)">YOUR FORM</div><div class="big">'+esc(J.animal.toUpperCase())+'</div><button class="btn red" id="tf">'+(J.transformed?"Return to your own shape":"Transform")+'</button><div class="note" style="color:var(--faint);margin-top:8px">or type /transform anywhere</div></div>';
+  $("right").innerHTML=h;
+  $("right").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{b.disabled=true;call("an:act",{id:b.dataset.act});});
+  if($("doExam"))$("doExam").onclick=startExam;
+  if($("doQuiz"))$("doQuiz").onclick=startQuiz;
+  if($("tf"))$("tf").onclick=()=>call("an:transform");
+}
+function drawLore(){
+  $("right").innerHTML=J.lore.length?J.lore.map(l=>'<div class="lore"><h3>'+esc(l.title)+'</h3><p>'+esc(l.text)+'</p></div>').join(""):'<div class="intro">Nothing yet.</div>';
+}
+setInterval(()=>{const now=Date.now()+skew;document.querySelectorAll("[data-cd]").forEach(e=>{const ms=+e.dataset.cd-now;if(ms<=0){call("an:refresh");e.removeAttribute("data-cd");e.textContent="Ready";}else e.textContent="Wait "+left(ms);});},1000);
+/* exam + quiz */
+let qs=[],ans=[],qi=0,kind="";
+function startExam(){kind="exam";qs=J.exam;ans=[];qi=0;ask();}
+function startQuiz(){kind="quiz";qs=J.quiz;ans=[];qi=0;ask();}
+function ask(){
+  $("modal").classList.remove("hidden");const q=qs[qi];
+  $("card").innerHTML='<button class="x" id="mx">✕</button><div class="k">'+(kind==="exam"?"THE DANGERS":"WHAT ARE YOU?")+' · '+(qi+1)+' OF '+qs.length+'</div><div class="q">'+esc(q.q)+'</div>'+q.a.map((a,i)=>'<button class="opt" data-i="'+i+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(a)+'</span></button>').join("")+
+    '<div class="dots">'+qs.map((_,i)=>'<i class="'+(i<qi?"d":i===qi?"n":"")+'"></i>').join("")+'</div>';
+  $("mx").onclick=()=>$("modal").classList.add("hidden");
+  $("card").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans.push(+b.dataset.i);qi++;if(qi<qs.length)ask();else finish();});
+}
+function finish(){
+  $("card").innerHTML='<div class="reveal"><div class="k">'+(kind==="exam"?"MARKING...":"THE CHANGE IS COMING...")+'</div></div>';
+  call(kind==="exam"?"an:exam":"an:quiz",{answers:ans});
+}
+window.addEventListener("an:examresult",e=>{const d=parse(e.detail)||{};
+  $("card").innerHTML='<div class="reveal"><div class="k">THE DANGERS</div><div class="q">'+(d.ok?"Every answer correct. You understand what you risk.":d.right+" of "+d.total+" correct. Read the pages again. You may try again in six hours.")+'</div><button class="btn" id="mok">Close</button></div>';
+  $("mok").onclick=()=>$("modal").classList.add("hidden");});
+window.addEventListener("an:reveal",e=>{const d=parse(e.detail)||{};
+  $("modal").classList.remove("hidden");
+  $("card").innerHTML='<div class="reveal"><div class="k">YOUR TRUE FORM IS</div><div class="big">'+esc(String(d.animal||"").toUpperCase())+'</div><div class="q" style="font-size:24px">It was always there, waiting. Type /transform to change, and again to return.</div><button class="btn red" id="mok">Close the journal</button></div>';
+  $("mok").onclick=()=>{$("modal").classList.add("hidden");};});
+window.addEventListener("an:journal",e=>{const d=parse(e.detail);if(!d)return;
+  if(d.none){J=null;$("book").classList.add("hidden");return;}
+  J=d;skew=(d.now||Date.now())-Date.now();$("admin").classList.add("hidden");$("book").classList.remove("hidden");drawJ();});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;drawJ();});
+$("x").onclick=()=>call("an:close");
+window.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("modal").classList.contains("hidden"))$("modal").classList.add("hidden");else call("an:close");}});
+/* ---------- admin ---------- */
+let A=null,aview="players",selKey=null;
+const ad=(o)=>call("an:admin",o);
+function when(t){return t?new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";}
+function drawA(){
+  document.querySelectorAll("#admin header [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===aview));
+  let s='<div class="sec">ON THE PATH ('+A.list.length+')</div>';
+  s+=A.list.map(p=>'<div class="pl'+(A.view&&A.view.key===p.key?" on":"")+'" data-k="'+esc(p.key)+'"><b><span class="dot'+(p.online?" on":"")+'"></span>'+esc(p.name)+'</b><small>'+(p.completed?"Animagus · "+esc(p.animal):"Stage "+(p.stage+1)+": "+esc(p.stageName))+' · '+when(p.last)+'</small></div>').join("")||'<div class="note">Nobody has found the journal yet.</div>';
+  const notOn=A.players.filter(x=>!A.list.some(l=>l.key===x.key));
+  s+='<div class="sec">BEGIN FOR SOMEONE ONLINE</div><div class="chips">'+(notOn.map(x=>'<button class="ab sm" data-start="'+esc(x.key)+'" data-name="'+esc(x.name)+'">'+esc(x.name)+'</button>').join("")||'<span class="note">Everyone online has started.</span>')+'</div>';
+  s+='<div class="sec">HIDDEN SPOTS</div><div class="note">Stand on the spot and type /animagus place &lt;name&gt;</div>'+A.spots.map(x=>'<div class="spot'+(x.set?" set":"")+'">'+(x.set?"✓ ":"✗ ")+esc(x.id)+' <span class="note">'+esc(x.text)+'</span></div>').join("");
+  $("aside").innerHTML=s;
+  $("aside").querySelectorAll("[data-k]").forEach(e=>e.onclick=()=>{aview="players";ad({action:"view",target:e.dataset.k});});
+  $("aside").querySelectorAll("[data-start]").forEach(e=>e.onclick=()=>ad({action:"start",target:e.dataset.start,name:e.dataset.name}));
+  aview==="animals"?drawAnimals():drawPlayer();
+}
+function drawPlayer(){
+  const v=A.view;if(!v){$("amain").innerHTML='<div class="note">Pick someone on the left.</div>';return;}
+  const T=v.key;let h='<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:14px"><span class="big2">'+esc(v.name)+'</span><span class="note">account '+esc(v.nick||"?")+' · began '+when(v.started)+'</span></div>';
+  h+='<div class="panel" style="margin-bottom:16px"><div class="sec" style="margin-top:0">WHOLE JOURNEY</div><div class="chips">'+
+    '<button class="ab" data-a="skipStage">Skip current stage</button><button class="ab" data-a="completeAll">Complete everything</button><button class="ab" data-a="clearCooldowns">Clear all waits</button>'+
+    '<button class="ab" data-a="transform">Transform / revert them</button><button class="ab red" data-a="reset">Reset all progress</button></div>'+
+    '<div class="sec">JUMP TO STAGE</div><div class="chips">'+A.stageNames.map((n,i)=>'<button class="ab sm'+(i===v.stage?" on":"")+'" data-stage="'+i+'">'+(i+1)+'. '+esc(n)+'</button>').join("")+'</div><div class="note" style="margin-top:6px">Everything before the stage is completed, everything from it onwards is cleared.</div></div>';
+  h+='<div class="panel" style="margin-bottom:16px"><div class="sec" style="margin-top:0">OBJECTIVES</div><table>';
+  v.stages.forEach((st,i)=>{h+='<tr><td colspan="4" style="padding-top:12px"><span class="state '+st.state+'">'+(i+1)+'. '+esc(st.name).toUpperCase()+' · '+st.state.toUpperCase()+'</span></td></tr>';
+    st.objectives.forEach(o=>{const cd=o.cooldownUntil?left(o.cooldownUntil-Date.now()):"";
+      h+='<tr><td>'+(o.done?"✓ ":"")+esc(o.text)+(o.max?' <span class="note">('+o.count+'/'+o.max+')</span>':"")+(cd?' <span class="note" style="color:#e6a07a">wait '+cd+'</span>':"")+'</td><td class="n">'+
+      (o.done?'<button class="ab sm" data-undo="'+o.id+'">Undo</button>':'<button class="ab sm" data-obj="'+o.id+'">Complete</button>'+(o.max?' <button class="ab sm" data-add="'+o.id+'">+1</button>':""))+'</td><td class="n">'+
+      (o.hasTimer&&!o.done?'<input class="ai" type="number" min="0" placeholder="hrs" data-h="'+o.id+'"> <button class="ab sm" data-seth="'+o.id+'">Set wait</button>':"")+'</td></tr>';});});
+  h+='</table></div>';
+  h+='<div class="grid"><div class="panel"><div class="sec" style="margin-top:0">ANIMAL</div>'+(v.animal?'<div class="big2">'+esc(v.animal.name)+'</div><div class="note">'+(v.animal.how==="staff"?"set by staff":"from the quiz")+' · '+when(v.animal.at)+'</div>':'<div class="note">No form yet.</div>')+
+    (v.quiz?'<div class="sec">QUIZ RESULT</div><div class="tr">'+Object.entries(v.quiz.traits||{}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>esc(x[0])+" "+x[1]).join(" · ")+'</div><div class="note">Took the quiz '+when(v.quiz.at)+' → '+esc(v.quiz.result)+'</div>':'')+
+    '<div class="chips" style="margin-top:10px"><button class="ab" data-a="allowRetake">Allow a retake</button><button class="ab red" data-a="resetQuiz">Reset quiz</button></div>'+
+    '<div class="sec">ASSIGN A FORM (skips the quiz)</div><div class="chips">'+A.animals.map(a=>'<button class="ab sm'+(v.animal&&v.animal.name===a.name?" on":"")+'" data-animal="'+esc(a.name)+'">'+esc(a.name)+'</button>').join("")+'</div></div>'+
+    '<div class="panel"><div class="sec" style="margin-top:0">HISTORY</div><div class="hist">'+v.history.map(x=>'<div><time>'+when(x.at)+'</time>'+esc(x.text)+(x.by?' <em>— '+esc(x.by)+'</em>':"")+'</div>').join("")+'</div></div></div>';
+  $("amain").innerHTML=h;
+  const M=$("amain");
+  M.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(b.dataset.a==="reset"&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Click again to reset";return;}ad({action:b.dataset.a,target:T});});
+  M.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>ad({action:"setStage",target:T,stage:+b.dataset.stage}));
+  M.querySelectorAll("[data-obj]").forEach(b=>b.onclick=()=>ad({action:"completeObj",target:T,obj:b.dataset.obj}));
+  M.querySelectorAll("[data-undo]").forEach(b=>b.onclick=()=>ad({action:"undoObj",target:T,obj:b.dataset.undo}));
+  M.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>ad({action:"addCount",target:T,obj:b.dataset.add}));
+  M.querySelectorAll("[data-seth]").forEach(b=>b.onclick=()=>{const i=M.querySelector('[data-h="'+b.dataset.seth+'"]');ad({action:"setCooldown",target:T,obj:b.dataset.seth,hours:+i.value||0});});
+  M.querySelectorAll("[data-animal]").forEach(b=>b.onclick=()=>ad({action:"assignAnimal",target:T,animal:b.dataset.animal}));
+}
+function drawAnimals(){
+  let h='<div class="note" style="margin-bottom:12px">Each form is matched to the quiz by its traits (0-5). "Game animal" is the creature the player turns into; leave it blank to find one automatically by name. The game lists '+A.speciesCount+' animals — search them in chat with /animagus species &lt;word&gt;.</div><table><tr><td class="n">FORM</td><td class="n">GAME ANIMAL</td><td class="n">TRAITS</td><td></td></tr>';
+  A.animals.forEach((a,i)=>{h+='<tr><td><b>'+esc(a.name)+'</b></td><td><input class="ai w" data-sp="'+i+'" value="'+esc(a.species||"")+'" placeholder="'+(a.resolved?"auto: "+esc(a.resolved):"NOT FOUND - type one")+'"></td><td><div class="tr">'+A.traits.map(t=>t+' <input class="ai" style="width:44px;padding:2px 4px" type="number" min="0" max="5" data-tr="'+i+'" data-t="'+t+'" value="'+(a.traits[t]||0)+'">').join(" ")+'</div></td><td class="n"><button class="ab sm" data-save="'+i+'">Save</button> <button class="ab sm red" data-del="'+i+'">✕</button></td></tr>';});
+  h+='</table><div class="panel" style="margin-top:18px"><div class="sec" style="margin-top:0">ADD A NEW FORM</div><div class="chips"><input class="ai" style="width:200px" id="nn" placeholder="Name (e.g. Phoenix)"><input class="ai" style="width:240px" id="ns" placeholder="Game animal (optional)"><button class="ab" id="nadd">Add</button></div><div class="tr" style="margin-top:10px">'+A.traits.map(t=>t+' <input class="ai" style="width:44px;padding:2px 4px" type="number" min="0" max="5" data-nt="'+t+'" value="0">').join(" ")+'</div></div>';
+  $("amain").innerHTML=h;const M=$("amain");
+  M.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const i=+b.dataset.save,a=A.animals[i],tr={};M.querySelectorAll('[data-tr="'+i+'"]').forEach(x=>tr[x.dataset.t]=+x.value||0);ad({action:"editAnimal",name:a.name,species:M.querySelector('[data-sp="'+i+'"]').value,traits:tr,target:selKey});});
+  M.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return;}ad({action:"removeAnimal",name:A.animals[+b.dataset.del].name,target:selKey});});
+  $("nadd").onclick=()=>{const tr={};M.querySelectorAll("[data-nt]").forEach(x=>tr[x.dataset.nt]=+x.value||0);ad({action:"addAnimal",name:$("nn").value,species:$("ns").value,traits:tr,target:selKey});};
+}
+window.addEventListener("an:admin",e=>{const d=parse(e.detail);if(!d)return;A=d;selKey=d.view?d.view.key:selKey;$("book").classList.add("hidden");$("admin").classList.remove("hidden");drawA();});
+document.querySelectorAll("#admin header [data-v]").forEach(b=>b.onclick=()=>{aview=b.dataset.v;drawA();});
+$("ax").onclick=()=>call("an:close");
+call("an:ready");
+if(typeof callEvent!=="function"&&location.hash){ // preview
+  fetch(location.hash.slice(1)).then(r=>r.json()).then(d=>window.dispatchEvent(new CustomEvent(d.admin?"an:admin":"an:journal",{detail:d})));
+}
+</script>
+</body>
+</html>
