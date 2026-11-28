@@ -1,1 +1,64 @@
-{"first":"Thorleif","last":"Odinson","age":35,"look":{"facialHair":"M_Facial_zBase_FullBeard","format":"arcanemp-look","gear":["GA_Back_014","GA_Outfit_002"],"gender":"male","hood":false,"house":"Gryffindor","name":{"first":"Thorleif","last":"Odinson"},"presets":{"browColour":"EyebrowColorMale007","browShape":"EyebrowMale006","eyeColour":"EyeColorMale008","faceShape":"RomanHead","hairColour":"HairColorMale007","hairStyle":"BowieHair","marking0":"MarkingMale000a","marking1":"MarkingMale001a","marking2":"MarkingMale002a","marking3":"MarkingMale003a","skin":"SkinColorMale001"},"pronoun":"wizard","version":7,"voice":{"pitch":0,"tone":0}},"sorting":{"personality":{"courage":0,"ambition":0,"loyalty":0,"curiosity":0},"house":"Gryffindor","ceremonyCompleted":true,"assignedAt":"2026-11-28T03:42:56.039Z","formerStudent":true,"completedAt":"2026-11-28T03:48:36.501Z"},"hunger":0,"createdAt":"2026-11-28T03:42:56.039Z","occupation":"Auror","backstory":"","heightRoll":9,"lastLocation":{"areaId":"Overland","x":392086,"y":-519281.75,"z":-82051,"yaw":146.50253067754437}}
+{
+  "first": "Thorleif",
+  "last": "Odinson",
+  "age": 35,
+  "look": {
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Gryffindor",
+    "name": {
+      "first": "Thorleif",
+      "last": "Odinson"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale007",
+      "browShape": "EyebrowMale006",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "RomanHead",
+      "hairColour": "HairColorMale007",
+      "hairStyle": "BowieHair",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": "Gryffindor",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-28T03:42:56.039Z",
+    "formerStudent": true,
+    "completedAt": "2026-11-28T03:48:36.501Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-11-28T03:42:56.039Z",
+  "occupation": "Auror",
+  "backstory": "",
+  "heightRoll": 9,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 394610.25,
+    "y": -518733.25,
+    "z": -82077.5,
+    "yaw": 22.553334158253588
+  }
+}

@@ -524,5 +524,30 @@ if (typeof callEvent === "function") callEvent("academy:ready", null);
 </style>
 <!-- /SPELL_DIAMOND_BORDER_V2 -->
 
+<!-- SCHEDULE_STYLE_V2 -->
+<style>
+#schedule-panel{border:1.5px solid #b38a45!important;border-radius:0!important;
+  background:radial-gradient(ellipse at 80% 0%,rgba(90,60,40,.3),transparent 60%),linear-gradient(170deg,rgba(32,23,30,.9),rgba(12,9,11,.9))!important;
+  box-shadow:0 0 0 4px rgba(13,10,12,.9),0 0 0 5.5px #7d5d2c,inset 0 0 0 4px rgba(13,10,12,.6),inset 0 0 0 5px rgba(208,166,86,.35),0 10px 26px rgba(0,0,0,.6)!important}
+#schedule-panel .sc2-c{position:absolute;width:40px;height:40px;color:#d9ad55;pointer-events:none;filter:drop-shadow(0 0 3px rgba(240,190,90,.4))}
+#schedule-panel .sc2-c.tl{left:-8px;top:-8px}#schedule-panel .sc2-c.tr{right:-8px;top:-8px;transform:scaleX(-1)}
+#schedule-panel .sc2-c.bl{left:-8px;bottom:-8px;transform:scaleY(-1)}#schedule-panel .sc2-c.br{right:-8px;bottom:-8px;transform:scale(-1,-1)}
+#schedule-panel .sc2-seal{position:absolute;left:50%;top:-14px;width:64px;height:26px;transform:translateX(-50%);color:#e0b45e;pointer-events:none;filter:drop-shadow(0 2px 2px #000)}
+#schedule-day{color:#e2c07a!important;font-weight:700}
+#schedule-time{font-weight:600!important;background:linear-gradient(180deg,#fff0c4,#e2b45c 60%,#a9792f);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.8))}
+#schedule-panel .eyebrow,#schedule-panel .info-row span{color:#e2c07a!important;font-weight:700}
+#schedule-panel .curfew-row span{color:#e8957f!important}
+#schedule-current{color:#f6e2b0!important}
+#schedule-panel .info-row,#schedule-panel .now-block{border-color:rgba(208,166,86,.35)!important}
+</style>
+<script>
+(function(){const p=document.getElementById("schedule-panel");if(!p)return;
+const C='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 38V9Q2 2 9 2H38" stroke-width="1.8"/><path d="M7 38V12Q7 7 12 7H38" stroke-width=".8" opacity=".7"/><path d="M10 22C10 15 15 10 22 10" stroke-width="1.1"/><path d="M13 17C16 11 23 11 23 15C23 18 18 18 18 15" stroke-width="1.1"/><circle cx="3.5" cy="3.5" r="2.4" fill="currentColor" stroke="none"/></svg>';
+["tl","tr","bl","br"].forEach(k=>{const s=document.createElement("span");s.className="sc2-c "+k;s.innerHTML=C;p.appendChild(s)});
+const seal=document.createElement("span");seal.className="sc2-seal";seal.innerHTML='<svg viewBox="0 0 64 26" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 13H22M42 13H62" stroke-width="1"/><path d="M22 13q4 -9 10 -11q6 2 10 11q-4 9 -10 11q-6 -2 -10 -11z" fill="#140d0a" stroke-width="1.3"/><circle cx="32" cy="13" r="3" fill="currentColor" stroke="none"/></svg>';p.appendChild(seal);
+})();
+</script>
+<!-- /SCHEDULE_STYLE_V2 -->
+
 </body>
 </html>

@@ -57,5 +57,34 @@ window.addEventListener("academy:voice:state", (e) => {
   if (d.tier !== last) { if (last !== -1) { vc.classList.remove("flash"); void vc.offsetWidth; vc.classList.add("flash"); } last = d.tier; }
 });
 </script>
+<!-- VOICE_STYLE_V2 -->
+<style>
+#vc{border-radius:0;border:1.5px solid #b38a45;padding:11px 18px 11px 11px;
+  background:radial-gradient(ellipse at 20% 0%,rgba(90,60,40,.35),transparent 60%),linear-gradient(160deg,rgba(32,23,30,.93),rgba(12,9,11,.93));
+  box-shadow:0 0 0 3px rgba(13,10,12,.9),0 0 0 4.5px #7d5d2c,inset 0 0 0 3px rgba(13,10,12,.6),inset 0 0 0 4px rgba(208,166,86,.35),0 8px 22px rgba(0,0,0,.6)}
+#vc .vc2-c{position:absolute;width:26px;height:26px;color:#d9ad55;pointer-events:none;filter:drop-shadow(0 0 3px rgba(240,190,90,.4))}
+#vc .vc2-c.tl{left:-6px;top:-6px}#vc .vc2-c.br{right:-6px;bottom:-6px;transform:scale(-1,-1)}
+#vc .vc2-c.tr{right:-6px;top:-6px;transform:scaleX(-1)}#vc .vc2-c.bl{left:-6px;bottom:-6px;transform:scaleY(-1)}
+#vc .mic{background:radial-gradient(circle at 50% 38%,#3a2a20,#140d0a);border:2px solid #b38a45;box-shadow:0 0 0 2px #120c09,0 0 0 3.5px #6f5228,inset 0 0 10px rgba(240,200,120,.15)}
+#vc .mic svg{stroke:#e9cf8f}
+#vc.talking .mic{border-color:#9fe0b3;box-shadow:0 0 0 2px #120c09,0 0 0 3.5px #6fae82,0 0 18px rgba(142,224,154,.6)}
+#vc .mode{font-family:'Cinzel',Georgia,serif;font-weight:700;letter-spacing:.2em;background:linear-gradient(180deg,#fbe5aa,#d8a74e 60%,#a37529);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vc .pips{gap:5px;margin-left:10px}
+#vc .pips i{width:8px;height:8px;border-radius:0;transform:rotate(45deg);background:rgba(208,166,86,.18);border:1px solid rgba(208,166,86,.45)}
+#vc .pips i.on{background:linear-gradient(135deg,#fff0c2,#d9a94f);border-color:#f3d796;box-shadow:0 0 6px rgba(255,214,120,.7)}
+#vc .sub{color:#d9c69c}
+#vc .level{height:4px;background:rgba(0,0,0,.5);border:1px solid rgba(208,166,86,.3);border-radius:0}
+#vc .level b{background:linear-gradient(90deg,#8a6a2e,#f3d796)}
+#vc.talking .level b{background:linear-gradient(90deg,#4f9a66,#c9f5cf)}
+#vc #keys{color:#a8977a!important}
+</style>
+<script>
+(function(){const vc=document.getElementById("vc");if(!vc)return;
+const C='<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 24V7Q2 2 7 2H24" stroke-width="1.6"/><path d="M6 15C6 9 9 6 15 6" stroke-width="1"/><circle cx="3" cy="3" r="2" fill="currentColor" stroke="none"/></svg>';
+["tl","tr","bl","br"].forEach(k=>{const s=document.createElement("span");s.className="vc2-c "+k;s.innerHTML=C;vc.appendChild(s)});
+if(getComputedStyle(vc).position==="static")vc.style.position="relative";})();
+</script>
+<!-- /VOICE_STYLE_V2 -->
+
 </body>
 </html>
