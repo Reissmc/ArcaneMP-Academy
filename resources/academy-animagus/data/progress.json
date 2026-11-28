@@ -2,122 +2,122 @@
  "daemon hawthorn": {
   "name": "Daemon Hawthorn",
   "nick": "",
-  "started": 1795909174040,
-  "stage": 7,
+  "started": 0,
+  "stage": 5,
   "obj": {
    "journal": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "lore1": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "lore2": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "lore3": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "lore4": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "exam": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "leaf": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "phial": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "spoon": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "chrysalis": {
     "done": true,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "meditate": {
     "done": true,
     "count": 3,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "keepleaf": {
     "done": true,
     "count": 4,
     "last": 0,
-    "at": 1795909276435
+    "at": 1795909614202
    },
    "moon": {
-    "done": true,
+    "done": false,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 0
    },
    "dew": {
-    "done": true,
-    "count": 2,
+    "done": false,
+    "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 0
    },
    "hide": {
-    "done": true,
+    "done": false,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 0
    },
    "brew": {
-    "done": true,
+    "done": false,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 0
    },
    "drink": {
-    "done": true,
+    "done": false,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 0
    },
    "control": {
-    "done": true,
-    "count": 2,
-    "last": 0,
-    "at": 1795909276435
-   },
-   "quiz": {
-    "done": true,
+    "done": false,
     "count": 0,
     "last": 0,
-    "at": 1795909276435
+    "at": 0
+   },
+   "quiz": {
+    "done": false,
+    "count": 0,
+    "last": 0,
+    "at": 0
    }
   },
   "lore": [
@@ -127,12 +127,39 @@
    "lore3",
    "lore4",
    "leaf",
-   "chrysalis",
-   "moon",
-   "hide",
-   "drink"
+   "chrysalis"
   ],
   "history": [
+   {
+    "at": 1795909614202,
+    "text": "Staff moved them to stage 6: Transformation Preparation",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909604775,
+    "text": "Staff reset all progress.",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909569130,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909569130,
+    "text": "Staff set the animal to Stag",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909539946,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795909539946,
+    "text": "Staff set the animal to Wolf",
+    "by": "Daemon Hawthorn"
+   },
    {
     "at": 1795909277769,
     "text": "Staff completed the whole process (Bear)",
@@ -209,14 +236,10 @@
     "by": "Daemon Hawthorn"
    }
   ],
-  "animal": {
-   "name": "Bear",
-   "at": 1795909276435,
-   "how": "staff"
-  },
+  "animal": null,
   "quiz": null,
-  "completed": true,
-  "last": 1795909277769
+  "completed": false,
+  "last": 1795909614202
  },
  "evangeline west": {
   "name": "Evangeline West",

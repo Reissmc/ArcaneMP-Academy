@@ -107,28 +107,25 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_013",
+        "GA_Neck_032",
+        "GA_Outfit_060"
       ],
-      "gender": "female",
+      "gender": "male",
       "hood": false,
-      "house": "Gryffindor",
-      "name": {
-        "first": "Evangeline",
-        "last": "West"
-      },
+      "house": "Unaffiliated",
       "presets": {
-        "browColour": "EyebrowColorFemale027",
-        "browShape": "EyebrowFemale008",
-        "eyeColour": "PevieECFemale05",
-        "faceShape": "Eluvia",
-        "hairColour": "HairColorFemale001",
-        "hairStyle": "FemaleHair_HalfLoose_w_Tails",
-        "marking0": "MarkingFemale000a",
-        "marking1": "MarkingFemale001a",
-        "marking2": "MarkingFemale002a",
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
+        "marking0": "MarkingMale000d",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "AlbinoFemale"
+        "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
       "scale": 1.0800000429153442,

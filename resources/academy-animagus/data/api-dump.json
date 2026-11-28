@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T23:38:13.144Z",
+ "at": "2026-11-28T23:44:56.874Z",
  "species": [
   {
    "id": "Diricawl",
@@ -125,6 +125,206 @@
    "id": "UnicornOffspring",
    "name": "UnicornOffspring",
    "kind": "beast"
+  },
+  {
+   "id": "Chicken",
+   "name": "Chicken",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Cow",
+   "name": "Cow",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Deer",
+   "name": "Deer",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Fish",
+   "name": "Fish",
+   "kind": "wildlife"
+  },
+  {
+   "id": "GoldenEagle",
+   "name": "GoldenEagle",
+   "kind": "wildlife"
+  },
+  {
+   "id": "GreyCat",
+   "name": "GreyCat",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Grouse",
+   "name": "Grouse",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Hare",
+   "name": "Hare",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Kestrel",
+   "name": "Kestrel",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Owl",
+   "name": "Owl",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Rat",
+   "name": "Rat",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Sheep",
+   "name": "Sheep",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Squirrel",
+   "name": "Squirrel",
+   "kind": "wildlife"
+  },
+  {
+   "id": "Toad",
+   "name": "Toad",
+   "kind": "wildlife"
+  },
+  {
+   "id": "SpiderAccromantula",
+   "name": "SpiderAccromantula",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderVenomous",
+   "name": "SpiderVenomous",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderVenomousBaby",
+   "name": "SpiderVenomousBaby",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderVenomousTank",
+   "name": "SpiderVenomousTank",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderVenomousSniper",
+   "name": "SpiderVenomousSniper",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderVenomousSpitter",
+   "name": "SpiderVenomousSpitter",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderWoodlouse",
+   "name": "SpiderWoodlouse",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderWoodlouseBaby",
+   "name": "SpiderWoodlouseBaby",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderWoodlouseTank",
+   "name": "SpiderWoodlouseTank",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderWoodlouseSniper",
+   "name": "SpiderWoodlouseSniper",
+   "kind": "enemy"
+  },
+  {
+   "id": "SpiderWoodlouseSpitter",
+   "name": "SpiderWoodlouseSpitter",
+   "kind": "enemy"
+  },
+  {
+   "id": "Troll_Forest",
+   "name": "Troll_Forest",
+   "kind": "enemy"
+  },
+  {
+   "id": "Troll_River",
+   "name": "Troll_River",
+   "kind": "enemy"
+  },
+  {
+   "id": "Troll_Mountain",
+   "name": "Troll_Mountain",
+   "kind": "enemy"
+  },
+  {
+   "id": "Troll_Armored",
+   "name": "Troll_Armored",
+   "kind": "enemy"
+  },
+  {
+   "id": "Troll_Armored_2",
+   "name": "Troll_Armored_2",
+   "kind": "enemy"
+  },
+  {
+   "id": "Troll_Armored_3",
+   "name": "Troll_Armored_3",
+   "kind": "enemy"
+  },
+  {
+   "id": "Wolf",
+   "name": "Wolf",
+   "kind": "enemy"
+  },
+  {
+   "id": "WolfBlack",
+   "name": "WolfBlack",
+   "kind": "enemy"
+  },
+  {
+   "id": "WolfWhite",
+   "name": "WolfWhite",
+   "kind": "enemy"
+  },
+  {
+   "id": "AnimagusWolf",
+   "name": "AnimagusWolf",
+   "kind": "enemy"
+  },
+  {
+   "id": "DW_Wolf",
+   "name": "DW_Wolf",
+   "kind": "enemy"
+  },
+  {
+   "id": "Inferius",
+   "name": "Inferius",
+   "kind": "enemy"
+  },
+  {
+   "id": "Dugbog_Marsh",
+   "name": "Dugbog_Marsh",
+   "kind": "enemy"
+  },
+  {
+   "id": "Dugbog_Coast",
+   "name": "Dugbog_Coast",
+   "kind": "enemy"
+  },
+  {
+   "id": "Dugbog_Lake",
+   "name": "Dugbog_Lake",
+   "kind": "enemy"
   }
  ],
  "playerMethods": [
@@ -140,5 +340,1227 @@
   ],
   "World": [],
   "Character": []
- }
+ },
+ "forms": [
+  {
+   "id": "Diricawl",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 80,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 15,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "DiricawlOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 80,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 15,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Fwooper",
+   "kind": "beast",
+   "canFly": true,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Variation3",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "FwooperOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Variation3",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "GiantPurpleToad",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "GiantPurpleToadOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Graphorn",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 68,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "GraphornOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 68,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Hippogriff",
+   "kind": "beast",
+   "canFly": true,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 68,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": true
+    },
+    {
+     "id": "UniqueVariation2",
+     "weight": 0,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation3",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "HippogriffOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 68,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": true
+    },
+    {
+     "id": "UniqueVariation2",
+     "weight": 0,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation3",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Jobberknoll",
+   "kind": "beast",
+   "canFly": true,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "JobberknollOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Kneazle",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 63,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 10,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "KneazleOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 63,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 10,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Mooncalf",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 68,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "MooncalfOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 68,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Niffler",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Variation3",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "NifflerOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Variation3",
+     "weight": 18,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Phoenix",
+   "kind": "beast",
+   "canFly": true,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 95,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Puffskein",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "PuffskeinOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 41,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 27,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Thestral",
+   "kind": "beast",
+   "canFly": true,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 95,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "ThestralOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 95,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Unicorn",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 95,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "UnicornOffspring",
+   "kind": "beast",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 95,
+     "effect": false
+    },
+    {
+     "id": "Albino",
+     "weight": 5,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Chicken",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Cow",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Deer",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Fish",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "GoldenEagle",
+   "kind": "wildlife",
+   "canFly": true,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "GreyCat",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 19,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 9,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 9,
+     "effect": false
+    },
+    {
+     "id": "Variation3",
+     "weight": 9,
+     "effect": false
+    },
+    {
+     "id": "Variation4",
+     "weight": 9,
+     "effect": false
+    },
+    {
+     "id": "Variation5",
+     "weight": 9,
+     "effect": false
+    },
+    {
+     "id": "Variation6",
+     "weight": 9,
+     "effect": false
+    },
+    {
+     "id": "Variation7",
+     "weight": 9,
+     "effect": false
+    },
+    {
+     "id": "Variation8",
+     "weight": 9,
+     "effect": false
+    },
+    {
+     "id": "Variation9",
+     "weight": 9,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Grouse",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Hare",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Kestrel",
+   "kind": "wildlife",
+   "canFly": true,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Owl",
+   "kind": "wildlife",
+   "canFly": true,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 25,
+     "effect": false
+    },
+    {
+     "id": "Variation1",
+     "weight": 25,
+     "effect": false
+    },
+    {
+     "id": "Variation2",
+     "weight": 25,
+     "effect": false
+    },
+    {
+     "id": "Variation3",
+     "weight": 25,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Rat",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    },
+    {
+     "id": "UniqueVariation1",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Sheep",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Squirrel",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Toad",
+   "kind": "wildlife",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 100,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderAccromantula",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderVenomous",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderVenomousBaby",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderVenomousTank",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderVenomousSniper",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderVenomousSpitter",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderWoodlouse",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderWoodlouseBaby",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderWoodlouseTank",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderWoodlouseSniper",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "SpiderWoodlouseSpitter",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Troll_Forest",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Troll_River",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Troll_Mountain",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Troll_Armored",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Troll_Armored_2",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Troll_Armored_3",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Wolf",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "WolfBlack",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "WolfWhite",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "AnimagusWolf",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "DW_Wolf",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Inferius",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Dugbog_Marsh",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Dugbog_Coast",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  },
+  {
+   "id": "Dugbog_Lake",
+   "kind": "enemy",
+   "canFly": false,
+   "colors": [
+    {
+     "id": "Default",
+     "weight": 0,
+     "effect": false
+    }
+   ]
+  }
+ ]
 }

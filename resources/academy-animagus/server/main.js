@@ -253,6 +253,8 @@ function collectSpecies() {
         out.push({ id: String(id), name: typeof e === "string" ? e : String(e.name || e.displayName || id), kind: (e && e.kind) || src });
     };
     const tryCall = (obj, fn, src) => { try { const v = obj[fn](); if (Array.isArray(v)) v.forEach(x => add(x, src)); } catch (_) {} };
+    const P = (typeof Player !== "undefined" && Player) || (online()[0] && online()[0].constructor) || null;
+    try { if (P && typeof P.animalForms === "function") P.animalForms().forEach(e => add(e, "form")); } catch (e) { console.error("[academy-animagus] animalForms:", e.message); }
     try { if (typeof Beast !== "undefined" && Beast.catalog) tryCall(Beast, "catalog", "beast"); } catch (_) {}
     const roots = { World: typeof World !== "undefined" ? World : null, Character: typeof Character !== "undefined" ? Character : null,
         Beast: typeof Beast !== "undefined" ? Beast : null, Wildlife: typeof Wildlife !== "undefined" ? Wildlife : null,
@@ -262,23 +264,42 @@ function collectSpecies() {
         let names = []; try { names = Object.getOwnPropertyNames(obj).concat(Object.getOwnPropertyNames(Object.getPrototypeOf(obj) || {})); } catch (_) {}
         for (const n of names) if (/animal|species|wildlife|creature|forms/i.test(n) && n !== "catalog") { try { if (typeof obj[n] === "function" && obj[n].length === 0) tryCall(obj, n, rn + "." + n); } catch (_) {} }
     }
-    speciesList = out;
+    if (out.length > 25 || online().length) speciesList = out;   // retry later if the full list wasn't reachable yet
     return out;
 }
-function resolveSpecies(a) {
-    if (a.species) return a.species;
-    const re = new RegExp("(^|[^a-z])" + a.name.toLowerCase(), "i");
-    const hit = collectSpecies().find(s => re.test(s.id) || re.test(s.name)) || collectSpecies().find(s => s.id.toLowerCase().includes(a.name.toLowerCase()));
-    return hit ? hit.id : "";
+// Words to look for in the game's list, best first; then a magical stand-in if the game has no such animal.
+const HINTS = {
+    wolf: [["wolf"], "Graphorn"], fox: [["fox"], "Kneazle"], stag: [["stag", "deer"], "Unicorn"], deer: [["doe", "deer", "stag"], "Unicorn"],
+    cat: [["@cat"], "Kneazle@cat"], owl: [["owl"], "Jobberknoll"], raven: [["raven", "crow", "rook"], "Jobberknoll"],
+    eagle: [["eagle", "hawk", "falcon"], "Hippogriff"], hawk: [["hawk", "falcon", "eagle"], "Jobberknoll"], falcon: [["falcon", "hawk", "eagle"], "Jobberknoll"],
+    snake: [["snake", "serpent", "adder", "viper"], "Fwooper"], bear: [["bear"], "Graphorn"], badger: [["badger"], "Niffler"],
+    hare: [["hare", "rabbit"], "Puffskein"], lynx: [["lynx", "bobcat"], "Kneazle"], otter: [["otter"], "Niffler"],
+    horse: [["horse", "pony"], "Thestral"], dog: [["dog", "hound"], "Kneazle"],
+};
+function findIn(word) {
+    const list = collectSpecies().filter(s => !/offspring|baby|cub|young/i.test(s.id)), w = word.toLowerCase();
+    const rank = (s) => { const id = s.id.toLowerCase(); return id === w ? 0 : id.startsWith(w) ? 1 : id.endsWith(w) ? 2 : id.includes(w) ? 3 : 9; };
+    const hits = list.map(s => [rank(s), s]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || a[1].id.length - b[1].id.length);
+    return hits.length ? hits[0][1].id : "";
 }
+function resolveInfo(a) {
+    if (a.species) return { id: a.species, how: "set" };
+    const h = HINTS[key(a.name)] || [[key(a.name)], ""];
+    for (const w of h[0]) { if (w === "@cat") return { id: "Kneazle@cat", how: "auto" }; const id = findIn(w); if (id) return { id, how: "auto" }; }
+    const own = findIn(key(a.name)); if (own) return { id: own, how: "auto" };
+    if (h[1]) return { id: h[1], how: "stand-in" };
+    return { id: "", how: "none" };
+}
+const resolveSpecies = (a) => resolveInfo(a).id;
 const transformed = new Map(), lastTransform = new Map();
+// species may be "Kneazle@cat" for the castle cat's look.
 function setForm(player, species) {
-    const tries = species
-        ? [() => player.setAnimalForm(species), () => player.setAnimalForm({ species }), () => Character.setAnimalForm(player, species)]
-        : [() => player.setAnimalForm(null), () => player.clearAnimalForm(), () => player.setAnimalForm(""), () => player.setAnimalForm(undefined)];
-    let err = null;
-    for (const f of tries) { try { const v = f(); if (v !== false) return null; } catch (e) { err = e; } }
-    return err ? String(err.message || err) : "the game refused";
+    try {
+        if (!species) { player.setAnimalForm(null); return null; }
+        const [sp, look] = String(species).split("@");
+        player.setAnimalForm(look ? { species: sp, look } : { species: sp });
+        return null;
+    } catch (e) { return String(e && e.message || e); }
 }
 function transform(player, r, force) {
     if (!r || !r.completed || !r.animal) return say(player, "You don't know how to do that.");
@@ -424,7 +445,8 @@ function adminView(k) {
             objectives: st.objectives.map(o => { const v = objView(r, o, h); const s = r.obj[o.id] || {}; v.count = s.count || 0; v.max = o.count || 0; v.hasTimer = !!(o.gapH || o.type === "wait" || o.type === "exam"); return v; }) })) };
 }
 function adminPayload(p, sel) {
-    return { show: true, admin: true, list: adminList(), view: sel ? adminView(sel) : null, animals: animals.map(a => ({ name: a.name, species: a.species, resolved: resolveSpecies(a), traits: a.traits })),
+    return { show: true, admin: true, list: adminList(), view: sel ? adminView(sel) : null, animals: animals.map(a => { const r = resolveInfo(a); return { name: a.name, species: a.species, resolved: r.id, how: r.how, traits: a.traits }; }),
+        species: collectSpecies().filter(x => !/offspring/i.test(x.id)).map(x => ({ id: x.id, kind: x.kind })).concat([{ id: "Kneazle@cat", kind: "castle cat" }]),
         traits: TRAITS, spots: Object.keys(SPOTS).map(id => ({ id, set: !!spots[id], text: SPOTS[id].text })), stageNames: STAGES.map(s => s.name),
         players: online().map(x => current(x)).map(c => ({ key: c.key, name: c.name })), speciesCount: collectSpecies().length };
 }
@@ -542,7 +564,9 @@ Events.on("chatCommand", (player, message, command) => {
 });
 
 function dumpApi(player) {
+    speciesList = null;
     const out = { at: new Date().toISOString(), species: collectSpecies(), playerMethods: [], globals: {} };
+    try { out.forms = (typeof Player !== "undefined" ? Player : player.constructor).animalForms(); } catch (e) { out.formsError = String(e.message || e); }
     try { let o = player; const seen = new Set(); while (o && o !== Object.prototype) { Object.getOwnPropertyNames(o).forEach(n => { if (/animal|form|perch|beast|morph|species/i.test(n)) seen.add(n); }); o = Object.getPrototypeOf(o); } out.playerMethods = [...seen]; } catch (_) {}
     const G = { Beast: typeof Beast !== "undefined" ? Beast : null, World: typeof World !== "undefined" ? World : null, Character: typeof Character !== "undefined" ? Character : null };
     for (const g of Object.keys(G)) { try { const o = G[g]; if (o) out.globals[g] = Object.getOwnPropertyNames(o).filter(n => /animal|form|species|catalog|wild|beast|perch/i.test(n)); } catch (_) {} }
