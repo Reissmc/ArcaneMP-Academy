@@ -16,6 +16,24 @@
  "active": {},
  "log": [
   {
+   "at": "2026-11-28T09:49:19.020Z",
+   "type": "points",
+   "target": "Gryffindor",
+   "by": "Cornelius Blackthorne",
+   "amount": -10,
+   "house": "Gryffindor",
+   "reason": "Bad"
+  },
+  {
+   "at": "2026-11-28T09:49:02.075Z",
+   "type": "points",
+   "target": "Gryffindor",
+   "by": "Cornelius Blackthorne",
+   "amount": 10,
+   "house": "Gryffindor",
+   "reason": "Good"
+  },
+  {
    "at": "2026-11-28T02:16:57.954Z",
    "type": "points",
    "target": "Robert Thorsby",

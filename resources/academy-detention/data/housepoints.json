@@ -7,6 +7,26 @@
  },
  "log": [
   {
+   "at": "2026-11-28T09:49:19.020Z",
+   "house": "Gryffindor",
+   "amount": -10,
+   "target": null,
+   "targetNick": null,
+   "by": "Cornelius Blackthorne",
+   "byNick": "reiss1892",
+   "reason": "Bad"
+  },
+  {
+   "at": "2026-11-28T09:49:02.075Z",
+   "house": "Gryffindor",
+   "amount": 10,
+   "target": null,
+   "targetNick": null,
+   "by": "Cornelius Blackthorne",
+   "byNick": "reiss1892",
+   "reason": "Good"
+  },
+  {
    "at": "2026-11-28T02:16:57.954Z",
    "house": "Hufflepuff",
    "amount": 10,
