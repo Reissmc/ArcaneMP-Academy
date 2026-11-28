@@ -228,7 +228,6 @@
         "skin": "SkinColorMale002"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -327,6 +326,49 @@
       }
     },
     "createdAt": "2026-11-27T13:57:00.253Z",
+    "migratedFrom": "academy-characters"
+  },
+  "thorleif_odinson": {
+    "first": "Thorleif",
+    "last": "Odinson",
+    "age": 35,
+    "house": "Gryffindor",
+    "sortingProfile": 0.0625,
+    "hunger": 0,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Gryffindor",
+      "name": {
+        "first": "Thorleif",
+        "last": "Odinson"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale006",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "RomanHead",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "BowieHair",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale001"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-28T03:42:56.039Z",
     "migratedFrom": "academy-characters"
   }
 }

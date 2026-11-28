@@ -1,0 +1,63 @@
+{
+  "first": "Thorleif",
+  "last": "Odinson",
+  "age": 35,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Outfit_003",
+      "GA_Back_015"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Thorleif",
+      "last": "Odinson"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale007",
+      "browShape": "EyebrowMale006",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "RomanHead",
+      "hairColour": "HairColorMale007",
+      "hairStyle": "BowieHair",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": "Gryffindor",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-28T03:42:56.039Z",
+    "formerStudent": true,
+    "completedAt": "2026-11-28T03:42:56.044Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-11-28T03:42:56.039Z",
+  "occupation": "Auror",
+  "backstory": "",
+  "heightRoll": 4,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 367974,
+    "y": -455445.25,
+    "z": -81914.25,
+    "yaw": 76.41432594340509
+  }
+}
