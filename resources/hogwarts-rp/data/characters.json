@@ -375,5 +375,49 @@
     },
     "createdAt": "2026-11-28T03:42:56.039Z",
     "migratedFrom": "academy-characters"
+  },
+  "jsbiggs87": {
+    "first": "James",
+    "last": "Grosser",
+    "age": 17,
+    "house": null,
+    "sortingProfile": 0.16095022872755071,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_007",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "James",
+        "last": "Grosser"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale006",
+        "browShape": "EyebrowMale011",
+        "eyeColour": "EyeColorMale023",
+        "faceShape": "FaceMale002",
+        "hairColour": "PevieHCMale06",
+        "hairStyle": "HairMale014",
+        "marking0": "MarkingMale000c",
+        "marking1": "MarkingMale001g",
+        "marking2": "MarkingMale002c",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale003"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-28T20:14:04.427Z",
+    "migratedFrom": "academy-characters"
   }
 }
