@@ -189,5 +189,86 @@ window.addEventListener("prefect:data",e=>{D=parse(e.detail);receivedAt=Date.now
 window.addEventListener("prefect:result",e=>{const r=parse(e.detail)||{};busy=false;if(r.ok){reason="";pts=null;ptsReason="";}render();const m=$("msg")||(()=>{renderAside();return $("msg");})();if(m){m.className="msg "+(r.ok?"ok":"bad");m.textContent=r.message||"";}});
 window.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="F5"){e.preventDefault();send("prefect:close");}});
 </script>
+<!-- DETENTION_STYLE_V2 -->
+<style>
+:root{--gold:#d0a656;--gold-hi:#f3d796;--ink:#f1e4c4;--muted:#c7b38a;--line:rgba(208,166,86,.42)}
+#wrap{background:radial-gradient(ellipse at 50% 40%,rgba(10,7,10,.55),rgba(5,4,6,.85))}
+.panel{width:min(1320px,95vw);height:min(840px,92vh);border-radius:0;border:2px solid #b38a45;
+  background:radial-gradient(ellipse at 70% 20%,rgba(60,40,70,.35),transparent 60%),radial-gradient(ellipse at 15% 85%,rgba(110,60,25,.25),transparent 55%),linear-gradient(160deg,#1b1420,#100c12 55%,#0b080b);
+  box-shadow:0 0 0 6px #0d0a0c,0 0 0 7.5px #7d5d2c,inset 0 0 0 5px rgba(13,10,12,.7),inset 0 0 0 6px rgba(208,166,86,.45),0 30px 90px rgba(0,0,0,.75)}
+.panel:before,.panel:after{display:none}
+.panel>*{position:relative;z-index:1}
+header{position:relative;padding:24px 48px 18px;border-bottom:1px solid rgba(208,166,86,.5);background:linear-gradient(180deg,rgba(0,0,0,.25),transparent)}
+.kicker{font-size:12px;letter-spacing:5px;color:#d9be86}
+h1{font-size:34px;font-weight:700;letter-spacing:3px;background:linear-gradient(180deg,#fbe5aa,#d8a74e 55%,#9e7128);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.8));display:inline-block}
+.me{color:#cdb98e}.me b{color:#f3d796}
+nav{border-right:1px solid rgba(208,166,86,.45);background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.08));padding:18px 12px}
+nav button{margin-bottom:8px;padding:12px 14px;align-items:center;white-space:nowrap;border:1.5px solid transparent;border-left-width:1.5px;border-radius:2px;color:#c7b38a;font-weight:700}
+nav button:hover{color:#f3d796;border-color:rgba(208,166,86,.35)}
+nav button.on{color:#24170a;border-color:#9c7638;background:linear-gradient(180deg,#efdcae,#d3b77c 60%,#bc9c5e);box-shadow:0 0 0 2px #120d09,0 0 0 3px #8a6630,0 4px 10px rgba(0,0,0,.5)}
+nav .count{background:#7a2b22;color:#ffd9cf;border:1px solid #d9705f}
+.search{background:rgba(0,0,0,.45);border:1.5px solid #9c7638;border-radius:2px;box-shadow:inset 0 0 10px rgba(0,0,0,.6)}
+.row{border:1.5px solid #8a6630;border-radius:2px;background:linear-gradient(180deg,#e9d6a8,#cfb47b 55%,#b9995c);color:#2b1c0c;
+  box-shadow:0 0 0 1.5px #140e0a,0 2px 6px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,240,200,.35)}
+.row b{color:#24170a}.row small{color:#5b4424}
+.row:hover{border-color:#e6bf6a;filter:brightness(1.05)}
+.row.sel{border-color:#f0cd7c;background:linear-gradient(180deg,#fbeec6,#e8cf8e 55%,#cdaa62);box-shadow:0 0 0 1.5px #140e0a,0 0 0 3px #d9ad55,0 0 14px rgba(240,195,100,.45)}
+.row.off:hover{border-color:#8a6630;filter:none}
+.tag{border-radius:2px;background:rgba(30,20,10,.85);font-weight:700}
+.empty{color:#cdb98e}
+aside{border-left:1px solid rgba(208,166,86,.45);background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.1))}
+aside h2{color:#e2c07a;font-weight:700}
+.who{font-weight:700;font-size:26px;text-transform:uppercase;background:linear-gradient(180deg,#fbe5aa,#d8a74e 60%,#a37529);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.whosub{color:#cdb98e}
+label{color:#e2c07a;font-weight:700}
+.chip{border:1.5px solid #8a6630;border-radius:2px;color:#2b1c0c;background:linear-gradient(180deg,#e9d6a8,#cfb47b 55%,#b9995c);box-shadow:0 0 0 1.5px #140e0a,0 2px 5px rgba(0,0,0,.45)}
+.chip:hover{filter:brightness(1.06);border-color:#e6bf6a}
+.chip.on{color:#1f1408;border-color:#f0cd7c;background:linear-gradient(180deg,#fbeec6,#e8cf8e 55%,#cdaa62);box-shadow:0 0 0 1.5px #140e0a,0 0 0 3px #d9ad55,0 0 12px rgba(240,195,100,.45)}
+.chip.plus.on{color:#0f2a17;border-color:#9fe0b3;background:linear-gradient(180deg,#d7f0dc,#9fd3ad 55%,#6fae82);box-shadow:0 0 0 1.5px #140e0a,0 0 0 3px #6fae82}
+.chip.minus.on{color:#2a0d08;border-color:#f1b3a7;background:linear-gradient(180deg,#f3d0c6,#d98d7c 55%,#b8604c);box-shadow:0 0 0 1.5px #140e0a,0 0 0 3px #b8604c}
+textarea{background:rgba(0,0,0,.45);border:1.5px solid #8a6630;border-radius:2px}
+.go{border-radius:2px;border:1.5px solid #f3b4a5;box-shadow:0 0 0 2px #120c09,0 0 0 3px #8f3426,0 0 16px rgba(217,112,95,.35)}
+.go.pts{border-color:#e6bf6a;background:linear-gradient(180deg,#3d2814,#1c120a);color:#f6e0a4;box-shadow:0 0 0 2px #120c09,0 0 0 3px #b38a45,0 0 18px rgba(240,190,90,.35)}
+.go.pts:not(:disabled):hover{filter:brightness(1.15)}
+.card{border:1.5px solid #9c4a3a;border-radius:2px;background:linear-gradient(180deg,rgba(80,28,20,.55),rgba(40,14,10,.55));box-shadow:0 0 0 1.5px #140e0a}
+.rel{border:1.5px solid #8a6630;border-radius:2px;background:linear-gradient(180deg,#2c1d11,#150d08);color:#e9d6a8}
+.log{border-bottom:1px solid rgba(208,166,86,.2)}
+.warn{border:1.5px solid #9c4a3a;border-radius:2px;background:rgba(80,28,20,.35)}
+.hs{border:1.5px solid #8a6630;border-radius:2px;background:linear-gradient(180deg,rgba(40,28,18,.9),rgba(18,12,8,.9));box-shadow:0 0 0 1.5px #140e0a,0 2px 6px rgba(0,0,0,.5)}
+.hs b{background:linear-gradient(180deg,#fff0c4,#e2b45c 60%,#a9792f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sep{opacity:.8}
+footer{border-top:1px solid rgba(208,166,86,.5);color:#b59d70;background:linear-gradient(0deg,rgba(0,0,0,.3),transparent);padding-right:52px}
+/* decoration */
+.dt2-deco{position:absolute;inset:0;pointer-events:none;z-index:0 !important;overflow:hidden}
+.dt2-corner{position:absolute;width:96px;height:96px;color:#d1a654;filter:drop-shadow(0 0 4px rgba(240,190,90,.35));z-index:3 !important;pointer-events:none}
+.dt2-seal{position:absolute;left:50%;top:8px;width:86px;height:58px;transform:translateX(-50%);color:#c99a4c}
+.dt2-circle{position:absolute;left:28%;top:22%;width:44%;max-width:560px;aspect-ratio:1;color:#c99a4c;opacity:.09}
+.dt2-ember{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffcf73;box-shadow:0 0 6px 2px rgba(255,160,50,.7);animation:dt2Rise linear infinite}
+@keyframes dt2Rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-55vh) translateX(3vw);opacity:0}}
+.dt2-candle{position:absolute;width:20px;height:70px;border-radius:3px;background:linear-gradient(90deg,#c9b89a,#f4ead2 45%,#bba98a);z-index:3 !important}
+.dt2-candle::before{content:"";position:absolute;left:50%;top:-20px;width:11px;height:20px;margin-left:-5.5px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 75%,#fff7d0,#ffc548 45%,rgba(255,120,20,0) 75%);animation:dt2Flick 1.3s ease-in-out infinite alternate}
+.dt2-candle::after{content:"";position:absolute;left:50%;top:-60px;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,70,.3),transparent 65%)}
+@keyframes dt2Flick{0%{transform:scale(1,1)}50%{transform:scale(.9,1.08) skewX(3deg)}100%{transform:scale(1.04,.95) skewX(-2deg)}}
+</style>
+<script>
+(function(){
+  const win=document.querySelector("#wrap .panel"); if(!win)return;
+  const CORNER='<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 93V14Q3 3 14 3H93" stroke-width="2"/><path d="M10 93V20Q10 10 20 10H93" stroke-width="1" opacity=".7"/><path d="M16 52C16 31 29 18 50 16" stroke-width="1.3"/><path d="M22 38C28 23 45 23 45 33C45 41 34 41 34 34" stroke-width="1.3"/><path d="M38 22C23 28 23 45 33 45C41 45 41 34 34 34" stroke-width="1.3"/><path d="M54 10q10 -7 20 0M10 54q-7 10 0 20" stroke-width="1"/><circle cx="6" cy="6" r="3.2" fill="currentColor" stroke="none"/></svg>';
+  const deco=document.createElement("div");deco.className="dt2-deco";
+  deco.innerHTML='<svg class="dt2-circle" viewBox="0 0 200 200" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="96" stroke-width="1"/><circle cx="100" cy="100" r="80" stroke-width=".6"/><circle cx="100" cy="100" r="44" stroke-width=".8"/><path d="M100 20L169 140H31Z" stroke-width=".8"/><path d="M100 180L31 60H169Z" stroke-width=".8"/><g font-size="9" fill="currentColor" stroke="none" font-family="serif"><text x="96" y="15">ᚠ</text><text x="183" y="103">ᚱ</text><text x="96" y="194">ᛟ</text><text x="9" y="103">ᛉ</text><text x="157" y="40">ᚦ</text><text x="157" y="168">ᛞ</text><text x="33" y="40">ᚹ</text><text x="33" y="168">ᛗ</text></g></svg>';
+  win.prepend(deco);
+  [["0","0",""],["r","0","scaleX(-1)"],["0","b","scaleY(-1)"],["r","b","scale(-1,-1)"]].forEach(([x,y,t])=>{const s=document.createElement("span");s.className="dt2-corner";s.innerHTML=CORNER;
+    s.style.position="absolute";s.style[x==="r"?"right":"left"]="-9px";s.style[y==="b"?"bottom":"top"]="-9px";s.style.transform=t;win.appendChild(s)});
+  const hdr=win.querySelector("header");if(hdr){const seal=document.createElement("span");seal.className="dt2-seal";
+    seal.innerHTML='<svg viewBox="0 0 86 58" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 30H30M56 30H82" stroke-width="1"/><path d="M30 30q6 -14 13 -22q7 8 13 22q-6 10 -13 22q-7 -12 -13 -22z" stroke-width="1.2"/><circle cx="43" cy="30" r="6" stroke-width="1.2"/><path d="M43 4v6M43 50v6M20 22q-6 8 0 16M66 22q6 8 0 16" stroke-width="1"/><circle cx="43" cy="30" r="2" fill="currentColor" stroke="none"/></svg>';hdr.appendChild(seal)}
+  for(let i=0;i<16;i++){const e=document.createElement("span");e.className="dt2-ember";e.style.left=(Math.random()<.5?Math.random()*18:82+Math.random()*18)+"%";e.style.bottom=(Math.random()*25)+"%";
+    e.style.animationDuration=(6+Math.random()*7)+"s";e.style.animationDelay=(-Math.random()*10)+"s";deco.appendChild(e)}
+  const c1=document.createElement("span");c1.className="dt2-candle";c1.style.right="-12px";c1.style.top="22%";win.appendChild(c1);
+  const c2=document.createElement("span");c2.className="dt2-candle";c2.style.left="-12px";c2.style.bottom="10%";c2.style.height="54px";win.appendChild(c2);
+})();
+</script>
+<!-- /DETENTION_STYLE_V2 -->
+
 </body>
 </html>
