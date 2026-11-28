@@ -251,10 +251,8 @@
       "faceGear": "GA_Face_008",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_102",
-        "GA_Hand_007",
-        "GA_Head_Hidden",
-        "GA_Outfit_056"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
