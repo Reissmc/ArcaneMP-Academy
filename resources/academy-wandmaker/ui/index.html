@@ -46,6 +46,8 @@ input,select{font:inherit;font-size:16px;background:#0c1516;color:var(--ink);bor
 .step button{padding:2px 10px;font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:6px 10px;font-size:15px;border:1px solid rgba(201,163,90,.3);cursor:pointer;background:rgba(0,0,0,.25)}
+.woods{max-height:118px;overflow-y:auto;padding-right:4px}.woods .chip{padding:5px 9px;font-size:14px}
+.woods::-webkit-scrollbar{width:7px}.woods::-webkit-scrollbar-thumb{background:rgba(201,163,90,.35)}
 .chip.on{border-color:var(--acc2);background:rgba(201,163,90,.18);color:#fff}
 .lenrow{display:flex;align-items:center;gap:12px}.lenrow input{flex:1;accent-color:#c9a35a}.lenrow b{font-size:20px;color:var(--acc2);min-width:60px}
 .counterlist{width:280px;border-left:1px solid rgba(201,163,90,.3);padding:14px 16px;overflow:auto}
@@ -119,20 +121,20 @@ function bench(){
  '<div class="opts"><div class="sec">THE WAND’S LOOK</div><div class="grid2">'+
  stepper("Wood style","wood")+stepper("Wood finish","woodFinish")+stepper("Handle","handle")+stepper("Handle finish","handleFinish")+'</div>'+
  '<div class="sec">CORE</div><div class="chips" id="cores"></div>'+
- '<div class="sec">WOOD</div><select id="lw"></select>'+
+ '<div class="sec">WOOD</div><div class="chips woods" id="lw"></div>'+
  '<div class="sec">LENGTH</div><div class="lenrow"><input type="range" id="len" min="0" max="'+(D.lengths.length-1)+'"><b id="lenv"></b></div>'+
  '<div class="sec">FLEXIBILITY</div><div class="chips" id="flex"></div></div>'+
  '<div class="counterlist"><div class="sec" style="margin-top:0">ON YOUR COUNTER ('+D.stock.length+')</div>'+(D.stock.length?D.stock.map(w=>'<div class="ci"><span>'+esc(title(w))+'<br><span style="color:var(--mute)">'+esc(w.core)+' &middot; '+w.price+' G</span></span><button data-rm="'+w.id+'">Remove</button></div>').join(""):'<div style="color:var(--mute);font-style:italic;font-size:14px">Nothing yet.</div>')+'</div>';
  $("cores").innerHTML=D.cores.map(c=>'<span class="chip" data-core="'+esc(c)+'">'+esc(c)+'</span>').join("");
  $("flex").innerHTML=D.flex.map(c=>'<span class="chip" data-flex="'+esc(c)+'">'+esc(c)+'</span>').join("");
- $("lw").innerHTML=D.loreWoods.map(w=>'<option>'+esc(w)+'</option>').join("");
+ $("lw").innerHTML=D.loreWoods.map(w=>'<span class="chip" data-wood="'+esc(w)+'">'+esc(w)+'</span>').join("");
+ document.querySelectorAll("[data-wood]").forEach(e=>e.onclick=()=>{C.loreWood=e.dataset.wood;upd();});
  document.querySelectorAll("[data-core]").forEach(e=>e.onclick=()=>{C.core=e.dataset.core;upd();});
  document.querySelectorAll("[data-flex]").forEach(e=>e.onclick=()=>{C.flex=e.dataset.flex;upd();});
  document.querySelectorAll("[data-step]").forEach(e=>e.onclick=()=>{const k=e.dataset.step,d=Number(e.dataset.d);
   if(k==="wood"){const i=D.woods.indexOf(C.wood);C.wood=D.woods[(i+d+D.woods.length)%D.woods.length];}
   else{const n=k==="handle"?D.handles:D.finishes;C[k]=(C[k]+d+n)%n;}upd();});
  document.querySelectorAll("[data-rm]").forEach(e=>e.onclick=()=>send("wm:manage",{action:"remove",id:e.dataset.rm}));
- $("lw").onchange=()=>{C.loreWood=$("lw").value;upd();};
  $("len").oninput=()=>{C.length=D.lengths[Number($("len").value)];upd();};
  $("price").oninput=()=>{C.price=Number($("price").value);};$("wname").oninput=()=>{C.name=$("wname").value;};
  $("tryb").onclick=()=>send("wm:try",{wood:C.wood,woodFinish:C.woodFinish,handle:C.handle,handleFinish:C.handleFinish});
@@ -144,7 +146,7 @@ function upd(){
  $("v_handle").textContent=(C.handle+1)+"/"+D.handles;$("v_handleFinish").textContent=(C.handleFinish+1)+"/"+D.finishes;
  document.querySelectorAll("[data-core]").forEach(e=>e.classList.toggle("on",e.dataset.core===C.core));
  document.querySelectorAll("[data-flex]").forEach(e=>e.classList.toggle("on",e.dataset.flex===C.flex));
- $("lw").value=C.loreWood;$("len").value=Math.max(0,D.lengths.indexOf(C.length));$("lenv").textContent=C.length+'"';
+ document.querySelectorAll("[data-wood]").forEach(e=>e.classList.toggle("on",e.dataset.wood===C.loreWood));$("len").value=Math.max(0,D.lengths.indexOf(C.length));$("lenv").textContent=C.length+'"';
  $("stage").innerHTML=wandSVG(C,330);
  $("desc").textContent=C.length+" inches, "+C.loreWood+" with a "+C.core+" core, "+C.flex.toLowerCase()+".";}
 window.addEventListener("wm:data",e=>{D=e.detail;if(D.mode==="bench")bench();else counter();$("gal").textContent=D.galleons;msg();});
