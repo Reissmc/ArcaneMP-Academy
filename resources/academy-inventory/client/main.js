@@ -14,7 +14,7 @@ function makePreview() {
         preview = AvatarPreview.create({
             anchor: { view: invView, rect: hole },
             camera: { framing: "full", yaw: -8 },
-            backdrop: { color: "#140d0a", gradient: "#0a0705", match: true },
+            backdrop: { color: "rgba(0,0,0,0)", gradient: "rgba(0,0,0,0)", match: true },
             world: { scale: 0.45 }
         }) || 0;
     } catch (e) { preview = 0; console.log("[academy-inventory] preview unavailable: " + String(e)); }
