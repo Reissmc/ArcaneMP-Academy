@@ -43,13 +43,17 @@
   "FT_HW_Greenhouses",
   "FT_HW_MagicalCreatures",
   "FT_Hogsmeade_North",
-  "FT_HW_FigClass"
+  "FT_HW_FigClass",
+  "FT_HW_DadaClass",
+  "FT_HW_TransfigurationClass"
  ],
  "flamingdelta": [
   "FT_HW_GreatHall",
   "FT_HW_HospitalWing",
   "FT_Hogsmeade_West",
-  "FT_HW_FigClass"
+  "FT_HW_FigClass",
+  "FT_HW_DadaClass",
+  "FT_HW_TransfigurationClass"
  ],
  "reiss1892#slot1": [
   "FT_HW_GreatHall",
@@ -96,7 +100,9 @@
   "FT_HW_GreatHall",
   "FT_HW_SouthExitHogwarts",
   "FT_Hogsmeade_West",
-  "FT_HW_FigClass"
+  "FT_HW_FigClass",
+  "FT_HW_DadaClass",
+  "FT_HW_TransfigurationClass"
  ],
  "flamingdelta#slot2": []
 }

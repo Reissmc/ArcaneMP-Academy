@@ -42,3 +42,9 @@ Events.on("academy:walk:voiceprobe", () => {
     lines.push("V2 _speakerProbe: " + r(() => LocalPlayer._speakerProbe()));
     Events.emitServer("academy:walk:report", JSON.stringify({ lines }));
 });
+
+// DOORPROBE (game side)
+Events.on("academy:walk:doorprobe", () => {
+    const names = (o) => { try { const k = new Set(); let p = o; while (p && p !== Object.prototype) { Object.getOwnPropertyNames(p).forEach(x => k.add(x)); p = Object.getPrototypeOf(p); } return [...k].filter(x => x !== "constructor").sort(); } catch (_) { return []; } };
+    Events.emitServer("academy:walk:report", JSON.stringify({ lines: ["DOOR game Doors: " + (typeof Doors === "undefined" ? "none" : names(Doors).join(", "))] }));
+});
