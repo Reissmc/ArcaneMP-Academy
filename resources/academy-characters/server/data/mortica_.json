@@ -10,7 +10,7 @@
     ],
     "gender": "female",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Gryffindor",
     "name": {
       "first": "Evangeline",
       "last": "West"
@@ -25,6 +25,7 @@
       "marking0": "MarkingFemale000a",
       "marking1": "MarkingFemale001a",
       "marking2": "MarkingFemale002a",
+      "marking3": "MarkingMale003a",
       "skin": "SkinColorFemale021"
     },
     "pronoun": "wizard",
@@ -54,9 +55,9 @@
   "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 384627,
-    "y": -246135.25,
-    "z": -89722.75,
-    "yaw": -178.20065997400818
+    "x": 388256.5,
+    "y": -247094,
+    "z": -89675.5,
+    "yaw": -4.034835214442068
   }
 }

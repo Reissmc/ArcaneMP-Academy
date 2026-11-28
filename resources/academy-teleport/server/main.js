@@ -26,7 +26,7 @@ function where(p) { try { const q = p.position; return q && Number.isFinite(q.x)
 let method = null, logged = false;
 function moveTo(p, pos) {
     if (!logged) { logged = true; try { const k = new Set(); let o = p; while (o && o !== Object.prototype) { Object.getOwnPropertyNames(o).forEach(x => k.add(x)); o = Object.getPrototypeOf(o); } console.log("[academy-teleport] player has: " + [...k].filter(x => /pos|tele|spawn|loc|move|world/i.test(x)).join(", ")); } catch (_) {} }
-    const tries = { teleport: () => p.teleport(pos), setPosition: () => p.setPosition(pos), position: () => { p.position = pos; } };
+    const tries = { teleport: () => p.teleport(pos.x, pos.y, pos.z), setPosition: () => p.setPosition(pos), position: () => { p.position = pos; } };
     const order = method ? [method, ...Object.keys(tries).filter(m => m !== method)] : Object.keys(tries);
     for (const m of order) {
         if (m !== "position" && typeof p[m] !== "function") continue;
@@ -39,6 +39,7 @@ function teleport(who, to, by) {
     const dest = where(to), from = where(who);
     if (!dest) { if (by) say(by, "Couldn't find where " + label(to) + " is."); return false; }
     const pos = { x: dest.x + 120, y: dest.y, z: dest.z + 20 };   // beside them, not inside them
+    try { const vw = to.virtualWorld; if (vw !== undefined && who.virtualWorld !== vw && typeof who.setVirtualWorld === "function") who.setVirtualWorld(vw); } catch (_) {}   // same copy of the world as them
     if (!moveTo(who, pos)) { if (by) say(by, "The server wouldn't move " + label(who) + " (see the log)."); return false; }
     if (from) backs.set(who.id, from);
     console.log("[academy-teleport] " + (by ? by.nickname : "?") + ": " + who.nickname + " -> " + to.nickname);
