@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden;pointer-events:none;
+    font-family:"IM Fell English","Cormorant Garamond",Garamond,"Palatino Linotype",Georgia,serif}
+  #owl{position:fixed;top:18vh;left:100vw;width:140px;height:90px;opacity:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+  #owl.fly{animation:fly 3.6s cubic-bezier(.35,.05,.4,1) forwards}
+  @keyframes fly{0%{left:105vw;top:12vh;opacity:1}55%{left:62vw;top:30vh;opacity:1}75%{left:66vw;top:33vh;opacity:1}100%{left:-20vw;top:8vh;opacity:1}}
+  .wing{transform-origin:70px 46px;animation:flap .32s ease-in-out infinite alternate}
+  .wing.b{animation-delay:.16s}
+  @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+  #note{position:fixed;right:4vw;top:28vh;max-width:380px;padding:14px 20px;border-radius:3px;opacity:0;transform:translateY(10px) rotate(-1deg);transition:opacity .5s,transform .5s;
+    background:radial-gradient(ellipse at center,#ecdfc3 55%,#cdb894 100%);box-shadow:inset 0 0 30px rgba(110,70,30,.35),0 10px 24px rgba(0,0,0,.55);color:#2a1a0e}
+  #note.on{opacity:1;transform:rotate(-1deg)}
+  #note b{display:block;font-variant:small-caps;letter-spacing:.14em;font-weight:normal;font-size:15px;color:#6b4a2c;margin-bottom:4px}
+  #note span{font-family:"Segoe Script","Bradley Hand","Lucida Handwriting",cursive;font-size:17px}
+  #note small{display:block;margin-top:6px;color:#8a6f55;font-size:13px}
+</style>
+</head>
+<body>
+<svg id="owl" viewBox="0 0 140 90">
+  <path class="wing" d="M70 46 C 50 20, 20 14, 2 22 C 24 30, 40 40, 70 50 Z" fill="#6b5236"/>
+  <ellipse cx="74" cy="52" rx="20" ry="14" fill="#8a6a45"/>
+  <circle cx="92" cy="44" r="10" fill="#8a6a45"/>
+  <circle cx="95" cy="42" r="2.2" fill="#f2c94c"/><path d="M101 45 l5 2 -5 2z" fill="#3a2a18"/>
+  <path d="M58 58 l-14 6 14 -1z" fill="#6b5236"/>
+  <rect x="78" y="62" width="14" height="9" rx="1" fill="#e6d6b4" stroke="#7a5a35" stroke-width="1"/>
+  <path class="wing b" d="M70 46 C 52 24, 26 22, 8 32 C 28 36, 44 44, 70 52 Z" fill="#574129"/>
+</svg>
+<div id="note"><b>Owl Post</b><span id="txt"></span><small>Open OWL POST in the Tab menu, or type /owl</small></div>
+<script>
+(() => {
+  const owl = document.getElementById("owl"), note = document.getElementById("note");
+  const parse = (v) => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch (_) { return null; } };
+  let hideT;
+  window.addEventListener("owl", (e) => {
+    const p = parse(e.detail) || {}, names = [...new Set(p.from || [])];
+    document.getElementById("txt").textContent = p.waiting
+      ? "You have " + p.count + " unread letter" + (p.count > 1 ? "s" : "") + " waiting."
+      : p.count > 1
+        ? "An owl drops " + p.count + " letters at your feet" + (names.length ? ", from " + names.slice(0, 3).join(", ") : "") + "."
+        : "An owl arrives with a letter from " + (names[0] || "someone") + ".";
+    owl.classList.remove("fly"); void owl.getBoundingClientRect(); owl.classList.add("fly");
+    clearTimeout(hideT);
+    setTimeout(() => note.classList.add("on"), 1900);
+    hideT = setTimeout(() => note.classList.remove("on"), 9000);
+  });
+  if (typeof callEvent === "function") callEvent("notice:ready", null);
+  else setTimeout(() => window.dispatchEvent(new CustomEvent("owl", { detail: { count: 1, from: ["Ada Finch"] } })), 300);
+})();
+</script>
+</body>
+</html>

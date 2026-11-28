@@ -11,7 +11,8 @@ const CHARS = path.join(RES, "academy-characters", "server", "data");
 const UI_DATA = path.join(RES, "academy-ui", "data");
 const MENU_DATA = path.join(RES, "academy-menu", "data");
 const HOUSES = ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin"];
-const MAX_BOX = 200, MAX_BODY = 2000, MAX_SUBJECT = 80, COOLDOWN = 8000;
+const MAX_BOX = 200, MAX_BODY = 2000, MAX_SUBJECT = 80, COOLDOWN = 15000;
+const FLIGHT_SECONDS = [20, 60];   // how long the owl takes to get there
 
 function readJson(f, fb) { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (_) { return fb; } }
 function writeJson(f, v) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + ".tmp", JSON.stringify(v)); fs.renameSync(f + ".tmp", f); }
@@ -82,13 +83,14 @@ function playerFor(name) {
 // ---------- mailbox ----------
 const boxOf = (name) => (mail.box[key(name)] = mail.box[key(name)] || []);
 const sentOf = (name) => (mail.sent[key(name)] = mail.sent[key(name)] || []);
-const unread = (name) => (mail.box[key(name)] || []).filter(x => !x.read && mail.letters[x.id]).length;
+const landed = (x) => !x.due || x.due <= Date.now();
+const unread = (name) => (mail.box[key(name)] || []).filter(x => landed(x) && !x.read && mail.letters[x.id]).length;
 function view(id, extra) { const l = mail.letters[id]; return l ? Object.assign({ id, from: l.from, fromHouse: l.fromHouse, to: l.to, subject: l.subject, body: l.body, at: l.at }, extra || {}) : null; }
 function payload(player, show) {
     const me = current(player);
     return {
         show: !!show, me: me.name, house: me.house, staff: isStaff(player.nickname),
-        inbox: (mail.box[key(me.name)] || []).map(x => view(x.id, { read: !!x.read })).filter(Boolean),
+        inbox: (mail.box[key(me.name)] || []).filter(landed).map(x => view(x.id, { read: !!x.read })).filter(Boolean),
         sent: (mail.sent[key(me.name)] || []).map(id => view(id)).filter(Boolean),
         directory: directory().filter(d => key(d.name) !== key(me.name)).map(d => ({ name: d.name, house: d.house, prof: d.prof })),
         houses: HOUSES,
@@ -126,16 +128,10 @@ function deliver(player, data) {
     if (!names.size) return "Choose who the letter is for.";
     const id = ++mail.seq;
     mail.letters[id] = { from: me.name, fromHouse: me.house, fromNick: key(player.nickname), to: labels.join(", "), subject, body, at: Date.now() };
-    for (const [, name] of names) boxOf(name).unshift({ id, read: false });
+    const due = Date.now() + Math.round((FLIGHT_SECONDS[0] + Math.random() * (FLIGHT_SECONDS[1] - FLIGHT_SECONDS[0])) * 1000);
+    for (const [, name] of names) boxOf(name).unshift({ id, read: false, due, told: false });
     sentOf(me.name).unshift(id);
     prune(); save(); lastSent.set(player.id, Date.now());
-    for (const [, name] of names) {
-        const p = playerFor(name); if (!p) continue;
-        notice(p, "An owl has arrived from " + me.name + "!");
-        say(p, "An owl swoops in with a letter from " + me.name + ": \"" + subject + "\". Open OWL POST in the Tab menu (or /owl).");
-        send(p, "academy:owl:arrived", { from: me.name, subject });
-        push(p, false);
-    }
     console.log("[academy-owlpost] " + me.name + " -> " + names.size + " (" + labels.join(", ") + ")");
     return null;
 }
@@ -170,10 +166,26 @@ function greet(nick, delay) {
         dirCache = null;
         const n = unread(current(p).name);
         send(p, "academy:owl:unread", { n });
-        if (n) { notice(p, "You have " + n + " unread letter" + (n === 1 ? "" : "s") + "."); say(p, "You have " + n + " unread letter" + (n === 1 ? "" : "s") + " waiting. Open OWL POST in the Tab menu (or /owl)."); }
+        const fresh = (mail.box[key(current(p).name)] || []).filter(x => landed(x) && !x.told);
+        fresh.forEach(x => { x.told = true; }); if (fresh.length) save();
+        if (n) { send(p, "academy:owl:arrive", { from: [...new Set(fresh.map(x => (mail.letters[x.id] || {}).from).filter(Boolean))], count: n, waiting: true });
+            say(p, "You have " + n + " unread letter" + (n === 1 ? "" : "s") + " waiting. Open OWL POST in the Tab menu (or /owl)."); }
     }, delay);
 }
 Events.on("academy:player:entered", (nick) => greet(nick, 5000));
 Events.on("academy:alt:switch", (nick) => greet(nick, 3000));
 Events.on("academy:character:created", () => { dirCache = null; });
 console.log("[academy-owlpost] Ready. " + Object.keys(mail.letters).length + " letters stored.");
+
+// Owls land after their flight time: tell whoever is online.
+setInterval(() => {
+    for (const p of online()) {
+        const me = current(p), fresh = (mail.box[key(me.name)] || []).filter(x => landed(x) && !x.told && mail.letters[x.id]);
+        if (!fresh.length) continue;
+        fresh.forEach(x => { x.told = true; }); save();
+        const from = [...new Set(fresh.map(x => mail.letters[x.id].from))];
+        send(p, "academy:owl:arrive", { from, count: fresh.length });
+        say(p, (fresh.length > 1 ? "An owl drops " + fresh.length + " letters at your feet, from " + from.slice(0, 3).join(", ") : "An owl arrives with a letter from " + from[0]) + ". Open OWL POST in the Tab menu (or /owl).");
+        push(p, false);
+    }
+}, 5000);

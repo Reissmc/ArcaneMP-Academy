@@ -25,7 +25,21 @@
         if (d.show) open(d); else if (view !== null) toView("owl:data", d);
     });
     Events.on("academy:owl:sent", (raw) => toView("owl:sent", parse(raw)));
+    // The owl flying in when a letter lands
+    const NOTICE = "fw://resources/academy-owlpost/ui/notice.html";
+    let notice = null, noticeReady = false; const pending = [];
+    function ensureNotice() {
+        if (notice !== null) return;
+        try { notice = Web.createView(NOTICE, { focus: false, zIndex: 42 }); } catch (e) { notice = null; return; }
+        Web.on(notice, "notice:ready", () => { noticeReady = true; while (pending.length) Web.emit(notice, "owl", pending.shift()); });
+    }
+    Events.on("academy:owl:arrive", (raw) => {
+        const d = parse(raw) || {};
+        ensureNotice();
+        if (notice !== null && noticeReady) Web.emit(notice, "owl", d); else pending.push(d);
+    });
+    setTimeout(ensureNotice, 3000);
     Events.on("academy:owl:open", () => { try { Events.emitServer("academy:owl:open", {}); } catch (_) {} });
-    Events.on("resourceStop", (name) => { if (name === "academy-owlpost") close(); });
+    Events.on("resourceStop", (name) => { if (name === "academy-owlpost") { close(); try { if (notice !== null) Web.destroyView(notice); } catch (_) {} } });
     console.log("[academy-owlpost] Client ready.");
 })();

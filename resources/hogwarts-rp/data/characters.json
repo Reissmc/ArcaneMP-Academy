@@ -35,11 +35,13 @@
         "skin": "SkinColorMale021"
       },
       "pronoun": "wizard",
+      "scale": 1.1200000047683716,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T011_M00_H001_M00"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
@@ -105,9 +107,8 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_106",
-        "GA_Hand_037",
-        "GA_Outfit_083"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
       "gender": "female",
       "hood": false,
@@ -126,9 +127,11 @@
         "marking0": "MarkingFemale000a",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
+        "marking3": "MarkingMale003a",
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
+      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,
