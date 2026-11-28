@@ -88,7 +88,7 @@ function save() {
     catch (e) { console.error("[academy-potions] save failed: " + e.message); }
 }
 function pushCauldrons(target) {
-    const list = store.cauldrons.map(c => ({ id: c.id, x: c.x, y: c.y, z: c.z }));
+    const list = store.cauldrons.map(c => ({ id: c.id, x: c.x, y: c.y, z: c.z, cam: c.cam || null }));
     (target ? [target] : online()).forEach(p => { try { p.emit("academy:potions:cauldrons", JSON.stringify(list)); } catch (_) {} });
 }
 
@@ -203,12 +203,15 @@ Events.on("loadingFinished", (player) => setTimeout(() => pushCauldrons(player),
 Events.on("chatCommand", (player, message, command) => {
     if (key(command) !== "cauldron" && key(command) !== "cauldrons") return;
     if (!isStaff(player)) { say(player, "Only staff can set up cauldrons."); return; }
-    const args = String(message || "").trim().split(/\s+/).slice(1), sub = key(args[0]);
+    // CAULDRON_ARGS_V2: the message may or may not start with the command itself
+    let args = String(message || "").trim().split(/\s+/).filter(Boolean);
+    if (args.length && key(args[0]).replace(/^\//, "") === key(command)) args = args.slice(1);
+    const sub = key(args[0]);
     if (sub === "add") {
         const at = posOf(player); if (!at) { say(player, "Couldn't read your position."); return; }
         const id = (store.cauldrons.reduce((m, c) => Math.max(m, c.id), 0) || 0) + 1;
         store.cauldrons.push({ id, x: at.x, y: at.y, z: at.z }); save(); pushCauldrons();
-        say(player, "Cauldron " + id + " added where you're standing. Players press F here to brew."); return;
+        say(player, "Cauldron " + id + " added where you're standing (" + store.cauldrons.length + " in total). Players press F here to brew."); return;
     }
     if (sub === "remove") {
         let c = args[1] && /^\d+$/.test(args[1]) ? store.cauldrons.find(x => x.id === Number(args[1])) : nearestCauldron(player);
@@ -234,7 +237,78 @@ Events.on("chatCommand", (player, message, command) => {
         say(player, "Ingredients: " + Object.keys(RECIPES.ingredients).map(n => n + "=" + (ingredientId(n) || "?")).join(", "));
         return;
     }
-    say(player, "/cauldron add (stand at a cauldron) · /cauldron remove [number] · /cauldron list · /cauldron supplies free|inventory · /cauldron items");
+    if (sub === "camera") {
+        const c = nearestCauldron(player);
+        if (!c) { say(player, "Stand at the cauldron first."); return; }
+        if (key(args[1]) === "clear") { delete c.cam; save(); pushCauldrons(); say(player, "Cauldron " + c.id + " uses the automatic camera again."); return; }
+        camAsk.set(key(player.nickname), c.id);
+        send(player, "academy:potions:capcam", { id: c.id });
+        return;
+    }
+    if (sub === "fx") {
+        const a1 = key(args[1]);
+        if (a1 === "off") { store.fxPath = "off"; save(); say(player, "Brewing effect turned off."); return; }
+        if (a1 === "auto") { delete store.fxPath; save(); say(player, "Brewing effect: automatic (" + (autoFx() || "none found") + ")."); return; }
+        if (a1 === "scale" && Number(args[2]) > 0) { store.fxScale = Math.min(5, Number(args[2])); save(); say(player, "Brewing effect size set to " + store.fxScale + "."); return; }
+        if (/^\d+$/.test(a1) && fxListing[Number(a1) - 1]) { store.fxPath = fxListing[Number(a1) - 1].path; save(); say(player, "Brewing effect set to " + fxListing[Number(a1) - 1].name + ". Start a brew to see it."); return; }
+        const q = args.slice(a1 === "list" ? 2 : 1).join(" ").toLowerCase();
+        fxListing = fxCandidates().filter(e => !q || (e.name + " " + e.path + " " + e.category).toLowerCase().includes(q)).slice(0, 15);
+        if (!fxListing.length) { say(player, "No effects match '" + q + "'. Try /cauldron fx list water, smoke or magic."); return; }
+        fxListing.forEach((e, i) => say(player, (i + 1) + ". [" + (e.category || "?") + "] " + e.name));
+        say(player, "Pick one with /cauldron fx <number>. Now using: " + (store.fxPath === "off" ? "off" : (store.fxPath || "auto")));
+        return;
+    }
+    say(player, "/cauldron add · remove [number] · list · camera [clear] · fx list [word] | fx <number> | fx scale <n> | fx off · supplies free|inventory · items");
 });
 
 setTimeout(() => { try { loadCatalog(); const miss = Object.values(RECIPES.potions).filter(r => !potionId(r)).map(r => r.name); console.log("[academy-potions] Ready. " + store.cauldrons.length + " cauldron(s), supplies " + store.supplies + (miss.length ? ". No game item found for: " + miss.join(", ") : ". All potions matched to game items.")); } catch (e) { console.log("[academy-potions] Ready."); } }, 3000);
+
+
+// ===== BREW_CAMERA_FX_V1: saved camera per cauldron + a brewing effect in the real cauldron =====
+const camAsk = new Map();   // nick -> cauldron id waiting for a camera
+let fxListing = [];
+Events.onClient("academy:potions:camview", (player, raw) => {
+    let d = raw; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { d = null; } }
+    const id = camAsk.get(key(player.nickname)); camAsk.delete(key(player.nickname));
+    const c = store.cauldrons.find(x => x.id === id);
+    const ok = (v) => v && [v.x, v.y, v.z].every(Number.isFinite);
+    if (!c || !d || !d.view || !ok(d.view.position)) { say(player, "Couldn't read your camera. Try again."); return; }
+    c.cam = { position: d.view.position, rotation: d.view.rotation, lens: d.view.lens && Number.isFinite(d.view.lens.fov) ? { fov: d.view.lens.fov } : undefined, target: ok(d.target) ? d.target : undefined };
+    save(); pushCauldrons();
+    say(player, "Camera saved for cauldron " + c.id + ". Players brewing here will see exactly this view.");
+});
+function fxCandidates() { let l = []; try { l = Fx.catalog() || []; } catch (_) {} return l.filter(e => e && e.path).map(e => ({ name: String(e.name || e.path.split("/").pop()), path: e.path, category: e.category || "" })); }
+function autoFx() {
+    const l = fxCandidates(), t = (e) => (e.name + " " + e.path).toLowerCase();
+    const hit = l.find(e => /cauldron|potion|brew/.test(t(e))) || l.find(e => /bubbl|boil/.test(t(e))) || l.find(e => /steam/.test(t(e)));
+    return hit ? hit.path : null;
+}
+const brewFx = new Map();   // nick -> { key }
+function fxStart(nick, c, at, colour) {
+    if (store.fxPath === "off") return;
+    const p = store.fxPath || autoFx(); if (!p || !at) return;
+    const k = "academy-potions:brew:" + c.id;
+    try {
+        const e = Fx.create(k, p, { x: at.x, y: at.y, z: at.z, scale: store.fxScale || 1, streamRange: 4000 });
+        if (e && colour) {
+            const n = parseInt(String(colour).slice(1), 16), col = { r: (n >> 16) / 255 * 1.6, g: ((n >> 8) & 255) / 255 * 1.6, b: (n & 255) / 255 * 1.6, a: 1 };
+            ["Color", "Colour", "BaseColor", "Base Color", "Tint", "SpriteColor", "LiquidColor", "Color1"].forEach(nm => { try { e.setColor(nm, col); } catch (_) {} });
+        }
+        brewFx.set(nick, k);
+    } catch (e) { console.log("[academy-potions] effect failed: " + e.message); }
+}
+function fxStop(nick, delay) { const k = brewFx.get(nick); if (!k) return; brewFx.delete(nick); setTimeout(() => { try { Fx.destroy(k); } catch (_) {} }, delay || 0); }
+Events.onClient("academy:potions:start", (player, raw) => {
+    let d = raw; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { d = {}; } }
+    const nick = key(player.nickname);
+    setTimeout(() => {
+        const s = sessions.get(nick); if (!s || Date.now() - s.started > 2000) return;
+        const c = store.cauldrons.find(x => x.id === s.cauldron); if (!c) return;
+        const ok = (v) => v && [v.x, v.y, v.z].every(Number.isFinite) && d3(v, c) < 500;
+        const at = (c.cam && ok(c.cam.target)) ? c.cam.target : (ok(d && d.target) ? d.target : null);
+        fxStart(nick, c, at, (RECIPES.potions[s.recipe] || {}).colour);
+    }, 120);
+});
+Events.onClient("academy:potions:finish", (player) => fxStop(key(player.nickname), 5000));
+Events.onClient("academy:potions:cancel", (player) => fxStop(key(player.nickname), 0));
+Events.on("playerDisconnect", (player) => fxStop(key(player.nickname), 0));
