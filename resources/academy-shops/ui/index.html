@@ -18,10 +18,12 @@ body{background:radial-gradient(ellipse at 40% 40%,rgba(10,10,10,.72),rgba(0,0,0
 .card{position:relative;background:rgba(0,0,0,.35);border:1px solid #3e3526;padding:12px 8px 10px;text-align:center;cursor:pointer;transition:.12s}
 .card:hover{border-color:var(--acc)}.card.sel{border-color:var(--acc2);box-shadow:0 0 14px color-mix(in srgb,var(--acc2) 45%,transparent)}
 .card.owned{opacity:.55}
+.card svg{width:92px;height:92px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
 .card .nm{font-size:17px;line-height:1.15;margin-top:6px;min-height:40px;display:flex;align-items:center;justify-content:center}
 .card .pr{font-size:16px;color:#f3d98a;margin-top:4px}
 .badge{position:absolute;top:6px;right:8px;font-size:12px;letter-spacing:.06em;color:var(--acc2)}
 .side{width:330px;border-left:1px solid color-mix(in srgb,var(--acc) 35%,transparent);padding:20px 22px;display:flex;flex-direction:column}
+.big{height:150px;display:flex;justify-content:center;align-items:center;margin-bottom:4px}.big svg{width:150px;height:150px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 .side h2{margin:6px 0 4px;font-size:28px;font-weight:500;color:var(--acc2)}
 .side .ds{font-size:18px;color:#cdbf9f;font-style:italic;min-height:50px}
 .side .eff{font-size:16px;color:#a9d49a;margin-top:6px}
@@ -43,26 +45,27 @@ button:hover{border-color:var(--acc2);color:#fff}button:disabled{opacity:.35;cur
 </style></head><body><div class="win">
 <div class="head"><div><h1 id="name">Shop</h1><div class="tag" id="tag"></div></div><div class="purse"><div class="coin"></div><span id="gal">0</span>&nbsp;Galleons</div></div>
 <div class="body"><div class="grid" id="grid"></div>
-<div class="side" id="side"><h2 id="sn"></h2><div class="ds" id="sd"></div><div class="eff" id="se"></div>
+<div class="side" id="side"><div class="big" id="big"></div><h2 id="sn"></h2><div class="ds" id="sd"></div><div class="eff" id="se"></div>
 <div style="flex:1"></div>
 <div class="qty" id="qbox"><button id="qm">&minus;</button><span id="qv">1</span><button id="qp">+</button></div>
 <div class="total" id="tot"></div><button class="buy" id="buy">BUY</button></div></div>
 <div class="pk" id="pk"></div>
 <div class="foot"><div class="msg" id="msg"></div><div class="close" id="close"><span class="key">Esc</span>LEAVE</div></div>
 </div>
+<script src="icons.js"></script>
 <script>
 let D=null,sel=null,qty=1;
 const $=(i)=>document.getElementById(i);
 const send=(n,p)=>callEvent(n,p==null?null:JSON.stringify(p));
 function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h;}
-function icon(it){const h=hue(it.id),c="hsl("+h+",55%,55%)",d="hsl("+h+",50%,30%)";
+function icon(it){if(window.SHOP_ICONS&&SHOP_ICONS[it.id])return SHOP_ICONS[it.id];const h=hue(it.id),c="hsl("+h+",55%,55%)",d="hsl("+h+",50%,30%)";
  if(it.kind==="native"&&/Seed/.test(it.id))return '<svg width="70" height="70" viewBox="0 0 92 96"><path d="M30 22 Q46 30 62 22 L58 34 Q86 46 82 72 Q78 92 46 92 Q14 92 10 72 Q6 46 34 34 Z" fill="#9a6a3e" stroke="#3b2414" stroke-width="2"/><path d="M28 20 Q46 12 64 20 L62 26 Q46 32 30 26 Z" fill="#7a4e2c" stroke="#3b2414" stroke-width="2"/><circle cx="40" cy="64" r="5" fill="'+c+'"/><circle cx="52" cy="62" r="5" fill="'+c+'"/><circle cx="46" cy="72" r="5" fill="'+c+'"/></svg>';
  if(it.kind==="native")return '<svg width="70" height="70" viewBox="0 0 60 70"><rect x="24" y="4" width="12" height="10" rx="2" fill="#8a6a44"/><path d="M22 14h16v12l12 18a14 14 0 0 1-12 22H22a14 14 0 0 1-12-22l12-18z" fill="rgba(255,255,255,.12)" stroke="#d9cfb8" stroke-width="2"/><path d="M12 46h36a14 14 0 0 1-10 18H22a14 14 0 0 1-10-18z" fill="'+c+'" opacity=".85"/><circle cx="24" cy="54" r="2.5" fill="#fff" opacity=".6"/></svg>';
  if(it.kind==="sweet")return '<svg width="70" height="70" viewBox="0 0 80 60"><path d="M4 18l16 12-16 12zM76 18L60 30l16 12z" fill="'+d+'"/><ellipse cx="40" cy="30" rx="22" ry="17" fill="'+c+'" stroke="'+d+'" stroke-width="2"/><path d="M28 22q12-8 24 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></svg>';
  return '<svg width="70" height="70" viewBox="0 0 70 70"><polygon points="35,4 43,25 66,25 47,39 54,62 35,48 16,62 23,39 4,25 27,25" fill="'+c+'" stroke="'+d+'" stroke-width="2"/><circle cx="35" cy="34" r="7" fill="'+d+'"/></svg>';}
 function eff(it){return it.kind==="sweet"?"Fills hunger by "+it.hunger+"%":it.kind==="joke"?(it.target?"Use it on someone next to you":"Everyone nearby will notice"):/Seed/.test(it.id)?"Yours forever. Plant as often as you like.":"Goes into your satchel";}
 function pick(it){sel=it;qty=1;document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===it.id));
- $("sn").textContent=it.name;$("sd").textContent=it.desc||"";$("se").textContent=eff(it);$("qbox").style.display=it.once?"none":"flex";upd();}
+ $("big").innerHTML=icon(it);$("sn").textContent=it.name;$("sd").textContent=it.desc||"";$("se").textContent=eff(it);$("qbox").style.display=it.once?"none":"flex";upd();}
 function upd(){if(!sel)return;$("qv").textContent=qty;const t=sel.price*qty;$("tot").textContent="Total: "+t+" Galleon"+(t===1?"":"s");
  $("buy").disabled=sel.owned||t>D.galleons;$("buy").textContent=sel.owned?"ALREADY OWNED":t>D.galleons?"NOT ENOUGH GALLEONS":"BUY";}
 function render(){document.body.className=D.shop||"";$("name").textContent=D.name;$("tag").textContent=D.tagline||"";$("gal").textContent=D.galleons;
