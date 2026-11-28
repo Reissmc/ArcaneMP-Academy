@@ -90,7 +90,7 @@
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T009_M00_H007_M02"
+      "wandStyle": "T014_M00_H009_M00"
     },
     "createdAt": "2026-11-25T02:12:35.593Z",
     "migratedFrom": "academy-characters"
@@ -150,8 +150,9 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_087",
+        "GA_Face_009",
+        "GA_Outfit_091"
       ],
       "gender": "male",
       "hood": false,

@@ -13,6 +13,12 @@
  "stock": [],
  "sales": [
   {
+   "at": "2026-11-28T22:40:39.605Z",
+   "buyer": "Paul Rootwell",
+   "price": 500,
+   "wand": "15\" Holly, Unicorn Hair"
+  },
+  {
    "at": "2026-11-28T19:13:17.519Z",
    "buyer": "Daemon Hawthorn",
    "price": 100,
@@ -37,5 +43,5 @@
    "wand": "14½\" Ebony, Dragon Heartstring"
   }
  ],
- "seq": 4
+ "seq": 5
 }

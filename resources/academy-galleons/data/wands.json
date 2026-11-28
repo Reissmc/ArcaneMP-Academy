@@ -1,15 +1,17 @@
 {
  "viking0355": {
-  "style": "T009_M00_H007_M02",
-  "bought": "2026-11-26T21:46:46.024Z",
-  "wood": 9,
+  "style": "T014_M00_H009_M00",
+  "wood": 14,
   "woodFinish": 0,
-  "handle": 7,
-  "handleFinish": 2,
-  "loreWood": "Cedar",
-  "core": "Phoenix Feather",
-  "flex": "Quite Inflexible",
-  "length": "12"
+  "handle": 9,
+  "handleFinish": 0,
+  "loreWood": "Holly",
+  "core": "Unicorn Hair",
+  "flex": "Supple",
+  "length": "15",
+  "maker": "startedcoast",
+  "name": "",
+  "bought": "2026-11-28T22:40:39.604Z"
  },
  "theretroholic": {
   "style": "T000_M02_H002_M02",
