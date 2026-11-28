@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--acc:#c9a35a;--acc2:#ecd193;--teal:#1d3d3f;--ink:#ece2cb;--mute:#a99f88}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;color:var(--ink);overflow:hidden}
+body{background:radial-gradient(ellipse at 45% 40%,rgba(6,12,14,.72),rgba(0,0,0,.92))}
+.win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1120px;height:680px;display:flex;flex-direction:column;
+ background:linear-gradient(160deg,#122426,#0a1314 60%,#0b1011);border:1px solid var(--acc);box-shadow:0 0 0 5px rgba(0,0,0,.5),0 0 0 6px rgba(201,163,90,.35),0 30px 80px #000}
+.head{display:flex;align-items:center;justify-content:space-between;padding:16px 26px 12px;border-bottom:1px solid rgba(201,163,90,.35)}
+.head h1{margin:0;font-size:34px;font-weight:500;letter-spacing:.06em;color:var(--acc2)}
+.head .tag{font-style:italic;color:var(--mute);font-size:16px;margin-top:2px}
+.purse{display:flex;align-items:center;gap:10px;font-size:22px;color:#f3d98a}
+.coin{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#d4a62a 55%,#8a6512)}
+.body{flex:1;display:flex;min-height:0}
+.list{flex:1;padding:16px 18px;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+.card{background:rgba(0,0,0,.3);border:1px solid #33402f;padding:10px 12px;cursor:pointer;transition:.12s}
+.card:hover{border-color:var(--acc)}.card.sel{border-color:var(--acc2);box-shadow:0 0 14px rgba(236,209,147,.35)}
+.card svg{width:100%;height:auto;display:block;background:radial-gradient(ellipse at center,rgba(236,209,147,.1),transparent 70%)}
+.card .nm{font-size:16px;margin-top:4px}.card .sub{font-size:13px;color:var(--mute);font-style:italic}
+.card .pr{font-size:16px;color:#f3d98a;margin-top:3px}
+.side{width:380px;border-left:1px solid rgba(201,163,90,.3);padding:16px 22px;display:flex;flex-direction:column;overflow:auto}
+.big{height:110px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(236,209,147,.1),transparent 70%)}
+.side h2{margin:4px 0 8px;font-size:24px;font-weight:500;color:var(--acc2)}
+table.spec{width:100%;border-collapse:collapse;font-size:16px}
+table.spec td{padding:5px 0;border-bottom:1px solid rgba(201,163,90,.12)}table.spec td:first-child{color:var(--mute);width:42%}
+.price{font-size:22px;margin:14px 0 10px;color:#f3d98a}
+button{font:inherit;font-size:17px;letter-spacing:.05em;padding:9px 14px;background:rgba(0,0,0,.4);color:var(--ink);border:1px solid rgba(201,163,90,.6);cursor:pointer}
+button:hover{border-color:var(--acc2);color:#fff}button:disabled{opacity:.35;cursor:default}
+.main{width:100%;font-size:20px;padding:11px;background:linear-gradient(#5a4520,#3a2c12);border-color:var(--acc)}
+input,select{font:inherit;font-size:16px;background:#0c1516;color:var(--ink);border:1px solid rgba(201,163,90,.45);padding:6px 8px}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:9px 24px;border-top:1px solid rgba(201,163,90,.3);font-size:17px}
+.msg{color:#a9d49a}.msg.bad{color:#e49a8a}
+.key{display:inline-block;min-width:30px;padding:2px 6px;margin-right:6px;text-align:center;font:bold 13px Arial,sans-serif;background:#e9e4d8;color:#222;border-radius:4px;box-shadow:0 2px 0 #888}
+.close{cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;font-style:italic;color:#8b836f;font-size:19px;padding-top:70px}
+.sales{margin-top:14px;font-size:14px;color:var(--mute)}.sales div{padding:3px 0;border-bottom:1px dotted rgba(201,163,90,.15)}
+/* crafting table */
+.bench{flex:1;display:flex;min-height:0}
+.preview{width:360px;padding:18px;border-right:1px solid rgba(201,163,90,.3);display:flex;flex-direction:column}
+.stage{height:190px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(236,209,147,.14),transparent 70%);border:1px solid rgba(201,163,90,.18)}
+.desc{margin-top:12px;font-size:16px;line-height:1.5;font-style:italic;color:#d8cdb2;min-height:72px}
+.opts{flex:1;padding:14px 20px;overflow:auto}
+.sec{font-size:13px;letter-spacing:.22em;color:var(--acc);margin:12px 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.step{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.25);border:1px solid rgba(201,163,90,.2);padding:4px 6px 4px 10px;font-size:15px}
+.step b{font-weight:normal;color:var(--acc2);min-width:40px;text-align:center}
+.step button{padding:2px 10px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 10px;font-size:15px;border:1px solid rgba(201,163,90,.3);cursor:pointer;background:rgba(0,0,0,.25)}
+.chip.on{border-color:var(--acc2);background:rgba(201,163,90,.18);color:#fff}
+.lenrow{display:flex;align-items:center;gap:12px}.lenrow input{flex:1;accent-color:#c9a35a}.lenrow b{font-size:20px;color:var(--acc2);min-width:60px}
+.counterlist{width:280px;border-left:1px solid rgba(201,163,90,.3);padding:14px 16px;overflow:auto}
+.ci{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(201,163,90,.12);font-size:14px}
+.ci button{font-size:12px;padding:3px 7px}
+</style></head><body><div class="win">
+<div class="head"><div><h1 id="title">Wands</h1><div class="tag" id="tag"></div></div><div class="purse"><div class="coin"></div><span id="gal">0</span>&nbsp;Galleons</div></div>
+<div id="content" class="body"></div>
+<div class="foot"><div class="msg" id="msg"></div><div class="close" id="close"><span class="key">Esc</span>LEAVE</div></div>
+</div>
+<script>
+let D=null,sel=null,C=null;
+const $=i=>document.getElementById(i);
+const send=(n,p)=>callEvent(n,p==null?null:JSON.stringify(p));
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const WOODCOL={Acacia:"#b5763a",Alder:"#a35a3a",Apple:"#c08a5a",Ash:"#c9b79a",Aspen:"#ddd0b4",Beech:"#c49a6c",Blackthorn:"#3a2a24",
+ "Black Walnut":"#3e2a1e",Cedar:"#a0522d",Cherry:"#8e3a2a",Chestnut:"#7a4426",Cypress:"#9a7a56",Dogwood:"#b07a52",Ebony:"#1e1a18",Elder:"#d8cfba",
+ "English Oak":"#9a6e3e",Fir:"#b08e64",Hawthorn:"#8a6a50",Hazel:"#a8764a",Holly:"#e6dcc4",Hornbeam:"#bba68a",Larch:"#c0884e",Laurel:"#7a6a42",
+ Maple:"#d6b48a",Pear:"#d0a27a",Pine:"#d8b27a",Poplar:"#e0d2b0",Redwood:"#8e3a24","Red Oak":"#9a4a2a",Rowan:"#a2643c","Silver Lime":"#d4d2c4",
+ Spruce:"#d0b88e",Sycamore:"#d8c4a0",Vine:"#6a4a2e",Walnut:"#5a3a24",Willow:"#c8a878",Yew:"#7a3626"};
+const LEN=l=>{const m=/^(\d+)(½|¼|¾)?$/.exec(l||"11");return m?Number(m[1])+({"½":.5,"¼":.25,"¾":.75}[m[2]]||0):11;};
+let gid=0;
+function wandSVG(w,W){ // horizontal wand drawn to its length
+ const id="g"+(++gid),col=WOODCOL[w.loreWood]||"#8a5a34",L=LEN(w.length),px=W||300,len=Math.round(px*(.45+.5*(L-8)/7)),h=Math.round(px*.16);
+ const hl=Math.round(len*.32),x0=Math.round((px-len)/2),cy=h/2,hs=w.handle||0,pom=hs%5,grip=Math.floor(hs/5)%3,shine=[.15,.35,.6][w.woodFinish||0],hshine=[.15,.35,.6][w.handleFinish||0];
+ const hcol=["#2a1a10",col,"#5a3a1e","#1a1a1a","#7a5a30"][(w.wood||0)%5];
+ let g='<svg width="'+px+'" height="'+h+'" viewBox="0 0 '+px+' '+h+'"><defs><linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="'+shine+'"/><stop offset=".45" stop-color="'+col+'" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>'+
+  '<linearGradient id="'+id+'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="'+hshine+'"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>';
+ const sx=x0+hl,tipx=x0+len,r1=h*.13,r0=h*.045;
+ g+='<path d="M'+sx+' '+(cy-r1)+' L'+tipx+' '+(cy-r0)+' Q'+(tipx+3)+' '+cy+' '+tipx+' '+(cy+r0)+' L'+sx+' '+(cy+r1)+' Z" fill="'+col+'" stroke="#000" stroke-opacity=".5"/>';
+ g+='<path d="M'+sx+' '+(cy-r1)+' L'+tipx+' '+(cy-r0)+' Q'+(tipx+3)+' '+cy+' '+tipx+' '+(cy+r0)+' L'+sx+' '+(cy+r1)+' Z" fill="url(#'+id+'s)"/>';
+ if((w.wood||0)%3===1)for(let i=1;i<6;i++){const x=sx+(tipx-sx)*i/6;g+='<path d="M'+x+' '+(cy-r1*.9*(1-i/7))+' q3 '+(r1*(1-i/7))+' 0 '+(2*r1*(1-i/7))+'" stroke="#000" stroke-opacity=".35" fill="none"/>';}
+ if((w.wood||0)%3===2)g+='<path d="M'+(sx+10)+' '+(cy-r1*.4)+' C'+(sx+len*.2)+' '+(cy+r1*.6)+' '+(sx+len*.35)+' '+(cy-r1*.6)+' '+(tipx-10)+' '+cy+'" stroke="#000" stroke-opacity=".3" fill="none" stroke-width="1.2"/>';
+ const gh=h*.19;
+ g+='<rect x="'+x0+'" y="'+(cy-gh)+'" width="'+hl+'" height="'+(2*gh)+'" rx="'+gh*.5+'" fill="'+hcol+'" stroke="#000" stroke-opacity=".6"/>';
+ if(grip===0)for(let i=1;i<6;i++)g+='<path d="M'+(x0+hl*i/6)+' '+(cy-gh)+' v'+(2*gh)+'" stroke="#000" stroke-opacity=".45" stroke-width="1.5"/>';
+ if(grip===1)for(let i=0;i<7;i++)g+='<path d="M'+(x0+hl*i/7)+' '+(cy+gh)+' l'+(hl/7)+' '+(-2*gh)+'" stroke="#e8c877" stroke-opacity=".5" stroke-width="1.3"/>';
+ if(grip===2)g+='<ellipse cx="'+(x0+hl*.5)+'" cy="'+cy+'" rx="'+hl*.18+'" ry="'+gh*1.25+'" fill="'+hcol+'" stroke="#000" stroke-opacity=".6"/>';
+ g+='<rect x="'+x0+'" y="'+(cy-gh)+'" width="'+hl+'" height="'+(2*gh)+'" rx="'+gh*.5+'" fill="url(#'+id+'h)"/>';
+ g+='<rect x="'+(sx-3)+'" y="'+(cy-gh*1.15)+'" width="6" height="'+(2.3*gh)+'" rx="2" fill="#c9a35a" stroke="#5a4010"/>';
+ const px0=x0;
+ if(pom===0)g+='<circle cx="'+px0+'" cy="'+cy+'" r="'+gh*1.3+'" fill="'+hcol+'" stroke="#000" stroke-opacity=".6"/>';
+ if(pom===1)g+='<circle cx="'+(px0-gh*.4)+'" cy="'+cy+'" r="'+gh*1.2+'" fill="none" stroke="#c9a35a" stroke-width="'+gh*.5+'"/>';
+ if(pom===2)g+='<path d="M'+px0+' '+(cy-gh*1.4)+' L'+(px0-gh*1.8)+' '+cy+' L'+px0+' '+(cy+gh*1.4)+' Z" fill="#c9a35a" stroke="#5a4010"/>';
+ if(pom===3)g+='<ellipse cx="'+(px0-gh*.6)+'" cy="'+cy+'" rx="'+gh*1.4+'" ry="'+gh*1.1+'" fill="'+hcol+'" stroke="#000" stroke-opacity=".6"/><circle cx="'+(px0-gh*.6)+'" cy="'+cy+'" r="'+gh*.45+'" fill="#c9a35a"/>';
+ if(pom===4)g+='<path d="M'+px0+' '+(cy-gh)+' q'+(-gh*2)+' '+gh+' 0 '+(2*gh)+'" fill="'+hcol+'" stroke="#c9a35a" stroke-width="1.5"/>';
+ return g+'</svg>';}
+const title=w=>w.name?w.name:w.length+'" '+w.loreWood;
+function msg(){$("msg").textContent=D.message||"";$("msg").className="msg"+(D.ok===false?" bad":"");}
+function counter(){
+ $("title").textContent=D.ownerName+"'s Wands";$("tag").textContent="Handcrafted at Tomes and Scrolls, Hogsmeade";
+ const box=$("content");box.className="body";
+ box.innerHTML='<div class="list" id="list"></div><div class="side" id="side"></div>';
+ const l=$("list");if(!D.stock.length)l.innerHTML='<div class="empty">'+(D.owner?"Your counter is empty. Craft wands at the table upstairs.":"No wands on the counter today. Come back soon.")+'</div>';
+ D.stock.forEach(w=>{const c=document.createElement("div");c.className="card";c.dataset.id=w.id;c.innerHTML=wandSVG(w,280)+'<div class="nm">'+esc(title(w))+'</div><div class="sub">'+esc(w.core)+' &middot; '+esc(w.flex)+'</div><div class="pr">'+w.price+' Galleons</div>';c.onclick=()=>pickW(w);l.appendChild(c);});
+ const again=sel&&D.stock.find(x=>x.id===sel.id);if(again||D.stock[0])pickW(again||D.stock[0]);else $("side").innerHTML=D.owner&&D.sales.length?salesHtml():"";
+}
+function salesHtml(){return '<div class="sec">RECENT SALES</div><div class="sales">'+D.sales.map(s=>'<div>'+esc(s.buyer)+' &middot; '+esc(s.wand)+' &middot; '+s.price+' G</div>').join("")+'</div>';}
+function pickW(w){sel=w;document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===w.id));
+ let h='<div class="big">'+wandSVG(w,330)+'</div><h2>'+esc(title(w))+'</h2><table class="spec"><tr><td>Wood</td><td>'+esc(w.loreWood)+'</td></tr><tr><td>Core</td><td>'+esc(w.core)+'</td></tr><tr><td>Length</td><td>'+esc(w.length)+' inches</td></tr><tr><td>Flexibility</td><td>'+esc(w.flex)+'</td></tr><tr><td>Wandmaker</td><td>'+esc(D.ownerName)+'</td></tr></table>';
+ if(D.owner){h+='<div class="price">Price</div><div style="display:flex;gap:8px"><input id="np" type="number" min="0" value="'+w.price+'" style="width:120px"><button id="sp">Set price</button></div><div style="flex:1"></div><button id="rm" style="margin-top:14px">Take off the counter</button>'+(D.sales.length?salesHtml():"");}
+ else{const can=D.galleons>=w.price;h+='<div style="flex:1"></div><div class="price">'+w.price+' Galleons</div><button class="main" id="buy"'+(can?"":" disabled")+'>'+(can?"BUY THIS WAND":"NOT ENOUGH GALLEONS")+'</button><div style="font-size:13px;color:var(--mute);margin-top:8px;font-style:italic">It replaces the wand you carry now.</div>';}
+ $("side").innerHTML=h;
+ if(D.owner){$("sp").onclick=()=>send("wm:manage",{action:"price",id:w.id,price:Number($("np").value)});$("rm").onclick=()=>send("wm:manage",{action:"remove",id:w.id});}
+ else $("buy").onclick=()=>send("wm:buy",{id:w.id});}
+function bench(){
+ $("title").textContent="Wand Crafting Table";$("tag").textContent="Shape, core and size each wand by hand";
+ if(!C)C={wood:D.woods[0],woodFinish:0,handle:0,handleFinish:0,loreWood:"Holly",core:D.cores[0],flex:"Supple",length:"11",price:30,name:""};
+ const box=$("content");box.className="bench";
+ box.innerHTML='<div class="preview"><div class="stage" id="stage"></div><div class="desc" id="desc"></div><div style="flex:1"></div><button id="tryb">Hold it in your hand</button><div style="height:10px"></div><div style="display:flex;gap:8px;align-items:center"><span>Price</span><input id="price" type="number" min="0" style="width:110px"><span>Galleons</span></div><div style="height:8px"></div><input id="wname" placeholder="Name (optional)" maxlength="40"><div style="height:10px"></div><button class="main" id="craft">CRAFT WAND</button></div>'+
+ '<div class="opts"><div class="sec">THE WAND’S LOOK</div><div class="grid2">'+
+ stepper("Wood style","wood")+stepper("Wood finish","woodFinish")+stepper("Handle","handle")+stepper("Handle finish","handleFinish")+'</div>'+
+ '<div class="sec">CORE</div><div class="chips" id="cores"></div>'+
+ '<div class="sec">WOOD</div><select id="lw"></select>'+
+ '<div class="sec">LENGTH</div><div class="lenrow"><input type="range" id="len" min="0" max="'+(D.lengths.length-1)+'"><b id="lenv"></b></div>'+
+ '<div class="sec">FLEXIBILITY</div><div class="chips" id="flex"></div></div>'+
+ '<div class="counterlist"><div class="sec" style="margin-top:0">ON YOUR COUNTER ('+D.stock.length+')</div>'+(D.stock.length?D.stock.map(w=>'<div class="ci"><span>'+esc(title(w))+'<br><span style="color:var(--mute)">'+esc(w.core)+' &middot; '+w.price+' G</span></span><button data-rm="'+w.id+'">Remove</button></div>').join(""):'<div style="color:var(--mute);font-style:italic;font-size:14px">Nothing yet.</div>')+'</div>';
+ $("cores").innerHTML=D.cores.map(c=>'<span class="chip" data-core="'+esc(c)+'">'+esc(c)+'</span>').join("");
+ $("flex").innerHTML=D.flex.map(c=>'<span class="chip" data-flex="'+esc(c)+'">'+esc(c)+'</span>').join("");
+ $("lw").innerHTML=D.loreWoods.map(w=>'<option>'+esc(w)+'</option>').join("");
+ document.querySelectorAll("[data-core]").forEach(e=>e.onclick=()=>{C.core=e.dataset.core;upd();});
+ document.querySelectorAll("[data-flex]").forEach(e=>e.onclick=()=>{C.flex=e.dataset.flex;upd();});
+ document.querySelectorAll("[data-step]").forEach(e=>e.onclick=()=>{const k=e.dataset.step,d=Number(e.dataset.d);
+  if(k==="wood"){const i=D.woods.indexOf(C.wood);C.wood=D.woods[(i+d+D.woods.length)%D.woods.length];}
+  else{const n=k==="handle"?D.handles:D.finishes;C[k]=(C[k]+d+n)%n;}upd();});
+ document.querySelectorAll("[data-rm]").forEach(e=>e.onclick=()=>send("wm:manage",{action:"remove",id:e.dataset.rm}));
+ $("lw").onchange=()=>{C.loreWood=$("lw").value;upd();};
+ $("len").oninput=()=>{C.length=D.lengths[Number($("len").value)];upd();};
+ $("price").oninput=()=>{C.price=Number($("price").value);};$("wname").oninput=()=>{C.name=$("wname").value;};
+ $("tryb").onclick=()=>send("wm:try",{wood:C.wood,woodFinish:C.woodFinish,handle:C.handle,handleFinish:C.handleFinish});
+ $("craft").onclick=()=>send("wm:craft",C);
+ $("price").value=C.price;$("wname").value=C.name;upd();}
+function stepper(label,k){return '<div class="step"><span>'+label+'</span><span><button data-step="'+k+'" data-d="-1">&lsaquo;</button><b id="v_'+k+'"></b><button data-step="'+k+'" data-d="1">&rsaquo;</button></span></div>';}
+function upd(){
+ $("v_wood").textContent=(D.woods.indexOf(C.wood)+1)+"/"+D.woods.length;$("v_woodFinish").textContent=(C.woodFinish+1)+"/"+D.finishes;
+ $("v_handle").textContent=(C.handle+1)+"/"+D.handles;$("v_handleFinish").textContent=(C.handleFinish+1)+"/"+D.finishes;
+ document.querySelectorAll("[data-core]").forEach(e=>e.classList.toggle("on",e.dataset.core===C.core));
+ document.querySelectorAll("[data-flex]").forEach(e=>e.classList.toggle("on",e.dataset.flex===C.flex));
+ $("lw").value=C.loreWood;$("len").value=Math.max(0,D.lengths.indexOf(C.length));$("lenv").textContent=C.length+'"';
+ $("stage").innerHTML=wandSVG(C,330);
+ $("desc").textContent=C.length+" inches, "+C.loreWood+" with a "+C.core+" core, "+C.flex.toLowerCase()+".";}
+window.addEventListener("wm:data",e=>{D=e.detail;if(D.mode==="bench")bench();else counter();$("gal").textContent=D.galleons;msg();});
+$("close").onclick=()=>send("wm:close",null);
+window.addEventListener("keydown",e=>{if(e.key==="Escape")send("wm:close",null);});
+send("wm:ready",null);
+</script></body></html>

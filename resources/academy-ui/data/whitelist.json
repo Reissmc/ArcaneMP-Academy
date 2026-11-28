@@ -38,15 +38,12 @@
       "by": "web:reiss",
       "at": "2026-11-28T18:10:24.679Z",
       "via": "code"
+    },
+    "mightysatsuma48": {
+      "by": "flamingdelta",
+      "at": "2026-11-28T18:43:13.399Z",
+      "via": "code"
     }
   },
-  "pending": {
-    "M2YZ4B": {
-      "account": "mightysatsuma48",
-      "at": "2026-11-28T18:29:11.033Z",
-      "last": "2026-11-28T18:33:04.682Z",
-      "tries": 8,
-      "hwid": "314951844"
-    }
-  }
+  "pending": {}
 }

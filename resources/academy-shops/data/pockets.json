@@ -1,9 +1,10 @@
 {
  "reiss1892": {
-  "ChocolateFrog": 1,
+  "ChocolateFrog": 0,
   "CauldronCake": 4
  },
  "mortica_": {
   "FizzingWhizbee": 1
- }
+ },
+ "startedcoast": {}
 }

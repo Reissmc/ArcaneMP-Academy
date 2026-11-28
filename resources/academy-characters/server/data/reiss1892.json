@@ -51,16 +51,16 @@
     "formerStudent": true,
     "completedAt": "2026-11-28T15:42:14.099Z"
   },
-  "hunger": 64,
+  "hunger": 76,
   "createdAt": "2026-11-28T15:25:25.758Z",
   "occupation": "Professor",
   "backstory": "Headmaster",
-  "heightRoll": 9,
+  "heightRoll": 8,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 385766.5,
-    "y": -510017.75,
-    "z": -83525,
-    "yaw": -176.09821846445152
+    "x": 385186.25,
+    "y": -510026.25,
+    "z": -83505,
+    "yaw": 142.36040343652516
   }
 }

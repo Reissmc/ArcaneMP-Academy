@@ -302,3 +302,13 @@ Events.on("academy:galleons:refund", (nick, amount) => {
     if (Number.isFinite(n) && n > 0) addGalleons(nick, n);
 });
 // ===== /CLOTHES_BRIDGE =====
+
+// ===== WANDMAKER_BRIDGE_V1: a wand bought from the player wand shop becomes this character's wand =====
+Events.on("academy:galleons:setwand", (nick, rec) => {
+    try {
+        if (!rec || !/^T\d{3}_M\d{2}_H\d{3}_M\d{2}$/.test(String(rec.style || ""))) return;
+        wands[key(nick)] = Object.assign({}, rec, { bought: rec.bought || new Date().toISOString() });
+        saveWands();
+        saveWandToCharacter(nick, rec.style);
+    } catch (e) { console.error("[academy-galleons] setwand failed:", e.message); }
+});
