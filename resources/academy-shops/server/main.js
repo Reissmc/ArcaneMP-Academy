@@ -190,7 +190,7 @@ Events.onClient("academy:shops:buy", (player, p) => {
     const mine = myPockets(player.nickname); mine[it.id] = (mine[it.id] || 0) + qty; writeJson(POCKETS_FILE, pockets);
     busy.delete(player.id);
     console.log(TAG + " " + player.nickname + " bought " + qty + "x " + it.id + " at " + k + " for " + cost);
-    back("You bought " + (qty > 1 ? qty + " " : "") + it.name + " for " + cost + " Galleons. " + (it.kind === "sweet" ? "Eat it from your pockets (/pockets)." : "Use it from your pockets (/pockets)."));
+    back("You bought " + (qty > 1 ? qty + " " : "") + it.name + " for " + cost + " Galleons. " + (it.kind === "sweet" ? "It's in your satchel." : "It's in your satchel."));
   });
 });
 
@@ -262,3 +262,10 @@ Events.onClient("academy:shops:aimed", (player, p) => {
 });
 
 console.log(TAG + " Ready. Clerks set: " + (Object.keys(spots).join(", ") || "none") + ".");
+
+// Used from the satchel (academy-inventory).
+Events.on("academy:shops:bagUse", (nick, id) => {
+  const p = online().find((o) => key(o.nickname) === key(nick)); if (!p) return;
+  const msg = useItem(p, String(id));
+  if (msg) { try { p.emit("academy:inv:result", JSON.stringify({ ok: !/don't|first|nobody/.test(msg), message: msg })); } catch (_) {} }
+});

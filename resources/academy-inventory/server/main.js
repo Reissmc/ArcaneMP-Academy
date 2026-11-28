@@ -141,6 +141,13 @@ function sendData(player, note) {
             usable: usable(r, cat), tool: cat === "tools" && r.kind === "tool"
         };
     });
+    // SHOPS_POCKETS_V1: sweets and joke items bought in Hogsmeade (kept by academy-shops) show in the satchel.
+    try {
+        const pk = (readJson(path.join(RES, "academy-shops", "data", "pockets.json"), {}) || {})[key(player.nickname)] || {};
+        let n = items.length;
+        for (const [id, c] of Object.entries(pk)) if (c > 0) items.push({ idx: n++, itemId: "shop:" + id, name: prettyName(id), count: c, cat: "potions",
+            holder: "Pockets", variation: "", equipped: false, slot: null, rarity: "", stats: null, usable: true, tool: false });
+    } catch (_) {}
     const near = online().filter(o => o.id !== player.id && dist(o, player) <= GIVE_RANGE_CM).map(o => o.nickname);
     try {
         player.emit("academy:inv:data", JSON.stringify({ items, wand: wandInfo(player.nickname), galleons: galleons(player.nickname), near, note: note || "" }));
@@ -245,6 +252,10 @@ function refreshLook(player) {
     }, 300);
 }
 Events.onClient("academy:inv:action", (player, raw) => {
+    { const rq = parse(raw); if (String(rq.itemId || "").startsWith("shop:")) {
+        if (rq.action === "use") { Events.emit("academy:shops:bagUse", player.nickname, String(rq.itemId).slice(5)); setTimeout(() => sendData(player), 300); }
+        else reply(player, false, "Sweets and joke items can only be used.");
+        return; } }
     const req = parse(raw), row = findRow(player, req);
     if (!row) { reply(player, false, "That item isn't in your bag any more."); return; }
     const cat = category(row);
