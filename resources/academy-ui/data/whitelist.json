@@ -35,5 +35,13 @@
       "via": "code"
     }
   },
-  "pending": {}
+  "pending": {
+    "RSSGNB": {
+      "account": "logistco",
+      "at": "2026-11-28T18:00:09.506Z",
+      "last": "2026-11-28T18:00:09.506Z",
+      "tries": 1,
+      "hwid": "1711846478"
+    }
+  }
 }
