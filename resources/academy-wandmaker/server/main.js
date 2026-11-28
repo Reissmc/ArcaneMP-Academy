@@ -65,6 +65,16 @@ function applyWand(player, style, cb) {
     cb(null, back === style);
   });
 }
+// WAND_REDRAW_V1: the game only redraws the wand in hand when the look and inventory are re-applied (like rejoining).
+function redraw(player) {
+  setTimeout(() => {
+    if (player.connected === false) return;
+    let look = null; try { look = player.getLook(); if (typeof look === "string") look = JSON.parse(look); } catch (_) {}
+    const again = () => { try { player.inventory.replace(player.inventory.list(), () => {}); } catch (_) {} };
+    if (!look) return again();
+    try { player.setLook(look, () => setTimeout(again, 250)); } catch (_) { again(); }
+  }, 600);
+}
 const currentStyle = (player) => { try { return (player.getLook() || {}).wandStyle || null; } catch (_) { return null; } };
 
 // ---- what the client is told ----
@@ -164,6 +174,7 @@ Events.onClient("academy:wandmaker:buy", (p, d) => {
         loreWood: w.loreWood, core: w.core, flex: w.flex, length: w.length, maker: shop.owner, name: w.name || "", bought: new Date().toISOString() };
       try { Events.emit("academy:galleons:setwand", p.nickname, record); } catch (_) {}
       credit(shop.owner, w.price);
+      redraw(p);
       shop.sales.unshift({ at: new Date().toISOString(), buyer: charName(p.nickname), price: w.price, wand: w.length + "\" " + w.loreWood + ", " + w.core }); shop.sales = shop.sales.slice(0, 50); save();
       const o = findOnline(shop.owner); if (o) say(o, charName(p.nickname) + " bought your " + w.length + "\" " + w.loreWood + " wand for " + w.price + " Galleons.");
       console.log(TAG + " " + p.nickname + " bought " + w.id + " " + w.style + " for " + w.price);

@@ -58,5 +58,19 @@
   "core": "Unicorn Hair",
   "flex": "Unyielding",
   "length": "14"
+ },
+ "reiss1892": {
+  "style": "T003_M00_H013_M02",
+  "wood": 3,
+  "woodFinish": 0,
+  "handle": 13,
+  "handleFinish": 2,
+  "loreWood": "Ebony",
+  "core": "Dragon Heartstring",
+  "flex": "Unyielding",
+  "length": "14½",
+  "maker": "startedcoast",
+  "name": "Daemon's wand",
+  "bought": "2026-11-28T18:55:21.779Z"
  }
 }

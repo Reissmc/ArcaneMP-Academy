@@ -11,6 +11,13 @@
   "z": -83610
  },
  "stock": [],
- "sales": [],
- "seq": 0
+ "sales": [
+  {
+   "at": "2026-11-28T18:55:21.780Z",
+   "buyer": "Daemon Hawthorn",
+   "price": 200,
+   "wand": "14½\" Ebony, Dragon Heartstring"
+  }
+ ],
+ "seq": 1
 }
