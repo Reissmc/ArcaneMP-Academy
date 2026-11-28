@@ -9,19 +9,16 @@
     "lesson": "Admin Menu",
     "at": "2026-11-28T10:38:50.629Z"
    }
-  ],
-  "mortica_": [
-   {
-    "spell": "Spell_Expulso",
-    "name": "Expulso",
-    "by": "Cornelius Blackthorne",
-    "byNick": "reiss1892",
-    "lesson": "Admin Menu",
-    "at": "2026-11-28T10:38:50.629Z"
-   }
   ]
  },
  "done": [
+  {
+   "student": "mortica_",
+   "spell": "Spell_Expulso",
+   "by": "reiss1892",
+   "at": "2026-11-28T13:21:29.504Z",
+   "score": 78
+  },
   {
    "student": "reiss1892",
    "spell": "Spell_Expulso",
