@@ -413,5 +413,33 @@
   "z": 217,
   "yaw": 48,
   "map": "Sil_LondonDungeon_DungeonMap"
+ },
+ "ollivander": {
+  "x": 4153.5,
+  "y": 7033.75,
+  "z": 200,
+  "yaw": 141,
+  "map": "Sil_LondonDungeon_DungeonMap"
+ },
+ "outside": {
+  "x": 4587.75,
+  "y": 6332.75,
+  "z": 193,
+  "yaw": -46,
+  "map": "Sil_LondonDungeon_DungeonMap"
+ },
+ "portkey2": {
+  "x": 4564.5,
+  "y": 6020.25,
+  "z": 212,
+  "yaw": -149,
+  "map": "Sil_LondonDungeon_DungeonMap"
+ },
+ "boathouse": {
+  "x": 374707.75,
+  "y": -469698,
+  "z": -89599,
+  "yaw": 80,
+  "map": "Overland"
  }
 }
