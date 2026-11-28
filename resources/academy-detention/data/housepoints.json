@@ -1,11 +1,21 @@
 {
  "totals": {
-  "Gryffindor": 50,
+  "Gryffindor": 0,
   "Hufflepuff": 0,
   "Ravenclaw": 0,
   "Slytherin": 0
  },
  "log": [
+  {
+   "at": "2026-11-28T19:08:34.291Z",
+   "house": "Gryffindor",
+   "amount": -50,
+   "target": null,
+   "targetNick": null,
+   "by": "Robert Thorsby",
+   "byNick": "flamingdelta",
+   "reason": "50 points"
+  },
   {
    "at": "2026-11-28T15:55:15.018Z",
    "house": "Gryffindor",

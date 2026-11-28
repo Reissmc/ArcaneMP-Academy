@@ -1,6 +1,29 @@
 {
  "exams": [
   {
+   "id": "mx0sg34icbtx",
+   "by": "flamingdelta",
+   "byName": "Robert Thorsby",
+   "created": "2026-11-28T19:13:26.994Z",
+   "open": false,
+   "course": "Magical Theory",
+   "title": "Magical Theory 102: The Principles of Spellcasting – Understanding Intention and",
+   "year": 1,
+   "questions": [
+    {
+     "q": "What is the meaning of intention when performing a spell?",
+     "type": "mc",
+     "options": [
+      "Moving your wand as quickly as possible",
+      "Knowing what you want your spell to accomplish",
+      "Memorizing the spell's incantation",
+      "Casting a spell without preparation"
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
    "id": "mx0s2et2ft4e",
    "by": "flamingdelta",
    "byName": "Robert Thorsby",

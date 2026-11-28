@@ -16,6 +16,15 @@
  "active": {},
  "log": [
   {
+   "at": "2026-11-28T19:08:34.291Z",
+   "type": "points",
+   "target": "Gryffindor",
+   "by": "Robert Thorsby",
+   "amount": -50,
+   "house": "Gryffindor",
+   "reason": "50 points"
+  },
+  {
    "at": "2026-11-28T15:55:15.018Z",
    "type": "points",
    "target": "Thorleif Odinson",

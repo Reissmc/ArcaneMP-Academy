@@ -60,17 +60,17 @@
   "length": "14"
  },
  "reiss1892": {
-  "style": "T003_M00_H013_M02",
-  "wood": 3,
+  "style": "T011_M00_H001_M00",
+  "wood": 11,
   "woodFinish": 0,
-  "handle": 13,
-  "handleFinish": 2,
-  "loreWood": "Ebony",
+  "handle": 1,
+  "handleFinish": 0,
+  "loreWood": "Holly",
   "core": "Dragon Heartstring",
-  "flex": "Unyielding",
+  "flex": "Supple",
   "length": "14½",
   "maker": "startedcoast",
-  "name": "Daemon's Wand",
-  "bought": "2026-11-28T19:00:26.594Z"
+  "name": "",
+  "bought": "2026-11-28T19:13:17.519Z"
  }
 }

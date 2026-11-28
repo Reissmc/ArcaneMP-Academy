@@ -37,7 +37,7 @@
       "pitch": 0,
       "tone": 0
     },
-    "wandStyle": "T003_M00_H013_M02"
+    "wandStyle": "T011_M00_H001_M00"
   },
   "sorting": {
     "personality": {
@@ -52,7 +52,7 @@
     "formerStudent": true,
     "completedAt": "2026-11-28T15:42:14.099Z"
   },
-  "hunger": 59,
+  "hunger": 54,
   "createdAt": "2026-11-28T15:25:25.758Z",
   "occupation": "Professor",
   "backstory": "Headmaster",
@@ -61,7 +61,7 @@
     "areaId": "Overland",
     "x": 385492,
     "y": -509882.5,
-    "z": -83508.5,
-    "yaw": -167.21805729808617
+    "z": -83512.5,
+    "yaw": -167.17557352144868
   }
 }
