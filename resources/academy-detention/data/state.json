@@ -16,6 +16,15 @@
  "active": {},
  "log": [
   {
+   "at": "2026-11-28T15:55:15.018Z",
+   "type": "points",
+   "target": "Thorleif Odinson",
+   "by": "Thorleif Odinson",
+   "amount": 50,
+   "house": "Gryffindor",
+   "reason": "outstanding performance"
+  },
+  {
    "at": "2026-11-28T09:49:19.020Z",
    "type": "points",
    "target": "Gryffindor",

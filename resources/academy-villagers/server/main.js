@@ -32,3 +32,28 @@ Events.on("chatCommand", (p, message, command) => {
     if (a === "on" || a === "off") { cfg.on = a === "on"; save(); online().forEach(push); say("Hogsmeade villagers are now " + a.toUpperCase() + "."); return; }
     say("Hogsmeade villagers are " + (cfg.on ? "ON" : "OFF") + ". Use /villagers on or /villagers off.");
 });
+
+// HERB_PROBE_V1 (temporary)
+(function(){
+  function d(o){ if(!o) return "undefined"; const s=new Set(); let p=o; while(p&&p!==Object.prototype){ Object.getOwnPropertyNames(p).forEach(k=>s.add(k)); p=Object.getPrototypeOf(p);} return [...s].map(k=>{try{const v=o[k];return typeof v==="function"?k+"("+v.length+")":k+":"+typeof v;}catch(e){return k;}}).join(", "); }
+  try { console.log("[HERBPROBE] server Herbology = " + d(typeof Herbology!=="undefined"?Herbology:null)); } catch(e){ console.log("[HERBPROBE] err "+e); }
+  Events.onClient("herb:probe", (player, p) => {
+    const t = JSON.stringify(p).slice(0, 900);
+    console.log("[HERBPROBE] " + player.nickname + " " + t);
+    try { Chat.sendToPlayer(player, "[herb] " + t.slice(0, 300)); } catch(e){}
+  });
+})();
+
+// HERB_PROBE_V2 (temporary)
+Events.on("chatCommand", (player, message, command, args) => {
+  if (String(command).toLowerCase() !== "herbprobe") return;
+  const out = [], P = player.position, s = (v) => { try { return JSON.stringify(v); } catch (e) { return String(v); } };
+  const t = (label, fn) => { try { const r = fn(); out.push(label + " = " + s(r).slice(0, 400)); return r; } catch (e) { out.push(label + " ERR " + e); } };
+  out.push("pos = " + s(P));
+  t("list()", () => Herbology.list());
+  const u1 = t("uidAt(x,y,z)", () => Herbology.uidAt(P.x, P.y, P.z));
+  t("uidAt({pos})", () => Herbology.uidAt(P));
+  if (u1 != null) t("get(uid)", () => Herbology.get(u1));
+  out.forEach((l) => console.log("[HERBPROBE] " + l));
+  out.forEach((l) => player.sendChat("[herb] " + l.slice(0, 250)));
+});

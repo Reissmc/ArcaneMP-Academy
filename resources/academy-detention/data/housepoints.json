@@ -1,11 +1,21 @@
 {
  "totals": {
-  "Gryffindor": 0,
+  "Gryffindor": 50,
   "Hufflepuff": 0,
   "Ravenclaw": 0,
   "Slytherin": 0
  },
  "log": [
+  {
+   "at": "2026-11-28T15:55:15.018Z",
+   "house": "Gryffindor",
+   "amount": 50,
+   "target": "Thorleif Odinson",
+   "targetNick": "thorleif_odinson",
+   "by": "Thorleif Odinson",
+   "byNick": "thorleif_odinson",
+   "reason": "outstanding performance"
+  },
   {
    "at": "2026-11-28T09:49:19.020Z",
    "house": "Gryffindor",
