@@ -74,6 +74,19 @@
       "stats": null
     },
     {
+      "itemId": "Dittany_Seed",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Hand_020_Rare",
       "holder": "ActorBackpack",
       "variation": "0695237fdc6c498894e68e012a2569eb",
