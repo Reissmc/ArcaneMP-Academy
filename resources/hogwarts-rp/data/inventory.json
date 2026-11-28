@@ -2306,6 +2306,26 @@
   ],
   "startedcoast": [
     {
+      "itemId": "Back_096_Rare",
+      "holder": "ActorBackpack",
+      "variation": "53639b8ed96f4bc2abd9486c8e757362",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "BroomWildFire",
       "holder": "ActiveBroom",
       "variation": "",
@@ -2317,7 +2337,28 @@
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": null
+    },
+    {
+      "itemId": "Outfit_067_Common",
+      "holder": "ActorBackpack",
+      "variation": "c355df18453349878f79b80ab35927e4",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     }
   ],
-  "mightysatsuma48": []
+  "mightysatsuma48": [],
+  "reiss1892#slot2": []
 }

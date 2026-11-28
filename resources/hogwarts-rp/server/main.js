@@ -339,3 +339,21 @@ function flooCurfewBlocked(player) {
         return true;
     } catch (_) { return false; }
 }
+
+// ===== ALT_BAGS_V1: each character keeps their own satchel (swapped when you change character) =====
+Events.on("academy:alt:switch", (nick, fromSlot, toSlot) => {
+  try {
+    const n = String(nick || "").trim().toLowerCase();
+    const p = PlayerManager.getAll().find(x => String(x.nickname || "").trim().toLowerCase() === n);
+    const acc = p ? account(p) : n;
+    let current = state.inventory[acc];
+    if (p) { try { current = p.inventory.list(); } catch (_) {} }
+    if (Array.isArray(current)) state.inventory[acc + "#slot" + fromSlot] = current; else delete state.inventory[acc + "#slot" + fromSlot];
+    const next = state.inventory[acc + "#slot" + toSlot];
+    state.inventory[acc] = Array.isArray(next) ? next : [];
+    delete state.inventory[acc + "#slot" + toSlot];
+    save("inventory");
+    if (p) p.inventory.replace(state.inventory[acc], e => { if (e) console.warn("[hogwarts-rp] alt bag swap failed", e.code); });
+    console.log("[hogwarts-rp] satchel swapped for " + acc + ": slot " + fromSlot + " -> " + toSlot);
+  } catch (e) { console.warn("[hogwarts-rp] alt bag swap error", e && e.message); }
+});
