@@ -1,42 +1,43 @@
 {
-  "first": "chris",
-  "last": "treewood",
+  "first": "Paul",
+  "last": "Rootwell",
   "age": 11,
   "look": {
+    "faceGear": "GA_Face_004",
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHairColor": "#1c1410",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_132",
-      "GA_Hand_023",
-      "GA_Head_035",
-      "GA_Neck_062",
-      "GA_Outfit_111"
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
     "house": "Unaffiliated",
     "name": {
-      "first": "chris",
-      "last": "treewood"
+      "first": "Paul",
+      "last": "Rootwell"
     },
     "presets": {
-      "browColour": "EyebrowColorMale007",
-      "browShape": "EyebrowMale004",
-      "eyeColour": "EyeColorMale008",
-      "faceShape": "FaceMale001",
-      "hairColour": "HairColorMale007",
-      "hairStyle": "HairMale001",
+      "browColour": "EyebrowColorMale012",
+      "browShape": "EyebrowMale011",
+      "eyeColour": "EyeColorMale011",
+      "faceShape": "RomanHead",
+      "hairColour": "HairColorMale010",
+      "hairStyle": "HairMale045",
       "marking0": "MarkingMale000d",
       "marking1": "MarkingMale001a",
       "marking2": "MarkingMale002a",
       "marking3": "MarkingMale003a",
-      "skin": "SkinColorMale001"
+      "skin": "SkinColorMale006"
     },
     "pronoun": "wizard",
     "version": 7,
     "voice": {
       "pitch": 0,
       "tone": 0
-    }
+    },
+    "wandStyle": "T014_M00_H009_M00"
   },
   "sorting": {
     "personality": {
@@ -45,20 +46,21 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-11-28T22:45:14.769Z"
+    "house": "Gryffindor",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-26T16:45:39.744Z",
+    "completedAt": "2026-11-26T16:49:11.325Z"
   },
   "hunger": 0,
-  "createdAt": "2026-11-28T22:45:14.769Z",
+  "createdAt": "2026-11-26T16:45:39.744Z",
   "occupation": "Student",
   "backstory": "",
-  "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369998.25,
-    "y": -464840.75,
-    "z": -86594.5,
-    "yaw": 104.68956740901953
-  }
+    "x": 369124.25,
+    "y": -449516,
+    "z": -81866,
+    "yaw": 73.30859111647611
+  },
+  "heightRoll": 9
 }

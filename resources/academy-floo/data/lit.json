@@ -61,7 +61,17 @@
   "FT_Hogsmeade_West"
  ],
  "viking0355": [
-  "FT_HW_Boathouse"
+  "FT_HW_FlyingClass",
+  "FT_HW_GreatHall",
+  "FT_HW_Greenhouses",
+  "FT_HW_MagicalCreatures",
+  "FT_Hogsmeade_North",
+  "FT_HW_FigClass",
+  "FT_HW_DadaClass",
+  "FT_HW_TransfigurationClass",
+  "FT_HW_PotionsClass",
+  "FT_HW_RoomOfRequirement",
+  "FT_Hogsmeade_South"
  ],
  "flamingdelta": [
   "FT_HW_GreatHall",
@@ -121,17 +131,7 @@
   "FT_HW_RoomOfRequirement"
  ],
  "mortica_#slot2": [],
- "viking0355#slot1": [
-  "FT_HW_FlyingClass",
-  "FT_HW_GreatHall",
-  "FT_HW_Greenhouses",
-  "FT_HW_MagicalCreatures",
-  "FT_Hogsmeade_North",
-  "FT_HW_FigClass",
-  "FT_HW_DadaClass",
-  "FT_HW_TransfigurationClass",
-  "FT_HW_PotionsClass",
-  "FT_HW_RoomOfRequirement",
-  "FT_Hogsmeade_South"
+ "viking0355#slot2": [
+  "FT_HW_Boathouse"
  ]
 }

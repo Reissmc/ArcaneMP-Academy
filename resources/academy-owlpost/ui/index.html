@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:rgba(6,4,8,.72);font-family:'Cormorant Garamond',Georgia,serif;color:#2e1d0c}
+#win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1400px,94vw);height:min(860px,90vh);display:grid;grid-template-columns:250px 400px 1fr;
+ background:#1a120c;border:2px solid #3a2410;box-shadow:0 0 0 3px #8a6a34,0 0 0 6px #120c06,0 40px 90px rgba(0,0,0,.8)}
+/* sidebar */
+#side{background:linear-gradient(180deg,#2a1c12,#1a110a);border-right:2px solid #3a2410;padding:26px 18px;display:flex;flex-direction:column;gap:10px;color:#ecdcb4}
+.brand{text-align:center;margin-bottom:14px}
+.brand svg{width:88px;height:88px}
+.brand h1{margin:6px 0 0;font:700 26px 'Cinzel',serif;letter-spacing:4px;color:#e8c983}
+.brand small{font:italic 600 16px 'Cormorant Garamond',serif;color:#b59d70}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 16px;cursor:pointer;background:none;border:1px solid rgba(200,160,90,.25);color:#e6d4aa;font:600 21px 'Cormorant Garamond',serif;text-align:left}
+.nav:hover{background:rgba(200,160,90,.1)}.nav.on{background:linear-gradient(180deg,#e4c37c,#b48a44);color:#2a1808;border-color:#f6dc98}
+.nav i{font-style:normal;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#8e1b2a;color:#fff1d6;font:700 14px Georgia,serif;display:grid;place-items:center}
+.nav i:empty{display:none}
+.write{margin-top:8px;padding:14px;cursor:pointer;font:700 19px 'Cinzel',serif;letter-spacing:2px;color:#ffe9c0;background:linear-gradient(180deg,#8e2a22,#5a1610);border:2px solid #1a0806;box-shadow:inset 0 0 0 2px #d48a6a}
+.write:hover{filter:brightness(1.12)}
+.me{margin-top:auto;font:italic 600 17px 'Cormorant Garamond',serif;color:#b59d70;text-align:center}
+.me b{display:block;font:700 18px 'Cinzel',serif;color:#e8c983;font-style:normal;letter-spacing:1px}
+/* list */
+#list{background:linear-gradient(180deg,#e9dcb9,#dccb9f);border-right:2px solid #3a2410;overflow-y:auto}
+#list h2{position:sticky;top:0;margin:0;padding:18px 22px 14px;font:700 20px 'Cinzel',serif;letter-spacing:3px;color:#3e260c;background:linear-gradient(180deg,#e2d2a8,#d8c595);border-bottom:2px solid rgba(90,60,25,.4);z-index:1}
+.item{padding:14px 22px;border-bottom:1px solid rgba(110,80,40,.28);cursor:pointer;position:relative}
+.item:hover{background:rgba(160,120,60,.14)}.item.on{background:rgba(160,110,40,.26)}
+.item .f{font:700 21px 'Cormorant Garamond',serif;color:#24160a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:60px}
+.item .s{font:600 18px 'Cormorant Garamond',serif;color:#5a3e1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t{position:absolute;right:20px;top:16px;font:italic 600 15px 'Cormorant Garamond',serif;color:#7a5a34}
+.item.unread .f::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#8e1b2a;margin-right:8px;vertical-align:2px;box-shadow:0 0 0 2px rgba(142,27,42,.25)}
+.item.unread .s{color:#2e1d0c}
+.empty{padding:40px 26px;text-align:center;font:italic 600 20px 'Cormorant Garamond',serif;color:#6a4a24}
+/* reading / writing */
+#main{position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 15%,#f6ecd2,transparent 60%),radial-gradient(ellipse at 80% 90%,#d8c193,transparent 55%),linear-gradient(180deg,#eee2c2,#e0cfa4)}
+#main::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(110,70,20,.35)}
+.close{position:absolute;right:16px;top:12px;z-index:3;width:42px;height:42px;cursor:pointer;font:700 22px Georgia,serif;color:#3e260c;background:none;border:1.5px solid #8a6a34}
+.close:hover{background:rgba(140,100,40,.2)}
+.letter{position:absolute;inset:0;padding:46px 64px 40px;overflow-y:auto;z-index:2}
+.letter .hd{border-bottom:1.5px solid rgba(90,60,25,.45);padding-bottom:14px;margin-bottom:22px;padding-right:50px}
+.letter .sub{font:700 32px 'Cinzel',serif;color:#3a230b;letter-spacing:1px;line-height:1.15}
+.letter .meta{font:italic 600 19px 'Cormorant Garamond',serif;color:#6a4a24;margin-top:6px}
+.letter .body{font:500 25px/1.5 'Cormorant Garamond',serif;color:#24160a;white-space:pre-wrap;word-wrap:break-word}
+.letter .sign{margin-top:26px;font:italic 600 25px 'Cormorant Garamond',serif;color:#3e260c;text-align:right}
+.seal{width:70px;height:70px;border-radius:50%;margin:30px auto 0;display:grid;place-items:center;font:700 26px 'Cinzel',serif;color:#f5c7b8;
+ background:radial-gradient(circle at 35% 30%,#c0392b,#7d1a12 70%);box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 4px rgba(255,160,140,.25)}
+.acts{display:flex;gap:12px;margin-top:28px}
+.btn{height:50px;padding:0 24px;cursor:pointer;font:600 21px 'Cormorant Garamond',serif;letter-spacing:1px;color:#f2e2bc;background:linear-gradient(180deg,#4a3420,#2a1c10);border:2px solid #1a0f06;box-shadow:inset 0 0 0 2px #8a6a3a}
+.btn:hover{filter:brightness(1.15)}
+.btn.gold{color:#3a240c;background:linear-gradient(180deg,#e4c37c,#b48a44);box-shadow:inset 0 0 0 2px #f6dc98}
+.btn.red{color:#ffe1da;background:linear-gradient(180deg,#a8483a,#6e2419);box-shadow:inset 0 0 0 2px #f3b4a5}
+.idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2;font:italic 600 24px 'Cormorant Garamond',serif;color:#6a4a24}
+.idle svg{width:150px;height:150px;opacity:.55;display:block;margin:0 auto 12px}
+/* compose */
+label.l{display:block;margin:16px 0 6px;font:700 14px 'Cinzel',serif;letter-spacing:2px;color:#5a3e1e}
+.to{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:50px;padding:6px 8px;background:rgba(255,250,235,.7);border:1.5px solid #8a6a34;position:relative}
+.to input{flex:1;min-width:160px;border:0;background:none;outline:none;font:600 21px 'Cormorant Garamond',serif;color:#24160a;padding:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font:600 18px 'Cormorant Garamond',serif;background:#d9bf86;border:1px solid #8a6a34;color:#2e1d0c}
+.chip b{cursor:pointer;font:700 15px Georgia,serif;color:#8e1b2a}
+.sugg{position:absolute;left:-1.5px;right:-1.5px;top:100%;max-height:260px;overflow-y:auto;background:#f4ead0;border:1.5px solid #8a6a34;z-index:5;display:none;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.sugg.on{display:block}
+.sugg div{padding:9px 14px;cursor:pointer;font:600 20px 'Cormorant Garamond',serif;display:flex;justify-content:space-between}
+.sugg div:hover,.sugg div.hl{background:#dcc48e}
+.sugg small{font:italic 600 16px 'Cormorant Garamond',serif;color:#6a4a24}
+.groups{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.groups span{padding:5px 12px;cursor:pointer;font:600 18px 'Cormorant Garamond',serif;border:1px solid #8a6a34;background:rgba(255,250,235,.45)}
+.groups span:hover{background:#e3cd98}.groups span.on{background:#6e4a22;color:#f6e6c0;border-color:#3a2410}
+input.subj,textarea{width:100%;padding:10px 12px;font:600 22px 'Cormorant Garamond',serif;color:#24160a;background:rgba(255,250,235,.7);border:1.5px solid #8a6a34;outline:none}
+textarea{height:250px;resize:none;font:500 23px/1.45 'Cormorant Garamond',serif}
+input.subj:focus,textarea:focus{border-color:#3e260c}
+.count{text-align:right;font:italic 600 15px 'Cormorant Garamond',serif;color:#7a5a34}
+.msg{margin-left:auto;align-self:center;font:italic 700 19px 'Cormorant Garamond',serif;color:#8e1b2a}
+.msg.ok{color:#2f6a2a}
+/* owl flight */
+#flight{position:absolute;left:-180px;top:40%;width:150px;z-index:10;pointer-events:none;opacity:0}
+#flight.go{animation:fly 2.2s ease-in forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,40px) scale(.8)}12%{opacity:1}100%{opacity:0;transform:translate(1700px,-320px) scale(1.15)}}
+.hc-G{color:#8e1b1b}.hc-H{color:#9a7a10}.hc-R{color:#1f3f8a}.hc-S{color:#1d6a3a}
+#list::-webkit-scrollbar,.letter::-webkit-scrollbar,.sugg::-webkit-scrollbar{width:8px}
+#list::-webkit-scrollbar-thumb,.letter::-webkit-scrollbar-thumb,.sugg::-webkit-scrollbar-thumb{background:rgba(110,75,30,.45)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="owl" viewBox="0 0 100 100"><g fill="currentColor">
+<path d="M50 14c-14 0-26 8-29 20l-7-12 2 18C11 47 10 56 12 64c4 18 20 28 38 28s34-10 38-28c2-8 1-17-4-24l2-18-7 12C76 22 64 14 50 14z" opacity=".9"/>
+<circle cx="36" cy="44" r="11" fill="#f4e6c4"/><circle cx="64" cy="44" r="11" fill="#f4e6c4"/>
+<circle cx="36" cy="44" r="5" fill="#1a110a"/><circle cx="64" cy="44" r="5" fill="#1a110a"/>
+<path d="M50 50l-5 8h10z" fill="#d9a441"/>
+<path d="M30 66c6 4 13 6 20 6s14-2 20-6M33 75c5 3 11 4 17 4s12-1 17-4" stroke="#f4e6c4" stroke-width="2" fill="none" opacity=".6"/>
+</g></symbol>
+<symbol id="owlfly" viewBox="0 0 200 120"><g fill="#3a2a1c">
+<path d="M100 40c-10 0-18 7-18 18 0 14 8 26 18 26s18-12 18-26c0-11-8-18-18-18z"/>
+<path d="M84 52C64 30 34 22 6 30c22 6 40 18 56 34 8 6 16 6 22 2zM116 52c20-22 50-30 78-22-22 6-40 18-56 34-8 6-16 6-22 2z"/>
+<circle cx="93" cy="55" r="4" fill="#f4e6c4"/><circle cx="107" cy="55" r="4" fill="#f4e6c4"/>
+<rect x="88" y="84" width="24" height="16" rx="2" fill="#efe0b8" stroke="#6a4a24" stroke-width="2"/><circle cx="100" cy="92" r="4" fill="#a8302a"/></g></symbol>
+</defs></svg>
+
+<div id="win">
+  <aside id="side">
+    <div class="brand"><svg style="color:#c9a25a"><use href="#owl"/></svg><h1>OWL POST</h1><small>Hogwarts Owlery</small></div>
+    <button class="nav on" data-box="inbox">Inbox <i id="nIn"></i></button>
+    <button class="nav" data-box="sent">Sent Letters <i></i></button>
+    <button class="write" id="writeBtn">WRITE A LETTER</button>
+    <div class="me" id="me"></div>
+  </aside>
+  <section id="list"></section>
+  <section id="main"><button class="close" id="closeBtn">✕</button><div id="pane"></div></section>
+</div>
+<svg id="flight"><use href="#owlfly"/></svg>
+
+<script>
+const $=id=>document.getElementById(id);
+const send=(n,d)=>{if(typeof callEvent==="function")callEvent(n,JSON.stringify(d||{}));};
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):v}catch(_){return null}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const HC={Gryffindor:"G",Hufflepuff:"H",Ravenclaw:"R",Slytherin:"S"};
+let D={inbox:[],sent:[],directory:[],houses:[]},box="inbox",sel=null,mode="idle",draft=null;
+
+function when(t){const d=new Date(t),n=new Date();const same=d.toDateString()===n.toDateString();
+  return same?d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});}
+function full(t){return new Date(t).toLocaleString("en-GB",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});}
+
+function renderSide(){
+  const n=D.inbox.filter(x=>!x.read).length;$("nIn").textContent=n||"";
+  document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("on",b.dataset.box===box&&mode!=="write"));
+  $("me").innerHTML='Writing as<b>'+esc(D.me||"")+'</b>'+(D.house?esc(D.house):"");
+}
+function renderList(){
+  const L=box==="inbox"?D.inbox:D.sent;
+  let h='<h2>'+(box==="inbox"?"INBOX":"SENT LETTERS")+'</h2>';
+  if(!L.length)h+='<div class="empty">'+(box==="inbox"?"No owls yet. Your letters will land here.":"You haven't sent any letters yet.")+'</div>';
+  for(const l of L){
+    const who=box==="inbox"?l.from:("To: "+l.to);
+    h+='<div class="item'+(box==="inbox"&&!l.read?" unread":"")+(sel===l.id&&mode==="read"?" on":"")+'" data-id="'+l.id+'"><div class="f">'+esc(who)+'</div><div class="s">'+esc(l.subject)+'</div><div class="t">'+when(l.at)+'</div></div>';
+  }
+  $("list").innerHTML=h;
+  $("list").querySelectorAll(".item").forEach(e=>e.onclick=()=>openLetter(Number(e.dataset.id)));
+}
+function idle(){mode="idle";$("pane").innerHTML='<div class="idle"><div><svg style="color:#6a4a24"><use href="#owl"/></svg>Choose a letter to read,<br>or write one of your own.</div></div>';}
+function openLetter(id){
+  const L=box==="inbox"?D.inbox:D.sent,l=L.find(x=>x.id===id);if(!l)return idle();
+  sel=id;mode="read";
+  if(box==="inbox"&&!l.read){l.read=true;send("owl:read",{id});}
+  const hc=l.fromHouse?' class="hc-'+HC[l.fromHouse]+'"':"";
+  $("pane").innerHTML='<div class="letter"><div class="hd"><div class="sub">'+esc(l.subject)+'</div><div class="meta">From <b'+hc+'>'+esc(l.from)+'</b>'+(l.fromHouse?" of "+esc(l.fromHouse):"")+' &nbsp;·&nbsp; To '+esc(l.to)+'<br>'+full(l.at)+'</div></div>'+
+    '<div class="body">'+esc(l.body)+'</div><div class="sign">— '+esc(l.from)+'</div><div class="seal">'+esc((l.from||"?").charAt(0))+'</div>'+
+    '<div class="acts">'+(box==="inbox"?'<button class="btn gold" id="rep">Reply</button>':'')+'<button class="btn red" id="del">Burn letter</button></div></div>';
+  if($("rep"))$("rep").onclick=()=>compose({to:[l.from],subject:/^re:/i.test(l.subject)?l.subject:"Re: "+l.subject});
+  $("del").onclick=()=>{send("owl:delete",{id,box});sel=null;idle();};
+  renderSide();renderList();
+}
+function compose(pre){
+  mode="write";sel=null;
+  draft={to:(pre&&pre.to||[]).slice(),groups:[]};
+  const g=[["professors","All Professors"]].concat((D.houses||[]).filter(h=>D.staff||h===D.house).map(h=>["house:"+h,"House "+h]));
+  if(D.staff)g.push(["everyone","The Whole School"]);
+  $("pane").innerHTML='<div class="letter"><div class="hd"><div class="sub">A New Letter</div><div class="meta">Sealed and sent by the fastest owl in the Owlery</div></div>'+
+   '<label class="l">TO</label><div class="to" id="to"><input id="toIn" placeholder="Type a name..." autocomplete="off"><div class="sugg" id="sugg"></div></div>'+
+   '<div class="groups" id="grp">'+g.map(x=>'<span data-g="'+esc(x[0])+'">'+esc(x[1])+'</span>').join("")+'</div>'+
+   '<label class="l">SUBJECT</label><input class="subj" id="subj" maxlength="80" value="'+esc(pre&&pre.subject||"")+'">'+
+   '<label class="l">YOUR LETTER</label><textarea id="body" maxlength="2000" placeholder="Dear ..."></textarea><div class="count" id="cnt">0 / 2000</div>'+
+   '<div class="acts"><button class="btn gold" id="go">Send by Owl</button><button class="btn" id="cancel">Cancel</button><span class="msg" id="msg"></span></div></div>';
+  drawChips();
+  const inp=$("toIn"),sg=$("sugg");let hl=0,opts=[];
+  function suggest(){const q=inp.value.trim().toLowerCase();
+    opts=D.directory.filter(d=>!draft.to.some(t=>t.toLowerCase()===d.name.toLowerCase())&&(!q||d.name.toLowerCase().includes(q))).slice(0,40);
+    hl=0;sg.innerHTML=opts.map((d,i)=>'<div data-i="'+i+'"'+(i===0?' class="hl"':'')+'>'+esc(d.name)+'<small>'+(d.prof?"Professor":esc(d.house||""))+'</small></div>').join("")||'<div><small>No one by that name</small></div>';
+    sg.classList.add("on");sg.querySelectorAll("[data-i]").forEach(e=>e.onmousedown=ev=>{ev.preventDefault();pick(opts[Number(e.dataset.i)]);});}
+  function pick(d){if(!d)return;draft.to.push(d.name);inp.value="";drawChips();suggest();inp.focus();}
+  inp.oninput=suggest;inp.onfocus=suggest;inp.onblur=()=>setTimeout(()=>sg.classList.remove("on"),150);
+  inp.onkeydown=e=>{const items=sg.querySelectorAll("[data-i]");
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!items.length)return;items[hl]&&items[hl].classList.remove("hl");hl=(hl+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;items[hl].classList.add("hl");items[hl].scrollIntoView({block:"nearest"});}
+    else if(e.key==="Enter"){e.preventDefault();pick(opts[hl]);}
+    else if(e.key==="Backspace"&&!inp.value&&draft.to.length){draft.to.pop();drawChips();}};
+  $("grp").querySelectorAll("span").forEach(s=>s.onclick=()=>{const v=s.dataset.g,i=draft.groups.indexOf(v);if(i>=0)draft.groups.splice(i,1);else draft.groups.push(v);s.classList.toggle("on",i<0);});
+  $("body").oninput=()=>$("cnt").textContent=$("body").value.length+" / 2000";
+  $("cancel").onclick=()=>{draft=null;idle();renderSide();};
+  $("go").onclick=()=>{const m=$("msg");m.className="msg";
+    if(!draft.to.length&&!draft.groups.length){m.textContent="Who is it for?";return;}
+    if(!$("body").value.trim()){m.textContent="Your letter is empty.";return;}
+    $("go").disabled=true;m.textContent="Tying it to an owl...";
+    send("owl:send",{to:draft.to,groups:draft.groups,subject:$("subj").value,body:$("body").value});};
+  renderSide();renderList();
+  setTimeout(()=>(draft.to.length?$("body"):inp).focus(),50);
+}
+function drawChips(){const t=$("to"),inp=$("toIn");t.querySelectorAll(".chip").forEach(c=>c.remove());
+  draft.to.forEach((n,i)=>{const c=document.createElement("span");c.className="chip";c.innerHTML=esc(n)+' <b>✕</b>';c.querySelector("b").onclick=()=>{draft.to.splice(i,1);drawChips();};t.insertBefore(c,inp);});}
+
+window.addEventListener("owl:data",e=>{const d=parse(e.detail);if(!d)return;D=d;
+  if(mode==="read"&&sel!=null){const L=box==="inbox"?D.inbox:D.sent;if(!L.some(x=>x.id===sel))idle();}
+  renderSide();renderList();if(mode==="idle")idle();});
+window.addEventListener("owl:sent",e=>{const d=parse(e.detail)||{};const m=$("msg"),go=$("go");if(go)go.disabled=false;
+  if(!d.ok){if(m){m.className="msg";m.textContent=d.error||"The owl refused to fly.";}return;}
+  const f=$("flight");f.classList.remove("go");void f.getBoundingClientRect();f.classList.add("go");
+  draft=null;box="sent";idle();renderSide();renderList();
+  $("pane").innerHTML='<div class="idle"><div><svg style="color:#2f6a2a"><use href="#owl"/></svg>Your owl is on its way.</div></div>';});
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{box=b.dataset.box;sel=null;idle();renderSide();renderList();});
+$("writeBtn").onclick=()=>compose();
+$("closeBtn").onclick=()=>send("owl:close");
+window.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();send("owl:close");}e.stopPropagation();});
+idle();send("owl:ready");
+if(typeof callEvent!=="function"){ // preview in a normal browser
+  setTimeout(()=>window.dispatchEvent(new CustomEvent("owl:data",{detail:{me:"Cornelius Blackthorne",house:"Slytherin",staff:true,houses:["Gryffindor","Hufflepuff","Ravenclaw","Slytherin"],
+   directory:[{name:"Daemon Hawthorn",house:null,prof:true},{name:"Ada Finch",house:"Ravenclaw",prof:false},{name:"Tom Briar",house:"Gryffindor",prof:false}],
+   inbox:[{id:2,from:"Daemon Hawthorn",to:"Cornelius Blackthorne",subject:"Staff meeting tonight",body:"Cornelius,\n\nPlease join us in the staff room at eight.\n\nYours,\nD.",at:Date.now()-3600e3,read:false},
+          {id:1,from:"Ada Finch",fromHouse:"Ravenclaw",to:"All Professors",subject:"Late essay",body:"Sorry Professor!",at:Date.now()-86400e3*2,read:true}],sent:[]}})),200);
+}
+</script>
+</body>
+</html>

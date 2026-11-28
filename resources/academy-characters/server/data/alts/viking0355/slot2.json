@@ -1,0 +1,68 @@
+{
+  "character": {
+    "first": "chris",
+    "last": "treewood",
+    "age": 11,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_132",
+        "GA_Hand_023",
+        "GA_Head_035",
+        "GA_Neck_062",
+        "GA_Outfit_111"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "chris",
+        "last": "treewood"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
+        "marking0": "MarkingMale000d",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale001"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "sorting": {
+      "personality": {
+        "courage": 0,
+        "ambition": 0,
+        "loyalty": 0,
+        "curiosity": 0
+      },
+      "house": null,
+      "ceremonyCompleted": false,
+      "assignedAt": "2026-11-28T22:45:14.769Z"
+    },
+    "hunger": 0,
+    "createdAt": "2026-11-28T22:45:14.769Z",
+    "occupation": "Student",
+    "backstory": "",
+    "heightRoll": 9,
+    "lastLocation": {
+      "areaId": "Overland",
+      "x": 369124.25,
+      "y": -449516,
+      "z": -81866,
+      "yaw": 73.30859111647611
+    }
+  },
+  "year": 1,
+  "occupation": "Student"
+}

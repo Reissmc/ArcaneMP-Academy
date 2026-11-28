@@ -432,3 +432,10 @@ try {
     Web.on(radialView, "tt:remove", (d) => { try { Events.emitServer("academy:timetable:remove", typeof d === "string" ? d : JSON.stringify(d || {})); } catch (_) {} });
     Events.on("academy:timetable:data", (payload) => { try { Web.emit(radialView, "tt:data", payload); } catch (_) {} });
 } catch (error) { console.log("[academy-radial] timetable bridge failed: " + error); }
+
+// ===== OWLPOST_BRIDGE_V1: OWL POST button in the Tab menu =====
+try {
+    Web.on(radialView, "owl:open", () => { try { Events.emitServer("academy:owl:open", {}); } catch (_) {} });
+    Events.on("academy:owl:unread", (payload) => { try { Web.emit(radialView, "owl:unread", payload); } catch (_) {} });
+} catch (error) { console.log("[academy-radial] owl post bridge failed: " + error); }
+// ===== /OWLPOST_BRIDGE_V1 =====

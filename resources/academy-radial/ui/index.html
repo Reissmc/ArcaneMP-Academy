@@ -2294,6 +2294,35 @@ callEvent("radial:ready", null);
 </script>
 <!-- /TIMETABLE_UI_V1 -->
 
+<!-- OWLPOST_UI_V1 -->
+<style>
+#amOwlTab{position:relative}
+#amOwlBadge{display:none;position:absolute;top:2px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#8e1b2a;color:#fff1d6;font:700 12px/20px Georgia,serif;text-align:center;font-style:normal;box-shadow:0 0 8px rgba(142,27,42,.7)}
+</style>
+<script>
+(function(){
+  function add(){
+    const nav=document.querySelector("#amMenu .am-tabs"); if(!nav) return false;
+    if(document.getElementById("amOwlTab")) return true;
+    const b=document.createElement("button"); b.className="am-tab"; b.id="amOwlTab"; b.type="button";
+    b.innerHTML='OWL POST<i id="amOwlBadge"></i>';
+    nav.insertBefore(b, nav.querySelector("[data-am-soon]")||null);
+    b.addEventListener("click",function(e){
+      e.preventDefault(); e.stopPropagation();
+      const r=document.getElementById("amResume"); if(r) r.click();
+      if(typeof callEvent==="function") callEvent("owl:open","{}");
+    });
+    return true;
+  }
+  if(!add()){ const t=setInterval(function(){ if(add()) clearInterval(t); },500); }
+  window.addEventListener("owl:unread",function(e){
+    let d=e.detail; try{ if(typeof d==="string") d=JSON.parse(d); }catch(_){}
+    const n=Number(d&&d.n)||0, el=document.getElementById("amOwlBadge");
+    if(el){ el.textContent=n>9?"9+":String(n); el.style.display=n>0?"inline-block":"none"; }
+  });
+})();
+</script>
+
 </body>
 </html>
 <!-- TAB_WHEEL_V2 -->
