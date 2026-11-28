@@ -1,17 +1,13 @@
 {
- "pending": {
-  "thorleif_odinson": [
-   {
-    "spell": "Spell_Expulso",
-    "name": "Expulso",
-    "by": "Cornelius Blackthorne",
-    "byNick": "reiss1892",
-    "lesson": "Admin Menu",
-    "at": "2026-11-28T10:38:50.629Z"
-   }
-  ]
- },
+ "pending": {},
  "done": [
+  {
+   "student": "flamingdelta",
+   "spell": "Spell_Depulso",
+   "by": "reiss1892",
+   "at": "2026-11-28T15:52:52.105Z",
+   "score": 94
+  },
   {
    "student": "mortica_",
    "spell": "Spell_Expulso",

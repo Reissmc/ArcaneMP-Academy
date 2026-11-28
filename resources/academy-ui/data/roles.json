@@ -62,11 +62,12 @@
   "thorleif_odinson": {
     "roles": [
       "Admin",
+      "Professor",
       "Auror",
       "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "reiss1892",
-    "updatedAt": "2026-11-28T15:19:02.881Z"
+    "updatedBy": "thorleif_odinson",
+    "updatedAt": "2026-11-28T15:52:03.694Z"
   }
 }
