@@ -60,10 +60,24 @@
   });
 })();
 
-// WANDPROBE (temporary)
-Events.on("academy:wandmaker:probe", () => {
-  const out = {};
-  try { out.ready = FieldGuide.ready(); const c = FieldGuide.collections("WandStyle") || []; out.count = c.length; out.items = c.map(x => x.id + ":" + x.state + (x.subcategory ? ":" + x.subcategory : "")); } catch (e) { out.err = String(e); }
-  try { out.localLook = (LocalPlayer.getLook && (LocalPlayer.getLook() || {}).wandStyle) || null; } catch (e) { out.localLookErr = String(e); }
-  const t = JSON.stringify(out); for (let i = 0; i < t.length; i += 700) Events.emitServer("academy:wandmaker:probed", { i, t: t.slice(i, i + 700) });
-});
+// ===== WAND_HANDLES_V1: the game only draws a wand whose handle is collected in the Field Guide, so collect them all =====
+(function () {
+  function unlock(cb) {
+    try {
+      if (!FieldGuide.ready()) return setTimeout(() => unlock(cb), 1000);
+      const snap = FieldGuide.snapshot(); if (!snap || !Array.isArray(snap.collections)) return cb && cb(false, "no snapshot");
+      let changed = 0;
+      for (const c of snap.collections) {
+        const isWand = /wandstyle/i.test(String(c.category || "")) || /^H\d{3}_M\d{2}$/.test(String(c.id || ""));
+        if (isWand && c.state !== "Obtained") { c.state = "Obtained"; changed++; }
+      }
+      if (!changed) return cb && cb(true, "already");
+      const r = FieldGuide.restore(snap);
+      cb && cb(!!(r && r.ok), r && r.ok ? "unlocked " + changed : (r && (r.reason || (r.mismatches || []).join("; "))) || "restore failed");
+    } catch (e) { cb && cb(false, String(e)); }
+  }
+  const report = (ok, why) => { try { Events.emitServer("academy:wandmaker:unlocked", { ok, why }); } catch (_) {} };
+  Events.on("academy:wandmaker:unlock", () => unlock(report));
+  setTimeout(() => unlock(report), 20000);          // after joining (and after any other Field Guide restore)
+  setInterval(() => unlock((ok, why) => { if (why !== "already") report(ok, why); }), 120000);
+})();

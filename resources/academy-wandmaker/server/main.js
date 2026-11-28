@@ -174,6 +174,7 @@ Events.onClient("academy:wandmaker:buy", (p, d) => {
         loreWood: w.loreWood, core: w.core, flex: w.flex, length: w.length, maker: shop.owner, name: w.name || "", bought: new Date().toISOString() };
       try { Events.emit("academy:galleons:setwand", p.nickname, record); } catch (_) {}
       credit(shop.owner, w.price);
+      try { p.emit("academy:wandmaker:unlock", "{}"); } catch (_) {}
       redraw(p);
       shop.sales.unshift({ at: new Date().toISOString(), buyer: charName(p.nickname), price: w.price, wand: w.length + "\" " + w.loreWood + ", " + w.core }); shop.sales = shop.sales.slice(0, 50); save();
       const o = findOnline(shop.owner); if (o) say(o, charName(p.nickname) + " bought your " + w.length + "\" " + w.loreWood + " wand for " + w.price + " Galleons.");
@@ -206,6 +207,8 @@ Events.onClient("academy:wandmaker:aimed", (player, p) => {
 
 console.log(TAG + " Ready. Owner " + shop.owner + ", counter " + (shop.counter ? "set" : "NOT SET") + ", table " + (shop.bench ? "set" : "NOT SET") + ", " + shop.stock.length + " wands for sale.");
 
-// WANDPROBE (temporary)
-Events.on("chatCommand", (p, m, c) => { if (String(c).toLowerCase() === "wandprobe") { p.emit("academy:wandmaker:probe", "{}"); try { console.log("[WANDPROBE] server look " + (p.getLook() || {}).wandStyle); } catch (_) {} } });
-Events.onClient("academy:wandmaker:probed", (p, d) => { console.log("[WANDPROBE] " + d.i + " " + d.t); });
+// WAND_HANDLES_V1: once a player's game has collected the wand handles, redraw their wand so the right one shows.
+Events.onClient("academy:wandmaker:unlocked", (p, d) => {
+  console.log("[academy-wandmaker] wand handles for " + p.nickname + ": " + (d && d.why));
+  if (d && d.ok && d.why !== "already") redraw(p);
+});

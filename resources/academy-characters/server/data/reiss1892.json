@@ -52,7 +52,7 @@
     "formerStudent": true,
     "completedAt": "2026-11-28T15:42:14.099Z"
   },
-  "hunger": 62,
+  "hunger": 59,
   "createdAt": "2026-11-28T15:25:25.758Z",
   "occupation": "Professor",
   "backstory": "Headmaster",
@@ -62,6 +62,6 @@
     "x": 385492,
     "y": -509882.5,
     "z": -83508.5,
-    "yaw": -167.24623865860164
+    "yaw": -167.21805729808617
   }
 }
