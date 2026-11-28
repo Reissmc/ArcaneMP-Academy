@@ -1286,6 +1286,26 @@
       }
     },
     {
+      "itemId": "Back_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "901268a556174340b3baa9093af5f0a9",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "BroomWildFire",
       "holder": "ActiveBroom",
       "variation": "",
@@ -1439,6 +1459,66 @@
       }
     },
     {
+      "itemId": "Neck_041_Rare",
+      "holder": "ActorBackpack",
+      "variation": "73bdf95c605c4dfbbf9413fc54b12bb4",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Neck_061_Common",
+      "holder": "ActorBackpack",
+      "variation": "3e4f500dda0d4e63acba9fac3d90a3d6",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Neck_065_Rare",
+      "holder": "ActorBackpack",
+      "variation": "54e5dcd04f1b4d60a20c19905001b80a",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Neck_066_Legendary",
       "holder": "CostumeStorage",
       "variation": "034c87516b8d4f66b25e34a925eed23a",
@@ -1446,7 +1526,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1526,7 +1606,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1587,6 +1667,26 @@
       "unique": true,
       "identified": true,
       "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_108_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "68ebd4f53fe249b08d1190f7bb19e7e9",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
