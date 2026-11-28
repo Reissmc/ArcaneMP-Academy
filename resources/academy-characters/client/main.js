@@ -59,7 +59,7 @@ function closeMenu() {
         creatorActive = false;
     }
 
-    CreatorPreview.restoreCamera();
+    acPanRestore(0); CreatorPreview.restoreCamera();
     creatorShowHud();
 
     if (creatorView !== null) {
@@ -104,6 +104,24 @@ Events.on("academy:characters:inspect", () => {
 
             CreatorPreview.rotate(deltaYaw);
         });
+
+        // CREATOR_ZOOM_V1: scroll wheel / + - buttons zoom the preview camera (lower field of view = closer)
+        Web.on(creatorView, "academy:characters:zoom", (data) => {
+            if (!creatorActive) return;
+            let d = data; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { d = {}; } }
+            const level = Math.max(0, Math.min(1, Number(d && d.level) || 0));
+            const fov = Math.round(100 - level * 65);
+            try { CreatorPreview.setCamera({ fov }); } catch (_) {}
+            try { Camera.setLens({ fov }); } catch (_) {}
+        });
+
+        // CREATOR_PAN_V1: right-drag (or shift-drag) moves the preview camera; double-click or ⟲ puts it back
+        Web.on(creatorView, "academy:characters:pan", (data) => {
+            if (!creatorActive) return;
+            let d = data; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { d = {}; } }
+            acPanMove(Number(d && d.dx) || 0, Number(d && d.dy) || 0);
+        });
+        Web.on(creatorView, "academy:characters:panreset", () => { if (creatorActive) acPanRestore(0.3, true); });
 
         Web.on(creatorView, "academy:characters:ready", () => {
             console.log("[academy-characters] MENU READY");
@@ -199,7 +217,7 @@ Events.on("academy:characters:inspect", () => {
                 if (!Creator.commit()) { console.log("[academy-characters] COULD NOT COMMIT EDIT"); return; }
                 creatorActive = false;
                 Events.emitServer("academy:characters:edit-save", { first, last, age, look, backstory: String(data?.backstory || "").slice(0, 1200) });
-                CreatorPreview.restoreCamera();
+                acPanRestore(0); CreatorPreview.restoreCamera();
                 creatorShowHud();
                 Web.destroyView(creatorView);
                 creatorView = null;
@@ -225,7 +243,7 @@ Events.on("academy:characters:inspect", () => {
                 look
             });
 
-            CreatorPreview.restoreCamera();
+            acPanRestore(0); CreatorPreview.restoreCamera();
 
             Web.destroyView(creatorView);
             creatorView = null;
@@ -484,3 +502,35 @@ Events.on("academy:characters:edit-mode", (raw) => {
     try { creatorEditData = typeof raw === "string" ? JSON.parse(raw) : (raw || {}); } catch (_) { creatorEditData = {}; }
     creatorEditMode = true;
 });
+
+// ===== CREATOR_PAN_V1: moving the character-creator camera =====
+var acPan = { base: null, x: 0, y: 0, failed: false };
+function acPanRot(r) {
+    if (!r) return null;
+    if (Number.isFinite(r.yaw)) return { pitch: Number(r.pitch) || 0, yaw: r.yaw, roll: Number(r.roll) || 0 };
+    try { const e = r.toEuler && r.toEuler(); if (e && Number.isFinite(e.z)) return { pitch: (e.y || 0) * 180 / Math.PI, yaw: e.z * 180 / Math.PI, roll: (e.x || 0) * 180 / Math.PI }; } catch (_) {}
+    if (Number.isFinite(r.z) && Number.isFinite(r.y)) return { pitch: r.y, yaw: r.z, roll: r.x || 0 };
+    return null;
+}
+function acPanMove(dx, dy) {
+    if (acPan.failed) return;
+    if (!acPan.base) {
+        let cap = null; try { cap = Camera.capture(); } catch (e) { console.log("[academy-characters] pan: capture failed " + e); }
+        const p = cap && cap.position, r = acPanRot(cap && cap.rotation);
+        if (!p || !Number.isFinite(p.x) || !r) { acPan.failed = true; console.log("[academy-characters] pan: camera not readable, pan disabled"); try { Game.notify("Moving the camera isn't supported here - drag to turn and scroll to zoom instead."); } catch (_) {} return; }
+        acPan.base = { position: { x: p.x, y: p.y, z: p.z }, rotation: r };
+    }
+    acPan.x = Math.max(-90, Math.min(90, acPan.x - dx * 0.35));
+    acPan.y = Math.max(-110, Math.min(110, acPan.y + dy * 0.35));
+    const b = acPan.base, yaw = b.rotation.yaw * Math.PI / 180;
+    const pos = { x: b.position.x - Math.sin(yaw) * acPan.x, y: b.position.y + Math.cos(yaw) * acPan.x, z: b.position.z + acPan.y };
+    try { Camera.activate({ position: pos, rotation: b.rotation }, { duration: 0 }); } catch (e) { console.log("[academy-characters] pan: " + e); }
+}
+function acPanRestore(duration, keepCreator) {
+    if (!acPan.base) return;
+    acPan.base = null; acPan.x = 0; acPan.y = 0;
+    try { Camera.clearLookAt(); } catch (_) {}
+    try { if (Camera.active) Camera.restore({ duration: duration == null ? 0 : duration }); } catch (_) {}
+    if (keepCreator) setTimeout(() => { try { CreatorPreview.setCamera({ fov: 100 }); Camera.setLens({ fov: 100 }); } catch (_) {} }, ((duration || 0) * 1000) + 60);
+}
+// ===== /CREATOR_PAN_V1 =====
