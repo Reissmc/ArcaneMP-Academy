@@ -2111,6 +2111,86 @@
       }
     },
     {
+      "itemId": "Back_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "0696cd2447a9488aa66724dd282bce9d",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Hand_022_Common",
+      "holder": "ActorBackpack",
+      "variation": "16a366149707429aa7cbcff46f5f90cb",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Neck_020_Rare",
+      "holder": "ActorBackpack",
+      "variation": "c9361ff5606a4d1e95296fbd24b4fea4",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Neck_051_Common",
+      "holder": "ActorBackpack",
+      "variation": "f585d5f8241745d68d10daf5a2f77701",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Outfit_039_Rare",
       "holder": "ActorBackpack",
       "variation": "d89243df49bf4fd398f134ca63e3eff0",
@@ -2118,7 +2198,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {

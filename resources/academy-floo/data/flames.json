@@ -1,6 +1,6 @@
 {
  "FT_HW_GreatHall": {
-  "title": "Great Hall",
+  "title": "Wielka Sala",
   "position": {
    "x": 367914.15625,
    "y": -452477.0625,
@@ -16,7 +16,7 @@
   }
  },
  "FT_OL_ArchiesFort_HS_AH": {
-  "title": "West Hogwarts Valley",
+  "title": "Zachodnia Dolina Hogwartu",
   "position": {
    "x": 331536.78125,
    "y": -363597.3125,
@@ -24,7 +24,7 @@
   }
  },
  "FT_OL_BothyA_CO_AM": {
-  "title": "Marunweem Lake",
+  "title": "Jezioro Marunweem",
   "position": {
    "x": 486007.34375,
    "y": -171533.265625,
@@ -32,7 +32,7 @@
   }
  },
  "FT_OL_BothyA_CO_AS": {
-  "title": "South Poidsear Coast",
+  "title": "Południowe Wybrzeże Kłusowników",
   "position": {
    "x": 440975.3125,
    "y": -172449.1875,
@@ -40,7 +40,7 @@
   }
  },
  "FT_OL_BothyA_CO_BA": {
-  "title": "West Manor Cape",
+  "title": "Zachodni Dwór Cape",
   "position": {
    "x": 460409.71875,
    "y": -93652.2734375,
@@ -48,7 +48,7 @@
   }
  },
  "FT_OL_BothyA_CO_BQ": {
-  "title": "South Clagmar Coast",
+  "title": "Południowe Wybrzeże Clagmar",
   "position": {
    "x": 547246.0625,
    "y": -7935.830078125,
@@ -56,7 +56,7 @@
   }
  },
  "FT_OL_BothyA_HN_AK": {
-  "title": "North Ford Bog",
+  "title": "Torfowiska Północnej Przeprawy",
   "position": {
    "x": 372222.8125,
    "y": -631250.9375,
@@ -64,7 +64,7 @@
   }
  },
  "FT_OL_BothyA_HN_AP": {
-  "title": "East North Ford Bog",
+  "title": "Wschodnie Torfowiska Północnej Przeprawy",
   "position": {
    "x": 400969.09375,
    "y": -593690.375,
@@ -72,7 +72,7 @@
   }
  },
  "FT_OL_BothyA_HN_AS": {
-  "title": "East Hogsmeade Valley",
+  "title": "Wschodnia Dolina Hogsmeade",
   "position": {
    "x": 422413.8125,
    "y": -545099.9375,
@@ -80,7 +80,7 @@
   }
  },
  "FT_OL_BothyA_HN_BI": {
-  "title": "Central Hogwarts Valley",
+  "title": "Środkowa Dolina Hogwartu",
   "position": {
    "x": 385265.8125,
    "y": -390042.28125,
@@ -88,7 +88,7 @@
   }
  },
  "FT_OL_BothyA_HS_AW": {
-  "title": "South Feldcroft",
+  "title": "Południowy Feldcroft",
   "position": {
    "x": 238415.71875,
    "y": -262890.03125,
@@ -96,7 +96,7 @@
   }
  },
  "FT_OL_BothyA_HS_AZ": {
-  "title": "Northern South Sea Bog",
+  "title": "Północne Torfowiska Morza Południowego",
   "position": {
    "x": 373786.15625,
    "y": -280908.1875,
@@ -104,7 +104,7 @@
   }
  },
  "FT_OL_Cairn_Dungeon_2_CO_AA": {
-  "title": "Tomb of Treachery",
+  "title": "Grobowiec Zdrady",
   "position": {
    "x": 410482.09375,
    "y": -246806.640625,
@@ -112,7 +112,7 @@
   }
  },
  "FT_OL_CairnDungeon3_HS_BF": {
-  "title": "Feldcroft Catacomb",
+  "title": "Katakumby Feldcroft",
   "position": {
    "x": 279538,
    "y": -244654.1875,
@@ -120,7 +120,7 @@
   }
  },
  "FT_OL_CastleArbroath_CO_BQ": {
-  "title": "Clagmar Castle",
+  "title": "Zamek Clagmar",
   "position": {
    "x": 557248.375,
    "y": -35038.76171875,
@@ -128,7 +128,7 @@
   }
  },
  "FT_OL_CastleChepstow_HS_AW": {
-  "title": "Rookwood Castle",
+  "title": "Zamek Rookwood",
   "position": {
    "x": 246934.765625,
    "y": -281301.46875,
@@ -136,7 +136,7 @@
   }
  },
  "FT_OL_CastleDungeon1_TU_BB": {
-  "title": "Korrow Ruins ",
+  "title": "Ruiny Korrow ",
   "position": {
    "x": 282760.46875,
    "y": -511657,
@@ -144,7 +144,7 @@
   }
  },
  "FT_OL_CastleJerpoint_CO_AG": {
-  "title": "Poidsear Castle",
+  "title": "Zamek Kłusowników",
   "position": {
    "x": 426537.65625,
    "y": -224421.15625,
@@ -152,7 +152,7 @@
   }
  },
  "FT_OL_CavDungeon12_CO_AV": {
-  "title": "Tower Tunnel",
+  "title": "Tunel wieży",
   "position": {
    "x": 540151.375,
    "y": -166773.4375,
@@ -160,7 +160,7 @@
   }
  },
  "FT_OL_CaveOfDarkness_CO_AH": {
-  "title": "Phoenix Mountain Cave",
+  "title": "Górska Jaskinia Feniksa",
   "position": {
    "x": 460080.6875,
    "y": -239205.546875,
@@ -168,7 +168,7 @@
   }
  },
  "FT_OL_CoastalEntrance_CO_AA": {
-  "title": "North Poidsear Coast",
+  "title": "Północne Wybrzeże Kłusowników",
   "position": {
    "x": 405626.84375,
    "y": -247967.609375,
@@ -176,7 +176,7 @@
   }
  },
  "FT_OL_CoastRegionVault_HS_BA": {
-  "title": "East South Sea Bog",
+  "title": "Wschodnie Torfowiska Morza Południowego",
   "position": {
    "x": 398497.15625,
    "y": -259040.21875,
@@ -184,7 +184,7 @@
   }
  },
  "FT_OL_DarkForestEast_HN_AU": {
-  "title": "East North Hogwarts Region",
+  "title": "Północno wschodni rejon Hogwartu",
   "position": {
    "x": 345625.15625,
    "y": -528912,
@@ -192,7 +192,7 @@
   }
  },
  "FT_OL_DFBanditCamp_HN_AN": {
-  "title": "West Forbidden Forest",
+  "title": "Zachodni Zakazany Las",
   "position": {
    "x": 335355.96875,
    "y": -576558.5625,
@@ -200,7 +200,7 @@
   }
  },
  "FT_OL_FalbartonCastle_FO_AU": {
-  "title": "Falbarton Castle",
+  "title": "Zamek Falbarton",
   "position": {
    "x": 445656.03125,
    "y": -542006.375,
@@ -208,7 +208,7 @@
   }
  },
  "FT_OL_Fig07Graphorn_CO_BB": {
-  "title": "Cragcroft Shore",
+  "title": "Wybrzeże Cragcroft",
   "position": {
    "x": 512778.90625,
    "y": -124921.15625,
@@ -216,7 +216,7 @@
   }
  },
  "FT_OL_Forbidden_Forest_Entrance_HN_AV": {
-  "title": "Forbidden Forest",
+  "title": "Zakazany Las",
   "position": {
    "x": 349968.4375,
    "y": -497332.75,
@@ -224,7 +224,7 @@
   }
  },
  "FT_OL_GoblinBridge_CO_AM": {
-  "title": "Marunweem Bridge",
+  "title": "Most Marunweem",
   "position": {
    "x": 465986.40625,
    "y": -185298.375,
@@ -232,7 +232,7 @@
   }
  },
  "FT_OL_Gobmine_Dungeon_07_HS_BA": {
-  "title": "The Mine’s Eye ",
+  "title": "Oko Kopalni ",
   "position": {
    "x": 404745.9375,
    "y": -282184.40625,
@@ -240,7 +240,7 @@
   }
  },
  "FT_OL_GobmineDungeon06_CO_AN": {
-  "title": "Coastal Mine ",
+  "title": "Kopalnia Przybrzeżna ",
   "position": {
    "x": 525868.6875,
    "y": -211887.46875,
@@ -296,7 +296,7 @@
   }
  },
  "FT_OL_HamletLowerHogsfield_HN_BG": {
-  "title": "Lower Hogsfield ",
+  "title": "Dolne Hogsfield ",
   "position": {
    "x": 360930.1875,
    "y": -413280.5,
@@ -320,7 +320,7 @@
   }
  },
  "FT_OL_HamletStirling_HN_AS": {
-  "title": "Upper Hogsfield ",
+  "title": "Górne Hogsfield ",
   "position": {
    "x": 399816.4375,
    "y": -560612.75,
@@ -328,7 +328,7 @@
   }
  },
  "FT_OL_NorthBogEntrance_HN_AO": {
-  "title": "North Ford Bog Entrance",
+  "title": "Wejście na Torfowiska Północnej Przeprawy",
   "position": {
    "x": 380933.59375,
    "y": -591183.5,
@@ -336,7 +336,7 @@
   }
  },
  "FT_OL_NorthFeldcroft_HS_AG": {
-  "title": "North Feldcroft",
+  "title": "Północny Feldcroft",
   "position": {
    "x": 298005.375,
    "y": -337862.28125,
@@ -344,7 +344,7 @@
   }
  },
  "FT_OL_OldIsidoraCastle_CO_AS": {
-  "title": "Marunweem Ruins",
+  "title": "Ruiny Marunweem",
   "position": {
    "x": 452065.4375,
    "y": -152649.25,
@@ -352,7 +352,7 @@
   }
  },
  "FT_OL_PercivalsTower_HN_AK": {
-  "title": "San Bakar's Tower",
+  "title": "Wieża Sana Bakara",
   "position": {
    "x": 373263,
    "y": -612516,
@@ -360,7 +360,7 @@
   }
  },
  "FT_OL_SanctumDungeonCavern2_HN_AU": {
-  "title": "Jackdaw's Tomb",
+  "title": "Grobowiec Jackdawa",
   "position": {
    "x": 339676.125,
    "y": -548877.1875,
@@ -368,7 +368,7 @@
   }
  },
  "FT_OL_SNC_02_MooncalfDen_HN_AZ": {
-  "title": "Mooncalf Den",
+  "title": "Legowisko lunaballi",
   "position": {
    "x": 311464.25,
    "y": -486187.96875,
@@ -376,7 +376,7 @@
   }
  },
  "FT_OL_TheCollectorsCave_HN_AU": {
-  "title": "The Collector's Cave",
+  "title": "Jaskinia Kolekcjonerów",
   "position": {
    "x": 356655.1875,
    "y": -521648.96875,
@@ -384,7 +384,7 @@
   }
  },
  "FT_HW_AstronomyTower": {
-  "title": "Astronomy Tower",
+  "title": "Wieża Astronomiczna",
   "position": {
    "x": 348253.1875,
    "y": -458689.71875,
@@ -392,7 +392,7 @@
   }
  },
  "FT_HW_BellTowerCourtyard": {
-  "title": "Bell Tower Courtyard",
+  "title": "Dziedziniec dzwonnicy",
   "position": {
    "x": 348323.75,
    "y": -468716.21875,
@@ -400,7 +400,7 @@
   }
  },
  "FT_HW_Boathouse": {
-  "title": "Boathouse",
+  "title": "Przystań",
   "position": {
    "x": 374775.6875,
    "y": -470044.0625,
@@ -408,7 +408,7 @@
   }
  },
  "FT_HW_CentralTower": {
-  "title": "Central Hall",
+  "title": "Sala Główna",
   "position": {
    "x": 356840.5625,
    "y": -465336.6875,
@@ -416,7 +416,7 @@
   }
  },
  "FT_HW_CharmsClass": {
-  "title": "Charms Classroom",
+  "title": "Klasa zaklęć",
   "position": {
    "x": 348965.90625,
    "y": -458274,
@@ -424,7 +424,7 @@
   }
  },
  "FT_HW_ClockTowerCourtyard": {
-  "title": "Clock Tower Courtyard ",
+  "title": "Dziedziniec Wieży Zegarowej",
   "position": {
    "x": 354304.15625,
    "y": -447352.09375,
@@ -432,7 +432,7 @@
   }
  },
  "FT_HW_DADATower": {
-  "title": "Defence Against the Dark Arts Tower",
+  "title": "Wieża obrony przed czarną magią",
   "position": {
    "x": 352010.5,
    "y": -460115.15625,
@@ -440,7 +440,7 @@
   }
  },
  "FT_HW_DadaClass": {
-  "title": "Defence Against the Dark Arts Classroom",
+  "title": "Klasa obrony przed czarną magią",
   "position": {
    "x": 350984.65625,
    "y": -455830.40625,
@@ -448,7 +448,7 @@
   }
  },
  "FT_HW_DivinationClass": {
-  "title": "Divination Classroom",
+  "title": "Pracownia wróżbiarstwa",
   "position": {
    "x": 358761.875,
    "y": -466562.40625,
@@ -456,7 +456,7 @@
   }
  },
  "FT_HW_FacultyTower": {
-  "title": "Faculty Tower",
+  "title": "Wieża Gremium",
   "position": {
    "x": 362548.96875,
    "y": -451870.15625,
@@ -464,7 +464,7 @@
   }
  },
  "FT_HW_FigClass": {
-  "title": "Professor Fig's Classroom",
+  "title": "Klasa profesora Figa",
   "position": {
    "x": 350695.96875,
    "y": -458699.28125,
@@ -472,7 +472,7 @@
   }
  },
  "FT_HW_FlyingClass": {
-  "title": "Flying Class Lawn",
+  "title": "Trawnik zajęć z latania",
   "position": {
    "x": 343170,
    "y": -463570.875,
@@ -480,7 +480,7 @@
   }
  },
  "FT_HW_GrandStaircase": {
-  "title": "Grand Staircase",
+  "title": "Wielkie Schody",
   "position": {
    "x": 364561.5625,
    "y": -454234.21875,
@@ -488,7 +488,7 @@
   }
  },
  "FT_HW_GrandstaircaseTower": {
-  "title": "Grand Staircase Tower",
+  "title": "Wieża Wielkich Schodów",
   "position": {
    "x": 362634.21875,
    "y": -456285.96875,
@@ -496,7 +496,7 @@
   }
  },
  "FT_HW_Greenhouses": {
-  "title": "Greenhouses",
+  "title": "Szklarnie",
   "position": {
    "x": 355648.65625,
    "y": -472258.34375,
@@ -504,7 +504,7 @@
   }
  },
  "FT_HW_GryffindorCommonRoom": {
-  "title": "Gryffindor Common Room",
+  "title": "Pokój wspólny Gryffindoru",
   "position": {
    "x": 355123.65625,
    "y": -451386.84375,
@@ -512,7 +512,7 @@
   }
  },
  "FT_HW_Haven": {
-  "title": "The Map Chamber",
+  "title": "Komnata Mapy",
   "position": {
    "x": 349276.84375,
    "y": -458391.8125,
@@ -520,7 +520,7 @@
   }
  },
  "FT_HW_HospitalWing": {
-  "title": "Hospital Wing",
+  "title": "Skrzydło szpitalne",
   "position": {
    "x": 356871.5,
    "y": -449014.8125,
@@ -528,7 +528,7 @@
   }
  },
  "FT_HW_HufflepuffCommonRoom": {
-  "title": "Hufflepuff Common Room",
+  "title": "Pokój wspólny Hufflepuffu",
   "position": {
    "x": 364177.59375,
    "y": -448075.875,
@@ -536,7 +536,7 @@
   }
  },
  "FT_HW_Library": {
-  "title": "Library",
+  "title": "Biblioteka",
   "position": {
    "x": 348700.5,
    "y": -468560.3125,
@@ -544,7 +544,7 @@
   }
  },
  "FT_HW_LowerGrandstaircase": {
-  "title": "Lower Grand Staircase",
+  "title": "Dolne Wielkie Schody",
   "position": {
    "x": 360550.875,
    "y": -453649.4375,
@@ -552,7 +552,7 @@
   }
  },
  "FT_HW_MagicalCreatures": {
-  "title": "Beasts Classroom",
+  "title": "Klasa zajęć o zwierzętach",
   "position": {
    "x": 340356.1875,
    "y": -457099.96875,
@@ -560,7 +560,7 @@
   }
  },
  "FT_HW_NorthExitHogwarts": {
-  "title": "Hogwarts North Exit",
+  "title": "Północne wyjście Hogwartu",
   "position": {
    "x": 337851.3125,
    "y": -474154.4375,
@@ -568,7 +568,7 @@
   }
  },
  "FT_HW_NorthTower": {
-  "title": "West Tower",
+  "title": "Wieża Zachodnia",
   "position": {
    "x": 344577.96875,
    "y": -462073.75,
@@ -576,7 +576,7 @@
   }
  },
  "FT_HW_PotionsClass": {
-  "title": "Potions Classroom",
+  "title": "Klasa eliksirów",
   "position": {
    "x": 354228.46875,
    "y": -463418.34375,
@@ -584,7 +584,7 @@
   }
  },
  "FT_HW_QuadCourtyard": {
-  "title": "Quad Courtyard",
+  "title": "Wybrukowany dziedziniec",
   "position": {
    "x": 359799,
    "y": -456575.46875,
@@ -592,7 +592,7 @@
   }
  },
  "FT_HW_RavenclawCommonRoom": {
-  "title": "Ravenclaw Common Room",
+  "title": "Pokój wspólny Ravenclawu",
   "position": {
    "x": 357492.90625,
    "y": -456629.09375,
@@ -600,7 +600,7 @@
   }
  },
  "FT_HW_RavenclawTower": {
-  "title": "Ravenclaw Tower",
+  "title": "Wieża Ravenclawu",
   "position": {
    "x": 359046.15625,
    "y": -457170.8125,
@@ -608,7 +608,7 @@
   }
  },
  "FT_HW_RoomOfRequirement": {
-  "title": "Room of Requirement",
+  "title": "Pokój Życzeń",
   "position": {
    "x": 140,
    "y": 1090,
@@ -616,7 +616,7 @@
   }
  },
  "FT_HW_SlytherinCommonRoom": {
-  "title": "Slytherin Common Room",
+  "title": "Pokój wspólny Slytherinu",
   "position": {
    "x": 360305.09375,
    "y": -456744.75,
@@ -624,7 +624,7 @@
   }
  },
  "FT_HW_SouthExitHogwarts": {
-  "title": "Hogwarts South Exit",
+  "title": "Południowe wyjście Hogwartu",
   "position": {
    "x": 349366.875,
    "y": -434705.15625,
@@ -632,7 +632,7 @@
   }
  },
  "FT_HW_TransfigurationClass": {
-  "title": "Transfiguration Classroom",
+  "title": "Klasa transmutacji",
   "position": {
    "x": 347778.3125,
    "y": -462967.84375,
@@ -640,7 +640,7 @@
   }
  },
  "FT_HW_TransfigurationCourtyard": {
-  "title": "Transfiguration Courtyard",
+  "title": "Dziedziniec transmutacji",
   "position": {
    "x": 350649.21875,
    "y": -461348.25,
@@ -648,7 +648,7 @@
   }
  },
  "FT_HW_TrophyRoom": {
-  "title": "Trophy Room ",
+  "title": "Izba Pamięci",
   "position": {
    "x": 361394.15625,
    "y": -453340.875,
@@ -656,7 +656,7 @@
   }
  },
  "FT_HW_ViaductCourtyard": {
-  "title": "Viaduct Courtyard",
+  "title": "Dziedziniec wiaduktu",
   "position": {
    "x": 364087.53125,
    "y": -457850,
@@ -664,7 +664,7 @@
   }
  },
  "FT_Hogsmeade_North": {
-  "title": "North Hogsmeade",
+  "title": "Północne Hogsmeade",
   "position": {
    "x": 395570.5625,
    "y": -519939.21875,
@@ -672,7 +672,7 @@
   }
  },
  "FT_Hogsmeade_South": {
-  "title": "South Hogsmeade",
+  "title": "Południowe Hogsmeade",
   "position": {
    "x": 390379.71875,
    "y": -512150.3125,
@@ -680,7 +680,7 @@
   }
  },
  "FT_Hogsmeade_West": {
-  "title": "West Hogsmeade",
+  "title": "Zachodnie Hogsmeade",
   "position": {
    "x": 383460.375,
    "y": -515966.65625,
