@@ -36,7 +36,6 @@
         "skin": "SkinColorMale021"
       },
       "pronoun": "wizard",
-      "scale": 1.1200000047683716,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -159,7 +158,7 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Ravenclaw",
       "name": {
         "first": "Johnson",
         "last": "Row"
@@ -171,13 +170,14 @@
         "faceShape": "FaceMale005",
         "hairColour": "PevieHCMale05",
         "hairStyle": "GarryLong",
-        "marking0": "MarkingMale000d",
+        "marking0": "MarkingMale000a",
         "marking1": "MarkingMale001a",
-        "marking2": "MarkingMale002a",
+        "marking2": "MarkingMale002m",
         "marking3": "MarkingMale003a",
         "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
+      "scale": 0.8500000238418579,
       "version": 7,
       "voice": {
         "pitch": 0,

@@ -1372,3 +1372,93 @@ Events.onClient("academy:characters:edit-cancel", async (player) => {
     try { creatorPrivate(player, false); } catch (_) {}
 });
 console.log("[academy-characters] /editcharacter, clothing and house robes ready.");
+
+// ===== LOGOUT_V1: /logout (admins only) goes back to the character selection screen =====
+{
+    const __loFs = require("fs"), __loPath = require("path");
+    const __loUi = __loPath.join(__dirname, "..", "..", "academy-ui", "data");
+    const __loRead = (f) => { try { return JSON.parse(__loFs.readFileSync(__loPath.join(__loUi, f), "utf8")) || {}; } catch (_) { return {}; } };
+    const __loIsAdmin = (player) => {
+        const k = String(player.nickname || "").trim().toLowerCase();
+        if (__loRead("permissions.json")[k] === "admin") return true;
+        const e = __loRead("roles.json")[k];
+        return !!(e && Array.isArray(e.roles) && e.roles.some(r => r === "Admin" || r === "Headmaster"));
+    };
+    const __loHidden = new Set();
+    Events.on("chatCommand", async (player, message, command) => {
+        if (String(command || "").toLowerCase() !== "logout") return;
+        if (!__loIsAdmin(player)) { player.sendChat("Only admins can use /logout."); return; }
+        try {
+            const saved = await loadCharacter(player.nickname);
+            if (!player.connected) return;
+            if (!saved || !saved.look) { player.sendChat("You don't have a character to log out of."); return; }
+            try {
+                const p = player.position, eul = player.rotation?.toEuler?.();
+                if (p && [p.x, p.y, p.z].every(Number.isFinite) && Math.abs(p.x) + Math.abs(p.y) + Math.abs(p.z) > 1) {
+                    saved.lastLocation = { areaId: (player.location?.()?.areaId) || "Overland", x: p.x, y: p.y, z: p.z, yaw: Number.isFinite(eul?.z) ? eul.z * 180 / Math.PI : 0 };
+                    await saveCharacter(player.nickname, saved);
+                }
+            } catch (_) {}
+            academyEntered.delete(player.id);
+            try { player.setVisible(false); __loHidden.add(player.id); } catch (_) {}
+            player.emit("academy:characters:select", JSON.stringify({
+                first: saved.first || "", last: saved.last || "", age: saved.age || null,
+                house: saved.sorting?.ceremonyCompleted ? saved.sorting.house : "Unaffiliated",
+                lastLocation: saved.lastLocation || null,
+                ...altSelectExtras(player.nickname, saved)
+            }));
+            console.log("[academy-characters] LOGOUT to selection:", player.nickname);
+        } catch (e) { console.error("[academy-characters] LOGOUT failed:", e); player.sendChat("Couldn't log out. Try again."); }
+    });
+    const __loShow = (nick) => {
+        for (const p of (PlayerManager.getAll() || [])) if (p.nickname === nick && __loHidden.has(p.id)) { try { p.setVisible(true); } catch (_) {} __loHidden.delete(p.id); }
+    };
+    Events.on("academy:player:entered", __loShow);
+    Events.on("academy:character:created", __loShow);
+    Events.on("playerDisconnect", (p) => __loHidden.delete(p.id));
+}
+
+// ===== LOGOUT_V1: /logout (admins only) goes back to the character selection screen =====
+{
+    const __loFs = require("fs"), __loPath = require("path");
+    const __loUi = __loPath.join(__dirname, "..", "..", "academy-ui", "data");
+    const __loRead = (f) => { try { return JSON.parse(__loFs.readFileSync(__loPath.join(__loUi, f), "utf8")) || {}; } catch (_) { return {}; } };
+    const __loIsAdmin = (player) => {
+        const k = String(player.nickname || "").trim().toLowerCase();
+        if (__loRead("permissions.json")[k] === "admin") return true;
+        const e = __loRead("roles.json")[k];
+        return !!(e && Array.isArray(e.roles) && e.roles.some(r => r === "Admin" || r === "Headmaster"));
+    };
+    const __loHidden = new Set();
+    Events.on("chatCommand", async (player, message, command) => {
+        if (String(command || "").toLowerCase() !== "logout") return;
+        if (!__loIsAdmin(player)) { player.sendChat("Only admins can use /logout."); return; }
+        try {
+            const saved = await loadCharacter(player.nickname);
+            if (!player.connected) return;
+            if (!saved || !saved.look) { player.sendChat("You don't have a character to log out of."); return; }
+            try {
+                const p = player.position, eul = player.rotation?.toEuler?.();
+                if (p && [p.x, p.y, p.z].every(Number.isFinite) && Math.abs(p.x) + Math.abs(p.y) + Math.abs(p.z) > 1) {
+                    saved.lastLocation = { areaId: (player.location?.()?.areaId) || "Overland", x: p.x, y: p.y, z: p.z, yaw: Number.isFinite(eul?.z) ? eul.z * 180 / Math.PI : 0 };
+                    await saveCharacter(player.nickname, saved);
+                }
+            } catch (_) {}
+            academyEntered.delete(player.id);
+            try { player.setVisible(false); __loHidden.add(player.id); } catch (_) {}
+            player.emit("academy:characters:select", JSON.stringify({
+                first: saved.first || "", last: saved.last || "", age: saved.age || null,
+                house: saved.sorting?.ceremonyCompleted ? saved.sorting.house : "Unaffiliated",
+                lastLocation: saved.lastLocation || null,
+                ...altSelectExtras(player.nickname, saved)
+            }));
+            console.log("[academy-characters] LOGOUT to selection:", player.nickname);
+        } catch (e) { console.error("[academy-characters] LOGOUT failed:", e); player.sendChat("Couldn't log out. Try again."); }
+    });
+    const __loShow = (nick) => {
+        for (const p of (PlayerManager.getAll() || [])) if (p.nickname === nick && __loHidden.has(p.id)) { try { p.setVisible(true); } catch (_) {} __loHidden.delete(p.id); }
+    };
+    Events.on("academy:player:entered", __loShow);
+    Events.on("academy:character:created", __loShow);
+    Events.on("playerDisconnect", (p) => __loHidden.delete(p.id));
+}
