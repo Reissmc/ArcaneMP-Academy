@@ -209,9 +209,13 @@ Events.onClient("academy:wandshop:buy", (player, raw) => {
 });
 
 // ----- chat commands -----
-Events.on("chatCommand", (player, message, command) => {
+Events.on("chatCommand", (player, message, command, argsIn) => {
     const cmd = key(command);
-    const args = String(message || "").trim().split(/\s+/).slice(1);
+    // ARGS_FIX_V1: read the arguments whether the server sends them separately or as the whole chat line (with or without the command)
+    const parts = String(message || "").trim().split(/\s+/).filter(Boolean);
+    const args = (Array.isArray(argsIn) && argsIn.length) ? argsIn.map(String)
+        : (parts.length && key(parts[0].replace(/^\//, "")) === cmd ? parts.slice(1) : parts);
+    if (cmd === "galleons" || cmd === "gold" || cmd === "pay") console.log("[academy-galleons] /" + cmd + " from " + player.nickname + " args=" + JSON.stringify(args));
     if (cmd === "galleons" || cmd === "gold") {
         if (!args.length || !isStaff(player)) { say(player, "You have " + balance(player.nickname) + " Galleons."); return; }
         const sub = key(args[0]);

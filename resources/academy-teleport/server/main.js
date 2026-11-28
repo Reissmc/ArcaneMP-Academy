@@ -76,3 +76,30 @@ Events.onClient("academy:tp", (player, raw) => {
 });
 Events.on("playerDisconnect", (p) => backs.delete(p.id));
 console.log("[academy-teleport] Ready: /tp /bring /send /back");
+
+// CLEARINV_V1: staff - /clearinv <name> confirm (keeps worn clothes) | /clearinv <name> all confirm | /restoreinv <name>
+const INV_BACKUPS = path.join(__dirname, "..", "data", "inventory-backups");
+Events.on("chatCommand", (player, message, command) => {
+    const cmd = key(command); if (cmd !== "clearinv" && cmd !== "restoreinv") return;
+    if (!isStaff(player)) { say(player, "Only staff can do that."); return; }
+    const a = String(message || "").trim().split(/\s+/).filter(Boolean); if (a.length && key(a[0].replace(/^\//, "")) === cmd) a.shift();
+    const t = find(a[0]); if (!t) { say(player, "No one online called \"" + (a[0] || "") + "\". They need to be online."); return; }
+    const file = path.join(INV_BACKUPS, key(t.nickname) + ".json");
+    if (cmd === "restoreinv") {
+        let rows; try { rows = JSON.parse(fs.readFileSync(file, "utf8")); } catch (_) { say(player, "No backup for " + label(t) + "."); return; }
+        try { t.inventory.replace(rows, (e) => say(player, e ? "Restore failed (" + (e.code || e.message) + ")." : label(t) + "'s inventory is back as it was.")); } catch (e) { say(player, "Restore failed."); }
+        return;
+    }
+    const all = a.map(key).includes("all");
+    if (!a.map(key).includes("confirm")) { say(player, "This empties " + label(t) + "'s whole bag" + (all ? " including what they're wearing" : " (worn clothes kept)") + ". Type /clearinv " + t.nickname + (all ? " all" : "") + " confirm"); return; }
+    let rows = []; try { rows = t.inventory.list() || []; } catch (e) { say(player, "Couldn't read their inventory."); return; }
+    try { fs.mkdirSync(INV_BACKUPS, { recursive: true }); fs.writeFileSync(file, JSON.stringify(rows)); } catch (e) { say(player, "Couldn't save a backup - nothing removed."); return; }
+    const keep = all ? [] : rows.filter(r => r.kind === "gear" && r.equipped);
+    try {
+        t.inventory.replace(keep, (e) => {
+            if (e) { say(player, "Couldn't clear it (" + (e.code || e.message) + ")."); return; }
+            console.log("[academy-teleport] " + player.nickname + " cleared " + t.nickname + "'s inventory (" + (rows.length - keep.length) + " stacks removed, backup saved)");
+            say(player, "Cleared " + label(t) + "'s inventory: " + (rows.length - keep.length) + " stacks removed" + (keep.length ? ", " + keep.length + " worn piece(s) kept" : "") + ". /restoreinv " + t.nickname + " undoes it.");
+        });
+    } catch (e) { say(player, "Couldn't clear it."); }
+});
