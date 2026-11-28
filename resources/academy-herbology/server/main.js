@@ -1,126 +1,151 @@
-// academy-herbology: makes the game's own greenhouse potting tables shared, server-owned plots.
-const DATA = "/opt/arcanemp/ArcaneMP-1.15.1/server-linux/resources/academy-herbology/data/plots.json";
+// academy-herbology v2: our own F-key planting/harvesting on any pot staff mark with /herbpot add.
+const ROOT = "/opt/arcanemp/ArcaneMP-1.15.1/server-linux/resources/academy-herbology/data/";
+const DATA = ROOT + "plots.json", CFG = ROOT + "plants.json";
 const ADMINS = ["reiss1892"];
-const AUTO_PATH = /Greenhouse/i;
+const DEFAULT_MINUTES = 10, DEFAULT_YIELD = 2, REACH = 450;
 const TAG = "[academy-herbology]";
-let fs = null, db = { auto: true, plots: {}, ignored: {} }, dirty = false;
+let fs = null, db = { plots: {} }, cfg = { plants: {} };
 
 const isAdmin = (p) => ADMINS.includes(String(p.nickname || "").toLowerCase());
-const sizeOf = (dbId) => /large/i.test(dbId) ? "Large_Plant" : /medium/i.test(dbId) ? "Medium_Plant" : "Small_Plant";
 const say = (p, t) => { try { p.sendChat("[Herbology] " + t); } catch (e) {} };
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-const live = (s) => s && s !== "None";
+const pretty = (id) => String(id).replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
 
-function save() {
-  if (!fs) return;
-  try {
-    for (const s of Herbology.list()) {
-      const r = db.plots[s.uid]; if (!r) continue;
-      r.plantId = s.plantId || ""; r.fertilizerId = s.fertilizerId || ""; r.state = s.state; r.progress = s.progress; r.gardenerId = s.gardenerId;
-    }
-    fs.mkdirSync(DATA.replace(/\/[^/]+$/, ""), { recursive: true });
-    fs.writeFileSync(DATA + ".tmp", JSON.stringify(db, null, 1));
-    fs.renameSync(DATA + ".tmp", DATA);
-    dirty = false;
-  } catch (e) { console.log(TAG + " save failed " + e); }
+function writeJson(f, o) { if (!fs) return; try { fs.mkdirSync(ROOT, { recursive: true }); fs.writeFileSync(f + ".tmp", JSON.stringify(o, null, 1)); fs.renameSync(f + ".tmp", f); } catch (e) { console.log(TAG + " write failed " + e); } }
+const save = () => writeJson(DATA, db);
+
+function catalog() { let d = []; try { d = InventoryCatalog.list() || []; } catch (e) {} return d.map((x) => (typeof x === "string" ? x : x.itemId || x.id || "")).filter(Boolean); }
+
+// Work out seed -> plant -> harvested item from the game's catalog; staff can edit plants.json.
+function buildPlants() {
+  const ids = catalog(), lower = ids.map((i) => i.toLowerCase());
+  let added = 0;
+  for (const seed of ids.filter((i) => /seed/i.test(i))) {
+    if (cfg.plants[seed]) continue;
+    const base = seed.replace(/[_ ]?seeds?$/i, "").replace(/^seeds?[_ ]?/i, "") || seed;
+    const b = base.toLowerCase();
+    const cands = ids.filter((i, k) => !/seed/i.test(i) && lower[k].startsWith(b)).sort((a, c) => a.length - c.length);
+    cfg.plants[seed] = { name: pretty(base), plantId: base, harvest: cands[0] || base, yield: DEFAULT_YIELD, minutes: DEFAULT_MINUTES };
+    added++;
+  }
+  if (added) writeJson(CFG, cfg);
+  console.log(TAG + " plants: " + Object.entries(cfg.plants).map(([s, p]) => s + "->" + p.harvest).join(", "));
 }
 
+function view() {
+  return Object.entries(db.plots).map(([uid, r]) => ({
+    uid: Number(uid), x: r.x, y: r.y, z: r.z, plant: r.seed ? (cfg.plants[r.seed]?.name || pretty(r.seed)) : "",
+    ready: !!r.ready, pct: r.seed ? Math.min(100, Math.floor(progress(r) * 100)) : 0, gardener: r.gardener || "",
+  }));
+}
+const broadcast = () => { try { Events.emitAllClients("academy:herb:plots", { plots: view() }); } catch (e) {} };
+function progress(r) { if (!r.seed) return 0; if (r.ready) return 1; const p = cfg.plants[r.seed] || {}; return Math.min(1, (Date.now() - (r.plantedAt || Date.now())) / ((p.minutes || DEFAULT_MINUTES) * 60000)); }
+
 function placeRec(r) {
-  const opts = r.map ? { map: r.map } : undefined;
-  const uid = Herbology.place(r.size, r.x, r.y, r.z, opts);
-  if (!uid) { console.log(TAG + " place failed " + JSON.stringify(r)); return 0; }
-  if (live(r.plantId)) {
-    Herbology.plant(uid, r.plantId, r.gardenerId || 0);
-    if (live(r.fertilizerId)) Herbology.fertilize(uid, r.fertilizerId);
-    if (typeof r.state === "number" && r.state > 0) Herbology.setGrowth(uid, r.state, r.progress || 0);
-  }
+  const uid = Herbology.place(r.size || "Large_Plant", r.x, r.y, r.z, r.map ? { map: r.map } : undefined);
+  if (uid && r.seed) { const p = cfg.plants[r.seed]; try { Herbology.plant(uid, p ? p.plantId : r.seed, 0); Herbology.setGrowth(uid, r.ready ? 2 : 1, progress(r)); } catch (e) {} }
   return uid;
 }
 
 (async () => {
   try { fs = await import("node:fs"); } catch (e) { console.log(TAG + " no fs " + e); }
-  try { if (fs && fs.existsSync(DATA)) db = Object.assign(db, JSON.parse(fs.readFileSync(DATA, "utf8"))); } catch (e) { console.log(TAG + " load failed " + e); }
-  let n = 0; for (const k of Object.keys(db.plots)) if (placeRec(db.plots[k])) n++;
-  console.log(TAG + " restored " + n + " plots, auto=" + db.auto);
-  setInterval(() => save(), 60000);
+  try { if (fs && fs.existsSync(CFG)) cfg = Object.assign(cfg, JSON.parse(fs.readFileSync(CFG, "utf8"))); } catch (e) { console.log(TAG + " plants.json bad " + e); }
+  try { if (fs && fs.existsSync(DATA)) { const d = JSON.parse(fs.readFileSync(DATA, "utf8")); db.plots = {}; for (const [k, r] of Object.entries(d.plots || {})) if (r.manual) db.plots[k] = r; } } catch (e) { console.log(TAG + " load failed " + e); }
+  buildPlants();
+  const fresh = {}; for (const r of Object.values(db.plots)) { const uid = placeRec(r); if (uid) fresh[uid] = r; } db.plots = fresh;
+  console.log(TAG + " v2 ready, " + Object.keys(db.plots).length + " pots");
+  save(); broadcast();
 })();
 
-// Clients report greenhouse pots near them that the server doesn't own yet.
-const lastSeen = new Map();
-Events.onClient("academy:herb:seen", (player, p) => {
-  if (!db.auto || !p || !Array.isArray(p.plots)) return;
-  const now = Date.now(); if (now - (lastSeen.get(player.id) || 0) < 2000) return; lastSeen.set(player.id, now);
+// Growth clock.
+setInterval(() => {
+  let changed = false;
+  for (const [uid, r] of Object.entries(db.plots)) {
+    if (!r.seed || r.ready) continue;
+    const pr = progress(r);
+    if (pr >= 1) { r.ready = true; changed = true; try { Herbology.setGrowth(Number(uid), 2, 1); } catch (e) {} }
+    else { try { Herbology.setGrowth(Number(uid), 1, pr); } catch (e) {} }
+  }
+  if (changed) save();
+  broadcast();
+}, 15000);
+
+Events.onClient("academy:herb:sync", (player) => player.emit("academy:herb:plots", JSON.stringify({ plots: view() })));
+
+Events.onClient("academy:herb:use", (player, p) => {
+  const uid = Number(p && p.uid), r = db.plots[uid];
+  if (!r || dist(r, player.position) > REACH) return;
+  if (!r.seed) {
+    const seeds = player.inventory.list().filter((row) => cfg.plants[row.itemId] && row.count > 0)
+      .map((row) => ({ id: row.itemId, name: cfg.plants[row.itemId].name, count: row.count, minutes: cfg.plants[row.itemId].minutes || DEFAULT_MINUTES }));
+    if (!seeds.length) return say(player, "You have no seeds. Buy some or ask a professor.");
+    return player.emit("academy:herb:pick", JSON.stringify({ uid, seeds }));
+  }
+  const name = cfg.plants[r.seed]?.name || pretty(r.seed);
+  if (!r.ready) return say(player, name + " is still growing (" + Math.floor(progress(r) * 100) + "%), planted by " + (r.gardener || "someone") + ".");
+  if (r.gardener && r.gardener !== player.nickname && !isAdmin(player)) return say(player, "This " + name + " belongs to " + r.gardener + ".");
+  const pl = cfg.plants[r.seed] || {}, item = pl.harvest || r.seed, n = pl.yield || DEFAULT_YIELD;
+  player.inventory.give(item, n, {}, (err) => {
+    if (err) { console.log(TAG + " harvest give " + item + " failed " + err.code); return say(player, "Couldn't harvest (" + err.code + "). Tell staff: item " + item); }
+    try { Herbology.harvest(uid, false); Herbology.clear(uid); } catch (e) {}
+    r.seed = ""; r.ready = false; r.gardener = ""; r.plantedAt = 0; save(); broadcast();
+    say(player, "You harvested " + n + " " + pretty(item) + ".");
+    console.log(TAG + " " + player.nickname + " harvested " + n + " " + item + " at " + uid);
+  });
+});
+
+Events.onClient("academy:herb:plant", (player, p) => {
+  const uid = Number(p && p.uid), r = db.plots[uid], seed = String(p && p.seed || "");
+  if (!r || r.seed || !cfg.plants[seed] || dist(r, player.position) > REACH) return;
+  if (!player.inventory.has(seed, 1)) return say(player, "You don't have that seed any more.");
+  player.inventory.remove(seed, 1, {}, (err) => {
+    if (err) return say(player, "Couldn't use the seed (" + err.code + ").");
+    if (r.seed) { player.inventory.give(seed, 1, {}, () => {}); return say(player, "Someone planted there first."); }
+    let ok = false; try { ok = Herbology.plant(uid, cfg.plants[seed].plantId, player.id || 0); } catch (e) {}
+    r.seed = seed; r.ready = false; r.gardener = player.nickname; r.plantedAt = Date.now(); save(); broadcast();
+    const pl = cfg.plants[seed];
+    say(player, "You planted " + pl.name + ". Ready in about " + (pl.minutes || DEFAULT_MINUTES) + " minutes.");
+    console.log(TAG + " " + player.nickname + " planted " + seed + " (plantId " + pl.plantId + ", native " + ok + ") at " + uid);
+  });
+});
+
+// /herbpot add: the staff member's game reports where they are looking.
+const pendingAdd = new Map();
+Events.onClient("academy:herb:aimed", (player, p) => {
+  const want = pendingAdd.get(player.id); pendingAdd.delete(player.id);
+  if (!want || !isAdmin(player)) return;
+  if (!p || ![p.x, p.y, p.z].every(Number.isFinite)) return say(player, "Aim your crosshair at the soil in a pot and try again.");
+  if (dist(p, player.position) > 1500) return say(player, "Too far away, get closer.");
+  for (const r of Object.values(db.plots)) if (dist(r, p) < 60) return say(player, "There's already a pot there.");
   let map; try { map = player.location()?.areaId; } catch (e) {}
-  for (const q of p.plots.slice(0, 24)) {
-    if (!q || ![q.x, q.y, q.z].every(Number.isFinite) || !AUTO_PATH.test(String(q.path || ""))) continue;
-    if (dist(q, player.position) > 6000) continue;
-    const want = Herbology.uidAt(q.x, q.y, q.z);
-    if (db.plots[want] || db.ignored[want]) continue;
-    if (q.plotUid && want !== q.plotUid) console.log(TAG + " uid mismatch game=" + q.plotUid + " server=" + want);
-    const r = { size: sizeOf(String(q.dbId || "")), x: q.x, y: q.y, z: q.z, map: map || "", gardener: "" };
-    const uid = placeRec(r);
-    if (uid) { db.plots[uid] = r; dirty = true; console.log(TAG + " registered " + r.size + " " + uid + " (" + player.nickname + " nearby)"); }
-  }
-  if (dirty) save();
+  const r = { size: /small/.test(want) ? "Small_Plant" : /med/.test(want) ? "Medium_Plant" : "Large_Plant", x: p.x, y: p.y, z: p.z, map: map || "", manual: true, seed: "", gardener: "" };
+  const uid = placeRec(r) || Herbology.uidAt(p.x, p.y, p.z);
+  db.plots[uid] = r; save(); broadcast();
+  console.log(TAG + " " + player.nickname + " added pot " + uid + " at " + Math.round(p.x) + "," + Math.round(p.y) + "," + Math.round(p.z));
+  say(player, "Pot added. Walk up to it and press F.");
 });
 
-// What the player did at a pot in their own game; make it real for everyone.
-Events.onClient("academy:herb:input", (player, p) => {
-  if (!p || !Number.isFinite(p.plotUid)) return;
-  const uid = p.plotUid, s = Herbology.get(uid), r = db.plots[uid];
-  if (!s || !r) { console.log(TAG + " " + player.nickname + " " + p.action + " on unowned plot " + uid); return; }
-  let ok = false;
-  if (p.action === "plant") {
-    if (!live(p.plantId)) return;
-    ok = Herbology.plant(uid, p.plantId, player.id || 0);
-    if (ok) { r.gardener = player.nickname; }
-  } else if (p.action === "fertilize") {
-    ok = Herbology.fertilize(uid, live(p.fertilizerId) ? p.fertilizerId : undefined);
-  } else if (p.action === "harvest") {
-    ok = Herbology.harvest(uid, p.state === 4);
-  } else if (p.action === "destroy") {
-    if (!live(s.plantId)) return;
-    if (r.gardener === player.nickname || isAdmin(player)) { ok = Herbology.clear(uid); r.gardener = ""; }
-    else { Herbology.setGrowth(uid, s.state, s.progress); say(player, "That plant belongs to " + (r.gardener || "someone else") + "."); }
-  }
-  console.log(TAG + " " + player.nickname + " " + p.action + " " + (p.plantId || "") + " plot " + uid + " -> " + ok);
-  save();
-});
-
-function nearest(player) {
-  let best = null, bd = 1e12;
-  for (const s of Herbology.list()) { const d = dist(s, player.position); if (d < bd) { bd = d; best = s; } }
-  return best && bd < 1500 ? best : null;
-}
-
-function catalogIds(word) {
-  let defs = []; try { defs = InventoryCatalog.list() || []; } catch (e) {}
-  const re = new RegExp(word || "seed", "i");
-  return defs.map((d) => (typeof d === "string" ? d : d.itemId || d.id || "")).filter((id) => id && re.test(id)).sort();
-}
+function nearest(player) { let best = null, bd = 1e12; for (const [uid, r] of Object.entries(db.plots)) { const d = dist(r, player.position); if (d < bd) { bd = d; best = [Number(uid), r]; } } return best && bd < 1000 ? best : null; }
 
 Events.on("chatCommand", (player, message, command, args) => {
   const c = String(command).toLowerCase();
   if (c !== "herbpot" && c !== "herbseed" && c !== "herbseeds") return;
   if (!isAdmin(player)) return say(player, "Staff only.");
-  if (c === "herbseeds") { const ids = catalogIds(args[0]); return say(player, ids.length ? ids.join(", ").slice(0, 400) : "No catalog items match."); }
+  if (c === "herbseeds") { const e = Object.entries(cfg.plants).filter(([s]) => !args[0] || new RegExp(args[0], "i").test(s)); return say(player, e.length ? e.map(([s, p]) => s + " -> " + p.harvest).join(", ").slice(0, 450) : "No seeds found in the catalog."); }
   if (c === "herbseed") {
-    const [who, item, n] = args; if (!who || !item) return say(player, "Use /herbseed <player> <itemId> [count]");
+    const [who, item, n] = args; if (!who || !item) return say(player, "Use /herbseed <player> <seedId> [count]. /herbseeds lists seed ids.");
     const t = PlayerManager.getAll().find((x) => String(x.nickname).toLowerCase() === who.toLowerCase());
     if (!t) return say(player, "No player " + who);
     return t.inventory.give(item, Math.max(1, Math.min(99, parseInt(n) || 1)), {}, (err) => say(player, err ? "Failed: " + err.code : "Gave " + item + " to " + t.nickname));
   }
-  const sub = String(args[0] || "").toLowerCase(), s = nearest(player);
-  if (sub === "list") {
-    const all = Herbology.list(); const grown = all.filter((x) => x.state === 2).length, growing = all.filter((x) => x.state === 1 || x.state === 4).length;
-    return say(player, all.length + " pots owned (" + growing + " growing, " + grown + " ready). Auto-register: " + (db.auto ? "on" : "off"));
-  }
-  if (sub === "auto") { db.auto = args[1] !== "off"; save(); return say(player, "Auto-register greenhouse pots: " + (db.auto ? "on" : "off")); }
-  if (sub === "reset") { db.ignored = {}; save(); return say(player, "Un-ignored all removed pots."); }
-  if (!s) return say(player, "Stand next to a pot. Commands: /herbpot list | info | grow | clear | remove | auto on|off | reset, /herbseeds [word], /herbseed <player> <item> [n]");
-  if (sub === "grow") { Herbology.setGrowth(s.uid, 2, 1); save(); return say(player, "Pot " + s.uid + " is now ready to harvest."); }
-  if (sub === "clear") { Herbology.clear(s.uid); if (db.plots[s.uid]) db.plots[s.uid].gardener = ""; save(); return say(player, "Pot " + s.uid + " emptied."); }
-  if (sub === "remove") { Herbology.remove(s.uid); delete db.plots[s.uid]; db.ignored[s.uid] = 1; save(); return say(player, "Pot " + s.uid + " is no longer shared."); }
-  const r = db.plots[s.uid] || {};
-  return say(player, "Pot " + s.uid + " " + s.plotSize + ": " + (s.plantId || "empty") + ", state " + s.state + ", " + Math.round((s.progress || 0) * 100) + "%" + (r.gardener ? ", planted by " + r.gardener : ""));
+  const sub = String(args[0] || "").toLowerCase();
+  if (sub === "add") { pendingAdd.set(player.id, String(args[1] || "large").toLowerCase()); player.emit("academy:herb:aim", JSON.stringify({})); return; }
+  if (sub === "list") { const v = view(); return say(player, v.length + " pots: " + v.filter((x) => x.plant && !x.ready).length + " growing, " + v.filter((x) => x.ready).length + " ready."); }
+  const n = nearest(player);
+  if (!n) return say(player, "No pot within 10 m. Commands: /herbpot add | list | grow | clear | remove, /herbseeds [word], /herbseed <player> <seedId> [n]");
+  const [uid, r] = n;
+  if (sub === "grow") { if (!r.seed) return say(player, "That pot is empty."); r.ready = true; try { Herbology.setGrowth(uid, 2, 1); } catch (e) {} save(); broadcast(); return say(player, "Ready to harvest."); }
+  if (sub === "clear") { try { Herbology.clear(uid); } catch (e) {} r.seed = ""; r.ready = false; r.gardener = ""; save(); broadcast(); return say(player, "Pot emptied."); }
+  if (sub === "remove") { try { Herbology.remove(uid); } catch (e) {} delete db.plots[uid]; save(); broadcast(); return say(player, "Pot removed."); }
+  return say(player, "Pot " + uid + ": " + (r.seed ? (cfg.plants[r.seed]?.name || r.seed) + " " + Math.floor(progress(r) * 100) + "% by " + r.gardener : "empty"));
 });

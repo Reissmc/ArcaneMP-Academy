@@ -1,5 +1,14 @@
 {
- "auto": true,
- "plots": {},
- "ignored": {}
+ "plots": {
+  "2778344965": {
+   "size": "Large_Plant",
+   "x": 358173.46875,
+   "y": -473985.34375,
+   "z": -86799.9609375,
+   "map": "Overland",
+   "manual": true,
+   "seed": "",
+   "gardener": ""
+  }
+ }
 }

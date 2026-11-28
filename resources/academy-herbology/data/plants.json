@@ -1,0 +1,60 @@
+{
+ "plants": {
+  "ChompingCabbage_Seed": {
+   "name": "Chomping Cabbage",
+   "plantId": "ChompingCabbage",
+   "harvest": "ChompingCabbage_Byproduct",
+   "yield": 2,
+   "minutes": 10
+  },
+  "Dittany_Seed": {
+   "name": "Dittany",
+   "plantId": "Dittany",
+   "harvest": "Dittany_Byproduct",
+   "yield": 2,
+   "minutes": 10
+  },
+  "Fluxweed_Seed": {
+   "name": "Fluxweed",
+   "plantId": "Fluxweed",
+   "harvest": "Fluxweed_Byproduct",
+   "yield": 2,
+   "minutes": 10
+  },
+  "Knotgrass_Seed": {
+   "name": "Knotgrass",
+   "plantId": "Knotgrass",
+   "harvest": "Knotgrass_Byproduct",
+   "yield": 2,
+   "minutes": 10
+  },
+  "Mallowsweet_Seed": {
+   "name": "Mallowsweet",
+   "plantId": "Mallowsweet",
+   "harvest": "Mallowsweet_Byproduct",
+   "yield": 2,
+   "minutes": 10
+  },
+  "Mandrake_Seed": {
+   "name": "Mandrake",
+   "plantId": "Mandrake",
+   "harvest": "Mandrake_Byproduct",
+   "yield": 2,
+   "minutes": 10
+  },
+  "Shrivelfig_Seed": {
+   "name": "Shrivelfig",
+   "plantId": "Shrivelfig",
+   "harvest": "Shrivelfig_Byproduct",
+   "yield": 2,
+   "minutes": 10
+  },
+  "VenomousTentacula_Seed": {
+   "name": "Venomous Tentacula",
+   "plantId": "VenomousTentacula",
+   "harvest": "VenomousTentacula_Byproduct",
+   "yield": 2,
+   "minutes": 10
+  }
+ }
+}
