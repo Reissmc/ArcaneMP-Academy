@@ -419,24 +419,27 @@ async function runCeremony(player, startedBy) {
         unspawn(s, "guide");
         try { player.setVirtualWorld(0); } catch (_) {}
         const aside = points.aside || points.path[points.path.length - 1];
-        spawnCornelius(s, "aside", aside, 0);
+        const hallDoor = points.path[points.path.length - 1];   // SORT_CINE_V1: he walks in ahead of you
+        const asideGuide = spawnCornelius(s, "aside", dist(hallDoor, aside) > 250 ? hallDoor : aside, 0);
         if (hallBusy && hallBusy !== nick) {
             send(player, "academy:ceremony:line", { speaker: C, text: "Hang on - someone's under the Hat already. We'll wait our turn.", ms: 6000 });
             const t0 = Date.now();
             while (hallBusy && hallBusy !== nick && Date.now() - t0 < 600000) { await sleep(1500); s.check(); }
         }
         hallBusy = nick;
-        toHall(s, C, "Make way, everyone - a new student for the Sorting.", 5000);
-        await line(s, C, "Go on, then. Take a seat on the stool. The Hat won't bite.");
+        await hallFilm(s, asideGuide, hallDoor, aside);   // SORT_CINE_V1
+        toHall(s, C, "Make way, everyone - a new student for the Sorting.", 5000, { voice: "c_makeway" });
+        await line(s, C, "Go on, then. Take a seat on the stool. The Hat won't bite.", { voice: "c_stool" });
+        shot(s, "follow"); hold(s, false);
         hint(s, "Sit on the stool");
         await useAt(s, "stool", points.stool, "Sit on the stool beneath the Sorting Hat");
         send(player, "academy:ceremony:seat", { stool: points.stool, z: points.stool.z + points.tune.seat });
         hold(s, true);
         await sleep(900);
         hatAt(points.stool.z + points.tune.hat);
-        shot(s, "hat", { stool: points.stool });
+        shot(s, "film", { type: "stool", stool: points.stool });   // SORT_CINE_V1
         await sleep(1200);
-        const hatLine = async (text, extra) => { toHall(s, H, text, Math.min(9000, 1600 + text.length * 48), extra); await line(s, H, text, extra); };
+        const hatLine = async (text, extra) => { extra = Object.assign({ voice: "tts" }, extra || {}); toHall(s, H, text, Math.min(9000, 1600 + text.length * 48), extra); await line(s, H, text, extra); };
         await hatLine("Hmm... what have we here? Another head for me to look inside.");
         await hatLine("Difficult. Very difficult. Answer me truthfully, " + first + ", and we shall see where you belong.");
         const tally = { G: 0, H: 0, R: 0, S: 0 };
@@ -465,7 +468,8 @@ async function runCeremony(player, startedBy) {
 
         await Events.emit("academy:sorting:finalize", player.nickname, house);
         progress[nick].sorted = house; saveProgress();
-        await line(s, C, "Congratulations, " + first + ". " + house + " - good choice. Go on, your new housemates are waiting.");
+        shot(s, "film", { type: "shoulder", from: points.stool, at: aside });
+        await line(s, C, "Congratulations, " + first + ". " + house + " - good choice. Go on, your new housemates are waiting.", { voice: "tts" });
         hatAt(points.stool.z + points.tune.stool + 70);
         send(player, "academy:ceremony:end", { house });
         hallBusy = null;
@@ -543,10 +547,11 @@ Events.on("academy:player:entered", (nick) => { const p = findOnline(nick); if (
 // ---------- staff commands ----------
 Events.on("chatCommand", (player, message, command) => {
     const cmd = String(command || "").toLowerCase();
-    if (!["sortpoint", "sortpath", "sort", "sortcancel", "sortstatus", "sortmodel", "sortadjust", "sortfind"].includes(cmd)) return;
+    if (!["sortpoint", "sortpath", "sort", "sortcancel", "sortstatus", "sortmodel", "sortadjust", "sortfind", "sortbench"].includes(cmd)) return;
     if (!isStaff(player)) { say(player, "Only staff can use /" + cmd + "."); return; }
     let args = String(message || "").trim().split(/\s+/).filter(Boolean);
     if (args.length && key(args[0]).replace(/^\//, "") === cmd) args = args.slice(1);
+    if (cmd === "sortbench") { benchCommand(player, args); return; }   // SORT_CINE_V1
     if (cmd === "sortpoint") {
         const name = key(args[0]);
         if (!ALL_POINTS.includes(name)) { say(player, "Usage: /sortpoint " + ALL_POINTS.join(" | ")); return; }
@@ -609,3 +614,58 @@ Events.on("chatCommand", (player, message, command) => {
 setTimeout(setupHall, 4000);
 Events.on("resourceStop", (name) => { if (name === "academy-sorting") { try { Character.destroy("academy-sorting:hat"); WorldObject.destroy("academy-sorting:stool"); } catch (_) {} } });
 console.log("[academy-sorting] v2 loaded. Arrival " + (ready() ? "ready (" + points.path.length + " route points)." : "NOT set up yet - still to set: " + missing().join(", ")));
+
+// ===== SORT_CINE_V1: seated students on the benches + film shots in the Great Hall =====
+const BENCH_IDS = ["SebastianSallow", "PoppySweeting", "NatsaiOnai", "OminisGaunt", "AmitThakkar", "GarrethWeasley",
+    "EverettClopton", "LeanderPrewett", "ImeldaReyes", "DukeAtkins", "T3TownspersonFemale1", "T3TownspersonMale1"];
+if (!Array.isArray(points.benches)) points.benches = [];
+let benchKeys = [];
+function spawnBenches() {
+    for (const k of benchKeys) { try { Character.destroy(k); } catch (_) {} }
+    benchKeys = [];
+    const ids = BENCH_IDS.filter(id => { try { return Character.isAllowed(id); } catch (_) { return true; } });
+    if (!ids.length) { if (points.benches.length) console.log("[academy-sorting] No student characters allowed for the benches."); return; }
+    const lift = Number(points.tune && points.tune.bench) || 0;
+    points.benches.forEach((b, n) => {
+        const k = "academy-sorting:bench:" + n;
+        try {
+            const c = Character.create(k, ids[n % ids.length], { x: b.x, y: b.y, z: b.z + lift, yaw: Math.round(b.yaw || 0) });
+            benchKeys.push(k);
+            if (c) setTimeout(() => { try { c.playClip(SETTINGS.sitClip, { loop: true, rate: 0.85 + Math.random() * 0.3 }); } catch (_) {} }, 600 + n * 80);
+        } catch (error) { console.error("[academy-sorting] Bench student " + n + " failed:", error.message); }
+    });
+}
+function benchCommand(player, args) {
+    const sub = key(args[0]);
+    if (sub === "add") {
+        const pos = here(player); if (!pos) { say(player, "Couldn't read your position."); return; }
+        if (Number.isFinite(Number(args[1]))) pos.yaw = Math.round(Number(args[1]));
+        points.benches.push(pos); savePoints(); spawnBenches();
+        say(player, "Bench seat " + points.benches.length + " saved (facing " + pos.yaw + "). Stand on the next seat and type /sortbench add again.");
+    } else if (sub === "undo") { points.benches.pop(); savePoints(); spawnBenches(); say(player, "Removed the last seat. " + points.benches.length + " left."); }
+    else if (sub === "clear") { points.benches = []; savePoints(); spawnBenches(); say(player, "All bench students removed."); }
+    else if (sub === "height") {
+        const cm = Number(args[1]); if (!Number.isFinite(cm)) { say(player, "Usage: /sortbench height <cm>  (now " + (points.tune.bench || 0) + ")"); return; }
+        points.tune.bench = cm; savePoints(); spawnBenches(); say(player, "Bench students moved " + cm + " cm up/down.");
+    } else if (sub === "respawn") { spawnBenches(); say(player, "Respawned " + benchKeys.length + " students."); }
+    else say(player, "/sortbench add [yaw] | undo | clear | height <cm> | respawn   (" + points.benches.length + " seats saved). Stand on a seat, facing the way the student should face.");
+}
+// Arriving in the Hall: wide shot, track Cornelius up the aisle, then over your shoulder at him.
+async function hallFilm(s, guide, door, aside) {
+    if (!points.stool) return;
+    hold(s, true);
+    shot(s, "film", { type: "establish", stool: points.stool, door });
+    await line(s, C, "Here we are. The Great Hall.", { voice: "c_hall" });
+    if (guide && dist(door, aside) > 250) {
+        const speed = 150, ms = Math.min(14000, Math.max(2500, dist(door, aside) / speed * 1000));
+        shot(s, "film", { type: "track", points: [door, aside], speed });
+        try { guide.moveTo(aside.x, aside.y, aside.z, { gait: "walk" }); } catch (_) {}
+        send(s.player, "academy:ceremony:line", { speaker: C, text: "The four long tables are the four houses. Soon one of them will be yours.", ms: Math.min(ms, 7000), voice: "c_tables" });
+        await sleep(ms); s.check();
+    }
+    shot(s, "film", { type: "shoulder", from: posOf(s.player) || door, at: aside });
+    await sleep(900); s.check();
+}
+setTimeout(spawnBenches, 5000);
+Events.on("resourceStop", (name) => { if (name === "academy-sorting") for (const k of benchKeys) { try { Character.destroy(k); } catch (_) {} } });
+// ===== /SORT_CINE_V1 =====

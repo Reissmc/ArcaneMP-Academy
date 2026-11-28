@@ -1,0 +1,69 @@
+{
+  "character": {
+    "first": "Paul",
+    "last": "Rootwell",
+    "age": 11,
+    "look": {
+      "faceGear": "GA_Face_004",
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Paul",
+        "last": "Rootwell"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale012",
+        "browShape": "EyebrowMale011",
+        "eyeColour": "EyeColorMale011",
+        "faceShape": "RomanHead",
+        "hairColour": "HairColorMale010",
+        "hairStyle": "HairMale045",
+        "marking0": "MarkingMale000d",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale006"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      },
+      "wandStyle": "T014_M00_H009_M00"
+    },
+    "sorting": {
+      "personality": {
+        "courage": 0,
+        "ambition": 0,
+        "loyalty": 0,
+        "curiosity": 0
+      },
+      "house": "Gryffindor",
+      "ceremonyCompleted": true,
+      "assignedAt": "2026-11-26T16:45:39.744Z",
+      "completedAt": "2026-11-26T16:49:11.325Z"
+    },
+    "hunger": 0,
+    "createdAt": "2026-11-26T16:45:39.744Z",
+    "occupation": "Student",
+    "backstory": "",
+    "lastLocation": {
+      "areaId": "Overland",
+      "x": 369584.75,
+      "y": -449498.5,
+      "z": -81895.75,
+      "yaw": -36.63654731167978
+    },
+    "heightRoll": 9
+  },
+  "occupation": "Student"
+}

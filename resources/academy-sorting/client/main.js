@@ -23,6 +23,7 @@ function aim(position, target, duration) {
     } catch (error) { console.log("[academy-sorting] Camera: " + error); }
 }
 function restoreCamera(duration) {
+    try { if (Camera.stop) Camera.stop(); } catch (_) {}
     try { Camera.clearLookAt(); if (Camera.active) Camera.restore({ duration: duration == null ? 1 : duration }); } catch (_) {}
 }
 function hidePrompt() { if (promptOn) { try { Hud.hidePrompt(); } catch (_) {} promptOn = false; } }
@@ -38,6 +39,7 @@ function seat() {
 }
 
 function finish() {
+    clearTimeout(filmT);
     active = false; free = false; seated = false; tourPrompt = null;
     hidePrompt();
     try { if (LocalPlayer.getAnchor()) LocalPlayer.releaseAnchor(true); } catch (_) {}
@@ -159,6 +161,48 @@ setInterval(() => {
     if (near && !promptOn) { try { Hud.showPrompt(Key.getLabel("f"), "Sit beneath the Sorting Hat", stool.x, stool.y, stool.z + 130); promptOn = true; } catch (_) {} }
     else if (!near) hidePrompt();
 }, 250);
+
+// ===== SORT_CINE_V1: film shots for the Great Hall =====
+function filmView(pos, target, fov) { const v = { position: pos, rotation: rot(pos, target) }; if (fov) v.lens = { fov }; return v; }
+function filmGo(v, dur) { try { Camera.activate(v, { duration: dur, curve: "easeInOut" }); } catch (_) { try { delete v.lens; Camera.activate(v, { duration: dur, curve: "easeInOut" }); } catch (e) { console.log("[academy-sorting] film: " + e); } } }
+function filmMove(v, dur, ease) {
+    try { if (Camera.animateTo) { Camera.animateTo(v, { duration: dur, easing: ease || "easeInOut" }); return; } } catch (_) {}
+    filmGo(v, dur);
+}
+let filmT = null;
+Events.on("academy:ceremony:camera", (raw) => {
+    const d = parse(raw) || {};
+    if (d.shot !== "film") return;
+    clearTimeout(filmT);
+    try { if (Camera.stop) Camera.stop(); Camera.clearLookAt(); } catch (_) {}
+    const st = d.stool;
+    if (d.type === "establish" && st && d.door) {
+        // high and wide from behind the stool, looking back down the Hall at the doors, then a slow drift
+        const e = d.door, back = Math.atan2(e.y - st.y, e.x - st.x);
+        const a = { x: st.x + Math.cos(back) * 300, y: st.y + Math.sin(back) * 300, z: st.z + 750 };
+        const b = { x: st.x + Math.cos(back) * 900, y: st.y + Math.sin(back) * 900, z: st.z + 520 };
+        filmGo(filmView(a, e, 70), 0);
+        filmT = setTimeout(() => filmMove(filmView(b, e, 60), 3.4), 60);
+    } else if (d.type === "track" && Array.isArray(d.points) && d.points.length > 1) {
+        // dolly alongside Cornelius as he walks up the aisle
+        const [p0, p1] = d.points, dir = Math.atan2(p1.y - p0.y, p1.x - p0.x), side = dir + Math.PI / 2;
+        const cam = (p) => ({ x: p.x + Math.cos(side) * 380 + Math.cos(dir) * 120, y: p.y + Math.sin(side) * 380 + Math.sin(dir) * 120, z: p.z + 90 });
+        const secs = Math.max(2.5, Math.hypot(p1.x - p0.x, p1.y - p0.y) / (d.speed || 150));
+        filmGo(filmView(cam(p0), { x: p0.x, y: p0.y, z: p0.z + 40 }, 55), 0.8);
+        filmT = setTimeout(() => filmMove(filmView(cam(p1), { x: p1.x, y: p1.y, z: p1.z + 40 }, 55), secs, "linear"), 800);
+    } else if (d.type === "shoulder" && d.from && d.at) {
+        // over the student's shoulder, looking at Cornelius
+        const e = d.from, p = d.at, a = Math.atan2(p.y - e.y, p.x - e.x);
+        const pos = { x: e.x - Math.cos(a) * 170 + Math.cos(a + Math.PI / 2) * 45, y: e.y - Math.sin(a) * 170 + Math.sin(a + Math.PI / 2) * 45, z: e.z + 70 };
+        filmGo(filmView(pos, { x: p.x, y: p.y, z: p.z + 65 }, 45), 0.8);
+    } else if (d.type === "stool" && st) {
+        // low in front of the stool, slow push-in while the Hat thinks
+        const f = (Number(st.yaw) || 0) * Math.PI / 180, head = { x: st.x, y: st.y, z: st.z + 55 };
+        filmGo(filmView({ x: st.x + Math.cos(f) * 420, y: st.y + Math.sin(f) * 420, z: st.z + 90 }, head, 45), 1.0);
+        filmT = setTimeout(() => filmMove(filmView({ x: st.x + Math.cos(f) * 250, y: st.y + Math.sin(f) * 250, z: st.z + 75 }, head, 38), 20, "easeOut"), 1000);
+    }
+});
+// ===== /SORT_CINE_V1 =====
 
 Events.on("resourceStop", (name) => { if (name === "academy-sorting" && active) finish(); });
 console.log("[academy-sorting] Client ready.");
