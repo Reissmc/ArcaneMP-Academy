@@ -1,6 +1,57 @@
 {
  "exams": [
   {
+   "id": "mx0z6s81oa8a",
+   "by": "flamingdelta",
+   "byName": "Robert Thorsby",
+   "created": "2026-11-28T22:22:10.273Z",
+   "open": false,
+   "course": "Magical Theory",
+   "title": "Magical Theory 104: The Art of Magical Precision – Developing Control, Balance, ",
+   "year": 1,
+   "questions": [
+    {
+     "q": "What is the main purpose of magical control when casting a spell?",
+     "type": "mc",
+     "options": [
+      "To increase the power of every spell",
+      "To direct and manage magical energy properly",
+      "To make spells faster",
+      "To avoid using a wand"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "What could happen if a wizard uses too much magical energy when performing a simple spell?",
+     "type": "mc",
+     "options": [
+      "The spell automatically becomes stronger and more accurate",
+      "The spell requires less concentration",
+      "The spell may become unstable or produce an unintended result",
+      "The spell becomes impossible to reverse"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Which of the following best describes magical accuracy?",
+     "type": "mc",
+     "options": [
+      "Casting spells with the greatest amount of power",
+      "Performing spells without preparation",
+      "Using magic as quickly as possible",
+      "Directing a spell toward its intended target correctly"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Explain why balance is important when performing magic. What could happen if a wizard uses too little or too much magical energy?"
+    },
+    {
+     "q": "Imagine you are attempting to levitate a feather, but it shoots across the classroom instead of floating gently. What went wrong, and how could you improve your spell?"
+    }
+   ]
+  },
+  {
    "id": "mx0yun6tnhfc",
    "by": "flamingdelta",
    "byName": "Robert Thorsby",

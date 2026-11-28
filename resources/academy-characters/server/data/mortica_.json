@@ -11,23 +11,22 @@
     ],
     "gender": "female",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Gryffindor",
     "name": {
       "first": "Evangeline",
       "last": "West"
     },
     "presets": {
-      "browColour": "EyebrowColorFemale001",
-      "browShape": "EyebrowFemale004",
-      "eyeColour": "PevieECFemale07",
+      "browColour": "EyebrowColorFemale027",
+      "browShape": "EyebrowFemale008",
+      "eyeColour": "PevieECFemale05",
       "faceShape": "Eluvia",
-      "hairColour": "PevieHCFemale05",
-      "hairStyle": "LongHair_Curly",
+      "hairColour": "HairColorFemale001",
+      "hairStyle": "FemaleHair_HalfLoose_w_Tails",
       "marking0": "MarkingFemale000a",
       "marking1": "MarkingFemale001a",
       "marking2": "MarkingFemale002a",
-      "marking3": "MArkingFemale003a",
-      "skin": "SkinColorFemale021"
+      "skin": "AlbinoFemale"
     },
     "pronoun": "wizard",
     "version": 7,
@@ -56,9 +55,9 @@
   "heightRoll": 7,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 400673.75,
-    "y": -486831.25,
-    "z": -84952.75,
-    "yaw": -115.23060518528938
+    "x": 360841.75,
+    "y": -440889,
+    "z": -89314.25,
+    "yaw": 86.75138012011251
   }
 }

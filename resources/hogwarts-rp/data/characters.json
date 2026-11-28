@@ -117,19 +117,18 @@
         "last": "West"
       },
       "presets": {
-        "browColour": "PevieEYCFemale01",
-        "browShape": "EyebrowFemale009",
-        "eyeColour": "PevieECFemale06",
-        "faceShape": "FaceFemale001",
-        "hairColour": "PevieHCFemale01",
-        "hairStyle": "HairFemale014",
+        "browColour": "EyebrowColorFemale027",
+        "browShape": "EyebrowFemale008",
+        "eyeColour": "PevieECFemale05",
+        "faceShape": "Eluvia",
+        "hairColour": "HairColorFemale001",
+        "hairStyle": "FemaleHair_HalfLoose_w_Tails",
         "marking0": "MarkingFemale000a",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
-      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,
