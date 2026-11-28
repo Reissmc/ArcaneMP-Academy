@@ -77,6 +77,52 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 #ghost svg { position: relative; width: 24px; height: 24px; fill: none; stroke: #f2e2c6; stroke-width: 1.5; }
 #hole.over { box-shadow: inset 0 0 60px rgba(240,200,120,.25); border-radius: 40%; }
 #close { margin-top: 6px; text-align: center; font: 600 10px 'Cinzel', Georgia, serif; letter-spacing: 2px; color: #8f8270; }
+
+/* ===== BAG_STYLE_V2 ===== */
+#bag::before { background: linear-gradient(90deg, rgba(10,7,5,.25) 0%, rgba(10,7,5,.05) 35%, rgba(12,8,6,.35) 55%, rgba(12,8,6,.75) 62%, rgba(10,7,5,.88) 100%); }
+#stage { left: 2vw; top: 8vh; width: 44vw; height: 84vh; }
+.dia { width: 100px; height: 100px; }
+.dia::before { inset: 14px; border: 2px solid #c9993f;
+  background: radial-gradient(circle at 50% 38%, #8a1a30, #5a0f1d 60%, #33070f);
+  box-shadow: inset 0 0 14px rgba(0,0,0,.55), 0 0 0 3px rgba(22,10,8,.7), 0 0 0 5px #a57a2c, 0 0 0 6px rgba(240,210,140,.4), 0 8px 20px rgba(0,0,0,.6); }
+.dia::after { content: ""; position: absolute; inset: 2px; pointer-events: none;
+  background:
+    radial-gradient(circle, #e8c06a 0 3px, transparent 3.5px) 50% 0 / 10px 10px no-repeat,
+    radial-gradient(circle, #e8c06a 0 3px, transparent 3.5px) 50% 100% / 10px 10px no-repeat,
+    radial-gradient(circle, #e8c06a 0 3px, transparent 3.5px) 0 50% / 10px 10px no-repeat,
+    radial-gradient(circle, #e8c06a 0 3px, transparent 3.5px) 100% 50% / 10px 10px no-repeat; }
+.dia svg { width: 38px; height: 38px; stroke: #e9cfa8; opacity: .8; }
+.dia .gpic, .dia img { position: relative; width: 62px; height: 62px; object-fit: contain; filter: drop-shadow(0 2px 3px #000); }
+.eq .lbl { margin-top: 10px; font-size: 12px; letter-spacing: 3px; color: #f0e2c4; }
+.eq .nm { font-size: 15px; color: #e6d4b0; }
+#panel { right: 3vw; top: 5vh; width: min(640px, 37vw); height: 90vh; }
+.top { flex-direction: column; align-items: stretch; gap: 10px; }
+.purse { display: flex; align-items: baseline; gap: 14px; }
+.purse svg { width: 48px; height: 48px; align-self: center; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+.purse b { font: 600 26px 'Cormorant Garamond', Georgia, serif; color: #f2d899; }
+.purse em { font: italic 600 18px 'Cormorant Garamond', Georgia, serif; color: #d9c49a; }
+.purse span { font: italic 600 18px 'Cormorant Garamond', Georgia, serif; color: #e8dcc2; margin-left: 8px; }
+#search { width: 100%; height: 40px; font-size: 17px; background: rgba(0,0,0,.45); }
+.tabs { margin: 20px 6px 8px; }
+.tab { font-size: 13px; gap: 12px; color: #b8a888; }
+.tab .ic { width: 44px; height: 40px; display: grid; place-items: center; }
+.tab .ic svg { width: 40px; height: 36px; stroke: none; }
+.rule { height: 20px; margin: 6px 0; }
+.rule::before { top: 9px; height: 3px; background: linear-gradient(180deg, #f2d38c, #a7782c 60%, #6a4a18); box-shadow: 0 1px 2px rgba(0,0,0,.6); left: 6px; right: 6px; }
+.rule::after { top: 3px; width: 13px; height: 13px; background: radial-gradient(circle at 40% 35%, #e04a5a, #8e1b2a 60%, #4a0810); border: 2px solid #e2b874; }
+.rule .tip { top: 6px; width: 9px; height: 9px; background: #d4a650; border: 1px solid #6a4a18; }
+.rule .tip.a { left: 0; } .rule .tip.b { right: 0; }
+.rule .stud { position: absolute; top: 7px; width: 7px; height: 7px; transform: rotate(45deg); background: #d9ae5c; border: 1px solid #6a4a18; }
+#gridwrap { max-height: 58vh; padding: 14px 0; background: linear-gradient(180deg, rgba(18,12,9,.72), rgba(10,7,5,.78)); border: 1px solid rgba(160,120,70,.25); box-shadow: inset 0 0 40px rgba(0,0,0,.6); }
+.cell { width: 96px; height: 96px; }
+.cell::before { inset: 15px; border: 1px solid rgba(160,120,70,.35); background: linear-gradient(135deg, rgba(52,36,26,.9), rgba(24,17,12,.95)); }
+.cell.item::before { border: 2px solid #d9a95c; background: radial-gradient(circle at 50% 40%, rgba(96,64,40,.98), rgba(40,27,18,.98));
+  box-shadow: inset 0 0 12px rgba(0,0,0,.5), 0 0 0 3px rgba(20,12,8,.6), 0 0 0 4px rgba(214,166,96,.45); }
+.cell svg { width: 32px; height: 32px; }
+.cell .gpic { width: 60px; height: 60px; }
+.cell .n { bottom: -4px; min-width: 0; width: 26px; height: 18px; padding: 0; border: 0; background: none; display: grid; place-items: center; color: #f2e0b8; font: 600 12px Georgia, serif; z-index: 1; }
+.cell .n::before { content: ""; position: absolute; inset: 1px 3px; z-index: -1; transform: rotate(45deg) scale(.72); background: #2a1a10; border: 1.5px solid #d9a95c; }
+.hint { font-size: 17px; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -85,11 +131,11 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
     <div id="hole"></div>
   </div>
   <div id="panel">
-    <div class="top"><input id="search" placeholder="Search your bag..." autocomplete="off"><div id="gal"></div></div>
+    <div class="top"><div class="purse" id="gal"></div><input id="search" placeholder="Search your bag..." autocomplete="off"></div>
     <div class="tabs" id="tabs"></div>
-    <div class="rule"><i class="tip a"></i><i class="tip b"></i></div>
+    <div class="rule"><i class="tip a"></i><i class="stud" style="left:18%"></i><i class="stud" style="left:34%"></i><i class="stud" style="right:34%"></i><i class="stud" style="right:18%"></i><i class="tip b"></i></div>
     <div id="gridwrap"><div id="grid"></div></div>
-    <div class="rule"><i class="tip a"></i><i class="tip b"></i></div>
+    <div class="rule"><i class="tip a"></i><i class="stud" style="left:18%"></i><i class="stud" style="left:34%"></i><i class="stud" style="right:34%"></i><i class="stud" style="right:18%"></i><i class="tip b"></i></div>
     <div class="hint" id="hint">Click something to use it, or drag it onto yourself.</div>
     <div id="close">I OR ESC TO CLOSE · RIGHT-CLICK FOR MORE</div>
   </div>
@@ -121,12 +167,18 @@ const I = {
   belongings: '<path d="M4 9h16v10H4z"/><path d="M4 9l2-4h12l2 4M10 13h4"/><path d="M9 5V3.5h6V5"/>',
   ingredientsTab: '<path d="M6 10h12l-1.5 9.5h-9z"/><path d="M5 10c0-3 3-5 7-5s7 2 7 5"/><path d="M9 7.5c1-1.5 2-2 3-2"/>'
 };
+const POUCH = '<svg viewBox="0 0 48 48"><defs><radialGradient id="pg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e8b067"/><stop offset=".6" stop-color="#a0602a"/><stop offset="1" stop-color="#5a3010"/></radialGradient><radialGradient id="cg" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff3bd"/><stop offset=".6" stop-color="#e0ad3e"/><stop offset="1" stop-color="#8a6414"/></radialGradient></defs><path d="M17 12c-9 6-12 15-10 22 2 6 9 9 17 9s15-3 17-9c2-7-1-16-10-22z" fill="url(#pg)" stroke="#3a2008"/><path d="M15 12c3-2 15-2 18 0l-2-5c-4-2-10-2-14 0z" fill="#b8763a" stroke="#3a2008"/><path d="M16 12c5 2 11 2 16 0" stroke="#e2b874" stroke-width="2" fill="none"/><ellipse cx="11" cy="40" rx="7" ry="4" fill="url(#cg)" stroke="#6a4a10"/><ellipse cx="37" cy="41" rx="8" ry="4" fill="url(#cg)" stroke="#6a4a10"/><ellipse cx="25" cy="44" rx="7" ry="3.5" fill="url(#cg)" stroke="#6a4a10"/></svg>';
 const svg = (k) => '<svg viewBox="0 0 24 24">' + (I[k] || I.belongings) + '</svg>';
 // GEAR_PICS_V1: the game's own clothing pictures, from the Gladrags shop's icons.
 const gearPic = (it) => {
   if (it.cat !== "gear") return svg(it.cat);
   const b = String(it.itemId || "").replace(/_(Basic|Common|Uncommon|Rare|Epic|Superb|Extraordinary|Legendary)$/i, "");
   return '<img class="gpic" src="../../academy-clothes/ui/icons/' + b + '.webp" data-slot="' + (it.slot || "Outfit") + '" onerror="this.outerHTML=svg(this.dataset.slot)">';
+};
+const TAB_IC = {   // BAG_STYLE_V2
+  wardrobe: '<svg viewBox="0 0 44 36"><path d="M22 6a3 3 0 1 1 3 3v3" fill="none" stroke="#d8c3a0" stroke-width="2.2" stroke-linecap="round"/><path d="M22 12L4 26c-2 2-1 4 2 4h32c3 0 4-2 2-4z" fill="none" stroke="#d8c3a0" stroke-width="2.6" stroke-linejoin="round"/></svg>',
+  belongings: '<svg viewBox="0 0 44 36"><defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4a"/><stop offset="1" stop-color="#6a3a16"/></linearGradient></defs><path d="M15 9c0-5 14-5 14 0" fill="none" stroke="#5a3010" stroke-width="2.4"/><rect x="5" y="9" width="34" height="24" rx="5" fill="url(#sb)" stroke="#3a2008" stroke-width="1.5"/><path d="M5 15h34" stroke="#3a2008" stroke-width="1.4"/><rect x="18" y="13" width="8" height="7" rx="1" fill="#e2b874" stroke="#6a4a10"/></svg>',
+  ingredientsTab: '<svg viewBox="0 0 44 36"><defs><radialGradient id="ip" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#bfa58a"/><stop offset=".7" stop-color="#7a6248"/><stop offset="1" stop-color="#4a3826"/></radialGradient></defs><path d="M17 10c-8 5-10 13-8 18 2 4 7 6 13 6s11-2 13-6c2-5 0-13-8-18z" fill="url(#ip)" stroke="#2e2014"/><path d="M15 10c3-2 11-2 14 0l-2-5c-3-1-7-1-10 0z" fill="#9a8064" stroke="#2e2014"/><path d="M16 10c4 1.5 8 1.5 12 0" stroke="#d9c49a" stroke-width="1.8" fill="none"/></svg>'
 };
 const SLOTS = [["Head", "l l1"], ["Face", "l l2"], ["Neck", "l l3"], ["Outfit", "r r1"], ["Back", "r r2"], ["Hands", "r r3"]];
 const TABS = [["wardrobe", "WARDROBE", "wardrobe", ["gear"]], ["belongings", "BELONGINGS", "belongings", ["potions", "plants", "tools", "quest"]], ["ingredients", "INGREDIENTS", "ingredientsTab", ["ingredients"]]];
@@ -158,6 +210,8 @@ function renderEquip() {
     const it = worn[e.dataset.slot];
     e.classList.toggle("empty", !it);
     e.querySelector(".nm").textContent = it ? it.name : "Empty";
+    const d = e.querySelector(".dia"); const want = it ? "it:" + keyOf(it) : "slot";   // BAG_STYLE_V2: picture of what's worn
+    if (d.dataset.show !== want) { d.dataset.show = want; d.innerHTML = it ? gearPic(it) : svg(e.dataset.slot); }
     e.dataset.k = it ? keyOf(it) : "";
   });
 }
@@ -166,7 +220,7 @@ function renderTabs() {
   const items = data.items || [];
   $("tabs").innerHTML = TABS.map(([id, label, icon, cats]) => {
     const n = items.filter(it => cats.includes(it.cat) && !(it.cat === "gear" && it.equipped)).length;
-    return '<div class="tab' + (tab === id ? " on" : "") + '" data-tab="' + id + '">' + svg(icon) + '<span>' + label + '</span><b>' + n + '</b></div>';
+    return '<div class="tab' + (tab === id ? " on" : "") + '" data-tab="' + id + '"><span class="ic">' + (TAB_IC[icon] || svg(icon)) + '</span><span>' + label + '</span><b>' + n + '</b></div>';
   }).join("");
 }
 
@@ -178,7 +232,7 @@ function shown() {
 function renderGrid() {
   const list = shown();
   const wrap = $("gridwrap"), grid = $("grid");
-  const W = wrap.clientWidth || 520, S = 74, H = 72;
+  const W = wrap.clientWidth || 600, S = 116, H = 124;   // BAG_STYLE_V2: bigger diamonds
   const per = Math.max(3, Math.floor((W - 8) / S));
   const STEP = H / 2;          // diamonds in a full row
   const pairs = Math.max(3, Math.ceil(list.length / (per * 2 - 1)));
@@ -191,7 +245,7 @@ function renderGrid() {
     row++;
   }
   grid.style.width = (per * S) + "px";
-  grid.style.height = ((row - 1) * STEP + 66) + "px";
+  grid.style.height = ((row - 1) * STEP + 96) + "px";
   grid.innerHTML = cells.map((p, n) => {
     const it = list[n];
     if (!it) return '<div class="cell" style="left:' + p.x + 'px;top:' + p.y + 'px"></div>';
@@ -203,7 +257,8 @@ function renderGrid() {
 
 function render() {
   renderEquip(); renderTabs(); renderGrid();
-  $("gal").innerHTML = data.galleons != null ? '<i></i>' + Number(data.galleons).toLocaleString() : "";
+  { const filled = (data.items || []).filter(it => it.cat !== "gear").length;   // BAG_STYLE_V2
+    $("gal").innerHTML = (data.galleons != null ? POUCH + '<b>' + Number(data.galleons).toLocaleString() + '</b><em>Galleons</em>' : "") + '<span>' + filled + ' of 36 spaces filled</span>'; }
   sendHole();
 }
 
