@@ -57,3 +57,23 @@ Events.on("chatCommand", (player, message, command, args) => {
   out.forEach((l) => console.log("[HERBPROBE] " + l));
   out.forEach((l) => player.sendChat("[herb] " + l.slice(0, 250)));
 });
+
+// HERB_PROBE_V3 (temporary)
+Events.on("chatCommand", (player, message, command, args) => {
+  if (String(command).toLowerCase() !== "herbprobe2") return;
+  const P = player.position, out = [];
+  const u = (x, y, z) => { try { return Herbology.uidAt(x, y, z); } catch (e) { return "ERR " + e; } };
+  out.push("base " + u(P.x, P.y, P.z) + " +0.4x " + u(P.x + 0.4, P.y, P.z) + " +1x " + u(P.x + 1, P.y, P.z) + " +5x " + u(P.x + 5, P.y, P.z) + " +10x " + u(P.x + 10, P.y, P.z) + " +1z " + u(P.x, P.y, P.z + 1));
+  ["place","uidAt","plant","harvest","setGrowth"].forEach((k) => { try { out.push(k + ": " + String(Herbology[k]).slice(0, 120)); } catch (e) {} });
+  out.forEach((l) => { console.log("[HERBPROBE] " + l); player.sendChat("[herb] " + l.slice(0, 250)); });
+  player.emit("herb:probe:client", JSON.stringify({}));
+});
+
+// HERB_PROBE_V4 (temporary)
+Events.onClient("herb:probe:chunk", (player, p) => {
+  console.log("[HERBDUMP] " + p.i + "/" + p.n + " " + p.t);
+  if (p.i === p.n - 1) player.sendChat("[herb] dump done, " + p.n + " chunks");
+});
+Events.on("chatCommand", (player, message, command) => {
+  if (String(command).toLowerCase() === "herbdump") player.emit("herb:probe:dump", JSON.stringify({}));
+});

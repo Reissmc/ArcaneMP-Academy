@@ -31,3 +31,20 @@ Events.on("resourceStop", (name) => { if (name === "academy-villagers") { try { 
     try { Events.emitServer("herb:probe", { herbInput: p, pos }); } catch(e){}
   });
 })();
+
+// HERB_PROBE_V3 (temporary)
+Events.on("herb:probe:client", () => {
+  const r = {}, H = (typeof Herbology !== "undefined") ? Herbology : null;
+  if (!H) { Events.emitServer("herb:probe", { client: "no Herbology" }); return; }
+  const keys = new Set(); let p = H; while (p && p !== Object.prototype) { Object.getOwnPropertyNames(p).forEach((k) => keys.add(k)); p = Object.getPrototypeOf(p); }
+  r.keys = [...keys].join(",");
+  for (const k of keys) { if (/^(list|all|getAll|nearby|plots|getPlots|native|scan)/i.test(k) && typeof H[k] === "function") { try { r[k] = JSON.stringify(H[k]()).slice(0, 600); } catch (e) { r[k] = "ERR " + e; } } }
+  Events.emitServer("herb:probe", { client: r });
+});
+
+// HERB_PROBE_V4 (temporary)
+Events.on("herb:probe:dump", () => {
+  let txt; try { txt = JSON.stringify({ plots: Herbology.plots(), state: Herbology.state() }); } catch (e) { txt = "ERR " + e; }
+  const n = Math.ceil(txt.length / 700);
+  for (let i = 0; i < n; i++) Events.emitServer("herb:probe:chunk", { i, n, t: txt.slice(i * 700, i * 700 + 700) });
+});
