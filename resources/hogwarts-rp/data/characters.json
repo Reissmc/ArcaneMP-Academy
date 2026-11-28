@@ -36,7 +36,6 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -114,24 +113,26 @@
       ],
       "gender": "female",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Gryffindor",
       "name": {
         "first": "Evangeline",
         "last": "West"
       },
       "presets": {
-        "browColour": "PevieEYCFemale01",
-        "browShape": "EyebrowFemale009",
-        "eyeColour": "PevieECFemale06",
-        "faceShape": "FaceFemale001",
-        "hairColour": "PevieHCFemale01",
-        "hairStyle": "HairFemale014",
+        "browColour": "EyebrowColorFemale001",
+        "browShape": "EyebrowFemale004",
+        "eyeColour": "PevieECFemale07",
+        "faceShape": "Eluvia",
+        "hairColour": "PevieHCFemale05",
+        "hairStyle": "LongHair_Curly",
         "marking0": "MarkingFemale000a",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
-        "skin": "AlbinoFemale"
+        "marking3": "MArkingFemale003a",
+        "skin": "SkinColorFemale021"
       },
       "pronoun": "wizard",
+      "scale": 0.8999999761581421,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -315,9 +316,11 @@
         "marking0": "MarkingFemale000c",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
+        "marking3": "MarkingMale003a",
         "skin": "SkinColorFemale021"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,

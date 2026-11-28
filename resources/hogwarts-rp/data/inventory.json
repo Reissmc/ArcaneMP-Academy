@@ -2088,5 +2088,67 @@
         "traits": []
       }
     }
+  ],
+  "sivbrit": [
+    {
+      "itemId": "Back_004_Basic",
+      "holder": "ActorBackpack",
+      "variation": "935aa6dc098d4d46b54dc318a070a45c",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_039_Rare",
+      "holder": "ActorBackpack",
+      "variation": "d89243df49bf4fd398f134ca63e3eff0",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_045_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "ea5067a8b1244d00869d6572972b69f4",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    }
   ]
 }

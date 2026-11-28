@@ -5,27 +5,28 @@
   "look": {
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_014",
-      "GA_Outfit_002"
+      "GA_Back_106",
+      "GA_Hand_037",
+      "GA_Outfit_083"
     ],
     "gender": "female",
     "hood": false,
-    "house": "Gryffindor",
+    "house": "Unaffiliated",
     "name": {
       "first": "Evangeline",
       "last": "West"
     },
     "presets": {
       "browColour": "EyebrowColorFemale001",
-      "browShape": "EyebrowFemale003",
-      "eyeColour": "EyeColorFemale004",
+      "browShape": "EyebrowFemale004",
+      "eyeColour": "PevieECFemale07",
       "faceShape": "Eluvia",
-      "hairColour": "HairColorFemale001",
+      "hairColour": "PevieHCFemale05",
       "hairStyle": "LongHair_Curly",
       "marking0": "MarkingFemale000a",
       "marking1": "MarkingFemale001a",
       "marking2": "MarkingFemale002a",
-      "marking3": "MarkingMale003a",
+      "marking3": "MArkingFemale003a",
       "skin": "SkinColorFemale021"
     },
     "pronoun": "wizard",
@@ -44,21 +45,20 @@
     },
     "house": "Gryffindor",
     "ceremonyCompleted": true,
-    "assignedAt": "2026-11-27T14:19:47.861Z",
+    "assignedAt": "2026-11-28T14:29:05.746Z",
     "formerStudent": true,
-    "completedAt": "2026-11-27T14:19:47.863Z"
+    "completedAt": "2026-11-28T14:29:05.748Z"
   },
-  "hunger": 62,
-  "createdAt": "2026-11-27T14:19:47.861Z",
+  "hunger": 0,
+  "createdAt": "2026-11-28T14:29:05.746Z",
   "occupation": "Professor",
   "backstory": "",
-  "heightRoll": 9,
+  "heightRoll": 3,
   "lastLocation": {
     "areaId": "Overland",
-    "x": -2516,
-    "y": 1271.25,
-    "z": 203.75,
-    "yaw": 144.6175760515393
+    "x": 391358,
+    "y": -517894.75,
+    "z": -82229.5,
+    "yaw": -9.296835149134694
   }
-}
 }
