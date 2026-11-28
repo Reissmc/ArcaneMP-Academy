@@ -12,7 +12,7 @@
   ],
   "schedule": {
     "enabled": true,
-    "periodMinutes": 45,
+    "periodMinutes": 30,
     "periods": [
       "Breakfast",
       "Charms",

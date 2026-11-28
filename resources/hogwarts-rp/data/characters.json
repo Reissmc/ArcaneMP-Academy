@@ -113,7 +113,7 @@
       ],
       "gender": "female",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Gryffindor",
       "name": {
         "first": "Evangeline",
         "last": "West"
@@ -132,6 +132,7 @@
         "skin": "SkinColorFemale021"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,

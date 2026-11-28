@@ -2,7 +2,7 @@
 //
 // MODE = "real"  -> follow real time in TIME_ZONE
 // MODE = number  -> in-game minutes per real second (1 = 24-minute days, 0.5 = 48-minute days, ...)
-const MODE = 0.1;   // 4-hour days
+const MODE = 1 / 15;   // 4 in-game days per real day (6 real hours per in-game day)   // 4-hour days
 const TIME_ZONE = "Europe/London";
 
 function realNow() {
