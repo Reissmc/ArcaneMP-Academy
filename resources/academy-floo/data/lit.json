@@ -44,7 +44,8 @@
   "FT_HW_MagicalCreatures"
  ],
  "flamingdelta": [
-  "FT_HW_GreatHall"
+  "FT_HW_GreatHall",
+  "FT_HW_HospitalWing"
  ],
  "reiss1892#slot1": [
   "FT_HW_GreatHall",
@@ -88,7 +89,8 @@
   "FT_HW_GreatHall"
  ],
  "mortica_": [
-  "FT_HW_GreatHall"
+  "FT_HW_GreatHall",
+  "FT_HW_SouthExitHogwarts"
  ],
  "flamingdelta#slot2": []
 }
