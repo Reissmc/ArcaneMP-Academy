@@ -161,9 +161,9 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
-      "appearanceOverride": "Outfit_119_Legendary",
+      "appearanceOverride": "",
       "stats": {
         "level": 1,
         "offense": 0,
@@ -181,7 +181,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {

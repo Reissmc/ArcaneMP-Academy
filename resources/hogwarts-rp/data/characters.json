@@ -13,7 +13,7 @@
       "gear": [
         "GA_Back_096",
         "GA_Hand_020",
-        "GA_Outfit_119"
+        "GA_Outfit_093"
       ],
       "gender": "male",
       "hood": false,
@@ -36,6 +36,7 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
