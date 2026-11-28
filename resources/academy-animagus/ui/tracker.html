@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap');
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden;pointer-events:none;font-family:'Cormorant Garamond',Georgia,serif}
+#t{position:fixed;right:22px;top:200px;width:330px;padding:12px 16px 12px 18px;opacity:0;transform:translateX(20px);transition:opacity .5s,transform .5s;
+ background:linear-gradient(90deg,rgba(18,11,6,.0),rgba(18,11,6,.78) 18%,rgba(18,11,6,.82));border-right:3px solid #7c1d1d;color:#efe2c2;text-shadow:0 1px 2px #000}
+#t.on{opacity:1;transform:none}
+.k{font:700 11px 'Cinzel',serif;letter-spacing:3px;color:#c9a25a}
+.n{font:700 17px 'Cinzel',serif;letter-spacing:1px;color:#f3e2bc;margin:2px 0 6px}
+.o{font:600 18px/1.25 'Cormorant Garamond',serif}
+.o b{color:#e6c27a;font-family:'Cinzel',serif;font-size:14px;margin-left:6px}
+.m{font:italic 600 15px 'Cormorant Garamond',serif;color:#b8a07a;margin-top:4px}
+.m.w{color:#e8907a}.m.g{color:#9fd39a}
+.bar{display:flex;gap:3px;margin:7px 0 2px}.bar i{flex:1;height:4px;background:rgba(255,255,255,.15)}.bar i.d{background:#c9a25a}.bar i.c{background:#a8302a}
+</style>
+</head>
+<body>
+<div id="t"><div class="k">ANIMAGUS · STAGE <span id="sn"></span></div><div class="n" id="name"></div><div class="bar" id="bar"></div><div class="o" id="obj"></div><div id="meta"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):v}catch(_){return null}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const left=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);return h>=24?Math.floor(h/24)+"d "+(h%24)+"h":h?h+"h "+m+"m":m+"m "+s+"s";};
+let D=null,skew=0;
+function draw(){
+  const t=D&&D.t;if(!t||D.hide){$("t").classList.remove("on");return;}
+  $("sn").textContent=t.stage+" OF "+t.of;$("name").textContent=t.name;
+  $("bar").innerHTML=Array.from({length:t.of},(_,i)=>'<i class="'+(i<t.stage-1?"d":i===t.stage-1?"c":"")+'"></i>').join("");
+  $("obj").innerHTML=esc(t.text)+(t.progress?"<b>"+esc(t.progress)+"</b>":"");
+  let m="";const now=Date.now()+skew;
+  if(t.until&&t.until>now)m+='<div class="m w">Wait '+left(t.until-now)+'</div>';
+  else if(t.window)m+='<div class="m '+(t.windowOk?"g":"w")+'">'+esc(t.window)+(t.windowOk?" · now":"")+'</div>';
+  if(t.action&&!(t.until&&t.until>now))m+='<div class="m">'+esc(t.action)+' · /animagus</div>';
+  if(t.more>0)m+='<div class="m">+'+t.more+' more in this stage</div>';
+  $("meta").innerHTML=m;$("t").classList.add("on");
+}
+window.addEventListener("tr:data",e=>{D=parse(e.detail);if(D&&D.now)skew=D.now-Date.now();draw();});
+setInterval(()=>{if(D&&D.t&&D.t.until)draw();},1000);
+if(typeof callEvent==="function")callEvent("tr:ready",null);
+else{document.body.style.background="#3a4a3a";window.dispatchEvent(new CustomEvent("tr:data",{detail:{t:{stage:5,of:8,name:"The Mandrake Leaf",text:"Keep the leaf in your mouth: tend to it once a day for four days",progress:"1 / 4",until:Date.now()+5*3600e3,more:0,action:"Tend the leaf"}}}));}
+</script>
+</body>
+</html>

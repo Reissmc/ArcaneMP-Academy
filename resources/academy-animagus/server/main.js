@@ -250,7 +250,7 @@ function collectSpecies() {
         if (e == null) return;
         const id = typeof e === "string" ? e : (e.species || e.id || e.speciesId || e.name || e.path);
         if (!id || seen.has(String(id))) return; seen.add(String(id));
-        out.push({ id: String(id), name: typeof e === "string" ? e : String(e.name || e.displayName || id), kind: (e && e.kind) || src });
+        out.push({ id: String(id), name: typeof e === "string" ? e : String(e.name || e.displayName || id), kind: (e && e.kind) || src, canFly: !!(e && e.canFly) });
     };
     const tryCall = (obj, fn, src) => { try { const v = obj[fn](); if (Array.isArray(v)) v.forEach(x => add(x, src)); } catch (_) {} };
     const P = (typeof Player !== "undefined" && Player) || (online()[0] && online()[0].constructor) || null;
@@ -292,6 +292,9 @@ function resolveInfo(a) {
 }
 const resolveSpecies = (a) => resolveInfo(a).id;
 const transformed = new Map(), lastTransform = new Map();
+// Forms that may fly, even when the game's own animal for them is a ground stand-in.
+const BIRDS = ["owl", "raven", "eagle", "hawk", "falcon", "crow", "phoenix"];
+const isBird = (name) => BIRDS.includes(key(name)) || !!(animals.find(x => key(x.name) === key(name)) || {}).flies;
 // species may be "Kneazle@cat" for the castle cat's look.
 function setForm(player, species) {
     try {
@@ -309,6 +312,7 @@ function transform(player, r, force) {
     if (transformed.get(id)) {
         const e = setForm(player, null); transformed.delete(id);
         if (e) console.error("[academy-animagus] revert failed:", e);
+        send(player, "academy:animagus:form", { on: false });
         say(player, "You return to your own shape.");
     } else {
         const a = animals.find(x => key(x.name) === key(r.animal.name)) || r.animal;
@@ -317,6 +321,9 @@ function transform(player, r, force) {
         const e = setForm(player, sp);
         if (e) { say(player, "The change wouldn't come (" + e + "). Tell staff."); console.error("[academy-animagus] transform " + sp + " failed:", e); return; }
         transformed.set(id, true);
+        const info = collectSpecies().find(x => x.id === String(sp).split("@")[0]) || {};
+        let scale = 1; try { const f = player.getAnimalForm(); if (f && Number.isFinite(f.scale)) scale = f.scale; } catch (_) {}
+        send(player, "academy:animagus:form", { on: true, species: String(sp), canFly: !!info.canFly || isBird(a.name), scale });
         say(player, "You let go, and become the " + r.animal.name.toLowerCase() + ". Type /transform again to return.");
     }
     sendJournal(player);
@@ -340,6 +347,18 @@ function objView(r, o, h) {
     }
     return v;
 }
+// The one line players see on screen: where they are and what to do next.
+function trackerOf(r, h) {
+    if (r.completed) return null;
+    const st = STAGES[r.stage];
+    const open = st.objectives.filter(o => !(r.obj[o.id] && r.obj[o.id].done));
+    const o = open.find(x => prereqsMet(r, x)) || open[0];
+    if (!o) return null;
+    const v = objView(r, o, h);
+    return { stage: r.stage + 1, of: STAGES.length, name: st.name, text: o.text, progress: v.progress || null,
+        until: v.cooldownUntil || null, window: o.window ? WINDOWS[o.window].text : null, windowOk: o.window ? WINDOWS[o.window].ok(h) : true,
+        more: open.length - 1, action: v.action || (v.exam ? "Take the test in your journal" : v.quiz ? "Open your journal" : null) };
+}
 function journal(player) {
     const me = current(player), r = progress[me.key];
     if (!r || !r.started) return null;
@@ -347,6 +366,7 @@ function journal(player) {
     const h = gameHour();
     const done = Object.values(r.obj).filter(x => x.done).length, total = Object.keys(OBJ).length;
     return {
+        tracker: trackerOf(r, h), trackerHidden: !!r.hideTracker,
         name: r.name, stage: r.stage, completed: r.completed, animal: r.animal ? r.animal.name : null, transformed: !!transformed.get(player.id),
         percent: r.completed ? 100 : Math.round(done / total * 100), clock: clock(), now: Date.now(),
         stages: STAGES.map((st, i) => ({ id: st.id, name: st.name, intro: i <= r.stage ? st.intro : null,
@@ -445,7 +465,7 @@ function adminView(k) {
             objectives: st.objectives.map(o => { const v = objView(r, o, h); const s = r.obj[o.id] || {}; v.count = s.count || 0; v.max = o.count || 0; v.hasTimer = !!(o.gapH || o.type === "wait" || o.type === "exam"); return v; }) })) };
 }
 function adminPayload(p, sel) {
-    return { show: true, admin: true, list: adminList(), view: sel ? adminView(sel) : null, animals: animals.map(a => { const r = resolveInfo(a); return { name: a.name, species: a.species, resolved: r.id, how: r.how, traits: a.traits }; }),
+    return { show: true, admin: true, list: adminList(), view: sel ? adminView(sel) : null, animals: animals.map(a => { const r = resolveInfo(a); return { name: a.name, species: a.species, resolved: r.id, how: r.how, traits: a.traits, flies: isBird(a.name) }; }),
         species: collectSpecies().filter(x => !/offspring/i.test(x.id)).map(x => ({ id: x.id, kind: x.kind })).concat([{ id: "Kneazle@cat", kind: "castle cat" }]),
         traits: TRAITS, spots: Object.keys(SPOTS).map(id => ({ id, set: !!spots[id], text: SPOTS[id].text })), stageNames: STAGES.map(s => s.name),
         players: online().map(x => current(x)).map(c => ({ key: c.key, name: c.name })), speciesCount: collectSpecies().length };
@@ -483,17 +503,18 @@ function adminAct(p, d) {
             else if (o.type === "exam") s.failed = Date.now() - (T.examFailHours - hrs) * H;
             log(r, "Staff set the wait on '" + o.text + "' to " + hrs + "h.", by); save(); break; }
         case "reset": { const name = r.name, nick = r.nick, hist = r.history; progress[k] = { name, nick, started: 0, stage: 0, obj: {}, lore: [], history: hist, animal: null, quiz: null, completed: false };
-            r = progress[k]; log(r, "Staff reset all progress.", by); const tp = playerFor(k); if (tp && transformed.get(tp.id)) { setForm(tp, null); transformed.delete(tp.id); } save(); break; }
+            r = progress[k]; log(r, "Staff reset all progress.", by); const tp = playerFor(k); if (tp && transformed.get(tp.id)) { setForm(tp, null); transformed.delete(tp.id); send(tp, "academy:animagus:form", { on: false }); } save(); break; }
         case "assignAnimal": if (!assignAnimal(r, d.animal, by, "staff")) say(p, "No animal called " + d.animal + "."); break;
         case "resetQuiz": case "allowRetake": { r.animal = null; r.quiz = null; r.completed = false; r.obj.quiz = { done: false, count: 0, last: 0, at: 0 };
             if (r.stage < STAGES.length - 1 && a === "allowRetake") {} log(r, a === "allowRetake" ? "Staff allowed a retake of the animal quiz." : "Staff reset the animal quiz.", by);
-            const tp = playerFor(k); if (tp && transformed.get(tp.id)) { setForm(tp, null); transformed.delete(tp.id); } save(); break; }
+            const tp = playerFor(k); if (tp && transformed.get(tp.id)) { setForm(tp, null); transformed.delete(tp.id); send(tp, "academy:animagus:form", { on: false }); } save(); break; }
         case "addAnimal": { const name = String(d.name || "").trim().replace(/\s+/g, " ").slice(0, 30); if (!name) break;
             if (animals.some(x => key(x.name) === key(name))) { say(p, name + " already exists."); break; }
             animals.push({ name, species: String(d.species || "").trim(), traits: typeof d.traits === "object" ? parseTraits(Object.entries(d.traits).map(([x, y]) => x + ":" + y).join(" ")) : parseTraits(d.traits) });
             saveAnimals(); say(p, "Added " + name + " to the possible forms."); break; }
         case "editAnimal": case "setSpecies": { const an = animals.find(x => key(x.name) === key(d.name)); if (!an) break;
             if (d.species !== undefined) an.species = String(d.species || "").trim();
+            if (d.flies !== undefined) an.flies = !!d.flies;
             if (d.traits && typeof d.traits === "object") an.traits = parseTraits(Object.entries(d.traits).map(([x, y]) => x + ":" + y).join(" "));
             saveAnimals(); say(p, "Saved " + an.name + "."); break; }
         case "removeAnimal": { const i = animals.findIndex(x => key(x.name) === key(d.name)); if (i >= 0 && animals.length > 1) { animals.splice(i, 1); saveAnimals(); say(p, "Removed " + d.name + "."); } break; }
@@ -507,6 +528,7 @@ function adminAct(p, d) {
 Events.onClient("academy:animagus:use", (player, raw) => useSpot(player, String(parse(raw).id || "")));
 Events.onClient("academy:animagus:act", (player, raw) => act(player, String(parse(raw).id || "")));
 Events.onClient("academy:animagus:refresh", (player) => sendJournal(player));
+Events.onClient("academy:animagus:track", (player) => { const me = current(player), r = progress[me.key]; if (!r || !r.started) return; r.hideTracker = !r.hideTracker; save(); sendJournal(player); });
 Events.onClient("academy:animagus:exam", (player, raw) => {
     const me = current(player), r = progress[me.key]; if (!r || !r.started) return;
     const o = OBJ.exam, s = ostate(r, "exam");
@@ -541,6 +563,8 @@ Events.on("chatCommand", (player, message, command) => {
     let args = String(message || "").trim().split(/\s+/).filter(Boolean);
     if (args.length && key(args[0]).replace(/^\//, "") === c) args = args.slice(1);
     const sub = key(args[0]);
+    if (sub === "track" || sub === "tracker") { const me = current(player), r = progress[me.key]; if (!r || !r.started) return say(player, "You don't know anything about that.");
+        r.hideTracker = !r.hideTracker; save(); say(player, r.hideTracker ? "Tracker hidden. /animagus track to show it again." : "Tracker shown."); return sendJournal(player); }
     if (!sub || !isAdmin(player)) return sendJournal(player, true);
     if (sub === "admin") return send(player, "academy:animagus:admin", adminPayload(player, null));
     if (sub === "place") {
@@ -582,8 +606,8 @@ function greet(nick, delay) {
     }, delay);
 }
 Events.on("academy:player:entered", (nick) => greet(nick, 4000));
-Events.on("academy:alt:switch", (nick) => { const p = online().find(x => key(x.nickname) === key(nick)); if (p && transformed.get(p.id)) { setForm(p, null); transformed.delete(p.id); } greet(nick, 2500); });
+Events.on("academy:alt:switch", (nick) => { const p = online().find(x => key(x.nickname) === key(nick)); if (p && transformed.get(p.id)) { setForm(p, null); transformed.delete(p.id); send(p, "academy:animagus:form", { on: false }); } greet(nick, 2500); });
 Events.on("playerDisconnect", (player) => { transformed.delete(player.id); lastTransform.delete(player.id); });
 // Spots unlock with time (cooldowns ending, night falling), so refresh everyone's list now and then.
-setInterval(() => online().forEach(p => { try { sendSpots(p); } catch (_) {} }), 60000);
+setInterval(() => online().forEach(p => { try { const r = progress[current(p).key]; if (r && r.started && !r.completed) sendJournal(p); else sendSpots(p); } catch (_) {} }), 60000);
 console.log("[academy-animagus] Ready. " + Object.values(progress).filter(r => r.started).length + " on the path, " + animals.length + " forms, spots set: " + Object.keys(spots).length + "/" + Object.keys(SPOTS).length);

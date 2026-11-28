@@ -1,330 +1,395 @@
 {
- "at": "2026-11-28T23:44:56.874Z",
+ "at": "2026-11-28T23:56:47.143Z",
  "species": [
   {
    "id": "Diricawl",
    "name": "Diricawl",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "DiricawlOffspring",
    "name": "DiricawlOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Fwooper",
    "name": "Fwooper",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": true
   },
   {
    "id": "FwooperOffspring",
    "name": "FwooperOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "GiantPurpleToad",
    "name": "GiantPurpleToad",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "GiantPurpleToadOffspring",
    "name": "GiantPurpleToadOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Graphorn",
    "name": "Graphorn",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "GraphornOffspring",
    "name": "GraphornOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Hippogriff",
    "name": "Hippogriff",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": true
   },
   {
    "id": "HippogriffOffspring",
    "name": "HippogriffOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Jobberknoll",
    "name": "Jobberknoll",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": true
   },
   {
    "id": "JobberknollOffspring",
    "name": "JobberknollOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Kneazle",
    "name": "Kneazle",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "KneazleOffspring",
    "name": "KneazleOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Mooncalf",
    "name": "Mooncalf",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "MooncalfOffspring",
    "name": "MooncalfOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Niffler",
    "name": "Niffler",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "NifflerOffspring",
    "name": "NifflerOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Phoenix",
    "name": "Phoenix",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": true
   },
   {
    "id": "Puffskein",
    "name": "Puffskein",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "PuffskeinOffspring",
    "name": "PuffskeinOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Thestral",
    "name": "Thestral",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": true
   },
   {
    "id": "ThestralOffspring",
    "name": "ThestralOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Unicorn",
    "name": "Unicorn",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "UnicornOffspring",
    "name": "UnicornOffspring",
-   "kind": "beast"
+   "kind": "beast",
+   "canFly": false
   },
   {
    "id": "Chicken",
    "name": "Chicken",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Cow",
    "name": "Cow",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Deer",
    "name": "Deer",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Fish",
    "name": "Fish",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "GoldenEagle",
    "name": "GoldenEagle",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": true
   },
   {
    "id": "GreyCat",
    "name": "GreyCat",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Grouse",
    "name": "Grouse",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Hare",
    "name": "Hare",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Kestrel",
    "name": "Kestrel",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": true
   },
   {
    "id": "Owl",
    "name": "Owl",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": true
   },
   {
    "id": "Rat",
    "name": "Rat",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Sheep",
    "name": "Sheep",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Squirrel",
    "name": "Squirrel",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "Toad",
    "name": "Toad",
-   "kind": "wildlife"
+   "kind": "wildlife",
+   "canFly": false
   },
   {
    "id": "SpiderAccromantula",
    "name": "SpiderAccromantula",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderVenomous",
    "name": "SpiderVenomous",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderVenomousBaby",
    "name": "SpiderVenomousBaby",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderVenomousTank",
    "name": "SpiderVenomousTank",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderVenomousSniper",
    "name": "SpiderVenomousSniper",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderVenomousSpitter",
    "name": "SpiderVenomousSpitter",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderWoodlouse",
    "name": "SpiderWoodlouse",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderWoodlouseBaby",
    "name": "SpiderWoodlouseBaby",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderWoodlouseTank",
    "name": "SpiderWoodlouseTank",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderWoodlouseSniper",
    "name": "SpiderWoodlouseSniper",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "SpiderWoodlouseSpitter",
    "name": "SpiderWoodlouseSpitter",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Troll_Forest",
    "name": "Troll_Forest",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Troll_River",
    "name": "Troll_River",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Troll_Mountain",
    "name": "Troll_Mountain",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Troll_Armored",
    "name": "Troll_Armored",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Troll_Armored_2",
    "name": "Troll_Armored_2",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Troll_Armored_3",
    "name": "Troll_Armored_3",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Wolf",
    "name": "Wolf",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "WolfBlack",
    "name": "WolfBlack",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "WolfWhite",
    "name": "WolfWhite",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "AnimagusWolf",
    "name": "AnimagusWolf",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "DW_Wolf",
    "name": "DW_Wolf",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Inferius",
    "name": "Inferius",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Dugbog_Marsh",
    "name": "Dugbog_Marsh",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Dugbog_Coast",
    "name": "Dugbog_Coast",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   },
   {
    "id": "Dugbog_Lake",
    "name": "Dugbog_Lake",
-   "kind": "enemy"
+   "kind": "enemy",
+   "canFly": false
   }
  ],
  "playerMethods": [

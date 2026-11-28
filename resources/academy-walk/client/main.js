@@ -16,7 +16,7 @@ Key.bind("c", toggle);
 Events.on("academy:walk:toggle", toggle);
 // Keep walking after things that reset the gait (respawn, loading screens), but never interrupt a sprint.
 setInterval(() => {
-    if (!walking) return;
+    if (!walking || animalForm) return;   // ANIMAGUS_PAUSE_V1: animals run
     const g = gait(); if (!g) return;
     try { if (g.get() === "jog") g.set("walk"); } catch (_) {}
 }, 1000);
@@ -48,3 +48,7 @@ Events.on("academy:walk:doorprobe", () => {
     const names = (o) => { try { const k = new Set(); let p = o; while (p && p !== Object.prototype) { Object.getOwnPropertyNames(p).forEach(x => k.add(x)); p = Object.getPrototypeOf(p); } return [...k].filter(x => x !== "constructor").sort(); } catch (_) { return []; } };
     Events.emitServer("academy:walk:report", JSON.stringify({ lines: ["DOOR game Doors: " + (typeof Doors === "undefined" ? "none" : names(Doors).join(", "))] }));
 });
+
+// ANIMAGUS_PAUSE_V1: walk mode waits while you are in animal form
+let animalForm = false;
+Events.on("academy:animagus:form", (raw) => { try { const d = typeof raw === "string" ? JSON.parse(raw) : raw; animalForm = !!(d && d.on); if (!animalForm && walking) apply(true, false); } catch (_) {} });

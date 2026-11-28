@@ -134,6 +134,26 @@
   ],
   "history": [
    {
+    "at": 1795910261489,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795910261489,
+    "text": "Staff set the animal to Otter",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795910219688,
+    "text": "Stage complete: Completion",
+    "by": "Daemon Hawthorn"
+   },
+   {
+    "at": 1795910219688,
+    "text": "Staff set the animal to Eagle",
+    "by": "Daemon Hawthorn"
+   },
+   {
     "at": 1795909901556,
     "text": "Stage complete: Completion",
     "by": "Daemon Hawthorn"
@@ -375,13 +395,13 @@
    }
   ],
   "animal": {
-   "name": "Lynx",
-   "at": 1795909901556,
+   "name": "Otter",
+   "at": 1795910261489,
    "how": "staff"
   },
   "quiz": null,
   "completed": true,
-  "last": 1795909901556
+  "last": 1795910261489
  },
  "evangeline west": {
   "name": "Evangeline West",

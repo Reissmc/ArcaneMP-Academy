@@ -114,6 +114,7 @@ input.ai.w{width:100%}
     <div class="pct"><span>The path</span><span id="pct"></span></div>
     <ul class="stages" id="stages"></ul>
     <div class="clock" id="clock"></div>
+    <div style="text-align:right;margin-top:8px"><button class="btn" id="trk" style="font-size:13px;padding:6px 12px"></button></div>
   </div>
   <div class="page r">
     <button class="x" id="x">✕</button>
@@ -140,6 +141,7 @@ function drawJ(){
   if(!J)return;
   $("who").textContent=J.name;$("bar").style.width=J.percent+"%";$("pct").textContent=J.percent+"%";
   $("clock").textContent="Time in the castle: "+(J.clock||"");
+  $("trk").textContent=J.trackerHidden?"Show on-screen tracker":"Hide on-screen tracker";$("trk").style.display=J.completed?"none":"";$("trk").onclick=()=>call("an:track");
   if(sel==null||J.stages[sel].state==="locked")sel=J.stage;
   $("stages").innerHTML=J.stages.map((s,i)=>'<li class="st '+s.state+(i===sel?" sel":"")+'" data-i="'+i+'"><b>'+(s.state==="done"?"✓":i+1)+'</b><div><span>'+(s.state==="locked"?"? ? ?":esc(s.name))+'</span><small>'+(s.state==="done"?"Complete":s.state==="current"?"In progress":"Not yet revealed")+'</small></div></li>').join("");
   document.querySelectorAll(".st").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(J.stages[i].state!=="locked"){sel=i;drawJ();}});
@@ -254,11 +256,11 @@ function drawPlayer(){
 }
 function drawAnimals(){
   let h='<div class="note" style="margin-bottom:12px">Each form is matched to the quiz by its traits (0-5). "Game animal" is the creature the player turns into; leave it blank to find one automatically by name. The game lists '+A.speciesCount+' animals — search them in chat with /animagus species &lt;word&gt;.</div><table><tr><td class="n">FORM</td><td class="n">GAME ANIMAL</td><td class="n">TRAITS</td><td></td></tr>';
-  A.animals.forEach((a,i)=>{h+='<tr><td><b>'+esc(a.name)+'</b></td><td><input class="ai w" data-sp="'+i+'" value="'+esc(a.species||"")+'" placeholder="'+(a.resolved?(a.how==="stand-in"?"stand-in: ":"auto: ")+esc(a.resolved):"NOT FOUND - pick one")+'"></td><td><div class="tr">'+A.traits.map(t=>t+' <input class="ai" style="width:44px;padding:2px 4px" type="number" min="0" max="5" data-tr="'+i+'" data-t="'+t+'" value="'+(a.traits[t]||0)+'">').join(" ")+'</div></td><td class="n"><button class="ab sm" data-save="'+i+'">Save</button> <button class="ab sm red" data-del="'+i+'">✕</button></td></tr>';});
+  A.animals.forEach((a,i)=>{h+='<tr><td><b>'+esc(a.name)+'</b></td><td><input class="ai w" data-sp="'+i+'" value="'+esc(a.species||"")+'" placeholder="'+(a.resolved?(a.how==="stand-in"?"stand-in: ":"auto: ")+esc(a.resolved):"NOT FOUND - pick one")+'"></td><td><div class="tr">'+A.traits.map(t=>t+' <input class="ai" style="width:44px;padding:2px 4px" type="number" min="0" max="5" data-tr="'+i+'" data-t="'+t+'" value="'+(a.traits[t]||0)+'">').join(" ")+'</div></td><td class="n"><label class="note" style="margin-right:8px"><input type="checkbox" data-fly="'+i+'"'+(a.flies?" checked":"")+'> flies</label><button class="ab sm" data-save="'+i+'">Save</button> <button class="ab sm red" data-del="'+i+'">✕</button></td></tr>';});
   h+='</table><div class="panel" id="pick" style="margin-top:14px;display:none"><div class="sec" style="margin-top:0">GAME ANIMALS · click one for <span id="pickFor"></span>, then Save</div><div class="chips" id="pickList"></div></div>';
   h+='<div class="panel" style="margin-top:18px"><div class="sec" style="margin-top:0">ADD A NEW FORM</div><div class="chips"><input class="ai" style="width:200px" id="nn" placeholder="Name (e.g. Phoenix)"><input class="ai" style="width:240px" id="ns" placeholder="Game animal (optional)"><button class="ab" id="nadd">Add</button></div><div class="tr" style="margin-top:10px">'+A.traits.map(t=>t+' <input class="ai" style="width:44px;padding:2px 4px" type="number" min="0" max="5" data-nt="'+t+'" value="0">').join(" ")+'</div></div>';
   $("amain").innerHTML=h;const M=$("amain");
-  M.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const i=+b.dataset.save,a=A.animals[i],tr={};M.querySelectorAll('[data-tr="'+i+'"]').forEach(x=>tr[x.dataset.t]=+x.value||0);ad({action:"editAnimal",name:a.name,species:M.querySelector('[data-sp="'+i+'"]').value,traits:tr,target:selKey});});
+  M.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const i=+b.dataset.save,a=A.animals[i],tr={};M.querySelectorAll('[data-tr="'+i+'"]').forEach(x=>tr[x.dataset.t]=+x.value||0);ad({action:"editAnimal",name:a.name,species:M.querySelector('[data-sp="'+i+'"]').value,flies:M.querySelector('[data-fly="'+i+'"]').checked,traits:tr,target:selKey});});
   M.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return;}ad({action:"removeAnimal",name:A.animals[+b.dataset.del].name,target:selKey});});
   let target=null;
   const fill=()=>{const q=(target.value||"").toLowerCase();$("pickList").innerHTML=(A.species||[]).filter(x=>!q||x.id.toLowerCase().includes(q)).map(x=>'<button class="ab sm" data-pk="'+esc(x.id)+'">'+esc(x.id)+' <span class="note">'+esc(x.kind||"")+'</span></button>').join("")||'<span class="note">No match</span>';
