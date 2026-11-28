@@ -1956,6 +1956,66 @@
   ],
   "thorleif_odinson": [
     {
+      "itemId": "Back_074_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "d3fe83a9e07e448b8ce3a2f9c7151e4c",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_104_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "e7fb589746f144fb95a6efc36a46cd5d",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "fdd134c947e04304954fe8f58c02d919",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "BroomWildFire",
       "holder": "ActiveBroom",
       "variation": "",
@@ -1967,6 +2027,26 @@
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": null
+    },
+    {
+      "itemId": "Face_044_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "5d9375e18b0f4774a049f7b0afc68186",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Outfit_072_Legendary",

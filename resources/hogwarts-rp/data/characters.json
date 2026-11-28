@@ -337,9 +337,11 @@
     "sortingProfile": 0.0625,
     "hunger": 0,
     "look": {
+      "facialHair": "M_Facial_zBase_FullBeard",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
+        "GA_Back_Hidden",
+        "GA_Face_044",
         "GA_Outfit_072"
       ],
       "gender": "male",
@@ -363,7 +365,6 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
