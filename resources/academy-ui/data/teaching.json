@@ -126,32 +126,7 @@
       "Spell_TransformationOverland",
       "Spell_Wingardium"
     ],
-    "talktome2352": [
-      "Spell_Accio",
-      "Spell_Alohomora",
-      "Spell_Alohomora_L2",
-      "Spell_Alohomora_L3",
-      "Spell_ArrestoMomentum",
-      "Spell_Expulso",
-      "Spell_Confringo",
-      "Spell_Depulso",
-      "Spell_Descendo",
-      "Spell_Diffindo",
-      "Spell_Expelliarmus",
-      "Spell_Flipendo",
-      "Spell_Glacius",
-      "Spell_Imperius",
-      "Spell_Incendio",
-      "Spell_Levioso",
-      "Spell_Lumos",
-      "Spell_Petrificus",
-      "Spell_Protego",
-      "Spell_Reparo",
-      "Spell_Revelio",
-      "Spell_Wingardium",
-      "Spell_AvadaKedavra",
-      "Spell_Crucio"
-    ],
+    "talktome2352": [],
     "mortica_": [
       "Spell_Accio",
       "Spell_Alohomora",
@@ -1665,6 +1640,34 @@
     },
     "thorleif_odinson": {
       "2": []
+    },
+    "talktome2352": {
+      "1": [
+        "Spell_Accio",
+        "Spell_Alohomora",
+        "Spell_Alohomora_L2",
+        "Spell_Alohomora_L3",
+        "Spell_ArrestoMomentum",
+        "Spell_Expulso",
+        "Spell_Confringo",
+        "Spell_Depulso",
+        "Spell_Descendo",
+        "Spell_Diffindo",
+        "Spell_Expelliarmus",
+        "Spell_Flipendo",
+        "Spell_Glacius",
+        "Spell_Imperius",
+        "Spell_Incendio",
+        "Spell_Levioso",
+        "Spell_Lumos",
+        "Spell_Petrificus",
+        "Spell_Protego",
+        "Spell_Reparo",
+        "Spell_Revelio",
+        "Spell_Wingardium",
+        "Spell_AvadaKedavra",
+        "Spell_Crucio"
+      ]
     }
   }
 }

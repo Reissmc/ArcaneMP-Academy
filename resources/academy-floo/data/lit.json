@@ -123,6 +123,10 @@
   "FT_HW_Boathouse"
  ],
  "mortica_#slot2": [],
+ "talktome2352": [],
+ "talktome2352#slot1": [
+  "FT_HW_GreatHall"
+ ],
  "reiss1892#slot2": [
   "FT_HW_GreatHall",
   "FT_HW_QuadCourtyard",
@@ -133,8 +137,5 @@
   "FT_Hogsmeade_North",
   "FT_HW_PotionsClass",
   "FT_HW_RoomOfRequirement"
- ],
- "talktome2352": [
-  "FT_HW_GreatHall"
  ]
 }
