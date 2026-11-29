@@ -1092,6 +1092,7 @@ function nameplateTitle(nick) {
         try { const ch = JSON.parse(fsSync.readFileSync(getCharacterFile(k), "utf8")); if (String(ch.first || "").toLowerCase() === "daemon" && String(ch.last || "").toLowerCase() === "hawthorn") return "Headmaster"; } catch (_) {}
     }
     if (legacy === "headprofessor") return "Head Professor";
+    if (roles.includes("Deputy Headmaster")) return "Deputy Headmaster";   // DEPUTY_V1
     if (legacy === "professor" || roles.includes("Professor")) return "Professor";
     if (roles.includes("Head of Auror Office")) return "Head of Auror Office";
     if (roles.includes("Head Auror")) return "Head Auror";

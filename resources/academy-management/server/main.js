@@ -792,7 +792,7 @@ const ADMIN_ROLES_FILE = path.join(DATA, "roles.json");
 const ADMIN_OWNER = "reiss1892";
 const ADMIN_YEARS = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6", "Year 7"];
 const ADMIN_ROLE_GROUPS = [
-    ["Staff", ["Headmaster", "Gamemaster", "Admin"]],
+    ["Staff", ["Headmaster", "Deputy Headmaster", "Gamemaster", "Admin"]],
     ["Faction", ["Professor", "Auror", "Head Auror", "Head of Auror Office"]],
     ["Student", ADMIN_YEARS.concat(["Prefect", "Graduate"])],
 ];

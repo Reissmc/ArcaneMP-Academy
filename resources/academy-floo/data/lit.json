@@ -119,6 +119,10 @@
   "FT_HW_ViaductCourtyard"
  ],
  "thorleif_odinson#slot2": [],
+ "viking0355#slot2": [
+  "FT_HW_Boathouse"
+ ],
+ "mortica_#slot2": [],
  "reiss1892#slot2": [
   "FT_HW_GreatHall",
   "FT_HW_QuadCourtyard",
@@ -129,9 +133,5 @@
   "FT_Hogsmeade_North",
   "FT_HW_PotionsClass",
   "FT_HW_RoomOfRequirement"
- ],
- "viking0355#slot2": [
-  "FT_HW_Boathouse"
- ],
- "mortica_#slot2": []
+ ]
 }

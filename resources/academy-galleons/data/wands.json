@@ -49,18 +49,6 @@
   "name": "",
   "bought": "2026-11-28T19:13:17.519Z"
  },
- "reiss1892#slot2": {
-  "style": "T003_M00_H001_M01",
-  "bought": "2026-11-26T21:46:30.933Z",
-  "wood": 3,
-  "woodFinish": 0,
-  "handle": 1,
-  "handleFinish": 1,
-  "loreWood": "Fir",
-  "core": "Unicorn Hair",
-  "flex": "Unyielding",
-  "length": "14"
- },
  "viking0355": {
   "style": "T014_M00_H009_M00",
   "wood": 14,
@@ -74,5 +62,17 @@
   "maker": "startedcoast",
   "name": "",
   "bought": "2026-11-28T22:40:39.604Z"
+ },
+ "reiss1892#slot2": {
+  "style": "T003_M00_H001_M01",
+  "bought": "2026-11-26T21:46:30.933Z",
+  "wood": 3,
+  "woodFinish": 0,
+  "handle": 1,
+  "handleFinish": 1,
+  "loreWood": "Fir",
+  "core": "Unicorn Hair",
+  "flex": "Unyielding",
+  "length": "14"
  }
 }

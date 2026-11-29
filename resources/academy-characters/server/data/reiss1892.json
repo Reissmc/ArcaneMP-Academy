@@ -4,40 +4,37 @@
   "age": 40,
   "look": {
     "facialHair": "M_Facial_zBase_FullBeard",
-    "facialHairColor": "#1c1410",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Hand_020",
-      "GA_Back_014",
-      "GA_Outfit_002"
+      "GA_Back_110",
+      "GA_Outfit_072"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Ravenclaw",
+    "house": "Unaffiliated",
     "name": {
       "first": "Daemon",
       "last": "Hawthorn"
     },
     "presets": {
-      "browColour": "EyebrowColorMale003",
+      "browColour": "PevieEYCMale05",
       "browShape": "EyebrowMale007",
-      "eyeColour": "EyeColorMale002",
-      "faceShape": "FaceMale008",
-      "hairColour": "PevieHCMale01",
-      "hairStyle": "HairMale014",
+      "eyeColour": "PevieECMale06",
+      "faceShape": "FaceMale012",
+      "hairColour": "HairColorMale004",
+      "hairStyle": "HairMale040",
       "marking0": "MarkingMale000a",
       "marking1": "MarkingMale001a",
       "marking2": "MarkingMale002a",
       "marking3": "MarkingMale003a",
-      "skin": "SkinColorMale021"
+      "skin": "SkinColorMale022"
     },
     "pronoun": "wizard",
     "version": 7,
     "voice": {
       "pitch": 0,
       "tone": 0
-    },
-    "wandStyle": "T011_M00_H001_M00"
+    }
   },
   "sorting": {
     "personality": {
@@ -46,22 +43,22 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": "Ravenclaw",
+    "house": null,
     "ceremonyCompleted": true,
-    "assignedAt": "2026-11-28T15:25:25.758Z",
+    "assignedAt": "2026-11-29T00:04:01.319Z",
     "formerStudent": true,
-    "completedAt": "2026-11-28T15:42:14.099Z"
+    "completedAt": "2026-11-29T00:04:01.321Z"
   },
-  "hunger": 72,
-  "createdAt": "2026-11-28T15:25:25.758Z",
+  "hunger": 0,
+  "createdAt": "2026-11-29T00:04:01.319Z",
   "occupation": "Professor",
-  "backstory": "Headmaster",
-  "heightRoll": 8,
+  "backstory": "",
+  "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 396163.25,
-    "y": -519649.5,
-    "z": -81993.25,
-    "yaw": 90.09397907726837
+    "x": 368050.25,
+    "y": -451772.25,
+    "z": -81895.75,
+    "yaw": 20.84413054487667
   }
-}}
+}

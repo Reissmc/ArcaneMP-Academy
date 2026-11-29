@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 690
+  "xp": 695
  },
  "startedcoast": {
   "xp": 115
@@ -18,7 +18,7 @@
   "xp": 120
  },
  "mortica_": {
-  "xp": 220
+  "xp": 235
  },
  "flamingdelta#slot2": {
   "xp": 25
@@ -29,9 +29,6 @@
  "thorleif_odinson#slot2": {
   "xp": 0
  },
- "reiss1892#slot2": {
-  "xp": 875
- },
  "mightysatsuma48": {
   "xp": 5
  },
@@ -40,5 +37,8 @@
  },
  "mortica_#slot2": {
   "xp": 0
+ },
+ "reiss1892#slot2": {
+  "xp": 875
  }
 }

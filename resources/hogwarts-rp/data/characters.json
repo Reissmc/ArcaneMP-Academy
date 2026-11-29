@@ -7,6 +7,7 @@
     "sortingProfile": 0.9661388628865325,
     "hunger": 0,
     "look": {
+      "facialHair": "M_Facial_zBase_FullBeard",
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_110",
@@ -20,17 +21,17 @@
         "last": "Hawthorn"
       },
       "presets": {
-        "browColour": "PevieEYCMale01",
-        "browShape": "EyebrowMale001",
+        "browColour": "PevieEYCMale05",
+        "browShape": "EyebrowMale007",
         "eyeColour": "PevieECMale06",
-        "faceShape": "FaceMale002",
-        "hairColour": "PevieHCMale01",
-        "hairStyle": "HairMale051",
+        "faceShape": "FaceMale012",
+        "hairColour": "HairColorMale004",
+        "hairStyle": "HairMale040",
         "marking0": "MarkingMale000a",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "AlbinoMale"
+        "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
       "version": 7,
