@@ -1,0 +1,62 @@
+{
+  "first": "James",
+  "last": "Grosser",
+  "age": 17,
+  "look": {
+    "faceGear": "GA_Face_008",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "James",
+      "last": "Grosser"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale006",
+      "browShape": "EyebrowMale005",
+      "eyeColour": "EyeColorMale019",
+      "faceShape": "FaceMale002",
+      "hairColour": "HairColorMale006",
+      "hairStyle": "HairMale014",
+      "marking0": "MarkingMale000c",
+      "marking1": "MarkingMale001g",
+      "marking2": "MarkingMale002c",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale003"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-11-29T14:29:22.583Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-11-29T14:29:22.583Z",
+  "occupation": "Student",
+  "backstory": "",
+  "heightRoll": 2,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 400537.25,
+    "y": -487956,
+    "z": -84972,
+    "yaw": 58.4927155236137
+  }
+}
