@@ -791,6 +791,19 @@
       "stats": null
     },
     {
+      "itemId": "Maxima",
+      "holder": "SanctuaryWheel",
+      "variation": "",
+      "count": 10,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Neck_032_Rare",
       "holder": "ActorBackpack",
       "variation": "011ac30e4aeb4314a5f1721bdaa60385",
@@ -1169,6 +1182,32 @@
         "upgrades": 0,
         "traits": []
       }
+    },
+    {
+      "itemId": "PolyJuice_Complete",
+      "holder": "ActorBackpack",
+      "variation": "",
+      "count": 5,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "WoundCleaning",
+      "holder": "HealthPotionStorage",
+      "variation": "",
+      "count": 10,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
     }
   ],
   "flamingdelta": [
