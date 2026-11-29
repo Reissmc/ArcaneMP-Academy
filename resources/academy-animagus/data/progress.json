@@ -702,5 +702,214 @@
   "quiz": null,
   "completed": true,
   "last": 1795910368083
+ },
+ "aurellian vance": {
+  "name": "Aurellian Vance",
+  "nick": "",
+  "started": 1795912986289,
+  "stage": 7,
+  "obj": {
+   "journal": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912986289
+   },
+   "lore1": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "lore2": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "lore3": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "lore4": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "exam": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "leaf": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "phial": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "spoon": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "chrysalis": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "meditate": {
+    "done": true,
+    "count": 3,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "keepleaf": {
+    "done": true,
+    "count": 4,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "moon": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "dew": {
+    "done": true,
+    "count": 2,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "hide": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "brew": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "drink": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "control": {
+    "done": true,
+    "count": 2,
+    "last": 0,
+    "at": 1795912988813
+   },
+   "quiz": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795912988813
+   }
+  },
+  "lore": [
+   "journal",
+   "lore1",
+   "lore2",
+   "lore3",
+   "lore4",
+   "leaf",
+   "chrysalis",
+   "moon",
+   "hide",
+   "drink"
+  ],
+  "history": [
+   {
+    "at": 1795913109188,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795913109188,
+    "text": "Staff set the animal to Wolf",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795913007295,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795913007295,
+    "text": "Staff set the animal to Horse",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795913004134,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795913004134,
+    "text": "Staff set the animal to Eagle",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795912995220,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795912995220,
+    "text": "Staff set the animal to Snake",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795912988813,
+    "text": "Staff completed the whole process (Cat)",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795912986289,
+    "text": "Stage unlocked: Research",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795912986289,
+    "text": "Stage complete: Discovery",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795912986289,
+    "text": "Staff completed: Find the forgotten journal",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1795912986289,
+    "text": "Staff began the journey for them.",
+    "by": "Aurellian Vance"
+   }
+  ],
+  "animal": {
+   "name": "Wolf",
+   "at": 1795913109188,
+   "how": "staff"
+  },
+  "quiz": null,
+  "completed": true,
+  "last": 1795913109188
  }
 }
