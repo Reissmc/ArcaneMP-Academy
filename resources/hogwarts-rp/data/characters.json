@@ -52,9 +52,6 @@
     "sortingProfile": 0.20551922736440809,
     "hunger": 0,
     "look": {
-      "faceGear": "GA_Face_004",
-      "facialHair": "M_Facial_zBase_FullBeard",
-      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_132",
@@ -65,23 +62,19 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Gryffindor",
-      "name": {
-        "first": "Paul",
-        "last": "Rootwell"
-      },
+      "house": "Unaffiliated",
       "presets": {
-        "browColour": "EyebrowColorMale012",
-        "browShape": "EyebrowMale011",
-        "eyeColour": "EyeColorMale011",
-        "faceShape": "RomanHead",
-        "hairColour": "HairColorMale010",
-        "hairStyle": "HairMale045",
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
         "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale006"
+        "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
       "scale": 1.159999966621399,

@@ -464,26 +464,16 @@
  "robert thorsby": {
   "name": "Robert Thorsby",
   "nick": "",
-  "started": 1795909734966,
-  "stage": 1,
-  "obj": {
-   "journal": {
-    "done": true,
-    "count": 0,
-    "last": 0,
-    "at": 1795909734966
-   },
-   "quiz": {
-    "done": true,
-    "count": 0,
-    "last": 0,
-    "at": 1795909741171
-   }
-  },
-  "lore": [
-   "journal"
-  ],
+  "started": 0,
+  "stage": 0,
+  "obj": {},
+  "lore": [],
   "history": [
+   {
+    "at": 1795914202864,
+    "text": "Staff reset all progress.",
+    "by": "Robert Thorsby"
+   },
    {
     "at": 1795909864202,
     "text": "Staff set the animal to Horse",
@@ -515,14 +505,10 @@
     "by": "Robert Thorsby"
    }
   ],
-  "animal": {
-   "name": "Horse",
-   "at": 1795909864202,
-   "how": "staff"
-  },
+  "animal": null,
   "quiz": null,
   "completed": false,
-  "last": 1795909864202
+  "last": 1795914202864
  },
  "reiss1892": {
   "name": "reiss1892",
