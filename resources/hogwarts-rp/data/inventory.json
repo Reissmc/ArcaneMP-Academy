@@ -2186,6 +2186,46 @@
   "mortica_#slot2": [],
   "talktome2352": [
     {
+      "itemId": "Back_061_Rare",
+      "holder": "ActorBackpack",
+      "variation": "4e8d80f3cb1e458286d5b8da4a06cc38",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_098_Rare",
+      "holder": "ActorBackpack",
+      "variation": "015b69696c0a479da2dd1f9d5a33c8b8",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Back_113_Legendary",
       "holder": "CostumeStorage",
       "variation": "5c238fdd17ec4287a88d7fac33d003f8",
@@ -2209,6 +2249,46 @@
       "itemId": "Back_Hidden",
       "holder": "ActorBackpack",
       "variation": "b002d87df3fc4e69b5b705f3ff9708bb",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Face_005_Basic",
+      "holder": "ActorBackpack",
+      "variation": "80d3c3c5bd8d4d4bad7493a11c05367b",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Face_025_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "b7193b26ec4f43d5a4e4ca5d170d9274",
       "count": 1,
       "kind": "gear",
       "unique": true,
@@ -2286,6 +2366,26 @@
       }
     },
     {
+      "itemId": "Neck_061_Common",
+      "holder": "ActorBackpack",
+      "variation": "692e1c900d41411ea1143289e7f64bf7",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Neck_066_Legendary",
       "holder": "CostumeStorage",
       "variation": "11794e5080c34b079396dff66f9683b8",
@@ -2293,7 +2393,27 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Neck_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "297890448fd044b1962713c2c241de9c",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -2313,7 +2433,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -2333,7 +2453,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
