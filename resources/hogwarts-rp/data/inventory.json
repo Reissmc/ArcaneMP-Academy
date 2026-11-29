@@ -728,7 +728,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Back_098_Rare",
