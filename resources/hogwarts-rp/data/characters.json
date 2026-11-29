@@ -34,11 +34,13 @@
         "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T011_M00_H001_M00"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
@@ -415,6 +417,52 @@
       }
     },
     "createdAt": "2026-11-28T20:14:04.427Z",
+    "migratedFrom": "academy-characters"
+  },
+  "talktome2352": {
+    "first": "Aurellian",
+    "last": "Vance",
+    "age": 38,
+    "house": "Gryffindor",
+    "sortingProfile": 0.0625,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_008",
+      "facialHair": "M_Facial_PhineasBlack",
+      "facialHairColor": "#1c1410",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Gryffindor",
+      "name": {
+        "first": "Aurellian",
+        "last": "Vance"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale010",
+        "eyeColour": "EyeColorMale013",
+        "faceShape": "FaceMale007",
+        "hairColour": "PevieHCMale05",
+        "hairStyle": "HairMale008",
+        "marking0": "MarkingMale000m",
+        "marking1": "MarkingMale001b",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale002"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-29T00:11:46.974Z",
     "migratedFrom": "academy-characters"
   }
 }

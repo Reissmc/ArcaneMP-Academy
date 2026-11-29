@@ -1,12 +1,12 @@
 {
  "reiss1892": {
-  "xp": 695
+  "xp": 725
  },
  "startedcoast": {
   "xp": 115
  },
  "viking0355": {
-  "xp": 1095
+  "xp": 1110
  },
  "flamingdelta": {
   "xp": 490
@@ -18,7 +18,7 @@
   "xp": 120
  },
  "mortica_": {
-  "xp": 235
+  "xp": 250
  },
  "flamingdelta#slot2": {
   "xp": 25
@@ -40,5 +40,8 @@
  },
  "reiss1892#slot2": {
   "xp": 875
+ },
+ "talktome2352": {
+  "xp": 10
  }
 }
