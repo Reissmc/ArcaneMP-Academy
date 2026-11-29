@@ -60,5 +60,13 @@
       "via": "code"
     }
   },
-  "pending": {}
+  "pending": {
+    "UK3BWB": {
+      "account": "theguthboy",
+      "at": "2026-11-29T20:38:58.534Z",
+      "last": "2026-11-29T20:38:58.534Z",
+      "tries": 1,
+      "hwid": "1282936027"
+    }
+  }
 }
