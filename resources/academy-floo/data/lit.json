@@ -143,5 +143,8 @@
  "talktome2352#slot2": [],
  "player": [
   "FT_Hogsmeade_South"
+ ],
+ "ale_c99": [
+  "FT_HW_GreatHall"
  ]
 }
