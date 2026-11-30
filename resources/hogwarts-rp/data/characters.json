@@ -506,5 +506,48 @@
     },
     "createdAt": "2026-11-29T14:29:22.583Z",
     "migratedFrom": "academy-characters"
+  },
+  "ale_c99": {
+    "first": "Althea",
+    "last": "Light",
+    "age": 17,
+    "house": null,
+    "sortingProfile": 0.23096638250115786,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_008",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Althea",
+        "last": "Light"
+      },
+      "presets": {
+        "browColour": "PevieEYCFemale06",
+        "browShape": "EyebrowFemale013",
+        "eyeColour": "EyeColorFemale015",
+        "faceShape": "Face2JawEditSTIFF",
+        "hairColour": "PevieHCFemale02",
+        "hairStyle": "HairFemale015",
+        "marking0": "MarkingFemale000c",
+        "marking1": "MarkingFemale001a",
+        "marking2": "MarkingFemale002a",
+        "skin": "SkinColorFemale022"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-11-30T17:02:11.994Z",
+    "migratedFrom": "academy-characters"
   }
 }
