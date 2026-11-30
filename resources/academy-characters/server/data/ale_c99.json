@@ -6,13 +6,13 @@
     "faceGear": "GA_Face_008",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Outfit_004",
-      "GA_Back_016",
-      "GA_Head_001"
+      "GA_Head_001",
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "female",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Hufflepuff",
     "name": {
       "first": "Althea",
       "last": "Light"
@@ -43,9 +43,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-11-30T17:02:11.994Z"
+    "house": "Hufflepuff",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-30T17:02:11.994Z",
+    "completedAt": "2026-11-30T17:13:53.323Z"
   },
   "hunger": 0,
   "createdAt": "2026-11-30T17:02:11.994Z",
@@ -54,9 +55,9 @@
   "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369079.5,
-    "y": -449272.25,
-    "z": -81829.25,
-    "yaw": -89.00343009324912
+    "x": 368507,
+    "y": -452071.75,
+    "z": -81909.75,
+    "yaw": -90.45747491470728
   }
 }

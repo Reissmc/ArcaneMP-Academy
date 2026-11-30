@@ -68,5 +68,11 @@
     "legacy": "admin",
     "updatedBy": "thorleif_odinson",
     "updatedAt": "2026-11-28T15:52:03.694Z"
+  },
+  "ale_c99": {
+    "roles": [],
+    "legacy": "student",
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-11-30T17:15:05.429Z"
   }
 }
