@@ -34,12 +34,13 @@
         "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T003_M00_H001_M01"
+      "wandStyle": "T011_M00_H001_M00"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
