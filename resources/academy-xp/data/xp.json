@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 815
+  "xp": 845
  },
  "startedcoast": {
   "xp": 115
@@ -46,5 +46,8 @@
  },
  "talktome2352#slot2": {
   "xp": 0
+ },
+ "ale_c99": {
+  "xp": 10
  }
 }
