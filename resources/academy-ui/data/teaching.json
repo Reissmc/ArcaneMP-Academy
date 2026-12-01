@@ -180,7 +180,8 @@
       "Spell_Revelio",
       "Spell_TransformationOverland",
       "Spell_Wingardium",
-      "Spell_Petrificus"
+      "Spell_Petrificus",
+      "Spell_Imperius"
     ],
     "thorleif_odinson": [
       "Spell_Accio",
@@ -217,6 +218,13 @@
     ]
   },
   "history": [
+    {
+      "student": "mortica_",
+      "spell": "Spell_Imperius",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu",
+      "time": "2026-12-01T23:12:40.116Z"
+    },
     {
       "student": "mortica_",
       "spell": "Spell_Imperius",
@@ -1606,13 +1614,6 @@
     {
       "student": "mortica_",
       "spell": "Spell_Crucio",
-      "teacher": "mortica_",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T14:05:56.567Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Imperius",
       "teacher": "mortica_",
       "lesson": "Admin Menu (revoked)",
       "time": "2026-11-28T14:05:56.567Z"
