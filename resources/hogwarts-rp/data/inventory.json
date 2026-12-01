@@ -658,6 +658,19 @@
   ],
   "mortica_": [
     {
+      "itemId": "AutoDamagePotion",
+      "holder": "SanctuaryWheel",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Back_006_Common",
       "holder": "ActorBackpack",
       "variation": "e102c388832846deba6676ef20c5ce8e",
