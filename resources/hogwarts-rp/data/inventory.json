@@ -1,5 +1,19 @@
 {
-  "reiss1892": [],
+  "reiss1892": [
+    {
+      "itemId": "BroomWildFire",
+      "holder": "ActiveBroom",
+      "variation": "",
+      "count": 1,
+      "kind": "mount",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    }
+  ],
   "viking0355": [
     {
       "itemId": "Back_009_Legendary",
