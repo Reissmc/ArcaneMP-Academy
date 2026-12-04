@@ -181,7 +181,6 @@
       "Spell_TransformationOverland",
       "Spell_Wingardium",
       "Spell_Petrificus",
-      "Spell_Imperius",
       "Spell_AvadaKedavra",
       "Spell_Crucio"
     ],
@@ -220,6 +219,13 @@
     ]
   },
   "history": [
+    {
+      "student": "mortica_",
+      "spell": "Spell_Imperius",
+      "teacher": "mortica_",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-04T22:30:08.720Z"
+    },
     {
       "student": "mortica_",
       "spell": "Spell_Crucio",
@@ -1609,13 +1615,6 @@
     {
       "student": "viking0355",
       "spell": "Spell_Imperius",
-      "teacher": "viking0355",
-      "lesson": "Admin Menu",
-      "time": "2026-11-28T14:23:45.560Z"
-    },
-    {
-      "student": "viking0355",
-      "spell": "Spell_Crucio",
       "teacher": "viking0355",
       "lesson": "Admin Menu",
       "time": "2026-11-28T14:23:45.560Z"

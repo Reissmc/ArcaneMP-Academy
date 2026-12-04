@@ -56,12 +56,12 @@
   "createdAt": "2026-11-28T01:10:07.074Z",
   "occupation": "Auror",
   "backstory": "",
-  "heightRoll": 9,
+  "heightRoll": 8,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 394067.75,
-    "y": -518764,
-    "z": -82085.25,
-    "yaw": -164.88916769678693
+    "x": 388252,
+    "y": -516133.5,
+    "z": -82942.5,
+    "yaw": 45.62295207058468
   }
 }
