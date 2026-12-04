@@ -85,13 +85,7 @@
  "viking0355#slot2": [
   "FT_HW_Boathouse"
  ],
- "talktome2352": [
-  "FT_HW_GreatHall",
-  "FT_HW_DadaClass",
-  "FT_OL_Forbidden_Forest_Entrance_HN_AV",
-  "FT_HW_BellTowerCourtyard"
- ],
- "talktome2352#slot2": [],
+ "talktome2352": [],
  "player": [
   "FT_Hogsmeade_South"
  ],
@@ -149,5 +143,11 @@
   "FT_HW_Greenhouses",
   "FT_Hogsmeade_South",
   "FT_OL_HamletKinloch_HS_AW"
+ ],
+ "talktome2352#slot1": [
+  "FT_HW_GreatHall",
+  "FT_HW_DadaClass",
+  "FT_OL_Forbidden_Forest_Entrance_HN_AV",
+  "FT_HW_BellTowerCourtyard"
  ]
 }
