@@ -181,7 +181,9 @@
       "Spell_TransformationOverland",
       "Spell_Wingardium",
       "Spell_Petrificus",
-      "Spell_Imperius"
+      "Spell_Imperius",
+      "Spell_AvadaKedavra",
+      "Spell_Crucio"
     ],
     "thorleif_odinson": [
       "Spell_Accio",
@@ -218,6 +220,20 @@
     ]
   },
   "history": [
+    {
+      "student": "mortica_",
+      "spell": "Spell_Crucio",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-04T22:26:03.607Z"
+    },
+    {
+      "student": "mortica_",
+      "spell": "Spell_AvadaKedavra",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-04T22:26:03.607Z"
+    },
     {
       "student": "mortica_",
       "spell": "Spell_Imperius",
@@ -1603,20 +1619,6 @@
       "teacher": "viking0355",
       "lesson": "Admin Menu",
       "time": "2026-11-28T14:23:45.560Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_AvadaKedavra",
-      "teacher": "mortica_",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T14:05:56.567Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Crucio",
-      "teacher": "mortica_",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-11-28T14:05:56.567Z"
     }
   ],
   "alts": {

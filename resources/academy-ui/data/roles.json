@@ -42,12 +42,13 @@
   },
   "mortica_": {
     "roles": [
-      "Gamemaster",
-      "Professor"
+      "Admin",
+      "Professor",
+      "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "mortica_",
-    "updatedAt": "2026-12-01T23:12:40.116Z"
+    "updatedBy": "talktome2352",
+    "updatedAt": "2026-12-04T22:26:03.607Z"
   },
   "flamingdelta": {
     "roles": [
