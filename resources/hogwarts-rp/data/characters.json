@@ -108,24 +108,22 @@
       "hood": false,
       "house": "Gryffindor",
       "name": {
-        "first": "Evangeline",
-        "last": "West"
+        "first": "Penelope",
+        "last": "Snitch"
       },
       "presets": {
-        "browColour": "EyebrowColorFemale027",
-        "browShape": "EyebrowFemale008",
-        "eyeColour": "PevieECFemale05",
-        "faceShape": "Eluvia",
-        "hairColour": "HairColorFemale001",
-        "hairStyle": "FemaleHair_StraightLoose",
+        "browColour": "PevieEYCFemale03",
+        "browShape": "EyebrowFemale007",
+        "eyeColour": "PevieECFemale06",
+        "faceShape": "PennySTIFF",
+        "hairColour": "PevieHCFemale02",
+        "hairStyle": "FemaleHair_LowUntidyPonytail",
         "marking0": "MarkingFemale000a",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
-        "marking3": "MarkingMale003a",
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
-      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,

@@ -1,7 +1,7 @@
 {
-  "first": "Evangeline",
-  "last": "West",
-  "age": 30,
+  "first": "Penelope",
+  "last": "Snitch",
+  "age": 11,
   "look": {
     "format": "arcanemp-look",
     "gear": [
@@ -11,22 +11,21 @@
     ],
     "gender": "female",
     "hood": false,
-    "house": "Gryffindor",
+    "house": "Unaffiliated",
     "name": {
-      "first": "Evangeline",
-      "last": "West"
+      "first": "Penelope",
+      "last": "Snitch"
     },
     "presets": {
-      "browColour": "EyebrowColorFemale027",
-      "browShape": "EyebrowFemale008",
-      "eyeColour": "PevieECFemale05",
-      "faceShape": "Eluvia",
-      "hairColour": "HairColorFemale001",
-      "hairStyle": "FemaleHair_StraightLoose",
+      "browColour": "PevieEYCFemale03",
+      "browShape": "EyebrowFemale007",
+      "eyeColour": "PevieECFemale06",
+      "faceShape": "PennySTIFF",
+      "hairColour": "PevieHCFemale02",
+      "hairStyle": "FemaleHair_LowUntidyPonytail",
       "marking0": "MarkingFemale000a",
       "marking1": "MarkingFemale001a",
       "marking2": "MarkingFemale002a",
-      "marking3": "MarkingMale003a",
       "skin": "AlbinoFemale"
     },
     "pronoun": "wizard",
@@ -43,22 +42,20 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": "Gryffindor",
-    "ceremonyCompleted": true,
-    "assignedAt": "2026-11-28T14:29:05.746Z",
-    "formerStudent": true,
-    "completedAt": "2026-11-28T14:29:05.748Z"
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-11-28T22:11:06.434Z"
   },
   "hunger": 0,
-  "createdAt": "2026-11-28T14:29:05.746Z",
-  "occupation": "Professor",
-  "backstory": "",
-  "heightRoll": 7,
+  "createdAt": "2026-11-28T22:11:06.434Z",
+  "occupation": "Student",
+  "backstory": "She dobs on everyone",
+  "heightRoll": 3,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369120,
-    "y": -406641.5,
-    "z": -89251.75,
-    "yaw": -86.90453345187171
+    "x": 400508.25,
+    "y": -487749.75,
+    "z": -84968.75,
+    "yaw": -169.60132886555706
   }
 }
