@@ -1,36 +1,34 @@
 {
   "character": {
-    "first": "Cornelius",
-    "last": "Blackthorne",
-    "age": 24,
+    "first": "Daemon",
+    "last": "Hawthorn",
+    "age": 50,
     "look": {
       "facialHair": "M_Facial_zBase_FullBeard",
-      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_096",
-        "GA_Hand_020",
+        "GA_Back_110",
         "GA_Outfit_072"
       ],
       "gender": "male",
       "hood": false,
       "house": "Unaffiliated",
       "name": {
-        "first": "Cornelius",
-        "last": "Blackthorne"
+        "first": "Daemon",
+        "last": "Hawthorn"
       },
       "presets": {
-        "browColour": "EyebrowColorMale007",
-        "browShape": "EyebrowMale006",
-        "eyeColour": "EyeColorMale008",
-        "faceShape": "FaceMale001",
-        "hairColour": "HairColorMale008",
-        "hairStyle": "SunghoonShaved",
-        "marking0": "MarkingMale000d",
+        "browColour": "PevieEYCMale05",
+        "browShape": "EyebrowMale007",
+        "eyeColour": "PevieECMale06",
+        "faceShape": "FaceMale012",
+        "hairColour": "HairColorMale004",
+        "hairStyle": "HairMale040",
+        "marking0": "MarkingMale000a",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale001"
+        "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
       "version": 7,
@@ -49,22 +47,22 @@
       },
       "house": null,
       "ceremonyCompleted": true,
-      "assignedAt": "2026-11-28T01:10:07.074Z",
+      "assignedAt": "2026-11-29T00:04:01.319Z",
       "formerStudent": true,
-      "completedAt": "2026-11-28T01:10:07.079Z"
+      "completedAt": "2026-11-29T00:04:01.321Z"
     },
-    "hunger": 0,
-    "createdAt": "2026-11-28T01:10:07.074Z",
-    "occupation": "Auror",
+    "hunger": 8,
+    "createdAt": "2026-11-29T00:04:01.319Z",
+    "occupation": "Professor",
     "backstory": "",
     "heightRoll": 9,
     "lastLocation": {
       "areaId": "Overland",
-      "x": 393407.5,
-      "y": -519423.25,
-      "z": -82075.5,
-      "yaw": 144.58439499255135
+      "x": 393292.25,
+      "y": -519286.5,
+      "z": -82081.25,
+      "yaw": 85.30027911018662
     }
   },
-  "occupation": "Auror"
+  "occupation": "Professor"
 }
