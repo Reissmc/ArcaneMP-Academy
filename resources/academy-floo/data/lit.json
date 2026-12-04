@@ -85,7 +85,9 @@
  "viking0355#slot2": [
   "FT_HW_Boathouse"
  ],
- "talktome2352": [],
+ "talktome2352": [
+  "FT_Hogsmeade_North"
+ ],
  "player": [
   "FT_Hogsmeade_South"
  ],
