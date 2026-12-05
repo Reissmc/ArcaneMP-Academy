@@ -1,7 +1,7 @@
 {
-  "first": "Evangeline",
-  "last": "West",
-  "age": 30,
+  "first": "Penelope",
+  "last": "Snitch",
+  "age": 11,
   "look": {
     "format": "arcanemp-look",
     "gear": [
@@ -11,22 +11,21 @@
     ],
     "gender": "female",
     "hood": false,
-    "house": "Gryffindor",
+    "house": "Unaffiliated",
     "name": {
-      "first": "Evangeline",
-      "last": "West"
+      "first": "Penelope",
+      "last": "Snitch"
     },
     "presets": {
-      "browColour": "EyebrowColorFemale027",
-      "browShape": "EyebrowFemale008",
-      "eyeColour": "PevieECFemale05",
-      "faceShape": "Eluvia",
-      "hairColour": "HairColorFemale001",
-      "hairStyle": "FemaleHair_BowBuns",
+      "browColour": "PevieEYCFemale03",
+      "browShape": "EyebrowFemale007",
+      "eyeColour": "PevieECFemale06",
+      "faceShape": "PennySTIFF",
+      "hairColour": "PevieHCFemale02",
+      "hairStyle": "FemaleHair_LowUntidyPonytail",
       "marking0": "MarkingFemale000a",
       "marking1": "MarkingFemale001a",
       "marking2": "MarkingFemale002a",
-      "marking3": "MarkingMale003a",
       "skin": "AlbinoFemale"
     },
     "pronoun": "wizard",
@@ -43,22 +42,20 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": "Gryffindor",
-    "ceremonyCompleted": true,
-    "assignedAt": "2026-11-28T14:29:05.746Z",
-    "formerStudent": true,
-    "completedAt": "2026-11-28T14:29:05.748Z"
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-11-28T22:11:06.434Z"
   },
   "hunger": 0,
-  "createdAt": "2026-11-28T14:29:05.746Z",
-  "occupation": "Professor",
-  "backstory": "",
-  "heightRoll": 7,
+  "createdAt": "2026-11-28T22:11:06.434Z",
+  "occupation": "Student",
+  "backstory": "She dobs on everyone",
+  "heightRoll": 3,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 387624.25,
-    "y": -315853,
-    "z": -88796.5,
-    "yaw": 74.89143964530237
+    "x": 400769,
+    "y": -486178,
+    "z": -84967,
+    "yaw": 81.50775510183452
   }
 }

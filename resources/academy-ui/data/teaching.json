@@ -131,32 +131,6 @@
       "Spell_Alohomora",
       "Spell_Alohomora_L2",
       "Spell_Alohomora_L3",
-      "Spell_ArrestoMomentum",
-      "Spell_Expulso",
-      "Spell_Confringo",
-      "Spell_Depulso",
-      "Spell_Descendo",
-      "Spell_Diffindo",
-      "Spell_Expelliarmus",
-      "Spell_Flipendo",
-      "Spell_Glacius",
-      "Spell_Imperius",
-      "Spell_Incendio",
-      "Spell_Levioso",
-      "Spell_Lumos",
-      "Spell_Petrificus",
-      "Spell_Protego",
-      "Spell_Reparo",
-      "Spell_Revelio",
-      "Spell_Wingardium",
-      "Spell_AvadaKedavra",
-      "Spell_Crucio"
-    ],
-    "mortica_": [
-      "Spell_Accio",
-      "Spell_Alohomora",
-      "Spell_Alohomora_L2",
-      "Spell_Alohomora_L3",
       "Spell_Transformation",
       "Spell_Oppugno",
       "Spell_ArrestoMomentum",
@@ -185,6 +159,7 @@
       "Spell_TransformationOverland",
       "Spell_Wingardium"
     ],
+    "mortica_": [],
     "thorleif_odinson": [
       "Spell_Accio",
       "Spell_Alohomora",
@@ -1664,13 +1639,7 @@
       "2": []
     },
     "mortica_": {
-      "2": []
-    },
-    "thorleif_odinson": {
-      "2": []
-    },
-    "talktome2352": {
-      "2": [
+      "1": [
         "Spell_Accio",
         "Spell_Alohomora",
         "Spell_Alohomora_L2",
@@ -1702,6 +1671,37 @@
         "Spell_Revelio",
         "Spell_TransformationOverland",
         "Spell_Wingardium"
+      ]
+    },
+    "thorleif_odinson": {
+      "2": []
+    },
+    "talktome2352": {
+      "1": [
+        "Spell_Accio",
+        "Spell_Alohomora",
+        "Spell_Alohomora_L2",
+        "Spell_Alohomora_L3",
+        "Spell_ArrestoMomentum",
+        "Spell_Expulso",
+        "Spell_Confringo",
+        "Spell_Depulso",
+        "Spell_Descendo",
+        "Spell_Diffindo",
+        "Spell_Expelliarmus",
+        "Spell_Flipendo",
+        "Spell_Glacius",
+        "Spell_Imperius",
+        "Spell_Incendio",
+        "Spell_Levioso",
+        "Spell_Lumos",
+        "Spell_Petrificus",
+        "Spell_Protego",
+        "Spell_Reparo",
+        "Spell_Revelio",
+        "Spell_Wingardium",
+        "Spell_AvadaKedavra",
+        "Spell_Crucio"
       ]
     }
   }
