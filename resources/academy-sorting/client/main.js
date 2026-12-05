@@ -145,7 +145,7 @@ Events.on("academy:ceremony:watch", (raw) => { const d = parse(raw) || {}; if (!
 Events.on("academy:ceremony:watchhouse", (raw) => { if (!view || active) return; Web.emit(view, "ceremony:house", parse(raw)); watchShow(7000); });
 // ===== /ARRIVAL_V2 =====
 
-Key.bind("f", () => {
+void (() => {
     if (!active || !free || seated || !stool) return;
     const p = LocalPlayer.getPosition();
     if (!p || Math.hypot(p.x - stool.x, p.y - stool.y) > 300) return;
@@ -155,7 +155,7 @@ Key.bind("f", () => {
 Key.bind("space", () => { if (active && held) { try { Events.emitServer("academy:ceremony:skip", {}); } catch (_) {} } });
 
 setInterval(() => {
-    if (!active || !free || seated || !stool) { hidePrompt(); return; }
+    if (!active || !free || seated || !stool) return;
     const p = LocalPlayer.getPosition();
     const near = p && Math.hypot(p.x - stool.x, p.y - stool.y) <= 300;
     if (near && !promptOn) { try { Hud.showPrompt(Key.getLabel("f"), "Sit beneath the Sorting Hat", stool.x, stool.y, stool.z + 130); promptOn = true; } catch (_) {} }
