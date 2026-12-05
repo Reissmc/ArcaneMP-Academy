@@ -148,29 +148,22 @@
       "by": "mortica_",
       "at": "2026-12-05T18:54:44.677Z",
       "via": "code"
+    },
+    "theyswipe": {
+      "by": "mortica_",
+      "at": "2026-12-05T20:14:02.419Z",
+      "via": "code"
+    },
+    "imdontai4732": {
+      "by": "mortica_",
+      "at": "2026-12-05T20:14:03.059Z",
+      "via": "code"
+    },
+    "saintkwnue": {
+      "by": "mortica_",
+      "at": "2026-12-05T20:14:03.616Z",
+      "via": "code"
     }
   },
-  "pending": {
-    "KP6TDC": {
-      "account": "saintkwnue",
-      "at": "2026-12-05T20:00:30.217Z",
-      "last": "2026-12-05T20:00:30.217Z",
-      "tries": 1,
-      "hwid": "3829367130"
-    },
-    "W7M766": {
-      "account": "theyswipe",
-      "at": "2026-12-05T20:01:49.745Z",
-      "last": "2026-12-05T20:09:35.454Z",
-      "tries": 76,
-      "hwid": "2752103664"
-    },
-    "H732TV": {
-      "account": "imdontai4732",
-      "at": "2026-12-05T20:08:28.877Z",
-      "last": "2026-12-05T20:08:28.877Z",
-      "tries": 1,
-      "hwid": "1175200251"
-    }
-  }
+  "pending": {}
 }
