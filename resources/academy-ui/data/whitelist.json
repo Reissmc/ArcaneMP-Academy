@@ -163,15 +163,12 @@
       "by": "mortica_",
       "at": "2026-12-05T20:14:03.616Z",
       "via": "code"
+    },
+    "barney bonnie": {
+      "by": "talktome2352",
+      "at": "2026-12-05T23:32:24.864Z",
+      "via": "code"
     }
   },
-  "pending": {
-    "GGTV8H": {
-      "account": "barney bonnie",
-      "at": "2026-12-05T22:43:16.949Z",
-      "last": "2026-12-05T22:43:19.250Z",
-      "tries": 2,
-      "hwid": "3694324265"
-    }
-  }
+  "pending": {}
 }
