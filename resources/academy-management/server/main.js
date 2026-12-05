@@ -794,6 +794,7 @@ const ADMIN_YEARS = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6",
 const ADMIN_ROLE_GROUPS = [
     ["Staff", ["Headmaster", "Deputy Headmaster", "Gamemaster", "Admin"]],
     ["Faction", ["Professor", "Auror", "Head Auror", "Head of Auror Office"]],
+    ["Heads of House", ["Head of Gryffindor", "Head of Slytherin", "Head of Ravenclaw", "Head of Hufflepuff"]],
     ["Student", ADMIN_YEARS.concat(["Prefect", "Graduate"])],
 ];
 const ADMIN_ALL_ROLES = ADMIN_ROLE_GROUPS.flatMap(g => g[1]);

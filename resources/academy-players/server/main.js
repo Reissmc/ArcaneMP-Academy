@@ -72,14 +72,18 @@ function levelOf(k) {
     while (level < 30 && left >= xpForLevel(level)) { left -= xpForLevel(level); level++; }
     return level;
 }
-const TITLES = ["Headmaster", "Headmistress", "Deputy Headmaster", "Head Professor", "Professor",
+const HOH_ROLES = { "Head of Gryffindor": "Gryffindor", "Head of Hufflepuff": "Hufflepuff", "Head of Ravenclaw": "Ravenclaw", "Head of Slytherin": "Slytherin" };
+const FACULTY_ROLES = ["Headmaster", "Headmistress", "Deputy Headmaster", "Head Professor", "Professor", "Head of House"];
+function headOfHouse(roles) { const r = roles.find(x => Object.prototype.hasOwnProperty.call(HOH_ROLES, x)); return r ? HOH_ROLES[r] : null; }
+const TITLES = ["Headmaster", "Headmistress", "Deputy Headmaster", "Head Professor", "Head of House", "Professor",
     "Head of Auror Office", "Head Auror", "Auror", "Head Boy", "Head Girl", "Prefect", "Graduate"];
 const STUDENT_TITLES = ["Head Boy", "Head Girl", "Prefect"];
 function roleText(k, roles) {
     let year = 0;
     for (const r of roles) { const m = /^year\s*(\d)/i.exec(r); if (m) year = Math.max(year, Number(m[1])); }
     if (!year) { const y = Number(shared().years[k]); year = y >= 1 && y <= 7 ? y : 1; }
-    const title = TITLES.find(t => roles.includes(t));
+    const eff = headOfHouse(roles) ? roles.concat(["Head of House"]) : roles;
+    const title = TITLES.find(t => eff.includes(t));
     if (!title) return "Student - Year " + year;
     if (STUDENT_TITLES.includes(title)) return title + " - Year " + year;
     return title;
@@ -111,6 +115,8 @@ function listFor(viewer) {
             name: save.first ? (save.first + " " + (save.last || "")).trim() : String(p.nickname),
             account: String(p.nickname),
             house,
+            headOf: headOfHouse(roles),
+            faculty: roles.some(r => FACULTY_ROLES.includes(r)) || !!headOfHouse(roles),
             level: levelOf(k),
             role: roleText(k, roles),
             rank: rankOf(k, roles),

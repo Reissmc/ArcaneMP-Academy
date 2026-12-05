@@ -8,120 +8,153 @@
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
 #pl {
     position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: min(880px, 94vw); height: min(810px, 92vh);
+    width: min(980px, 95vw); height: min(800px, 92vh);
     display: none; flex-direction: column;
-    background: linear-gradient(180deg, rgba(14,34,40,.97), rgba(9,22,27,.97) 60%, rgba(8,18,22,.98));
-    border: 1px solid rgba(140,180,180,.14); border-radius: 6px;
-    box-shadow: 0 24px 70px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.04);
-    color: #e9ecea; font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: radial-gradient(ellipse at 80% 0%, rgba(120,70,190,.28), transparent 55%), linear-gradient(170deg, #1d1033, #130a25 55%, #0d0719);
+    border: 2px solid #b8923f; border-radius: 4px;
+    box-shadow: 0 0 0 5px #0b0614, 0 0 0 6.5px #6f5224, inset 0 0 0 4px rgba(11,6,20,.75), inset 0 0 0 5px rgba(217,184,102,.4), 0 30px 90px rgba(0,0,0,.8);
+    color: #efe6fa; font-family: 'Cormorant Garamond', Georgia, serif;
 }
 #pl.open { display: flex; }
 
-.pl-head { display: flex; align-items: center; padding: 14px 26px 6px 6px; }
-.pl-title { font: 600 25px 'Cinzel', Georgia, serif; letter-spacing: 5px; color: #e8c77a; text-shadow: 0 0 14px rgba(232,199,122,.25); margin-right: auto; }
-.pl-counts { display: flex; align-items: center; gap: 14px; }
-.pl-count { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #dfe3e1; }
-.pl-count img, .pl-count svg { width: 22px; height: 22px; object-fit: contain; }
-.pl-online { margin-left: 8px; padding: 5px 13px; border-radius: 14px; background: #ecd497; color: #1b1608; font: 500 14px Georgia, serif; }
+.pl-head { display: flex; align-items: flex-end; justify-content: space-between; padding: 22px 36px 12px; border-bottom: 1px solid rgba(217,184,102,.35); }
+.pl-head small { display: block; font: 600 11px 'Cinzel', Georgia, serif; letter-spacing: 6px; color: #b79ae0; margin-bottom: 4px; }
+.pl-title { font: 700 30px 'Cinzel', Georgia, serif; letter-spacing: 5px; line-height: 1.1;
+    background: linear-gradient(180deg, #fbe5aa, #d9b25a 60%, #a9792b); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.7)); }
+.pl-online { padding: 7px 18px; border: 1.5px solid #d9b866; border-radius: 2px; background: linear-gradient(180deg, #3b2268, #24123f);
+    color: #f3d796; font: 600 15px 'Cinzel', Georgia, serif; letter-spacing: 2px; box-shadow: 0 0 0 2px #0b0614, 0 0 0 3px #6f5224; }
 
-.pl-cols, .pl-row { display: grid; grid-template-columns: 80px 1.35fr 92px 1.55fr 112px 104px 104px; align-items: center; }
-.pl-cols { padding: 4px 16px 6px 0; }
-.pl-cols div { text-align: center; font: 600 11px 'Cinzel', Georgia, serif; letter-spacing: 2px; color: #c9a75e; }
+.pl-tally { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 14px 36px 6px; }
+.pl-plaque { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid rgba(217,184,102,.35); border-bottom: 3px solid var(--hc);
+    border-radius: 2px; background: rgba(255,255,255,.04); }
+.pl-plaque img, .pl-plaque svg { width: 30px; height: 32px; object-fit: contain; flex: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.pl-plaque b { display: block; font: 700 22px 'Cinzel', Georgia, serif; color: #f3d796; line-height: 1; }
+.pl-plaque small { display: block; margin-top: 3px; font: 600 10px 'Cinzel', Georgia, serif; letter-spacing: 2px; color: #b79ae0; text-transform: uppercase; }
 
-.pl-list { flex: 1; overflow-y: auto; padding: 0 10px 8px 0; }
-.pl-list::-webkit-scrollbar { width: 6px; }
-.pl-list::-webkit-scrollbar-thumb { background: rgba(200,190,160,.25); border-radius: 3px; }
-.pl-row {
-    position: relative; height: 58px; margin-bottom: 6px; border-radius: 4px;
-    border-left: 3px solid var(--hc);
-    background: linear-gradient(90deg, var(--ht), rgba(255,255,255,.015) 75%);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+.pl-list { flex: 1; overflow-y: auto; padding: 12px 30px 10px 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+.pl-list::-webkit-scrollbar { width: 7px; }
+.pl-list::-webkit-scrollbar-thumb { background: rgba(217,184,102,.4); border-radius: 3px; }
+.pl-empty { grid-column: 1 / -1; padding: 40px; text-align: center; color: #b79ae0; font: italic 18px 'Cormorant Garamond', Georgia, serif; }
+
+.card { border-radius: 3px; overflow: hidden; border: 1px solid rgba(217,184,102,.3); background: rgba(10,5,20,.55); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.card.me { border-color: #f0cd7c; box-shadow: 0 0 0 1px #f0cd7c, 0 0 16px rgba(240,195,100,.35); }
+.banner { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-bottom: 2px solid #d9b866;
+    background: linear-gradient(100deg, var(--b1) 0%, var(--b1) 66%, var(--b2) 100%); }
+.medal { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #d9b866;
+    background: radial-gradient(circle at 50% 35%, #34205a, #170c2b); box-shadow: 0 0 0 2px rgba(11,6,20,.7), 0 2px 8px rgba(0,0,0,.6); }
+.medal img, .medal svg { width: 34px; height: 36px; object-fit: contain; }
+.who { flex: 1; min-width: 0; }
+.who b { display: block; font: 700 21px 'Cormorant Garamond', Georgia, serif; color: #fff; line-height: 1.1; text-shadow: 0 1px 3px rgba(0,0,0,.85);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who small { display: block; margin-top: 2px; font: 600 13px 'Cormorant Garamond', Georgia, serif; color: rgba(255,255,255,.8); text-shadow: 0 1px 2px rgba(0,0,0,.85);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.state { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 12px; font: 600 13px 'Cormorant Garamond', Georgia, serif;
+    background: rgba(8,4,16,.66); color: #a6dcae; }
+.state i { width: 7px; height: 7px; border-radius: 50%; background: #5fd36f; box-shadow: 0 0 6px #5fd36f; }
+.state.away { color: #e9c88a; }
+.state.away i { background: #e0a440; box-shadow: 0 0 6px #e0a440; }
+
+.facts { display: grid; grid-template-columns: 1.6fr .8fr 1fr .7fr; }
+.fact { padding: 7px 10px 8px; border-right: 1px solid rgba(217,184,102,.18); min-width: 0; }
+.fact:last-child { border-right: 0; }
+.fact em { display: block; font: 600 9.5px 'Cinzel', Georgia, serif; letter-spacing: 2.5px; color: #a98cd6; font-style: normal; }
+.fact .val { display: block; margin-top: 3px; font: 700 16px 'Cormorant Garamond', Georgia, serif; color: #efe6fa; line-height: 1.15; }
+.fact.role .val { white-space: normal; font-size: 15.5px; }
+.card.me .fact.role .val { color: #f3d796; }
+.pl-lv { display: inline-block; padding: 1px 8px; border: 1px solid rgba(230,225,240,.55); border-radius: 3px; font: 600 14px 'Cormorant Garamond', Georgia, serif; color: #e9e2f5; background: rgba(0,0,0,.2); }
+.pl-lv.max { border-color: #d9b46a; color: #f3d796; background: rgba(217,180,106,.14); }
+.pl-lv.new { border-color: #c9703c; color: #e79a6a; background: rgba(201,112,60,.12); }
+.pl-rank { display: inline-block; padding: 2px 9px; border: 1px solid rgba(190,170,225,.35); border-radius: 12px; font: 600 13px 'Cormorant Garamond', Georgia, serif; color: #b9a8d8; letter-spacing: .5px; }
+.pl-rank.staff { border-color: rgba(243,215,150,.7); color: #f3d796; background: rgba(217,180,106,.1); }
+
+.pl-foot { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 10px 28px 14px; font: 600 14px 'Cormorant Garamond', Georgia, serif; color: #b79ae0; border-top: 1px solid rgba(217,184,102,.25); }
+.pl-foot kbd { display: inline-block; min-width: 22px; padding: 1px 7px; border: 1px solid rgba(243,215,150,.6); border-radius: 3px; font: 12px 'Segoe UI', Arial, sans-serif; color: #f3d796; text-align: center; background: rgba(0,0,0,.25); }
+
+@media (max-width: 820px) {
+    .pl-list { grid-template-columns: 1fr; }
+    .pl-tally { grid-template-columns: repeat(3, 1fr); }
 }
-.pl-row > div { text-align: center; }
-.pl-crest { display: flex; justify-content: center; }
-.pl-crest img, .pl-crest svg { width: 30px; height: 32px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
-.pl-name b { display: block; font: 700 18px 'Cormorant Garamond', Georgia, serif; color: #f4f1ea; letter-spacing: .3px; line-height: 1.15; }
-.pl-name small { display: block; font-size: 12.5px; color: #a7b0ae; margin-top: 2px; }
-.pl-lv { display: inline-block; padding: 2px 7px; border: 1px solid rgba(230,230,225,.55); border-radius: 3px; font: 13px Georgia, serif; color: #e6e6e2; background: rgba(0,0,0,.18); }
-.pl-lv.max { border-color: #d9b46a; color: #ecd497; background: rgba(217,180,106,.12); }
-.pl-lv.new { border-color: #c9703c; color: #e79a6a; background: rgba(201,112,60,.10); }
-.pl-role { font-size: 15px; color: #dfe3e1; }
-.pl-row.me .pl-role { color: #e8c77a; }
-.pl-rank { display: inline-block; padding: 3px 11px; border: 1px solid rgba(200,205,205,.28); border-radius: 12px; font-size: 12.5px; color: #aab3b2; letter-spacing: .5px; }
-.pl-rank.staff { border-color: rgba(232,199,122,.6); color: #e8c77a; }
-.pl-time { font-size: 15px; color: #dfe3e1; }
-.pl-status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 12px; font-size: 13px; background: rgba(70,150,85,.20); color: #a6dcae; }
-.pl-status i { width: 7px; height: 7px; border-radius: 50%; background: #5fd36f; box-shadow: 0 0 6px #5fd36f; }
-.pl-status.away { background: rgba(200,150,60,.18); color: #e9c88a; }
-.pl-status.away i { background: #e0a440; box-shadow: 0 0 6px #e0a440; }
-.pl-empty { padding: 40px; text-align: center; color: #a7b0ae; font: italic 17px Georgia, serif; }
-
-.pl-foot { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 10px 22px 14px; font-size: 13px; color: #b9c0bf; border-top: 1px solid rgba(255,255,255,.04); }
-.pl-foot kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid rgba(232,199,122,.55); border-radius: 3px; font: 12px 'Segoe UI', Arial, sans-serif; color: #ecd497; text-align: center; }
 </style>
 </head>
 <body>
 <div id="pl">
   <div class="pl-head">
-    <div class="pl-title">PLAYERS</div>
-    <div class="pl-counts" id="plCounts"></div>
+    <div><small>PLAYERS</small><div class="pl-title">THE REGISTER</div></div>
+    <div class="pl-online" id="plOnline">0 online</div>
   </div>
-  <div class="pl-cols"><div>HOUSE</div><div>NAME</div><div>LEVEL</div><div>ROLE</div><div>RANK</div><div>PLAYTIME</div><div>STATUS</div></div>
+  <div class="pl-tally" id="plTally"></div>
   <div class="pl-list" id="plList"><div class="pl-empty">Gathering the register…</div></div>
   <div class="pl-foot"><kbd>P</kbd> or <kbd>Esc</kbd> to close</div>
 </div>
 <script>
 (() => {
   const HOUSES = {
-    Gryffindor: { c: "#b8362c", t: "rgba(150,40,30,.30)" },
-    Hufflepuff: { c: "#d6a72c", t: "rgba(190,150,40,.28)" },
-    Ravenclaw:  { c: "#2f63a8", t: "rgba(40,80,140,.30)" },
-    Slytherin:  { c: "#2c8a50", t: "rgba(30,110,60,.28)" },
-    Unsorted:   { c: "#8b8f8e", t: "rgba(120,125,125,.16)" }
+    Gryffindor: { a: "#9b1f1a", b: "#d1a23a", c: "#c0392f" },
+    Hufflepuff: { a: "#a67f19", b: "#2b2417", c: "#d6a72c" },
+    Ravenclaw:  { a: "#1f4d94", b: "#9a7a45", c: "#3a6fc0" },
+    Slytherin:  { a: "#1f7042", b: "#a4aca8", c: "#2c8a50" },
+    Unsorted:   { a: "#4a3a6b", b: "#2a2040", c: "#8b8f8e" }
   };
+  const FACULTY = { a: "#4b2a8a", b: "#d1a23a", c: "#c9a24e" };
   const ORDER = ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin", "Unsorted"];
-  const SHIELD = '<svg viewBox="0 0 24 26"><path d="M3 3h18v9c0 6-4.2 10-9 12-4.8-2-9-6-9-12z" fill="#3a3f44" stroke="#c9c2ae" stroke-width="1.4"/><path d="M8 17V10l1.5-1.5L11 10v7M13 17v-7l1.5-1.5L16 10v7M7 17h10" fill="none" stroke="#d8cfb4" stroke-width="1.1"/></svg>';
+  const SHIELD = '<svg viewBox="0 0 24 26"><path d="M3 3h18v9c0 6-4.2 10-9 12-4.8-2-9-6-9-12z" fill="#2a1450" stroke="#d9b866" stroke-width="1.4"/><path d="M8 17V10l1.5-1.5L11 10v7M13 17v-7l1.5-1.5L16 10v7M7 17h10" fill="none" stroke="#e8d3a0" stroke-width="1.1"/></svg>';
+  const FACULTY_SYMBOL = '<svg viewBox="0 0 32 34"><path d="M3 3h26v13c0 8-5.5 13.5-13 16C8.5 29.5 3 24 3 16z" fill="#2a1450" stroke="#e0b45e" stroke-width="1.8"/><path d="M16 13c-2.5-2-6-2.4-8.5-1.8v10.2c2.5-.6 6-.2 8.5 1.8 2.5-2 6-2.4 8.5-1.8V11.2C22 10.6 18.5 11 16 13z" fill="none" stroke="#e0b45e" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 13v10" stroke="#e0b45e" stroke-width="1.2"/><path d="M16 4.5l1.1 2.3 2.5.3-1.8 1.7.5 2.5L16 10l-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="#f3d796"/></svg>';
   const $ = (id) => document.getElementById(id);
   const send = (n, p) => { if (typeof callEvent === "function") callEvent(n, p == null ? null : JSON.stringify(p)); };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const parse = (d) => { if (d && typeof d === "object") return d; try { return JSON.parse(d); } catch (_) { return {}; } };
+  const fromSvg = (markup) => { const s = el("span"); s.innerHTML = markup; return s.firstChild; };
 
   function crest(house) {
-    if (house === "Unsorted") { const s = el("span"); s.innerHTML = SHIELD; return s.firstChild; }
+    if (house === "Unsorted") return fromSvg(SHIELD);
     const img = new Image();
     img.src = "crests/" + house.toLowerCase() + ".png";
-    img.onerror = () => { img.replaceWith(crest("Unsorted")); };
+    img.onerror = () => { img.replaceWith(fromSvg(SHIELD)); };
     return img;
   }
   const hours = (m) => m >= 60 ? Math.floor(m / 60) + "h" : (m || 0) + "m";
 
   function render(data) {
     const counts = data.counts || {};
-    const box = $("plCounts");
-    box.replaceChildren();
+    const tally = $("plTally");
+    tally.replaceChildren();
     for (const h of ORDER) {
-      const c = el("div", "pl-count");
-      c.append(crest(h), el("span", null, String(counts[h] || 0)));
-      c.title = h;
-      box.append(c);
+      const p = el("div", "pl-plaque");
+      p.style.setProperty("--hc", HOUSES[h].c);
+      const t = el("div"); t.append(el("b", null, String(counts[h] || 0)), el("small", null, h));
+      p.append(crest(h), t);
+      p.title = h;
+      tally.append(p);
     }
-    box.append(el("div", "pl-online", (data.total || 0) + " online"));
+    $("plOnline").textContent = (data.total || 0) + " online";
 
     const list = $("plList");
     const rows = Array.isArray(data.rows) ? data.rows : [];
     if (!rows.length) { list.replaceChildren(el("div", "pl-empty", "Nobody else is about.")); return; }
     list.replaceChildren(...rows.map(r => {
-      const hs = HOUSES[r.house] || HOUSES.Unsorted;
-      const row = el("div", "pl-row" + (r.me ? " me" : ""));
-      row.style.setProperty("--hc", hs.c);
-      row.style.setProperty("--ht", hs.t);
-      const c = el("div", "pl-crest"); c.append(crest(r.house));
-      const n = el("div", "pl-name"); n.append(el("b", null, r.name), el("small", null, r.account));
-      const lv = el("div"); lv.append(el("span", "pl-lv" + (r.level >= 30 ? " max" : r.level < 10 ? " new" : ""), "Lv " + r.level));
-      const rk = el("div"); rk.append(el("span", "pl-rank" + (r.rank !== "Player" ? " staff" : ""), r.rank));
-      const st = el("div"); const s = el("span", "pl-status" + (r.away ? " away" : "")); s.append(el("i"), document.createTextNode(r.away ? "Away" : "Active")); st.append(s);
-      row.append(c, n, lv, el("div", "pl-role", r.role), rk, el("div", "pl-time", hours(r.minutes)), st);
-      return row;
+      // Banner colours: Heads of House keep the house they lead, other faculty get purple and gold, everyone else their house.
+      const led = r.headOf && HOUSES[r.headOf] ? HOUSES[r.headOf] : null;
+      const look = led || (r.faculty ? FACULTY : (HOUSES[r.house] || HOUSES.Unsorted));
+      const card = el("div", "card" + (r.me ? " me" : ""));
+      card.style.setProperty("--b1", look.a);
+      card.style.setProperty("--b2", look.b);
+
+      const medal = el("div", "medal");
+      medal.append(r.faculty ? fromSvg(FACULTY_SYMBOL) : crest(r.house));
+      const who = el("div", "who"); who.append(el("b", null, r.name), el("small", null, r.account));
+      const st = el("div", "state" + (r.away ? " away" : "")); st.append(el("i"), document.createTextNode(r.away ? "Away" : "Active"));
+      const banner = el("div", "banner"); banner.append(medal, who, st);
+
+      const fact = (cls, label, node) => { const f = el("div", "fact " + cls); f.append(el("em", null, label), node); return f; };
+      const val = (text) => el("span", "val", text);
+      const lv = val(); lv.append(el("span", "pl-lv" + (r.level >= 30 ? " max" : r.level < 10 ? " new" : ""), "Lv " + r.level));
+      const rk = val(); rk.append(el("span", "pl-rank" + (r.rank !== "Player" ? " staff" : ""), r.rank));
+      const facts = el("div", "facts");
+      facts.append(fact("role", "ROLE", val(r.role)), fact("lvl", "LEVEL", lv), fact("rank", "RANK", rk), fact("time", "PLAYTIME", val(hours(r.minutes))));
+
+      card.append(banner, facts);
+      return card;
     }));
   }
 
