@@ -155,10 +155,10 @@
   "FT_Hogsmeade_North",
   "FT_Hogsmeade_West"
  ],
- "talktome2352#slot2": [
-  "FT_Hogsmeade_North"
- ],
  "mortica_#slot2": [
   "FT_HW_GreatHall"
+ ],
+ "talktome2352#slot2": [
+  "FT_Hogsmeade_North"
  ]
 }
