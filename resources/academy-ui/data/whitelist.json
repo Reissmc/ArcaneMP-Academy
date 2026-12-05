@@ -150,5 +150,13 @@
       "via": "code"
     }
   },
-  "pending": {}
+  "pending": {
+    "KP6TDC": {
+      "account": "saintkwnue",
+      "at": "2026-12-05T20:00:30.217Z",
+      "last": "2026-12-05T20:00:30.217Z",
+      "tries": 1,
+      "hwid": "3829367130"
+    }
+  }
 }
