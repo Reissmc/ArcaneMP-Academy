@@ -63,127 +63,92 @@
       "by": "web:reiss",
       "at": "2026-11-30T16:52:51.522Z",
       "via": "code"
+    },
+    "codyinferno710": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:37.530Z",
+      "via": "code"
+    },
+    "darkheart": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:38.248Z",
+      "via": "code"
+    },
+    "kobeballin": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:38.727Z",
+      "via": "code"
+    },
+    "abyssstrike": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:39.152Z",
+      "via": "code"
+    },
+    "shrekbaddie": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:39.409Z",
+      "via": "code"
+    },
+    "xual_": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:39.747Z",
+      "via": "code"
+    },
+    "pizzaman_442": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:40.166Z",
+      "via": "code"
+    },
+    "eskeymo_moe": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:40.550Z",
+      "via": "code"
+    },
+    "vastlyftw": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:40.943Z",
+      "via": "code"
+    },
+    "katelynnbarlow": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:41.368Z",
+      "via": "code"
+    },
+    "juliowithatj": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:41.739Z",
+      "via": "code"
+    },
+    "bokkie9757": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:42.164Z",
+      "via": "code"
+    },
+    "pariah_": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:42.589Z",
+      "via": "code"
+    },
+    "hyper_reload": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:42.886Z",
+      "via": "code"
+    },
+    "thekidd0620": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:43.182Z",
+      "via": "code"
+    },
+    "webb642": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:43.547Z",
+      "via": "code"
+    },
+    "chemsou": {
+      "by": "mortica_",
+      "at": "2026-12-05T18:54:44.677Z",
+      "via": "code"
     }
   },
-  "pending": {
-    "8EGDQL": {
-      "account": "chemsou",
-      "at": "2026-12-04T22:39:55.510Z",
-      "last": "2026-12-04T22:59:59.962Z",
-      "tries": 3,
-      "hwid": "1124073472"
-    },
-    "Y34RBV": {
-      "account": "webb642",
-      "at": "2026-12-04T23:15:34.552Z",
-      "last": "2026-12-04T23:15:34.552Z",
-      "tries": 1,
-      "hwid": "3630652363"
-    },
-    "EPDZSJ": {
-      "account": "thekidd0620",
-      "at": "2026-12-04T23:31:09.116Z",
-      "last": "2026-12-04T23:31:09.116Z",
-      "tries": 1,
-      "hwid": "82470812"
-    },
-    "9MSFCQ": {
-      "account": "hyper_reload",
-      "at": "2026-12-05T00:16:06.313Z",
-      "last": "2026-12-05T00:16:06.313Z",
-      "tries": 1,
-      "hwid": "3699278443"
-    },
-    "U2N96E": {
-      "account": "pariah_",
-      "at": "2026-12-05T00:27:58.321Z",
-      "last": "2026-12-05T00:27:58.321Z",
-      "tries": 1,
-      "hwid": "1311912442"
-    },
-    "EX39U5": {
-      "account": "bokkie9757",
-      "at": "2026-12-05T01:01:34.274Z",
-      "last": "2026-12-05T01:01:37.711Z",
-      "tries": 2,
-      "hwid": "819513204"
-    },
-    "NW6897": {
-      "account": "juliowithatj",
-      "at": "2026-12-05T02:19:47.338Z",
-      "last": "2026-12-05T02:19:47.338Z",
-      "tries": 1,
-      "hwid": "674564970"
-    },
-    "66B7DV": {
-      "account": "katelynnbarlow",
-      "at": "2026-12-05T02:27:08.427Z",
-      "last": "2026-12-05T02:27:08.427Z",
-      "tries": 1,
-      "hwid": "1041865317"
-    },
-    "CW7LDS": {
-      "account": "vastlyftw",
-      "at": "2026-12-05T02:27:12.682Z",
-      "last": "2026-12-05T02:27:16.137Z",
-      "tries": 3,
-      "hwid": "781618708"
-    },
-    "KW4XHG": {
-      "account": "eskeymo_moe",
-      "at": "2026-12-05T02:27:16.932Z",
-      "last": "2026-12-05T02:27:16.932Z",
-      "tries": 1,
-      "hwid": "4032209381"
-    },
-    "45A8AH": {
-      "account": "pizzaman_442",
-      "at": "2026-12-05T02:59:51.498Z",
-      "last": "2026-12-05T02:59:56.471Z",
-      "tries": 2,
-      "hwid": "3166338003"
-    },
-    "LMEU6N": {
-      "account": "xual_",
-      "at": "2026-12-05T03:24:55.012Z",
-      "last": "2026-12-05T03:30:35.098Z",
-      "tries": 4,
-      "hwid": "2624127804"
-    },
-    "BF9TZQ": {
-      "account": "shrekbaddie",
-      "at": "2026-12-05T04:12:07.190Z",
-      "last": "2026-12-05T04:12:07.190Z",
-      "tries": 1,
-      "hwid": "1210863569"
-    },
-    "8PUNKM": {
-      "account": "abyssstrike",
-      "at": "2026-12-05T04:59:46.056Z",
-      "last": "2026-12-05T04:59:46.056Z",
-      "tries": 1,
-      "hwid": "1257838813"
-    },
-    "M9LYJC": {
-      "account": "kobeballin",
-      "at": "2026-12-05T08:30:33.598Z",
-      "last": "2026-12-05T08:30:33.598Z",
-      "tries": 1,
-      "hwid": "1619114904"
-    },
-    "TJ7738": {
-      "account": "darkheart",
-      "at": "2026-12-05T15:53:54.597Z",
-      "last": "2026-12-05T15:53:54.597Z",
-      "tries": 1,
-      "hwid": "3493710001"
-    },
-    "QUHZAX": {
-      "account": "codyinferno710",
-      "at": "2026-12-05T18:29:19.970Z",
-      "last": "2026-12-05T18:29:22.589Z",
-      "tries": 2,
-      "hwid": "1174949218"
-    }
-  }
+  "pending": {}
 }
