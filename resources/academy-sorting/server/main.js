@@ -424,7 +424,7 @@ async function scene(s, a, b, lines) {
     hold(s, true);
     shot(s, "talk", { a, b });
     send(s.player, "academy:ceremony:fade", { to: 0 });
-    for (const [who, text] of lines) await line(s, who, text);
+    for (const [who, text] of lines) { if (text.startsWith("Go on, step aboard")) showTrain(s); await line(s, who, text); }
     shot(s, "follow");
     hold(s, false);
 }
@@ -473,7 +473,7 @@ async function runCeremony(player, startedBy) {
             await boardTrain(s);
 
             // ---- 2. The journey to Diagon Alley ----
-            await trainJourney(s, first);
+            await trainJourney(s, first); hideTrain(s);
 
             // ---- 3. Diagon Alley: Cornelius sends them to Ollivanders ----
             const oli = spawn(s, "ollivander", SETTINGS.ollivanderId, { x: points.ollivander.x, y: points.ollivander.y, z: points.ollivander.z, yaw: Math.round(points.ollivander.yaw || 0), label: "Mr Ollivander" }, points.ollivander);
@@ -512,7 +512,7 @@ async function runCeremony(player, startedBy) {
             ]);
             const gateSide = atSide(points.gate, 250);
             hint(s, "Follow Cornelius to the main gate");
-            await lead(s, cornelius, gateSide);
+            await walkRoute(s, cornelius, points.outside, (points.gatepath || []).concat([gateSide]));
             await scene(s, here(player) || points.gate, gateSide, [
                 [C, "This is as far as I go. Beyond the gate the road leads to Hogwarts, and the castle will take you in."],
                 [C, "Walk with confidence. You're a student now, and the whole street can tell."],
@@ -545,7 +545,7 @@ async function runCeremony(player, startedBy) {
                 [D, "Follow me. The Sorting Hat has been waiting rather impatiently."],
             ]);
             hint(s, "Follow the Deputy Headmaster to the Sorting Hat");
-            await lead(s, deputy, hatSpot);
+            await walkRoute(s, deputy, points.stairs, (points.hallpath || []).concat([hatSpot]));
             await line(s, D, "Don't be alarmed when it speaks. It has a great deal to say, and a very long memory.");
         }
 
@@ -941,3 +941,54 @@ Events.on("playerMapTravelComplete", (player, requestId, status) => {
     else say(player, "Arrived.");
 });
 // ===== /SORTGO_V1 =====
+
+// ===== TRAIN_ROUTES_V1 =====
+async function walkRoute(s, guide, start, route) {
+    let from = start;
+    for (const wp of route) {
+        const t0 = Date.now();
+        await lead(s, guide, wp);
+        const left = dist(from, wp) / 150 * 1000 - (Date.now() - t0);   // let him finish this leg before turning
+        if (left > 0) await sleep(left);
+        s.check();
+        from = wp;
+    }
+}
+function showTrain(s) {   // REAL_EXPRESS_V1
+    try {
+        const train = World.hogwartsExpress;
+        const cfg = readJson(path.join(HERE, "../../hogwarts-rp/config.json"), {}) || {};
+        const want = cfg.train && cfg.train.stationStop;
+        const stop = train.stops.find(x => x.id === want) || train.stops.find(x => /hogsmeade/i.test(String(x.id)));
+        if (!stop) { console.log("[academy-sorting] No station stop. Stops: " + train.stops.map(x => x.id).join(", ")); return; }
+        const shared = [...sessions.values()].some(x => x !== s && x.needsTrain);
+        s.needsTrain = true;
+        if (shared && train.get().spawned) return;
+        if (train.get().spawned) train.despawn();
+        train.spawn(stop.t);
+        console.log("[academy-sorting] Express spawned at " + stop.id);
+    } catch (error) { console.error("[academy-sorting] Express failed:", error && error.message); }
+}
+function hideTrain(s) {
+    s.needsTrain = false;
+    if ([...sessions.values()].some(x => x.needsTrain)) return;
+    try { if (World.hogwartsExpress.get().spawned) World.hogwartsExpress.despawn(); }
+    catch (error) { console.error("[academy-sorting] Express despawn failed:", error && error.message); }
+}
+Events.on("chatCommand", (player, message, command) => {
+    const cmd = String(command || "").toLowerCase();
+    if (cmd !== "walkpoint") return;
+    if (!isStaff(player)) { say(player, "Only staff can use /" + cmd + "."); return; }
+    const args = String(message || "").trim().split(/\s+/).filter(Boolean);
+    if (args.length && key(args[0]).replace(/^\//, "") === cmd) args.shift();
+    const what = key(args[0]), sub = key(args[1]);
+    if (what !== "gate" && what !== "hall") { say(player, "Usage: /walkpoint gate add|undo|clear | hall add|undo|clear"); return; }
+    const name = what + "path";
+    const list = points[name] || (points[name] = []);
+    if (sub === "add") { const pos = here(player); if (!pos) { say(player, "Couldn't read your position."); return; } list.push(pos); }
+    else if (sub === "undo") list.pop();
+    else if (sub === "clear") list.length = 0;
+    else { say(player, "Use add, undo or clear."); return; }
+    savePoints(); say(player, what + " route: " + list.length + " points.");
+});
+// ===== /TRAIN_ROUTES_V1 =====
