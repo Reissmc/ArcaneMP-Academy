@@ -548,5 +548,49 @@
     },
     "createdAt": "2026-11-30T17:02:11.994Z",
     "migratedFrom": "academy-characters"
+  },
+  "theyswipe": {
+    "first": "Bally",
+    "last": "Jones",
+    "age": 11,
+    "house": null,
+    "sortingProfile": 0.15194984592059135,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_005",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Bally",
+        "last": "Jones"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale018",
+        "browShape": "EyebrowMale009",
+        "eyeColour": "EyeColorMale002",
+        "faceShape": "FaceMale005",
+        "hairColour": "PevieHCMale01",
+        "hairStyle": "HairMale019",
+        "marking0": "MarkingMale000h",
+        "marking1": "MarkingMale001d",
+        "marking2": "MarkingMale002g",
+        "marking3": "Full5OClock",
+        "skin": "AlbinoMale"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-12-05T20:23:51.960Z",
+    "migratedFrom": "academy-characters"
   }
 }

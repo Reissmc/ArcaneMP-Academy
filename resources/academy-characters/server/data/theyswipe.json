@@ -1,0 +1,62 @@
+{
+  "first": "Bally",
+  "last": "Jones",
+  "age": 11,
+  "look": {
+    "faceGear": "GA_Face_005",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Outfit_001",
+      "GA_Back_015"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Bally",
+      "last": "Jones"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale018",
+      "browShape": "EyebrowMale009",
+      "eyeColour": "EyeColorMale002",
+      "faceShape": "FaceMale005",
+      "hairColour": "PevieHCMale01",
+      "hairStyle": "HairMale019",
+      "marking0": "MarkingMale000h",
+      "marking1": "MarkingMale001d",
+      "marking2": "MarkingMale002g",
+      "marking3": "Full5OClock",
+      "skin": "AlbinoMale"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-05T20:23:51.960Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-05T20:23:51.960Z",
+  "occupation": "Student",
+  "backstory": "",
+  "heightRoll": 2,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 400422.25,
+    "y": -485428.25,
+    "z": -85064.25,
+    "yaw": 81.27218870754994
+  }
+}

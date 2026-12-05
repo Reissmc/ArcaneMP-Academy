@@ -1,0 +1,8 @@
+{
+  "stool": { "x": 369079.5, "y": -449272.25, "z": -81841.25, "yaw": -89 },
+  "tune": { "hat": 95, "seat": -90, "rest": -20 },
+  "startRange": 450,
+  "answerTimeoutMs": 600000,
+  "revealMs": 7000,
+  "removeOldHat": true
+}
