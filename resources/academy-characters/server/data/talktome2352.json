@@ -8,12 +8,12 @@
     "facialHairColor": "#1c1410",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Outfit_007",
-      "GA_Back_016"
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Gryffindor",
     "name": {
       "first": "Aurellian",
       "last": "Vance"
@@ -49,7 +49,7 @@
     "ceremonyCompleted": true,
     "assignedAt": "2026-11-29T00:11:46.974Z",
     "formerStudent": true,
-    "completedAt": "2026-11-29T00:11:46.976Z"
+    "completedAt": "2026-12-05T23:00:34.360Z"
   },
   "hunger": 0,
   "createdAt": "2026-11-29T00:11:46.974Z",
