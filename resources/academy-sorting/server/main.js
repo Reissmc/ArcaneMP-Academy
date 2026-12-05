@@ -100,6 +100,18 @@ const savePoints = () => writeJson(POINTS_FILE, points);
 const progress = readJson(PROGRESS_FILE, {}) || {};
 const saveProgress = () => writeJson(PROGRESS_FILE, progress);
 
+// ===== SORT_FIX_V1 =====
+// Saved quiz state belongs to one character: if the character is wiped and recreated, old answers/results must not carry over.
+function freshProgress(nick) {
+    let rec = progress[nick];
+    if (!rec) { rec = {}; progress[nick] = rec; }
+    const c = character(nick);
+    const stamp = String((c && c.createdAt) || "");
+    if (rec.charStamp !== undefined && rec.charStamp !== stamp) { delete rec.answers; delete rec.pending; delete rec.sorted; }
+    rec.charStamp = stamp;
+    return rec;
+}
+
 const NEEDED = ["station", "cornelius", "portkey", "diagon", "ollivander", "outside", "portkey2", "boathouse", "guide", "stool"];
 const ALL_POINTS = NEEDED.concat(["aside"]);
 const missing = () => NEEDED.filter(n => !points[n]).concat(points.path.length ? [] : ["route (/sortpath add)"]);
@@ -340,9 +352,20 @@ async function runCeremony(player, startedBy) {
     const s = makeSession(player);
     sessions.set(player.id, s);
     const nick = key(player.nickname), first = firstName(player.nickname);
-    progress[nick] = progress[nick] || {};
+    freshProgress(nick);
+    progress[nick].world = s.world; saveProgress();   // lets a resource reload bring the player back out of their private world
+    const resume = !!(progress[nick].wand && Array.isArray(progress[nick].answers) && progress[nick].answers.length > 0);
     console.log("[academy-sorting] Arrival started for " + player.nickname + (startedBy ? " by " + startedBy : ""));
     try {
+        // SORT_FIX_V1: a house that was decided but never applied (the player left during the reveal) is applied now, without redoing the quiz.
+        if (progress[nick].pending && !progress[nick].sorted) {
+            const owed = progress[nick].pending;
+            await Events.emit("academy:sorting:finalize", player.nickname, owed);
+            progress[nick].sorted = owed; delete progress[nick].pending; delete progress[nick].answers; saveProgress();
+            say(player, "The Sorting Hat has placed you in " + owed + ".");
+            console.log("[academy-sorting] Applied the saved result for " + player.nickname + ": " + owed);
+            return;
+        }
         send(player, "academy:ceremony:begin", { stool: points.stool });
         await sleep(900);
 
@@ -393,10 +416,13 @@ async function runCeremony(player, startedBy) {
             hint(s, "Touch the portkey to go to Hogwarts");
             await portkey(s, "portkey2", points.portkey2, points.boathouse, "Touch the portkey");
             unspawn(s, "cornelius"); unspawn(s, "ollivander");
+        } else if (resume) {
+            await goTo(s, points.path[points.path.length - 1]);   // SORT_FIX_V1: already part-way through the quiz, so skip the walk
         } else {
             await goTo(s, points.boathouse);
         }
 
+        if (!resume) {
         // ---- 4. Boathouse -> Great Hall, following Cornelius ----
         const guide = spawnCornelius(s, "guide", points.guide);
         send(player, "academy:ceremony:fade", { to: 0 });
@@ -415,7 +441,9 @@ async function runCeremony(player, startedBy) {
             await lead(s, guide, points.path[i]);
         }
 
+        } // SORT_FIX_V1: end of the walk (skipped when resuming)
         // ---- 5. The Great Hall, in front of everyone ----
+        if (resume) send(player, "academy:ceremony:fade", { to: 0 });
         unspawn(s, "guide");
         try { player.setVirtualWorld(0); } catch (_) {}
         const aside = points.aside || points.path[points.path.length - 1];
@@ -424,7 +452,8 @@ async function runCeremony(player, startedBy) {
         if (hallBusy && hallBusy !== nick) {
             send(player, "academy:ceremony:line", { speaker: C, text: "Hang on - someone's under the Hat already. We'll wait our turn.", ms: 6000 });
             const t0 = Date.now();
-            while (hallBusy && hallBusy !== nick && Date.now() - t0 < 600000) { await sleep(1500); s.check(); }
+            while (hallBusy && hallBusy !== nick && Date.now() - t0 < 1800000) { await sleep(1500); s.check(); }
+            if (hallBusy && hallBusy !== nick) throw new Cancelled();   // SORT_FIX_V1: never take the stool from someone mid-ceremony
         }
         hallBusy = nick;
         await hallFilm(s, asideGuide, hallDoor, aside);   // SORT_CINE_V1
@@ -437,6 +466,7 @@ async function runCeremony(player, startedBy) {
         hold(s, true);
         await sleep(900);
         hatAt(points.stool.z + points.tune.hat);
+        console.log("[academy-sorting] " + player.nickname + " is seated and the Hat is placed");
         shot(s, "film", { type: "stool", stool: points.stool });   // SORT_CINE_V1
         await sleep(1200);
         const hatLine = async (text, extra) => { extra = Object.assign({ voice: "tts" }, extra || {}); toHall(s, H, text, Math.min(9000, 1600 + text.length * 48), extra); await line(s, H, text, extra); };
@@ -444,20 +474,36 @@ async function runCeremony(player, startedBy) {
         await hatLine("Difficult. Very difficult. Answer me truthfully, " + first + ", and we shall see where you belong.");
         const tally = { G: 0, H: 0, R: 0, S: 0 };
         let lastPick = null;
-        for (let i = 0; i < QUESTIONS.length; i++) {
-            s.check();
+        // SORT_FIX_V1: answers are saved as they are given, so leaving and rejoining carries on from the next question.
+        const answers = [];
+        for (const saved of (Array.isArray(progress[nick].answers) ? progress[nick].answers : [])) {
+            const q = QUESTIONS[answers.length];
+            if (!q || !Number.isInteger(saved) || !q.a[saved]) break;
+            answers.push(saved); tally[q.a[saved][1]] += 1; lastPick = q.a[saved][1];
+        }
+        progress[nick].answers = answers.slice(); saveProgress();
+        for (let i = answers.length; i < QUESTIONS.length; i++) {
             const q = QUESTIONS[i];
-            send(player, "academy:ceremony:question", { index: i + 1, total: QUESTIONS.length, text: q.q, options: q.a.map(a => a[0]) });
-            const pick = await s.wait("answer", 300000);
-            s.check();
-            const n = Number(pick);
-            if (!Number.isInteger(n) || !q.a[n]) throw new Cancelled();
+            let n = -1;
+            for (let tries = 0; tries < 3 && n < 0; tries++) {
+                s.check();
+                s.askedAt = Date.now();
+                send(player, "academy:ceremony:question", { index: i + 1, total: QUESTIONS.length, text: q.q, options: q.a.map(a => a[0]) });
+                const pick = await s.wait("answer", 300000);
+                s.check();
+                // a timeout or bad data asks the question again; it never picks an answer for the player
+                if (typeof pick === "number" && Number.isInteger(pick) && q.a[pick]) n = pick;
+            }
+            if (n < 0) throw new Cancelled();
             tally[q.a[n][1]] += 1; lastPick = q.a[n][1];
+            answers.push(n); progress[nick].answers = answers.slice(); saveProgress();
+            console.log("[academy-sorting] " + player.nickname + " answered Q" + (i + 1) + "/" + QUESTIONS.length + ": " + "ABCD"[n]);
         }
         const best = Math.max(...Object.values(tally));
         const top = Object.keys(tally).filter(k => tally[k] === best);
         const letter = top.length === 1 ? top[0] : (top.includes(lastPick) ? lastPick : top[Math.floor(Math.random() * top.length)]);
         const house = HOUSE[letter];
+        progress[nick].pending = house; saveProgress();   // SORT_FIX_V1: saved before the reveal, so leaving during it cannot lose it
         await hatLine(top.length > 1 ? "Torn, truly torn... but no, I know just where to put you." : "Ah, there's no doubt about it at all.");
         await hatLine("Better be...");
         send(player, "academy:ceremony:house", { house });
@@ -467,7 +513,7 @@ async function runCeremony(player, startedBy) {
         await sleep(2000);
 
         await Events.emit("academy:sorting:finalize", player.nickname, house);
-        progress[nick].sorted = house; saveProgress();
+        progress[nick].sorted = house; delete progress[nick].pending; delete progress[nick].answers; saveProgress();
         shot(s, "film", { type: "shoulder", from: points.stool, at: aside });
         await line(s, C, "Congratulations, " + first + ". " + house + " - good choice. Go on, your new housemates are waiting.", { voice: "tts" });
         hatAt(points.stool.z + points.tune.stool + 70);
@@ -477,6 +523,7 @@ async function runCeremony(player, startedBy) {
         console.log("[academy-sorting] " + player.nickname + " sorted into " + house + " " + JSON.stringify(tally));
     } catch (error) {
         if (!(error instanceof Cancelled)) console.error("[academy-sorting] Arrival error:", error && error.stack || error);
+        else console.log("[academy-sorting] Arrival interrupted for " + player.nickname + " - progress is kept");
         if (player.connected !== false) {
             try { if (player.virtualWorld === s.world) player.setVirtualWorld(0); } catch (_) {}
             send(player, "academy:ceremony:end", { cancelled: true });
@@ -485,6 +532,7 @@ async function runCeremony(player, startedBy) {
         if (hallBusy === nick) { hallBusy = null; hatAt(points.stool ? points.stool.z + points.tune.stool + 70 : 0); }
         cleanup(s);
         if (sessions.get(player.id) === s) sessions.delete(player.id);
+        if (progress[nick] && progress[nick].world) { delete progress[nick].world; saveProgress(); }
     }
 }
 
@@ -527,7 +575,12 @@ function cancel(player) {
 }
 
 // ---------- from the student's game ----------
-Events.onClient("academy:ceremony:answer", (player, data) => { const s = sessions.get(player.id); if (s) s.fire("answer", data && data.index); });
+Events.onClient("academy:ceremony:answer", (player, data) => {
+    const s = sessions.get(player.id);
+    if (!s) return;
+    if (Date.now() - (s.askedAt || 0) < 400) return;   // SORT_FIX_V1: ignore stale or duplicate answers
+    s.fire("answer", data && typeof data.index === "number" ? data.index : null);
+});
 Events.onClient("academy:ceremony:skip", (player) => { const s = sessions.get(player.id); if (s) s.fire("skip", true); });
 Events.on("playerDisconnect", (player) => { cancel(player); });
 
@@ -606,7 +659,7 @@ Events.on("chatCommand", (player, message, command) => {
     if (cmd === "sortcancel") { say(player, cancel(target) ? "Stopped " + target.nickname + "'s arrival." : "They aren't in it."); return; }
     if (!ready()) { say(player, "Set the points first. Still to set: " + missing().join(", ")); return; }
     if (sessions.has(target.id)) { say(player, "They're already in it."); return; }
-    if (key(args[1]) === "full") { delete (progress[key(target.nickname)] || {}).wand; saveProgress(); }
+    if (key(args[1]) === "full") { const rec = progress[key(target.nickname)] || {}; delete rec.wand; delete rec.answers; delete rec.pending; delete rec.sorted; saveProgress(); }
     say(player, "Starting the arrival for " + target.nickname + (progress[key(target.nickname)] && progress[key(target.nickname)].wand ? " (wand already collected - from the boathouse; add 'full' to start at the station)." : "."));
     runCeremony(target, player.nickname);
 });
@@ -669,3 +722,61 @@ async function hallFilm(s, guide, door, aside) {
 setTimeout(spawnBenches, 5000);
 Events.on("resourceStop", (name) => { if (name === "academy-sorting") for (const k of benchKeys) { try { Character.destroy(k); } catch (_) {} } });
 // ===== /SORT_CINE_V1 =====
+
+
+// ===== SORT_FIX_V1 (appended) =====
+// 1) If this resource is reloaded while someone is in the ceremony they would be left alone in their private world. Bring them back.
+setTimeout(() => {
+    for (const p of online()) {
+        const rec = progress[key(p.nickname)];
+        if (!rec || !rec.world || sessions.has(p.id)) continue;
+        try { if (p.virtualWorld === rec.world) p.setVirtualWorld(0); } catch (_) {}
+        delete rec.world; saveProgress();
+        console.log("[academy-sorting] Returned " + p.nickname + " to the normal world after a reload");
+    }
+}, 3000);
+
+// 2) The "Visit the Sorting Hat" button and F at the Hat (hogwarts-rp) send academy:sorting:start. Nothing was listening.
+Events.onClient("academy:sorting:start", (player) => {
+    try {
+        if (sessions.has(player.id)) return;
+        const c = character(player.nickname);
+        if (c && c.sorting && c.sorting.ceremonyCompleted) { player.emit("academy:sorting:completed", JSON.stringify({ house: c.sorting.house || "" })); return; }
+        if (!unsorted(player.nickname)) { say(player, "Create your character first."); return; }
+        if (!ready()) { say(player, "The Sorting is not set up yet. Please tell a member of staff."); return; }
+        runCeremony(player, null);
+    } catch (error) { console.error("[academy-sorting] start request failed:", error && error.message || error); }
+});
+
+// 3) Staff diagnostic: writes the functions this ArcaneMP build exposes to the server log.
+function apiNames(label, obj) {
+    try {
+        if (obj == null) { console.log("[academy-sorting] API " + label + ": (none)"); return; }
+        const names = new Set();
+        let o = obj;
+        for (let d = 0; o && o !== Object.prototype && d < 5; d++) { for (const n of Object.getOwnPropertyNames(o)) names.add(n); o = Object.getPrototypeOf(o); }
+        try { for (const n in obj) names.add(n); } catch (_) {}
+        console.log("[academy-sorting] API " + label + ": " + Array.from(names).sort().join(", "));
+    } catch (error) { console.log("[academy-sorting] API " + label + " failed: " + (error && error.message)); }
+}
+Events.on("chatCommand", (player, message, command) => {
+    if (String(command || "").toLowerCase() !== "sortapi") return;
+    if (!isStaff(player)) { say(player, "Only staff can use /sortapi."); return; }
+    const at = posOf(player) || { x: 0, y: 0, z: 0 };
+    apiNames("player", player);
+    apiNames("Character (static)", Character);
+    apiNames("WorldObject (static)", WorldObject);
+    apiNames("Fx (static)", Fx);
+    try {
+        const c = Character.create("academy-sorting:apitest", "SortingHat", { x: at.x, y: at.y, z: at.z + 800, yaw: 0 });
+        apiNames("character instance", c);
+    } catch (error) { console.log("[academy-sorting] API test character failed: " + (error && error.message)); }
+    try { Character.destroy("academy-sorting:apitest"); } catch (_) {}
+    try {
+        const model = modelFor("stool");
+        if (model != null) { const o = WorldObject.create("academy-sorting:apitest2", model, { x: at.x, y: at.y, z: at.z + 800, collision: false }); apiNames("object instance", o); }
+    } catch (error) { console.log("[academy-sorting] API test object failed: " + (error && error.message)); }
+    try { WorldObject.destroy("academy-sorting:apitest2"); } catch (_) {}
+    say(player, "Done. The function lists are in the server log.");
+});
+// ===== /SORT_FIX_V1 =====
