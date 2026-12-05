@@ -906,3 +906,38 @@ Events.on("chatCommand", (player, message, command) => {
     say(player, "Done. The function lists are in the server log.");
 });
 // ===== /SORT_FIX_V1 =====
+
+
+// ===== SORTGO_V1: staff teleport to saved intro points: /sortgo <point> =====
+const sortgoTravelers = new Set();
+Events.on("chatCommand", (player, message, command) => {
+    const cmd = String(command || "").toLowerCase();
+    if (cmd !== "sortgo") return;
+    if (!isStaff(player)) { say(player, "Only staff can use /sortgo."); return; }
+    let args = String(message || "").trim().split(/\s+/).filter(Boolean);
+    if (args.length && key(args[0]).replace(/^\//, "") === cmd) args = args.slice(1);
+    const name = key(args[0]);
+    const at = ALL_POINTS.includes(name) ? points[name] : null;
+    if (!at) {
+        const have = ALL_POINTS.filter(n => points[n]);
+        say(player, "Usage: /sortgo <point>. Saved points: " + (have.length ? have.join(", ") : "none"));
+        return;
+    }
+    try {
+        if (areaOf(player) === (at.map || "Overland")) {
+            player.teleport(at.x, at.y, at.z, { yaw: Math.round(at.yaw || 0) });
+            say(player, "Teleported to '" + name + "'.");
+        } else {
+            sortgoTravelers.add(player.id);
+            say(player, "Travelling to '" + name + "' (" + (at.map || "Overland") + ") - this loads another map, give it a moment.");
+            player.travelToMap(mapPath(at.map), { position: { x: at.x, y: at.y, z: at.z }, yaw: Math.round(at.yaw || 0) });
+        }
+    } catch (error) { say(player, "Couldn't travel: " + (error && error.message || error)); }
+});
+Events.on("playerMapTravelComplete", (player, requestId, status) => {
+    if (!sortgoTravelers.has(player.id)) return;
+    sortgoTravelers.delete(player.id);
+    if (status === 3) say(player, "That map isn't installed on your game. Install 'Diagon Alley London & Knockturn Alley' from the in-game Mods menu, then rejoin.");
+    else say(player, "Arrived.");
+});
+// ===== /SORTGO_V1 =====
