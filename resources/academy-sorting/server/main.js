@@ -36,6 +36,8 @@ const POP_FX = "/Game/VFX/Particles/Magic/Apparition/P_Apparition_In.P_Apparitio
 const SETTINGS = {
     cornelius: { first: "Cornelius", last: "Blackthorne", fallbackId: "MatildaWeasley", label: "Cornelius Blackthorne" },
     ollivanderId: "GerboldOllivander",
+    deputy: { account: "talktome2352", baseId: "GerboldOllivander", fallbackId: "MatildaWeasley", label: "Deputy Headmaster" },   // INTRO_EXPRESS_V1: whose character look the Deputy Headmaster wears
+    boardClip: "",         // INTRO_EXPRESS_V1: optional animation path played when boarding the train (empty = none)
     sitClip: "/Game/Animation/Human/Stations/Sitting/HUF_STN_SIT_Bench_Idle_EatingApple_ANM.HUF_STN_SIT_Bench_Idle_EatingApple_ANM",
     hall: "HOG_GreatHall",
     worldBase: 70000,
@@ -112,8 +114,8 @@ function freshProgress(nick) {
     return rec;
 }
 
-const NEEDED = ["station", "cornelius", "portkey", "diagon", "ollivander", "outside", "portkey2", "boathouse", "guide", "stool"];
-const ALL_POINTS = NEEDED.concat(["aside"]);
+const NEEDED = ["station", "cornelius", "train", "diagon", "ollivander", "outside", "gate", "boathouse", "stairs", "stool"];
+const ALL_POINTS = NEEDED.concat(["aside", "carriage", "carriage2", "hatwalk", "portkey", "portkey2", "guide"]);
 const missing = () => NEEDED.filter(n => !points[n]).concat(points.path.length ? [] : ["route (/sortpath add)"]);
 const ready = () => missing().length === 0;
 
@@ -262,6 +264,28 @@ function spawnCornelius(s, k, at, world) {
     if (c) { try { c.setWand(true); } catch (_) {} }
     return c;
 }
+// ===== INTRO_EXPRESS_V1: the Deputy Headmaster looks exactly like the real Deputy Headmaster's character =====
+let deputyLook = null, deputyLookAt = 0;
+function findDeputyLook() {
+    if (deputyLook && Date.now() - deputyLookAt < 300000) return deputyLook;
+    const c = character(SETTINGS.deputy.account);
+    if (c && c.look) { deputyLook = c.look; deputyLookAt = Date.now(); return deputyLook; }
+    return null;
+}
+function deputyLabel() {
+    const c = character(SETTINGS.deputy.account);
+    return c && c.last ? SETTINGS.deputy.label + " " + c.last : SETTINGS.deputy.label;
+}
+function spawnDeputy(s, k, at, world) {
+    const look = findDeputyLook();
+    const opts = { x: at.x, y: at.y, z: at.z, yaw: Math.round(at.yaw || 0), label: deputyLabel() };
+    if (look) opts.look = look;
+    else console.log("[academy-sorting] Deputy Headmaster look not found for account " + SETTINGS.deputy.account + " - using a stand-in.");
+    const c = spawn(s, k, look ? SETTINGS.deputy.baseId : SETTINGS.deputy.fallbackId, opts, at, world);
+    if (c) { try { c.setWand(true); } catch (_) {} }
+    return c;
+}
+// ===== /INTRO_EXPRESS_V1 =====
 function unspawn(s, k) { const full = "academy-sorting:" + s.id + ":" + k; try { Character.destroy(full); } catch (_) {} s.keys = s.keys.filter(x => x !== full); }
 function cleanup(s) {
     for (const k of s.keys) { try { Character.destroy(k); } catch (_) {} }
@@ -271,7 +295,7 @@ function cleanup(s) {
     for (const f of [...s.waiters.values()]) { try { f(null); } catch (_) {} }
 }
 
-const C = "Cornelius Blackthorne", O = "Mr Ollivander", H = "The Sorting Hat";
+const C = "Cornelius Blackthorne", O = "Mr Ollivander", H = "The Sorting Hat", D = "Deputy Headmaster";
 async function line(s, speaker, text, extra) {
     s.check();
     const ms = Math.min(9000, 1600 + text.length * 48);
@@ -335,6 +359,66 @@ async function portkey(s, k, at, to, text) {
     try { s.player.setVirtualWorld(s.world); } catch (_) {}
 }
 
+// ===== INTRO_EXPRESS_V1: Hogwarts Express, gate and Hall helpers =====
+function atSide(at, cm) {   // a spot beside a point, so Cornelius stands next to the gate rather than in it
+    const r = ((Number(at.yaw) || 0) + 90) * Math.PI / 180;
+    return { x: at.x + Math.cos(r) * cm, y: at.y + Math.sin(r) * cm, z: at.z, yaw: Number(at.yaw) || 0, map: at.map };
+}
+function inFront(at, cm) {  // a spot in front of a point (the way it faces), looking back at it
+    const yaw = Number(at.yaw) || 0, r = yaw * Math.PI / 180;
+    let back = yaw + 180; if (back > 180) back -= 360;
+    return { x: at.x + Math.cos(r) * cm, y: at.y + Math.sin(r) * cm, z: at.z, yaw: Math.round(back), map: at.map };
+}
+async function boardTrain(s) {
+    s.check();
+    hint(s, "Walk to the Hogwarts Express and board");
+    await useAt(s, "train", points.train, "Board the Hogwarts Express");
+    hold(s, true);
+    if (SETTINGS.boardClip) send(s.player, "academy:ceremony:clip", { path: SETTINGS.boardClip });
+    await sleep(SETTINGS.boardClip ? 2400 : 700);
+    if (SETTINGS.boardClip) send(s.player, "academy:ceremony:clipstop", {});
+}
+async function trainJourney(s, first) {
+    hold(s, true);
+    unspawn(s, "cornelius");
+    const lines = [
+        [C, "Mind the step, " + first + ". Find a seat by the window. The view is half the journey."],
+        [C, "Listen to that whistle. Once you've heard it, you never forget it."],
+        [C, "It's a fair ride to Diagon Alley. Moors first, then the villages, then the smoke of the city."],
+        [C, "Keep that voucher safe. Hand it to Mr Ollivander and let the wand choose you."],
+        [C, "And there it is. We're slowing. Gather yourself, we've arrived."],
+    ];
+    if (points.carriage && points.carriage2) {
+        await goTo(s, points.carriage);
+        spawnCornelius(s, "cornelius", points.carriage2);
+        await sleep(600);
+        await scene(s, points.carriage, points.carriage2, lines);
+        hold(s, true);
+        unspawn(s, "cornelius");
+    } else {
+        send(s.player, "academy:ceremony:fade", { to: 1 });
+        await sleep(1100);
+        for (const [who, text] of lines) await line(s, who, text);
+    }
+    await goTo(s, points.diagon);
+}
+// Arriving in the Hall with the Deputy Headmaster: wide shot, he walks to his place, then over your shoulder at him.
+async function hallFilmDeputy(s, deputy, door, hatSpot, aside) {
+    if (!points.stool) return;
+    hold(s, true);
+    shot(s, "film", { type: "establish", stool: points.stool, door });
+    await line(s, D, "Here we are. The Great Hall.");
+    if (deputy && dist(hatSpot, aside) > 250) {
+        const speed = 150, ms = Math.min(14000, Math.max(2500, dist(hatSpot, aside) / speed * 1000));
+        shot(s, "film", { type: "track", points: [hatSpot, aside], speed });
+        try { deputy.moveTo(aside.x, aside.y, aside.z, { gait: "walk" }); } catch (_) {}
+        send(s.player, "academy:ceremony:line", { speaker: D, text: "The four long tables are the four houses. Soon one of them will be yours.", ms: Math.min(ms, 7000) });
+        await sleep(ms); s.check();
+    }
+    shot(s, "film", { type: "shoulder", from: posOf(s.player) || hatSpot, at: aside });
+    await sleep(900); s.check();
+}
+// ===== /INTRO_EXPRESS_V1 =====
 // Talking scene: camera on the two of them, controls held.
 async function scene(s, a, b, lines) {
     hold(s, true);
@@ -369,96 +453,118 @@ async function runCeremony(player, startedBy) {
         send(player, "academy:ceremony:begin", { stool: points.stool });
         await sleep(900);
 
+        // ===== INTRO_EXPRESS_V1: Hogwarts Express -> Diagon Alley -> Ollivanders -> main gate -> Hogwarts -> Deputy Headmaster -> Sorting =====
+        let cornelius = null, deputy = null;
+        const hatSpot = points.hatwalk || inFront(points.stool, 330);
         if (!progress[nick].wand) {
-            // ---- 1. Hogsmeade Station ----
+            // ---- 1. Hogsmeade Station: the Hogwarts Express waits behind them ----
             await goTo(s, points.station);
-            spawnCornelius(s, "cornelius", points.cornelius);
+            cornelius = spawnCornelius(s, "cornelius", points.cornelius);
             await sleep(800);
             await scene(s, points.station, points.cornelius, [
-                [C, "Ah, you must be " + first + ". Welcome to Hogsmeade. Mind the gap - and the luggage trolley."],
-                [C, "Cornelius Blackthorne, Auror, Ministry of Magic. The school asked me to see you safely to Hogwarts."],
-                [C, "Before anything else, every new witch and wizard needs a wand. And you'll be wanting a proper one."],
-                [C, "Here - a voucher from the school. Take it to Ollivanders in Diagon Alley and he'll find the wand that's right for you."],
+                [C, "Ah, there you are, " + first + ". I was beginning to think you'd lost your nerve."],
+                [C, "Cornelius Blackthorne, Auror, Ministry of Magic. The school has asked me to start you on your way to Hogwarts."],
+                [C, "Behind you stands the Hogwarts Express. She has carried generations of young witches and wizards north, and today she carries you."],
+                [C, "But no student arrives at Hogwarts without a wand. We stop at Diagon Alley first, and Mr Ollivander will be expecting you."],
+                [C, "Here, a voucher from the school. Keep it safe."],
+                [C, "Go on, step aboard. I'll be right behind you."],
             ]);
             send(player, "academy:tour:item", { name: "Wand Voucher", text: "Redeem at Ollivanders, Diagon Alley" });
-            await line(s, C, "That old boot beside me is a portkey. Just touch it. Bit of a lurch behind the navel, but you'll be fine.");
-            hint(s, "Touch the portkey beside Cornelius");
-            await portkey(s, "portkey", points.portkey, points.diagon, "Touch the portkey");
-            unspawn(s, "cornelius");
+            await boardTrain(s);
 
-            // ---- 2. Diagon Alley: Ollivanders ----
+            // ---- 2. The journey to Diagon Alley ----
+            await trainJourney(s, first);
+
+            // ---- 3. Diagon Alley: Cornelius sends them to Ollivanders ----
             const oli = spawn(s, "ollivander", SETTINGS.ollivanderId, { x: points.ollivander.x, y: points.ollivander.y, z: points.ollivander.z, yaw: Math.round(points.ollivander.yaw || 0), label: "Mr Ollivander" }, points.ollivander);
+            cornelius = spawnCornelius(s, "cornelius", points.outside);
             send(player, "academy:ceremony:fade", { to: 0 });
             hold(s, false);
-            send(player, "academy:ceremony:line", { speaker: "Diagon Alley", text: "Find Ollivanders - Makers of Fine Wands since 382 B.C. - and hand over your voucher.", ms: 7000 });
-            hint(s, "Take your voucher to Mr Ollivander");
+            for (const text of [
+                "Diagon Alley. Busy as ever, I see.",
+                "Keep your wits about you. Half these shopkeepers will try to sell you something you don't need.",
+                "Ollivanders is just along the street. I'll wait for you outside. Hand over your voucher and see which wand finds you.",
+            ]) await line(s, C, text);
+            hint(s, "Find Ollivanders and hand over your voucher");
             await useAt(s, "ollivander", points.ollivander, "Hand Mr Ollivander your wand voucher");
             await scene(s, here(player) || points.ollivander, points.ollivander, [
-                [O, "Ah, a voucher from Hogwarts. I wondered when I'd be seeing you, " + first + "."],
+                [O, "Ah. Yes. I wondered when I'd be seeing you, " + first + ". A voucher from Hogwarts, I see."],
+                [O, "Don't be nervous. Everyone is, the first time. A wand is a very personal thing."],
+                [O, "Let me see... hold this one. Give it a wave."],
+                [O, "No, no. Not that one. Wands do not lie."],
+                [O, "Try this. Yes... do you feel the warmth in your fingers? That is the magic recognising you."],
                 [O, "Every Ollivander wand has a core of a powerful magical substance. No two are the same."],
-                [O, "Hmm... no... no... ah. Yes. This one. Curious how these things work out."],
             ]);
             try { oli && oli.setWand(true); } catch (_) {}
-            await line(s, O, "Remember: it is the wand that chooses the wizard. Look after it, and it will look after you.");
+            await line(s, O, "Splendid. Remember: it is the wand that chooses the wizard. Look after it, and it will look after you.");
+            await line(s, O, "Off you go. Mr Blackthorne will be waiting outside.");
             send(player, "academy:tour:item", { name: "Your Wand", text: "From Ollivanders - the voucher has been used" });
             progress[nick].wand = new Date().toISOString(); saveProgress();
             try { Events.emit("academy:wand:collected", player.nickname); } catch (_) {}
 
-            // ---- 3. Outside Ollivanders ----
-            spawnCornelius(s, "cornelius", points.outside);
+            // ---- 4. Outside Ollivanders, then out through the main gate ----
             hint(s, "Head back outside - Cornelius is waiting");
             await waitNear(s, points.outside, 450, 600000);
             await scene(s, here(player) || points.outside, points.outside, [
                 [C, "There you are. Let's have a look - oh, that's a fine wand. It suits you."],
-                [C, "Right then, let's head to Hogwarts and get you in a house."],
-                [C, "Another portkey. This one goes straight to the school boathouse. After you."],
+                [C, "Right then. We've done what we came for. Hogwarts is waiting, and so is the Sorting."],
+                [C, "We leave by the main gate of Diagon Alley. Follow me."],
             ]);
-            hint(s, "Touch the portkey to go to Hogwarts");
-            await portkey(s, "portkey2", points.portkey2, points.boathouse, "Touch the portkey");
+            const gateSide = atSide(points.gate, 250);
+            hint(s, "Follow Cornelius to the main gate");
+            await lead(s, cornelius, gateSide);
+            await scene(s, here(player) || points.gate, gateSide, [
+                [C, "This is as far as I go. Beyond the gate the road leads to Hogwarts, and the castle will take you in."],
+                [C, "Walk with confidence. You're a student now, and the whole street can tell."],
+                [C, "The Deputy Headmaster will meet you at the castle doors. Go on, through you go. I think you'll do well."],
+            ]);
+            hint(s, "Walk through the main gate");
+            await waitNear(s, points.gate, 300, 600000);
+            hold(s, true);
             unspawn(s, "cornelius"); unspawn(s, "ollivander");
+            await goTo(s, points.boathouse);
         } else if (resume) {
-            await goTo(s, points.path[points.path.length - 1]);   // SORT_FIX_V1: already part-way through the quiz, so skip the walk
+            await goTo(s, points.path[points.path.length - 1]);   // already part-way through the quiz, so skip the walk
         } else {
             await goTo(s, points.boathouse);
         }
 
         if (!resume) {
-        // ---- 4. Boathouse -> Great Hall, following Cornelius ----
-        const guide = spawnCornelius(s, "guide", points.guide);
-        send(player, "academy:ceremony:fade", { to: 0 });
-        await scene(s, points.boathouse, points.guide, [
-            [C, "Welcome to Hogwarts. Every first-year comes up this way - it's tradition."],
-            [C, "Stay close and follow me. Up through the castle to the Great Hall."],
-        ]);
-        const talk = [
-            [Math.floor(points.path.length / 3), "Four houses: Gryffindor, Hufflepuff, Ravenclaw and Slytherin. Whichever you get, wear it with pride."],
-            [Math.floor(points.path.length * 2 / 3), "The whole school will be watching. Don't worry - the Hat's never put anyone in the wrong place. Not that I've heard of."],
-        ];
-        hint(s, "Follow Cornelius to the Great Hall");
-        for (let i = 0; i < points.path.length; i++) {
-            const t = talk.find(l => l[0] === i && i > 0);
-            if (t) send(player, "academy:ceremony:line", { speaker: C, text: t[1], ms: 7000 });
-            await lead(s, guide, points.path[i]);
+            // ---- 5. Hogwarts: up to the Great Hall building, where the Deputy Headmaster waits ----
+            deputy = spawnDeputy(s, "deputy", points.stairs);
+            send(player, "academy:ceremony:fade", { to: 0 });
+            hold(s, false);
+            send(player, "academy:ceremony:line", { speaker: "Hogwarts", text: "Hogwarts. Make your way up to the Great Hall.", ms: 6000 });
+            hint(s, "Make your way up to the Great Hall");
+            await walkTo(s, points.stairs, 600);
+            await scene(s, here(player) || points.stairs, points.stairs, [
+                [D, "Ah. There you are. We've been expecting you."],
+                [D, "Welcome to Hogwarts, " + first + ". You've travelled far, and I hope the journey was kind."],
+                [D, "Tonight you begin something remarkable. But first, as is tradition, you must be Sorted."],
+                [D, "Four Houses stand ready to welcome you. Gryffindor, Hufflepuff, Ravenclaw and Slytherin. Each has its own pride, and each will become your family here."],
+                [D, "Follow me. The Sorting Hat has been waiting rather impatiently."],
+            ]);
+            hint(s, "Follow the Deputy Headmaster to the Sorting Hat");
+            await lead(s, deputy, hatSpot);
+            await line(s, D, "Don't be alarmed when it speaks. It has a great deal to say, and a very long memory.");
         }
 
-        } // SORT_FIX_V1: end of the walk (skipped when resuming)
-        // ---- 5. The Great Hall, in front of everyone ----
+        // ---- 6. The Great Hall, in front of everyone ----
         if (resume) send(player, "academy:ceremony:fade", { to: 0 });
-        unspawn(s, "guide");
+        unspawn(s, "deputy");
         try { player.setVirtualWorld(0); } catch (_) {}
-        const aside = points.aside || points.path[points.path.length - 1];
-        const hallDoor = points.path[points.path.length - 1];   // SORT_CINE_V1: he walks in ahead of you
-        const asideGuide = spawnCornelius(s, "aside", dist(hallDoor, aside) > 250 ? hallDoor : aside, 0);
+        const aside = points.aside || hatSpot;
+        const asideDeputy = spawnDeputy(s, "aside", dist(hatSpot, aside) > 250 ? hatSpot : aside, 0);
         if (hallBusy && hallBusy !== nick) {
-            send(player, "academy:ceremony:line", { speaker: C, text: "Hang on - someone's under the Hat already. We'll wait our turn.", ms: 6000 });
+            send(player, "academy:ceremony:line", { speaker: D, text: "Hang on - someone's under the Hat already. We'll wait our turn.", ms: 6000 });
             const t0 = Date.now();
             while (hallBusy && hallBusy !== nick && Date.now() - t0 < 1800000) { await sleep(1500); s.check(); }
-            if (hallBusy && hallBusy !== nick) throw new Cancelled();   // SORT_FIX_V1: never take the stool from someone mid-ceremony
+            if (hallBusy && hallBusy !== nick) throw new Cancelled();   // never take the stool from someone mid-ceremony
         }
         hallBusy = nick;
-        await hallFilm(s, asideGuide, hallDoor, aside);   // SORT_CINE_V1
-        toHall(s, C, "Make way, everyone - a new student for the Sorting.", 5000, { voice: "c_makeway" });
-        await line(s, C, "Go on, then. Take a seat on the stool. The Hat won't bite.", { voice: "c_stool" });
+        await hallFilmDeputy(s, asideDeputy, points.path[points.path.length - 1], hatSpot, aside);
+        toHall(s, D, "Make way, everyone. A new student for the Sorting.", 5000);
+        await line(s, D, "Go on, then. Take a seat on the stool. The Hat won't bite.");
         shot(s, "follow"); hold(s, false);
         hint(s, "Sit on the stool");
         await useAt(s, "stool", points.stool, "Sit on the stool beneath the Sorting Hat");
@@ -515,7 +621,7 @@ async function runCeremony(player, startedBy) {
         await Events.emit("academy:sorting:finalize", player.nickname, house);
         progress[nick].sorted = house; delete progress[nick].pending; delete progress[nick].answers; saveProgress();
         shot(s, "film", { type: "shoulder", from: points.stool, at: aside });
-        await line(s, C, "Congratulations, " + first + ". " + house + " - good choice. Go on, your new housemates are waiting.", { voice: "tts" });
+        await line(s, D, "Congratulations, " + first + ". " + house + " - a fine House. Go on, your new housemates are waiting.", { voice: "tts" });
         hatAt(points.stool.z + points.tune.stool + 70);
         send(player, "academy:ceremony:end", { house });
         hallBusy = null;
@@ -536,6 +642,26 @@ async function runCeremony(player, startedBy) {
     }
 }
 
+// INTRO_EXPRESS_V1: the student walks to a spot on their own (with a nudge, and a rescue if they get lost).
+async function walkTo(s, at, range) {
+    const t0 = Date.now(); let nagged = 0;
+    while (true) {
+        s.check();
+        const p = posOf(s.player);
+        if (p && dist(p, at) <= range) return;
+        const waited = Date.now() - t0;
+        if (waited > 90000 && Date.now() - nagged > 60000) {
+            nagged = Date.now();
+            send(s.player, "academy:ceremony:line", { speaker: "Hogwarts", text: "Follow the path up to the castle. The Great Hall is at the top of the stairs.", ms: 5000 });
+        }
+        if (waited > 420000) {
+            try { s.player.teleport(at.x, at.y, at.z, { yaw: Math.round(at.yaw || 0) }); } catch (_) {}
+            await sleep(1500);
+            return;
+        }
+        await sleep(500);
+    }
+}
 // Wait for the student to reach a spot.
 async function waitNear(s, at, range, ms) {
     const t0 = Date.now();

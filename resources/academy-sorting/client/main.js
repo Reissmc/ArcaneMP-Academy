@@ -204,5 +204,9 @@ Events.on("academy:ceremony:camera", (raw) => {
 });
 // ===== /SORT_CINE_V1 =====
 
+// ===== INTRO_EXPRESS_V1: optional boarding animation =====
+Events.on("academy:ceremony:clip", (raw) => { const d = parse(raw) || {}; if (!d.path) return; try { LocalPlayer.playClip(d.path, { loop: false }); } catch (_) {} });
+Events.on("academy:ceremony:clipstop", () => { try { LocalPlayer.stopEmote(); } catch (_) {} });
+// ===== /INTRO_EXPRESS_V1 =====
 Events.on("resourceStop", (name) => { if (name === "academy-sorting" && active) finish(); });
 console.log("[academy-sorting] Client ready.");
