@@ -77,3 +77,30 @@ Events.on("academy:admin:open", () => {
     const a = adminFocusAcct; adminFocusAcct = "";
     setTimeout(() => { try { Web.emit(adminView, "academy:admin:focus", { account: a }); } catch (_) {} }, 200);
 });
+
+// ===== ADMIN_SPAWN_V1: Animagus button + Spawn Items screen =====
+try {
+    if (adminView) {
+        Web.on(adminView, "academy:admin:animagus", () => {
+            Events.emit("academy:admin:close");
+            setTimeout(() => { try { Events.emitServer("academy:animagus:open-admin", {}); } catch (_) {} }, 150);
+        });
+        Web.on(adminView, "academy:admin:spawn:open", () => Events.emitServer("academy:spawn:open", {}));
+        Web.on(adminView, "academy:admin:spawn:search", (raw) => {
+            const d = adminParse(raw);
+            Events.emitServer("academy:spawn:search", { q: String(d.q || "").slice(0, 60) });
+        });
+        Web.on(adminView, "academy:admin:spawn:give", (raw) => {
+            const d = adminParse(raw);
+            Events.emitServer("academy:spawn:give", {
+                to: String(d.to || "").slice(0, 64), itemId: String(d.itemId || "").slice(0, 128),
+                count: Math.max(1, Math.min(999, Number(d.count) || 1)),
+            });
+        });
+        Events.on("academy:spawn:players", (raw) => Web.emit(adminView, "academy:spawn:players", adminParse(raw)));
+        Events.on("academy:spawn:items", (raw) => Web.emit(adminView, "academy:spawn:items", adminParse(raw)));
+        Events.on("academy:spawn:result", (raw) => Web.emit(adminView, "academy:spawn:result", adminParse(raw)));
+    }
+} catch (error) {
+    console.log("[academy-admin] Spawn/animagus link error: " + error);
+}

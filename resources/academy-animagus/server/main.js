@@ -611,3 +611,11 @@ Events.on("playerDisconnect", (player) => { transformed.delete(player.id); lastT
 // Spots unlock with time (cooldowns ending, night falling), so refresh everyone's list now and then.
 setInterval(() => online().forEach(p => { try { const r = progress[current(p).key]; if (r && r.started && !r.completed) sendJournal(p); else sendSpots(p); } catch (_) {} }), 60000);
 console.log("[academy-animagus] Ready. " + Object.values(progress).filter(r => r.started).length + " on the path, " + animals.length + " forms, spots set: " + Object.keys(spots).length + "/" + Object.keys(SPOTS).length);
+
+// ===== ADMIN_SPAWN_V1: lets the Admin Menu open the animagus staff panel =====
+Events.onClient("academy:animagus:open-admin", (player) => {
+    try {
+        if (!isAdmin(player)) return;
+        send(player, "academy:animagus:admin", adminPayload(player, null));
+    } catch (e) { console.log("[academy-animagus] open-admin failed: " + e.message); }
+});

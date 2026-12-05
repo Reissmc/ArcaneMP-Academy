@@ -542,5 +542,124 @@ textarea,select,.mini-in{border:1.5px solid #8a6630;border-radius:2px;background
 </script>
 <!-- /FIXSELECT_V1 -->
 
+<!-- ADMIN_SPAWN_V1 -->
+<style>
+#animBtn,#spawnBtn{padding:9px 22px;border:1.5px solid #8a6630;border-radius:2px;color:#2a1b0b;font-weight:700;letter-spacing:3px;cursor:pointer;
+  background:linear-gradient(180deg,#f1e0b4,#d6bb82 55%,#b8985a);box-shadow:0 0 0 2px #1a120b,0 0 0 3px #8a6630,0 3px 8px rgba(0,0,0,.5)}
+#animBtn:hover,#spawnBtn:hover{filter:brightness(1.08)}
+#spawnModal{display:none;position:absolute;inset:0;z-index:60;flex-direction:column;gap:14px;padding:26px 44px;background:rgba(10,7,12,.97)}
+#spawnModal.on{display:flex}
+#spawnModal .sp-top{display:flex;align-items:center;justify-content:space-between}
+#spawnModal .sp-top small{display:block;font-family:'Cinzel',serif;font-size:12px;letter-spacing:5px;color:#d9be86}
+#spawnModal .sp-top b{font-family:'Cinzel',serif;font-size:28px;letter-spacing:3px;color:#f3d796}
+#spawnModal .sp-body{flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr;gap:22px}
+#spawnModal .sp-col{display:flex;flex-direction:column;min-height:0;gap:10px}
+#spawnModal h4{margin:0;font-family:'Cinzel',serif;font-size:12px;letter-spacing:4px;color:#e2c07a}
+#spawnModal input[type=text],#spawnModal input[type=number]{padding:10px 12px;font-size:17px;color:#f1e4c4;background:rgba(0,0,0,.45);border:1.5px solid #8a6630;border-radius:2px;outline:none}
+#spawnModal input:focus{border-color:#e6bf6a}
+#spawnModal .sp-list{flex:1;min-height:0;overflow-y:auto;border:1px solid rgba(208,166,86,.4);background:rgba(0,0,0,.3);padding:6px}
+#spawnModal .sp-row{display:block;width:100%;text-align:left;padding:9px 12px;margin-bottom:4px;cursor:pointer;background:none;border:1px solid transparent;border-bottom:1px solid rgba(208,166,86,.18);border-radius:2px;color:#f0dfb2;font-size:18px}
+#spawnModal .sp-row b{display:block;font-weight:600}
+#spawnModal .sp-row small{display:block;font-size:13px;color:#a8977a}
+#spawnModal .sp-row:hover{background:rgba(208,166,86,.1)}
+#spawnModal .sp-row.sel{background:linear-gradient(180deg,#efdcae,#d3b77c 60%,#bc9c5e);border:1.5px solid #9c7638;color:#24170a}
+#spawnModal .sp-row.sel small{color:#5b4424}
+#spawnModal .sp-empty,#spawnModal .sp-note{padding:10px;color:#a8977a;font-style:italic;font-size:16px;margin:0}
+#spawnModal .sp-give{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:12px;border-top:1px solid rgba(208,166,86,.4)}
+#spawnModal #spPick{flex:1;min-width:240px;font-size:19px;color:#f3d796}
+#spawnModal .sp-qty{display:flex;align-items:center;gap:8px}
+#spawnModal .sp-qty span{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:#c7b38a}
+#spawnModal .sp-qty input{width:84px;text-align:center}
+#spawnModal .sp-qty .btn{padding:8px 14px}
+#spawnModal .sp-status{min-height:22px;font-size:17px;font-style:italic;color:#cdb98e}
+#spawnModal .sp-status.ok{color:#7fc493}
+#spawnModal .sp-status.bad{color:#d9604f}
+</style>
+<script>
+(function(){
+  const win=document.querySelector("#shade .win"), wl=document.getElementById("wlBtn");
+  if(!win||!wl)return;
+  const tx=(n,p)=>{try{if(typeof send==="function")send(n,p||{});}catch(_){}};
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;};
+  const q=(id)=>document.getElementById(id);
+  const bar=wl.parentElement;
+  const aBtn=el("button","btn","ANIMAGUS");aBtn.id="animBtn";
+  const sBtn=el("button","btn","SPAWN ITEMS");sBtn.id="spawnBtn";
+  bar.insertBefore(aBtn,wl);bar.insertBefore(sBtn,wl);
+
+  const m=el("div");m.id="spawnModal";
+  m.innerHTML=`<div class="sp-top"><div><small>ADMIN MENU</small><b>SPAWN ITEMS</b></div><button class="btn" id="spBack">BACK</button></div>
+<div class="sp-body">
+<section class="sp-col"><h4>1. CHOOSE A PLAYER</h4><input type="text" id="spPq" placeholder="Search players…" autocomplete="off"><div id="spPlayers" class="sp-list"></div><p class="sp-note">Items go to the character they are playing right now.</p></section>
+<section class="sp-col"><h4>2. CHOOSE AN ITEM</h4><input type="text" id="spIq" placeholder="Search items (for example: potion, scarf, mandrake)…" autocomplete="off"><div id="spItems" class="sp-list"></div></section>
+</div>
+<div class="sp-give"><div id="spPick">Nothing selected yet.</div>
+<div class="sp-qty"><span>AMOUNT</span><button class="btn" id="spMinus">−</button><input type="number" id="spQty" min="1" max="999" value="1"><button class="btn" id="spPlus">+</button><button class="btn" data-set="5">5</button><button class="btn" data-set="10">10</button><button class="btn" data-set="50">50</button></div>
+<button class="btn go" id="spGo" disabled>GIVE</button></div>
+<div id="spStatus" class="sp-status">Pick a player and an item, then press Give.</div>`;
+  win.appendChild(m);
+
+  let isOpen=false,allowed=true,players=[],toP="",item=null,giving=false,searchT=null,giveT=null,lastItems=[],lastTotal=1;
+  const status=(t,c)=>{const s=q("spStatus");s.textContent=t;s.className="sp-status"+(c?" "+c:"");};
+  const qty=()=>Math.max(1,Math.min(999,parseInt(q("spQty").value,10)||1));
+  function refreshGo(){
+    q("spGo").disabled=giving||!allowed||!toP||!item;
+    q("spPick").textContent=(toP||item)?("Giving "+qty()+"x "+(item?item.name:"(choose an item)")+" to "+(toP||"(choose a player)")):"Nothing selected yet.";
+  }
+  function renderPlayers(){
+    const box=q("spPlayers"),f=q("spPq").value.trim().toLowerCase();box.textContent="";
+    const list=players.filter(p=>!f||p.toLowerCase().includes(f));
+    if(!list.length){box.appendChild(el("div","sp-empty",players.length?"No match.":"Nobody is online."));return;}
+    list.forEach(p=>{const b=el("button","sp-row"+(p===toP?" sel":""));b.appendChild(el("b","",p));b.onclick=()=>{toP=p;renderPlayers();refreshGo();};box.appendChild(b);});
+  }
+  function renderItems(){
+    const box=q("spItems");box.textContent="";
+    if(!lastTotal){box.appendChild(el("div","sp-empty","The game's item list isn't available."));return;}
+    if(!lastItems.length){box.appendChild(el("div","sp-empty","No items match that."));return;}
+    lastItems.forEach(it=>{const b=el("button","sp-row"+(item&&item.id===it.id?" sel":""));b.appendChild(el("b","",it.name));b.appendChild(el("small","",it.id));b.onclick=()=>{item=it;renderItems();refreshGo();};box.appendChild(b);});
+    if(lastItems.length>=80)box.appendChild(el("div","sp-empty","Showing the first 80. Type more to narrow it down."));
+  }
+  function openM(){isOpen=true;m.classList.add("on");giving=false;status("Pick a player and an item, then press Give.");
+    tx("academy:admin:spawn:open");tx("academy:admin:spawn:search",{q:""});renderPlayers();refreshGo();setTimeout(()=>q("spIq").focus(),50);}
+  function closeM(){isOpen=false;m.classList.remove("on");}
+
+  aBtn.onclick=()=>tx("academy:admin:animagus");
+  sBtn.onclick=openM;
+  q("spBack").onclick=closeM;
+  q("spPq").addEventListener("input",renderPlayers);
+  q("spIq").addEventListener("input",()=>{clearTimeout(searchT);searchT=setTimeout(()=>tx("academy:admin:spawn:search",{q:q("spIq").value.trim()}),250);});
+  q("spQty").addEventListener("input",refreshGo);
+  q("spMinus").onclick=()=>{q("spQty").value=Math.max(1,qty()-1);refreshGo();};
+  q("spPlus").onclick=()=>{q("spQty").value=Math.min(999,qty()+1);refreshGo();};
+  m.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{q("spQty").value=b.dataset.set;refreshGo();});
+  q("spGo").onclick=()=>{
+    if(giving||!toP||!item)return;
+    giving=true;refreshGo();status("Giving…");
+    tx("academy:admin:spawn:give",{to:toP,itemId:item.id,count:qty()});
+    clearTimeout(giveT);giveT=setTimeout(()=>{if(giving){giving=false;refreshGo();status("No answer from the server. Check the server log.","bad");}},8000);
+  };
+
+  window.addEventListener("academy:spawn:players",e=>{
+    const d=e.detail||{};allowed=d.allowed!==false;players=Array.isArray(d.players)?d.players.map(String):[];
+    if(!allowed)status("Only Admins can spawn items.","bad");
+    if(toP&&players.indexOf(toP)<0){toP="";}
+    renderPlayers();refreshGo();
+  });
+  window.addEventListener("academy:spawn:items",e=>{
+    const d=e.detail||{};
+    if(String(d.q||"")!==q("spIq").value.trim().toLowerCase().slice(0,60))return;
+    lastItems=Array.isArray(d.items)?d.items:[];lastTotal=Number(d.total)||0;renderItems();
+  });
+  window.addEventListener("academy:spawn:result",e=>{
+    const r=e.detail||{};giving=false;clearTimeout(giveT);
+    status(r.message||(r.ok?"Done.":"Something went wrong."),r.ok?"ok":"bad");refreshGo();
+  });
+  window.addEventListener("academy:admin:visibility",e=>{if(!((e.detail||{}).visible))closeM();});
+  document.addEventListener("keydown",e=>{if(isOpen&&e.key==="Escape"){e.preventDefault();e.stopPropagation();closeM();}},true);
+  setInterval(()=>{if(isOpen)tx("academy:admin:spawn:open");},5000);
+})();
+</script>
+<!-- /ADMIN_SPAWN_V1 -->
+
 </body>
 </html>

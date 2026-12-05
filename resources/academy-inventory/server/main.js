@@ -302,3 +302,62 @@ Events.onClient("academy:inv:action", (player, raw) => {
 // Players already online when the resource (re)starts.
 for (const p of online()) restored.add(p.id);
 console.log("[academy-inventory] Ready. Saving bags: " + (PERSIST ? "yes" : "no, " + SAVER + " does it") + ". Adopting loot: " + (ADOPT ? "yes" : "no, " + ADOPTER + " does it") + ".");
+
+// ===== ADMIN_SPAWN_V1: Admin Menu "Spawn Items" =====
+const SPAWN_UI = path.join(RES, "academy-ui", "data");
+function spawnAllowed(player) {
+    const k = key(player.nickname);
+    const perms = readJson(path.join(SPAWN_UI, "permissions.json"), {}) || {};
+    if (String(perms[k] || "").toLowerCase() === "admin") return true;
+    const e = (readJson(path.join(SPAWN_UI, "roles.json"), {}) || {})[k];
+    return !!(e && Array.isArray(e.roles) && e.roles.some(r => r === "Admin" || r === "Headmaster"));
+}
+let SPAWN_IDS = null;
+function spawnCatalog() {
+    if (SPAWN_IDS && SPAWN_IDS.length) return SPAWN_IDS;
+    let list = [];
+    try { list = InventoryCatalog.list() || []; } catch (_) {}
+    SPAWN_IDS = list.map(d => ({ id: d && (d.itemId || d.id), kind: (d && d.kind) || "" }))
+        .filter(d => d.id && !/_Hidden$/i.test(String(d.id)));
+    for (const d of SPAWN_IDS) d.name = prettyName(d.id);
+    return SPAWN_IDS;
+}
+Events.onClient("academy:spawn:open", (player) => {
+    try {
+        const ok = spawnAllowed(player);
+        const names = ok ? online().map(p => String(p.nickname || "")).filter(Boolean).sort((a, b) => a.localeCompare(b)) : [];
+        player.emit("academy:spawn:players", JSON.stringify({ allowed: ok, players: names }));
+    } catch (_) {}
+});
+Events.onClient("academy:spawn:search", (player, raw) => {
+    if (!spawnAllowed(player)) return;
+    const q = String(parse(raw).q || "").trim().toLowerCase().slice(0, 60);
+    const words = q.split(/\s+/).filter(Boolean);
+    const all = spawnCatalog();
+    const hits = [];
+    for (const d of all) {
+        const hay = (String(d.id) + " " + d.name).toLowerCase();
+        if (words.every(w => hay.includes(w))) { hits.push({ id: d.id, name: d.name, kind: d.kind }); if (hits.length >= 80) break; }
+    }
+    try { player.emit("academy:spawn:items", JSON.stringify({ q, items: hits, total: all.length })); } catch (_) {}
+});
+Events.onClient("academy:spawn:give", (player, raw) => {
+    const say = (ok, message) => { try { player.emit("academy:spawn:result", JSON.stringify({ ok, message })); } catch (_) {} };
+    if (!spawnAllowed(player)) { say(false, "Only Admins can spawn items."); return; }
+    const req = parse(raw);
+    const target = findOnline(req.to);
+    const id = String(req.itemId || "");
+    const n = Math.max(1, Math.min(999, parseInt(req.count, 10) || 1));
+    if (!target) { say(false, "That player isn't online any more."); return; }
+    if (!id || !catalog(id)) { say(false, "That item isn't in the game's item list."); return; }
+    const opts = category({ itemId: id }) === "gear" ? { identified: true } : {};
+    try {
+        target.inventory.give(id, n, opts, (error) => {
+            if (error) { say(false, "The game refused it (" + (error.code || error.message || "error") + ")."); return; }
+            console.log("[academy-inventory] SPAWN: " + player.nickname + " gave " + n + "x " + id + " to " + target.nickname);
+            say(true, "Gave " + target.nickname + " " + (n > 1 ? n + "x " : "") + prettyName(id) + ".");
+            try { target.emit("academy:inv:result", JSON.stringify({ ok: true, message: "You received " + (n > 1 ? n + "x " : "") + prettyName(id) + "." })); } catch (_) {}
+            if (openFor.has(target.id)) sendData(target);
+        });
+    } catch (e) { say(false, "Couldn't give that item."); }
+});
