@@ -2197,6 +2197,19 @@
   "viking0355#slot2": [],
   "talktome2352": [
     {
+      "itemId": "BroomWildFire",
+      "holder": "ActiveBroom",
+      "variation": "",
+      "count": 1,
+      "kind": "mount",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Collection_RelicKey_Huff_GoldKeyFragment",
       "holder": "MissionItems",
       "variation": "",
