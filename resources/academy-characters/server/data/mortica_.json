@@ -5,13 +5,13 @@
   "look": {
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_106",
       "GA_Hand_037",
-      "GA_Outfit_083"
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "female",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Gryffindor",
     "name": {
       "first": "Penelope",
       "last": "Snitch"
@@ -42,9 +42,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-11-28T22:11:06.434Z"
+    "house": "Gryffindor",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-28T22:11:06.434Z",
+    "completedAt": "2026-12-05T20:30:17.588Z"
   },
   "hunger": 0,
   "createdAt": "2026-11-28T22:11:06.434Z",
@@ -53,9 +54,9 @@
   "heightRoll": 3,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369044,
-    "y": -449863.25,
-    "z": -81918.5,
-    "yaw": -93.26700492790033
+    "x": 367966.25,
+    "y": -451965.75,
+    "z": -81909.75,
+    "yaw": 162.4687125794745
   }
 }

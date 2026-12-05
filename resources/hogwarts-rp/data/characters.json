@@ -105,7 +105,7 @@
       ],
       "gender": "female",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Gryffindor",
       "name": {
         "first": "Penelope",
         "last": "Snitch"
@@ -423,12 +423,8 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_097",
-        "GA_Face_Hidden",
-        "GA_Hand_036",
-        "GA_Head_074",
-        "GA_Neck_014",
-        "GA_Outfit_021"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
