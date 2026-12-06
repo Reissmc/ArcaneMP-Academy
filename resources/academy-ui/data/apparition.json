@@ -64,7 +64,18 @@
     },
     "mortica_#2026-11-28T14:29:05.746Z": {
       "allowed": true,
-      "locations": [],
+      "locations": [
+        {
+          "id": "lmxc9o7ro3kvg",
+          "name": "Hogsmeade station",
+          "x": 400392.75,
+          "y": -493474.25,
+          "z": -84952.75,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-06T20:01:07.668Z"
+        }
+      ],
       "updatedBy": "mortica_",
       "updatedAt": "2026-12-06T17:32:18.695Z"
     }
