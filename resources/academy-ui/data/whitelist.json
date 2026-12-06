@@ -170,5 +170,13 @@
       "via": "code"
     }
   },
-  "pending": {}
+  "pending": {
+    "UQJ8RC": {
+      "account": ".maleficarum",
+      "at": "2026-12-06T18:56:04.317Z",
+      "last": "2026-12-06T18:56:04.317Z",
+      "tries": 1,
+      "hwid": "2700464704"
+    }
+  }
 }
