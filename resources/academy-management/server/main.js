@@ -1292,19 +1292,91 @@ function wlCodeFor(acct, hwid) {
     return code;
 }
 
-Events.on("playerConnecting", (connection) => {
+Events.on("playerConnecting", async (connection) => {
     if (!WHITELIST_ENABLED) return;
+
+    const acct = key(connection.nickname);
+
     try {
-        const acct = key(connection.nickname);
+        // Existing bans are handled before Discord verification.
+        if (acct && activeBan(acct)) return;
+
+        // Verify the player's approved Discord application and Student role.
+        const apiSecret = fs.readFileSync(
+            "/opt/arcanemp/academy-whitelist-api.secret",
+            "utf8"
+        ).trim();
+
+        const rawSteamId = String(connection.steamId || "").trim();
+        const steamId = /^\d{17}$/.test(rawSteamId) ? rawSteamId : "";
+
+        const response = await fetch("http://127.0.0.1:3100/check", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-api-secret": apiSecret
+            },
+            body: JSON.stringify({
+                nickname: acct,
+                steamId: steamId
+            }),
+            signal: AbortSignal.timeout(10000)
+        });
+
+        if (!response.ok) {
+            console.error("[academy-discord-gate] API returned HTTP " + response.status);
+            connection.reject(
+                "Discord verification is temporarily unavailable. Please try connecting again shortly."
+            );
+            return;
+        }
+
+        const result = await response.json();
+
+        if (result.approved !== true) {
+            if (result.verificationCode) {
+                connection.reject(
+                    "Your game account is not linked to an approved Discord application.\n\n" +
+                    "Your verification code is: " + result.verificationCode + "\n\n" +
+                    "Join our Discord: https://discord.gg/9eAY3rQUQN\n" +
+                    "Submit your application if you have not already. Once approved, " +
+                    "ask a member of staff to link your game account using your code.\n" +
+                    "You can then reconnect."
+                );
+            } else {
+                connection.reject(
+                    "You must be a member of our Discord server and have the Student role " +
+                    "to connect.\n\nJoin our Discord: https://discord.gg/9eAY3rQUQN\n" +
+                    "If you have already been approved, please contact staff."
+                );
+            }
+            return;
+        }
+
+        console.log("[academy-discord-gate] Discord verification passed: " + (connection.nickname || "?"));
+
+        // Keep the existing local staff whitelist approval system.
         if (wlIsAllowed(acct)) return;
-        if (acct && activeBan(acct)) return;   // the ban message explains itself
+
         const code = wlCodeFor(acct, String(connection.hardwareId || ""));
         saveWhitelist();
-        console.log("[academy-whitelist] Not whitelisted: " + (connection.nickname || "?") + " -> code " + code);
-        connection.reject("You're not on the whitelist yet.  Your whitelist code is:  " + code +
-            "   Send this code to a member of staff on our Discord. Once they approve it, just connect again.");
+
+        console.log("[academy-whitelist] Not locally whitelisted: " + (connection.nickname || "?") + " -> code " + code);
+
+        connection.reject(
+            "Your Discord verification has passed, but your game account still needs local whitelist approval. " +
+            "Your whitelist code is: " + code +
+            " Send this code to a member of staff on our Discord."
+        );
+
     } catch (error) {
-        console.error("[academy-whitelist] Check failed:", error);
+        console.error("[academy-discord-gate] Verification failed:", error);
+
+        try {
+            connection.reject(
+                "Discord verification is temporarily unavailable. Please try connecting again shortly."
+            );
+        } catch (_) {}
     }
 });
 
