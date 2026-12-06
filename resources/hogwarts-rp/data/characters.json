@@ -420,7 +420,7 @@
     "hunger": 0,
     "look": {
       "faceGear": "GA_Face_008",
-      "facialHair": "M_Facial_PhineasBlack",
+      "facialHair": "M_Facial_zBase_FullBeard",
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
@@ -431,7 +431,7 @@
       "hood": false,
       "house": "Gryffindor",
       "name": {
-        "first": "Aurellian",
+        "first": "Alister",
         "last": "Vance"
       },
       "presets": {
@@ -440,7 +440,7 @@
         "eyeColour": "EyeColorMale013",
         "faceShape": "FaceMale007",
         "hairColour": "PevieHCMale05",
-        "hairStyle": "HairMale008",
+        "hairStyle": "HairMale009",
         "marking0": "MarkingMale000m",
         "marking1": "MarkingMale001b",
         "marking2": "MarkingMale002a",
@@ -588,6 +588,48 @@
       }
     },
     "createdAt": "2026-12-05T20:23:51.960Z",
+    "migratedFrom": "academy-characters"
+  },
+  ".maleficarum": {
+    "first": "Yuna",
+    "last": "Kim",
+    "age": 15,
+    "house": null,
+    "sortingProfile": 0.8590380313940316,
+    "hunger": 0,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Yuna",
+        "last": "Kim"
+      },
+      "presets": {
+        "browColour": "EyebrowColorFemale027",
+        "browShape": "EyebrowFemale013",
+        "eyeColour": "EyeColorFemale014",
+        "faceShape": "EluviaSTIFF",
+        "hairColour": "HairColorFemale001",
+        "hairStyle": "HairFemale010",
+        "marking0": "MarkingFemale000a",
+        "marking1": "MarkingFemale001a",
+        "marking2": "MarkingFemale002a",
+        "skin": "SkinColorFemale004"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-12-06T19:32:21.209Z",
     "migratedFrom": "academy-characters"
   }
 }

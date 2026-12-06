@@ -1,0 +1,60 @@
+{
+  "first": "Yuna",
+  "last": "Kim",
+  "age": 15,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "female",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Yuna",
+      "last": "Kim"
+    },
+    "presets": {
+      "browColour": "EyebrowColorFemale027",
+      "browShape": "EyebrowFemale013",
+      "eyeColour": "EyeColorFemale014",
+      "faceShape": "EluviaSTIFF",
+      "hairColour": "HairColorFemale001",
+      "hairStyle": "HairFemale010",
+      "marking0": "MarkingFemale000a",
+      "marking1": "MarkingFemale001a",
+      "marking2": "MarkingFemale002a",
+      "skin": "SkinColorFemale004"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-06T19:32:21.209Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-06T19:32:21.209Z",
+  "occupation": "Student",
+  "backstory": "Yuna Kim was born in Seoul, South Korea; as she grew up there till the age of seven years old before her father got transferred to work in the United Kingdom through Britain's Ministry of Magic, as an Auror. Her mother is a healer, as she transferred to St. Mungo's. \n\nWhen Yuna got her acceptance letter at the mere age of eleven, she was pretty happy.",
+  "heightRoll": 6,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 370580.75,
+    "y": -463225.75,
+    "z": -85906.25,
+    "yaw": 29.553880198997504
+  }
+}
