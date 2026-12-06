@@ -10,7 +10,7 @@
     ],
     "gender": "female",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Ravenclaw",
     "name": {
       "first": "Yuna",
       "last": "Kim"
@@ -41,9 +41,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-12-06T19:32:21.209Z"
+    "house": "Ravenclaw",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-06T19:32:21.209Z",
+    "completedAt": "2026-12-06T19:45:10.780Z"
   },
   "hunger": 0,
   "createdAt": "2026-12-06T19:32:21.209Z",
@@ -52,9 +53,9 @@
   "heightRoll": 6,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 368955,
-    "y": -449265,
-    "z": -81848.5,
-    "yaw": -82.33088851946943
+    "x": 368923.5,
+    "y": -450632.5,
+    "z": -81909.75,
+    "yaw": -79.72644176629518
   }
 }
