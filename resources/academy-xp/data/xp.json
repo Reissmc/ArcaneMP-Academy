@@ -1,9 +1,9 @@
 {
  "reiss1892": {
-  "xp": 1000
+  "xp": 1015
  },
  "startedcoast": {
-  "xp": 200
+  "xp": 120
  },
  "viking0355": {
   "xp": 1110
@@ -18,7 +18,7 @@
   "xp": 120
  },
  "mortica_": {
-  "xp": 520
+  "xp": 545
  },
  "flamingdelta#slot2": {
   "xp": 25
@@ -36,7 +36,7 @@
   "xp": 20
  },
  "talktome2352": {
-  "xp": 1685
+  "xp": 1710
  },
  "ale_c99": {
   "xp": 30
@@ -53,7 +53,7 @@
  "talktome2352#slot2": {
   "xp": 255
  },
- "startedcoast#slot1": {
-  "xp": 115
+ "startedcoast#slot2": {
+  "xp": 220
  }
 }

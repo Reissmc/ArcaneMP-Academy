@@ -141,9 +141,8 @@
     "sortingProfile": 0.292327953617725,
     "hunger": 0,
     "look": {
-      "faceGear": "GA_Face_006",
-      "facialHair": "M_Facial_zBase_WizardSquare",
-      "facialHairColor": "#3b2a1e",
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_014",
@@ -151,26 +150,26 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Slytherin",
+      "house": "Ravenclaw",
       "name": {
-        "first": "AT",
-        "last": "AT"
+        "first": "Johnson",
+        "last": "Row"
       },
       "presets": {
-        "browColour": "EyebrowColorMale020",
-        "browShape": "EyebrowMale004",
-        "eyeColour": "EyeColorMale023",
-        "faceShape": "FaceMale006",
-        "hairColour": "HairColorMale014",
-        "hairStyle": "ZayneM",
-        "marking0": "MarkingMale000c",
-        "marking1": "MarkingMale001f",
-        "marking2": "MarkingMale002b",
-        "marking3": "NoCards03",
-        "skin": "SkinColorMale001"
+        "browColour": "EyebrowColorMale033",
+        "browShape": "EyebrowMale006",
+        "eyeColour": "EyeColorMale009",
+        "faceShape": "FaceMale005",
+        "hairColour": "PevieHCMale05",
+        "hairStyle": "GarryLong",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002m",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
-      "scale": 1.0399999618530273,
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,

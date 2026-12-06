@@ -94,12 +94,12 @@
   "lastDaily": "2026-12-06",
   "started": "2026-11-29T00:20:48.411Z"
  },
- "startedcoast#slot1": {
+ "startedcoast": {
   "g": 890,
   "lastDaily": "2026-12-06",
   "started": "2026-11-28T18:21:18.474Z"
  },
- "startedcoast": {
+ "startedcoast#slot2": {
   "g": 60,
   "lastDaily": "2026-12-06",
   "started": "2026-12-06T21:51:04.520Z"

@@ -2069,21 +2069,7 @@
       }
     }
   ],
-  "startedcoast": [
-    {
-      "itemId": "BroomWildFire",
-      "holder": "ActiveBroom",
-      "variation": "",
-      "count": 1,
-      "kind": "mount",
-      "unique": false,
-      "identified": false,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": null
-    }
-  ],
+  "startedcoast": [],
   "mightysatsuma48": [],
   "player": [],
   "jsbiggs87": [],
@@ -2222,5 +2208,19 @@
     }
   ],
   "talktome2352#slot2": [],
-  "startedcoast#slot1": []
+  "startedcoast#slot2": [
+    {
+      "itemId": "BroomWildFire",
+      "holder": "ActiveBroom",
+      "variation": "",
+      "count": 1,
+      "kind": "mount",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    }
+  ]
 }

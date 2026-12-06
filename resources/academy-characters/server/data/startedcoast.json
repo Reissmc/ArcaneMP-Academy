@@ -1,35 +1,34 @@
 {
-  "first": "AT",
-  "last": "AT",
-  "age": 11,
+  "first": "Johnson",
+  "last": "Row",
+  "age": 23,
   "look": {
-    "faceGear": "GA_Face_006",
-    "facialHair": "M_Facial_zBase_WizardSquare",
-    "facialHairColor": "#3b2a1e",
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHairColor": "#1c1410",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_014",
-      "GA_Outfit_002"
+      "GA_Outfit_004",
+      "GA_Back_013"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Slytherin",
+    "house": "Unaffiliated",
     "name": {
-      "first": "AT",
-      "last": "AT"
+      "first": "Johnson",
+      "last": "Row"
     },
     "presets": {
-      "browColour": "EyebrowColorMale020",
-      "browShape": "EyebrowMale004",
-      "eyeColour": "EyeColorMale023",
-      "faceShape": "FaceMale006",
-      "hairColour": "HairColorMale014",
-      "hairStyle": "ZayneM",
-      "marking0": "MarkingMale000c",
-      "marking1": "MarkingMale001f",
-      "marking2": "MarkingMale002b",
-      "marking3": "NoCards03",
-      "skin": "SkinColorMale001"
+      "browColour": "EyebrowColorMale033",
+      "browShape": "EyebrowMale006",
+      "eyeColour": "EyeColorMale009",
+      "faceShape": "FaceMale005",
+      "hairColour": "PevieHCMale05",
+      "hairStyle": "GarryLong",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002m",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale022"
     },
     "pronoun": "wizard",
     "version": 7,
@@ -45,21 +44,22 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": "Slytherin",
+    "house": "Ravenclaw",
     "ceremonyCompleted": true,
-    "assignedAt": "2026-12-06T21:51:03.018Z",
-    "completedAt": "2026-12-06T21:57:21.910Z"
+    "assignedAt": "2026-11-28T18:21:16.972Z",
+    "formerStudent": true,
+    "completedAt": "2026-11-28T18:21:16.974Z"
   },
   "hunger": 0,
-  "createdAt": "2026-12-06T21:51:03.018Z",
-  "occupation": "Student",
+  "createdAt": "2026-11-28T18:21:16.972Z",
+  "occupation": "Hogsmeade Shopkeeper",
   "backstory": "",
-  "heightRoll": 6,
+  "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369704.5,
-    "y": -453173.5,
-    "z": -81904.25,
-    "yaw": -108.11199078700533
+    "x": 367594,
+    "y": -451641.5,
+    "z": -81895.75,
+    "yaw": -52.39111287764996
   }
 }
