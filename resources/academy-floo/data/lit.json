@@ -97,7 +97,10 @@
   "FT_HW_CentralTower",
   "FT_HW_ViaductCourtyard",
   "FT_HW_NorthExitHogwarts",
-  "FT_OL_SNC_02_MooncalfDen_HN_AZ"
+  "FT_OL_SNC_02_MooncalfDen_HN_AZ",
+  "FT_HW_GrandStaircaseTower",
+  "FT_HW_TrophyRoom",
+  "FT_HW_GrandstaircaseTower"
  ],
  "flamingdelta#slot2": [],
  "thorleif_odinson": [
