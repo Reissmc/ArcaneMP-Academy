@@ -13,7 +13,7 @@
     ],
     "gender": "male",
     "hood": false,
-    "house": "Ravenclaw",
+    "house": "Slytherin",
     "name": {
       "first": "AT",
       "last": "AT"
@@ -45,9 +45,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-12-06T21:51:03.018Z"
+    "house": "Slytherin",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-06T21:51:03.018Z",
+    "completedAt": "2026-12-06T21:56:33.703Z"
   },
   "hunger": 0,
   "createdAt": "2026-12-06T21:51:03.018Z",
@@ -56,9 +57,9 @@
   "heightRoll": 6,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 372698.25,
-    "y": -465131.25,
-    "z": -87776.5,
-    "yaw": 170.16617184953878
+    "x": 369079.5,
+    "y": -449272.25,
+    "z": -81839.5,
+    "yaw": -89.00343009324912
   }
 }

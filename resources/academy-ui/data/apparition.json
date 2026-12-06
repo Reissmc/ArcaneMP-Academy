@@ -74,6 +74,16 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-06T20:01:07.668Z"
+        },
+        {
+          "id": "lmxcdqmsksu2q",
+          "name": "great hall",
+          "x": 369033,
+          "y": -449959.5,
+          "z": -81902.5,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-06T21:54:58.916Z"
         }
       ],
       "updatedBy": "mortica_",

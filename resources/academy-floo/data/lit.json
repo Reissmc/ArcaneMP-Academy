@@ -11,7 +11,9 @@
   "FT_HW_RoomOfRequirement",
   "FT_Hogsmeade_South"
  ],
- "startedcoast": [],
+ "startedcoast": [
+  "FT_HW_Boathouse"
+ ],
  "viking0355": [
   "FT_HW_FlyingClass",
   "FT_HW_GreatHall",

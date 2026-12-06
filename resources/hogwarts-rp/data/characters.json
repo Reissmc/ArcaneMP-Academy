@@ -124,7 +124,6 @@
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
-      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -152,7 +151,7 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Ravenclaw",
+      "house": "Slytherin",
       "name": {
         "first": "AT",
         "last": "AT"
