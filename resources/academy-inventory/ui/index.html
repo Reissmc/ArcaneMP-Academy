@@ -1,326 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satchel</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;user-select:none;font-family:'Cormorant Garamond',Georgia,serif;color:#eadfca}
-#bag{position:fixed;inset:0;display:none;background:#07060a}
-#bag.open{display:block}
-/* the design is your painting, 2096x1184; everything sits exactly over its painted counterpart */
-#root{position:absolute;left:50%;top:50%;width:2096px;height:1184px;transform-origin:center;overflow:hidden;background:url(bg.jpg) center/100% 100% no-repeat}
-
-/* plaque */
-.plaque{position:absolute;left:34px;top:32px;width:712px;height:108px;display:grid;place-items:center;
- background:radial-gradient(ellipse at 40% 30%,#e9d6a8,transparent 70%),linear-gradient(180deg,#d9c294,#bfa06a 55%,#a5844f);
- border:3px solid #5a3e18;box-shadow:inset 0 0 0 4px #c9a55e,inset 0 0 0 6px #4a3214,inset 0 0 30px rgba(80,50,15,.45),0 10px 26px rgba(0,0,0,.7)}
-.plaque:before,.plaque:after{content:"";position:absolute;top:50%;width:34px;height:34px;transform:translateY(-50%) rotate(45deg);background:linear-gradient(135deg,#f1d999,#9a7436);border:3px solid #3a2810;box-shadow:inset 0 0 0 4px #5a3e18}
-.plaque:before{left:-14px}.plaque:after{right:-14px}
-.plaque h1{margin:0;font:700 66px 'Cinzel',serif;letter-spacing:6px;color:#4a2e10;text-shadow:0 2px 0 rgba(255,240,200,.55),0 -1px 0 rgba(60,30,0,.4)}
-.stats{position:absolute;left:120px;top:138px;width:560px;height:62px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:600 33px 'Cormorant Garamond',serif;color:#efe1c0;text-shadow:0 2px 4px #000;
- background:radial-gradient(ellipse at center,rgba(18,13,10,.98) 55%,rgba(18,13,10,.85) 70%,rgba(18,13,10,0) 100%)}
-.stats b{font-weight:600;color:#f2d48a}.stats i{color:#d9b060;font-style:normal;margin:0 14px}
-
-/* tabs: one leather button over each painted one */
-.tab{position:absolute;top:211px;height:70px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap;overflow:hidden;
- font:600 29px 'Cormorant Garamond',serif;letter-spacing:1.5px;color:#eadcbc;text-shadow:0 2px 3px #000;
- background:linear-gradient(180deg,#5a3a22,#3a2414 60%,#2a190d);border:2px solid #1a0f06;border-radius:8px;
- box-shadow:inset 0 0 0 2px rgba(214,170,110,.35),inset 0 2px 0 rgba(255,220,170,.15),0 4px 10px rgba(0,0,0,.6)}
-.tab:after{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(220,180,120,.45);border-radius:5px;pointer-events:none}
-.tab:hover{filter:brightness(1.15)}
-.tab.on{color:#f8e2a2;box-shadow:inset 0 0 0 2px rgba(240,200,120,.8),0 0 18px rgba(240,190,100,.45),0 4px 10px rgba(0,0,0,.6)}
-.tab.on:before{content:"";position:absolute;bottom:-26px;left:50%;width:20px;height:20px;transform:translateX(-50%) rotate(45deg);background:radial-gradient(circle,#fff2b0,#e2b048);box-shadow:0 0 14px #f0c060}
-.tab small{font-size:19px;color:#d6b878}
-
-/* the item squares, over the painted ones */
-#grid{position:absolute;left:246px;top:454px;width:822px;height:398px;padding:6px 6px 6px 8px;overflow-y:auto;overflow-x:hidden;
- display:grid;grid-template-columns:repeat(6,128px);grid-auto-rows:122px;gap:5px 6px;
- background:linear-gradient(180deg,#1c1510,#140f0b);box-shadow:0 0 0 2px #0a0705,0 0 30px rgba(0,0,0,.7)}
-#grid::-webkit-scrollbar{width:7px}#grid::-webkit-scrollbar-thumb{background:rgba(214,170,100,.5);border-radius:3px}
-.it,.blank{position:relative;border:1.5px solid #3a2a1c;background:radial-gradient(ellipse at 50% 35%,#3a2c20,#1e1610 75%);box-shadow:inset 0 0 18px rgba(0,0,0,.7)}
-.it{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;cursor:pointer}
-.it:hover{border-color:#8a6a3a}
-.it.sel{border:2px solid #f0cd7c;box-shadow:inset 0 0 22px rgba(255,200,100,.35),0 0 18px rgba(255,200,90,.6)}
-.it .pic{width:74px;height:74px;display:grid;place-items:center;filter:drop-shadow(0 5px 5px rgba(0,0,0,.8))}
-.it .pic svg,.it .pic img{width:74px;height:74px;object-fit:contain}
-.it .tag{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);max-width:124px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
- font:600 15px 'Cormorant Garamond',serif;color:#2e1c0c;background:linear-gradient(180deg,#efe0bc,#d6c094);border:1px solid #6a4a1e;box-shadow:0 2px 3px rgba(0,0,0,.6)}
-.it .n{position:absolute;top:6px;right:6px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;display:grid;place-items:center;font:700 15px Georgia,serif;color:#2a1808;background:radial-gradient(circle at 35% 35%,#fff1b8,#d9a93a 60%,#8a6414);box-shadow:0 1px 3px #000}
-.it.worn:before{content:"WORN";position:absolute;top:6px;left:8px;font:700 11px 'Cinzel',serif;letter-spacing:1.5px;color:#9fe0b3;text-shadow:0 1px 2px #000}
-.empty{grid-column:1/-1;grid-row:1/4;display:grid;place-items:center;font:italic 600 28px 'Cormorant Garamond',serif;color:#c9b48c;text-shadow:0 2px 3px #000}
-#hint{position:absolute;left:246px;width:822px;top:404px;text-align:center;font:italic 600 27px 'Cormorant Garamond',serif;color:#f0dcae;text-shadow:0 2px 6px #000,0 0 12px #000;min-height:34px}
-#hint.ok{color:#a8e0a0}#hint.bad{color:#f0a890}
-
-/* inspection parchment, over the painted one */
-#insp{position:absolute;left:1444px;top:226px;width:554px;height:880px}
-.ip{position:absolute;inset:0;border:2px solid #3a2410;box-shadow:0 0 0 3px #7a5a2a,0 0 0 5px #1a1208,0 24px 44px rgba(0,0,0,.75);
- background:radial-gradient(ellipse at 30% 20%,#f4e8ca,transparent 60%),radial-gradient(ellipse at 80% 90%,#dcc497,transparent 55%),linear-gradient(180deg,#ece0bf,#dfcda2)}
-.ip:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(120,80,30,.4) 100%)}
-.ip i{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1d999,#7a5a24);box-shadow:0 1px 2px #000}
-.ihead{position:absolute;left:18px;right:18px;top:24px;height:96px;display:grid;place-items:center;z-index:2;
- background:radial-gradient(ellipse at 40% 30%,#e6cf94,transparent 70%),linear-gradient(180deg,#d1b47a,#b08c52);border:3px solid #4a3214;box-shadow:inset 0 0 0 3px #d9b870,inset 0 0 0 5px #5a3e18,0 6px 14px rgba(0,0,0,.45)}
-.ihead h2{margin:0;font:700 48px 'Cinzel',serif;letter-spacing:3px;color:#3e260c;text-shadow:0 2px 0 rgba(255,240,200,.5)}
-.ibody{position:absolute;left:30px;right:30px;top:140px;bottom:118px;color:#2e1d0c;display:flex;flex-direction:column}
-.ibody .eyebrow{text-align:center;font:600 21px 'Cinzel',serif;letter-spacing:3px;color:#5a3e1e}
-.ititle{display:flex;align-items:center;gap:18px;margin:14px 0 8px}
-.ititle .pic{flex:none;width:110px;height:110px;display:grid;place-items:center;filter:drop-shadow(0 4px 4px rgba(60,30,0,.45))}
-.ititle .pic svg,.ititle .pic img{width:110px;height:110px;object-fit:contain}
-.ititle h3{margin:0;font:700 30px 'Cormorant Garamond',serif;letter-spacing:.5px;line-height:1.12;color:#24160a;text-transform:uppercase}
-.sep{height:12px;position:relative;margin:6px 0}
-.sep:before{content:"";position:absolute;left:0;right:0;top:5px;height:1.5px;background:linear-gradient(90deg,transparent,#7a5a2a 10%,#7a5a2a 90%,transparent)}
-.sep:after{content:"";position:absolute;left:50%;top:2px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:#7a5a2a}
-.row{display:flex;align-items:center;gap:14px;padding:8px 2px;border-bottom:1px solid rgba(110,80,40,.25);font:600 25px 'Cormorant Garamond',serif}
-.row svg{flex:none;width:26px;height:26px;fill:none;stroke:#3e260c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.row .k{color:#5a3e1e}.row .v{color:#24160a}
-.stars{color:#b8860b;letter-spacing:3px}
-.desc{margin-top:14px;font:600 24px 'Cormorant Garamond',serif;line-height:1.32;color:#2e1d0c}
-.notes{margin-top:14px;font:600 21px 'Cormorant Garamond',serif;line-height:1.32;color:#3a2610}
-.notes b{display:block;font:700 18px 'Cinzel',serif;letter-spacing:1.5px;margin-bottom:2px}
-.nosel{margin:auto;text-align:center;font:italic 600 26px 'Cormorant Garamond',serif;color:#6a4a24}
-.ibtns{position:absolute;left:22px;right:22px;bottom:26px;display:flex;gap:12px}
-.ibtn{flex:1;height:72px;display:grid;place-items:center;cursor:pointer;font:600 29px 'Cormorant Garamond',serif;letter-spacing:1px;color:#f2e2bc;text-shadow:0 1px 2px #000;
- background:linear-gradient(180deg,#4a3420,#2a1c10);border:2px solid #1a0f06;box-shadow:inset 0 0 0 2px #8a6a3a,0 4px 8px rgba(0,0,0,.5)}
-.ibtn.gold{color:#3a240c;text-shadow:0 1px 0 rgba(255,240,200,.5);background:linear-gradient(180deg,#e4c37c,#b48a44);box-shadow:inset 0 0 0 2px #f6dc98,0 4px 8px rgba(0,0,0,.5)}
-.ibtn:hover{filter:brightness(1.15)}.ibtn.off{opacity:.4;pointer-events:none}
-#givelist{position:absolute;left:22px;right:22px;bottom:110px;display:none;background:#2a1a0c;border:2px solid #c99a4c;box-shadow:0 6px 16px rgba(0,0,0,.6);z-index:3}
-#givelist div{padding:11px 16px;font:600 24px 'Cormorant Garamond',serif;color:#f2e2bc;cursor:pointer}#givelist div:hover{background:rgba(201,154,76,.25)}
-#givelist .h{font:600 16px 'Cinzel',serif;letter-spacing:2px;color:#c9a35a;cursor:default}#givelist .h:hover{background:none}
-/* clickable spots over the painted corner buttons */
-.hot{position:absolute;width:76px;height:76px;border-radius:50%;cursor:pointer}
-.hot:hover{box-shadow:0 0 18px rgba(240,200,120,.55)}
-#hole{position:absolute;width:0;height:0}
+:root{--bg:#e9e5dc;--panel:#fffdf8;--panel2:#f4f0e6;--line:#d9d2c3;--text:#26221b;--muted:#7b7466;--accent:#b8862b;--accent-t:#fff;--slot:#ece7db;
+--basic:#9a948a;--superb:#3f9b5a;--extraordinary:#9a55d6;--legendary:#e08a1e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f15;--panel:#161922;--panel2:#1c202b;--line:#2a2f3d;--text:#ebe8e0;--muted:#8d92a3;--accent:#e0b04f;--accent-t:#1a1405;--slot:#212633}}
+:root[data-theme="dark"]{--bg:#0d0f15;--panel:#161922;--panel2:#1c202b;--line:#2a2f3d;--text:#ebe8e0;--muted:#8d92a3;--accent:#e0b04f;--accent-t:#1a1405;--slot:#212633}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);display:grid;place-items:center;padding:14px}
+body.on{background:var(--bg) url(bg.jpg) center/cover no-repeat}
+.gi,.t,.big{color:var(--accent)}.gi svg,.t svg,.big svg{width:1em;height:1em;display:block;margin:0 auto}.t .q{color:var(--text)}
+#app{width:100%;max-width:1040px;background:var(--panel);background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 28px)}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:16px;letter-spacing:.14em;margin:0;flex:1}
+.gold{color:var(--accent);font-weight:700}
+.x{background:none;border:1px solid var(--line);color:var(--muted);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px}
+.x:hover{color:var(--text);border-color:var(--accent)}
+.cols{display:grid;grid-template-columns:210px 1fr 260px;min-height:0;flex:1;overflow:hidden}
+.gear,.side{background:var(--panel2);padding:16px;overflow-y:auto}
+.gear{border-right:1px solid var(--line)}.side{border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+h3{margin:0 0 10px;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gs{background:var(--slot);border:2px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;transition:transform .12s}
+.gs.on:hover,.t:hover{transform:translateY(-2px)}.sel{box-shadow:0 0 0 2px var(--accent)}
+.gi{display:block;font-size:24px}.gi.g{opacity:.2;filter:grayscale(1)}
+.gn{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.gnm{display:block;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wand{margin-top:16px;background:var(--slot);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px}
+.wand div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.wand span{color:var(--muted)}
+.mid{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;overflow-x:auto}
+.tab{background:none;border:0;color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer;font:inherit;white-space:nowrap}
+.tab:hover{color:var(--text)}.tab.on{background:var(--accent);color:var(--accent-t);font-weight:600}
+input,select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--text);font:inherit;min-width:0}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+#q{margin-left:auto;width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;padding:14px;overflow-y:auto;align-content:start}
+.t{aspect-ratio:1;background:var(--slot);border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:28px;position:relative;cursor:pointer;transition:transform .12s}
+.t .q{position:absolute;right:5px;bottom:2px;font-size:11px;font-weight:700;text-shadow:0 0 3px var(--panel)}
+.none{grid-column:1/-1;color:var(--muted);text-align:center;padding:40px 0}
+.big{width:76px;height:76px;font-size:42px;display:grid;place-items:center;background:var(--slot);border:2px solid var(--line);border-radius:14px}
+.nm{font-size:16px;font-weight:700;margin:0}.rar{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;color:var(--muted)}.st b{color:var(--text)}
+.hint{color:var(--muted);margin:auto;text-align:center}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.row{display:flex;gap:6px}.row select{flex:1}.row input{width:54px}
+button.b{padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font:inherit;font-weight:600}
+button.b:hover{border-color:var(--accent)}button.b.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
+button.b:disabled{opacity:.4;cursor:default}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:8px;background:var(--text);color:var(--bg);font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}.toast.bad{background:#c0453f;color:#fff}
+@media(max-width:860px){.cols{grid-template-columns:1fr;overflow-y:auto}.gear,.side{border:0;border-bottom:1px solid var(--line)}.gl{grid-template-columns:repeat(3,1fr)}.mid{min-height:300px}}
 </style>
 </head>
 <body>
-<div id="bag"><div id="root">
- <div class="plaque"><h1>INVENTORY</h1></div>
- <div class="stats" id="stats"></div>
- <div id="tabs"></div>
- <div id="hint"></div>
- <div id="grid"></div>
- <div id="insp"><div class="ip"><i style="left:10px;top:10px"></i><i style="right:10px;top:10px"></i><i style="left:10px;bottom:10px"></i><i style="right:10px;bottom:10px"></i></div>
-  <div class="ihead"><h2>INSPECTION</h2></div>
-  <div class="ibody" id="ibody"></div>
-  <div id="givelist"></div>
-  <div class="ibtns"><div class="ibtn" id="b1">[USE]</div><div class="ibtn" id="b2">[GIVE]</div><div class="ibtn gold" id="b3">[CLOSE]</div></div>
- </div>
- <div class="hot" id="cGuide" style="left:1888px;top:34px" title="Your wand"></div>
- <div class="hot" id="cX" style="left:1972px;top:34px" title="Close"></div>
- <div id="hole"></div>
-</div></div>
-<script src="../../academy-shops/ui/icons.js" onerror="window.SHOP_ICONS=window.SHOP_ICONS||{}"></script>
+<div id="app">
+  <header><h1>SATCHEL</h1><span class="gold" id="gal"></span><button class="x" id="cl" aria-label="Close">✕</button></header>
+  <div class="cols">
+    <aside class="gear"><h3>GEAR</h3><div class="gl" id="gl"></div><div id="wand"></div></aside>
+    <section class="mid"><div class="bar" id="tabs"></div><div class="grid" id="grid"></div></section>
+    <aside class="side" id="side"></aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 <script>
-(() => {
-const $ = (id) => document.getElementById(id);
-const send = (name, p) => { if (typeof callEvent === "function") callEvent(name, JSON.stringify(p || {})); };
-const parse = (d) => { if (d && typeof d === "object") return d; try { return JSON.parse(d); } catch (_) { return {}; } };
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+var PREVIEW=false;
+var $=function(i){return document.getElementById(i)};
+var SLOTS=[['Head','🎩'],['Face','👓'],['Neck','🧣'],['Back','🧥'],['Hands','🧤'],['Outfit','👘']];
+var CATS=[['all','All'],['gear','Gear'],['potions','Potions'],['plants','Plants'],['tools','Tools'],['ingredients','Ingredients'],['quest','Quest']];
+var CIC={gear:'🧥',potions:'🧪',plants:'🌿',tools:'🧹',ingredients:'🍄',quest:'📜'};
+var LINE={
+Head:'<path d="M12 3l5 11H7z"/><path d="M3.5 15.5c2.5 2 14.5 2 17 0-1.5-1.6-15.5-1.6-17 0z"/>',
+Face:'<path d="M3 11h18"/><path d="M5.5 11c0 2.6 1.5 4 3.2 4s3-1.4 3.3-4M12 11c.3 2.6 1.6 4 3.3 4s3.2-1.4 3.2-4"/>',
+Neck:'<path d="M5 5c1 5 13 5 14 0"/><path d="M8 8.5l-1.5 11h3l1.2-9.5M16 8.5l1.5 11h-3l-1.2-9.5"/>',
+Outfit:'<path d="M9 3h6l5 4-2.5 3.5L16 9.5V21H8V9.5l-1.5 1L4 7z"/><path d="M10 3l2 4 2-4M12 7v14"/>',
+Back:'<path d="M8.5 3h7l5 18h-17z"/><path d="M8.5 3c1 3 6 3 7 0M12 6v15"/>',
+Hands:'<path d="M8 21v-7l-2.5-4 1.6-1L9 11V5h1.6v6V3.5h1.6V11V4.5h1.6V11l2-2.5 1.4.9L14.5 15v6z"/>'};
+function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(LINE[k]||LINE.Outfit)+'</svg>'}
+var SIC={};Object.keys(LINE).forEach(function(k){SIC[k]=svg(k)});
+var data={items:[],wand:null,galleons:null,near:[],note:''};
+var tab='all',term='',selKey=null,shown=PREVIEW;
+function parse(r){if(r&&typeof r==='object')return r;try{return JSON.parse(r)}catch(e){return {}}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function key(it){return it.itemId+'|'+(it.variation||'')}
+function rc(it){return it.rarity?'var(--'+it.rarity.toLowerCase()+')':'var(--line)'}
+function icon(it){return it.cat==='gear'&&it.slot?SIC[it.slot]:(CIC[it.cat]||'📦')}
+function hint(msg,kind){var t=$('toast');t.textContent=msg;t.className='toast show'+(kind==='bad'?' bad':'');clearTimeout(hint.t);hint.t=setTimeout(function(){t.className='toast'},1800)}
 
-// ---- fit the 1600x900 design to any screen ----
-function fit() { const s = Math.min(innerWidth / 2096, innerHeight / 1184); $("root").style.transform = "translate(-50%,-50%) scale(" + s + ")"; }
-addEventListener("resize", fit); fit();
+/* ---- bridge: talks to the game ---- */
+function gameSend(name,payload){ if(typeof callEvent==='function')callEvent(name,JSON.stringify(payload||{})); }
+function send(name,payload){ gameSend(name,payload); }
+function act(action,it,extra){ if(it)send('academy:inv:action',Object.assign({action:action,itemId:it.itemId,variation:it.variation||''},extra||{})); }
 
-// ---- pictures ----
-const LINE = {
-  Head: '<path d="M12 3l5 11H7z"/><path d="M3.5 15.5c2.5 2 14.5 2 17 0-1.5-1.6-15.5-1.6-17 0z"/>',
-  Face: '<path d="M3 11h18"/><path d="M5.5 11c0 2.6 1.5 4 3.2 4s3-1.4 3.3-4M12 11c.3 2.6 1.6 4 3.3 4s3.2-1.4 3.2-4"/>',
-  Neck: '<path d="M5 5c1 5 13 5 14 0"/><path d="M8 8.5l-1.5 11h3l1.2-9.5M16 8.5l1.5 11h-3l-1.2-9.5"/>',
-  Outfit: '<path d="M9 3h6l5 4-2.5 3.5L16 9.5V21H8V9.5l-1.5 1L4 7z"/><path d="M10 3l2 4 2-4M12 7v14"/>',
-  Back: '<path d="M8.5 3h7l5 18h-17z"/><path d="M8.5 3c1 3 6 3 7 0M12 6v15"/>',
-  Hands: '<path d="M8 21v-7l-2.5-4 1.6-1L9 11V5h1.6v6V3.5h1.6V11V4.5h1.6V11l2-2.5 1.4.9L14.5 15v6z"/>'
+/* ---- render ---- */
+function find(k){return data.items.filter(function(i){return key(i)===k})[0]}
+function render(){
+  $('app').style.display=shown?'':'none';document.body.className=shown?'on':'';
+  $('gal').textContent=data.galleons==null?'':'🪙 '+Number(data.galleons).toLocaleString();
+  $('gl').innerHTML=SLOTS.map(function(s){
+    var it=data.items.filter(function(i){return i.cat==='gear'&&i.equipped&&i.slot===s[0]})[0];
+    return '<div class="gs'+(it?' on':'')+(it&&key(it)===selKey?' sel':'')+'"'+(it?' data-k="'+esc(key(it))+'" style="border-color:'+rc(it)+'"':'')+'><span class="gi'+(it?'':' g')+'">'+SIC[s[0]]+'</span><span class="gn">'+s[0]+'</span>'+(it?'<span class="gnm">'+esc(it.name)+'</span>':'')+'</div>';
+  }).join('');
+  var w=data.wand;
+  $('wand').innerHTML=w?'<div class="wand"><h3>WAND</h3>'+[['Wood',w.wood],['Core',w.core],['Length',w.length],['Flex',w.flex],['Style',w.style]].filter(function(r){return r[1]}).map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'}).join('')+'</div>':'';
+  $('tabs').innerHTML=CATS.map(function(c){return '<button class="tab'+(c[0]===tab?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<input id="q" placeholder="Search…" value="'+esc(term)+'">';
+  var list=data.items.filter(function(i){return !(i.cat==='gear'&&i.equipped)&&(tab==='all'||i.cat===tab)&&i.name.toLowerCase().indexOf(term)>-1});
+  $('grid').innerHTML=list.length?list.map(function(i){return '<div class="t'+(key(i)===selKey?' sel':'')+'" data-k="'+esc(key(i))+'" title="'+esc(i.name)+'" style="border-color:'+rc(i)+'">'+icon(i)+(i.count>1?'<span class="q">'+i.count+'</span>':'')+'</div>'}).join(''):'<div class="none">Nothing here.</div>';
+  var q=$('q');q.oninput=function(){term=q.value.toLowerCase();var p=q.selectionStart;render();var n=$('q');n.focus();n.setSelectionRange(p,p)};
+  side();
+}
+function side(){
+  var it=find(selKey),s=$('side');
+  if(!it){selKey=null;s.innerHTML='<p class="hint">Select an item to see its details.</p>';return}
+  var st=it.stats,h='<div class="big" style="border-color:'+rc(it)+'">'+icon(it)+'</div><h2 class="nm">'+esc(it.name)+'</h2><div class="rar" style="color:'+rc(it)+'">'+esc(it.rarity||it.cat)+(it.slot?' · '+it.slot:'')+'</div>';
+  if(st)h+='<div class="st"><span>Level <b>'+(st.level==null?'–':st.level)+'</b></span><span>Offense <b>'+(st.offense==null?'–':st.offense)+'</b></span><span>Defense <b>'+(st.defense==null?'–':st.defense)+'</b></span><span>Cooldown <b>'+(st.cooldown==null?'–':st.cooldown)+'</b></span></div>';
+  if(it.count>1)h+='<div class="st"><span>Quantity <b>'+it.count+'</b></span></div>';
+  h+='<div class="btns">';
+  if(it.cat==='gear'&&it.slot)h+='<button class="b pri" data-a="'+(it.equipped?'unequip':'equip')+'">'+(it.equipped?'Take off':'Wear')+'</button>';
+  if(it.usable)h+='<button class="b pri" data-a="use">Use</button>';
+  if(it.tool)h+='<button class="b pri" data-a="tool">Hold</button>';
+  if(data.near.length&&!(it.cat==='gear'&&it.equipped))h+='<div class="row"><select id="to">'+data.near.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select>'+(it.count>1?'<input id="cnt" type="number" min="1" max="'+it.count+'" value="1">':'')+'</div><button class="b" data-a="give">Give</button>';
+  else if(!it.equipped)h+='<p class="hint">Nobody close enough to give to.</p>';
+  s.innerHTML=h+'</div>';
+}
+/* ---- events from the UI ---- */
+$('tabs').onclick=function(e){var c=e.target.getAttribute('data-c');if(c){tab=c;render()}};
+function pick(e){var el=e.target.closest('[data-k]');if(el){selKey=el.getAttribute('data-k');render()}}
+$('grid').onclick=pick;$('gl').onclick=pick;
+$('side').onclick=function(e){
+  var a=e.target.getAttribute('data-a'),it=find(selKey);if(!a||!it)return;
+  var x={};if(a==='give'){x.to=$('to').value;x.count=$('cnt')?Math.max(1,parseInt($('cnt').value,10)||1):1}
+  act(a,it,x);
 };
-const lineSvg = (k, col) => '<svg viewBox="0 0 24 24" fill="none" stroke="' + (col || "#f2e2c6") + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (LINE[k] || LINE.Outfit) + '</svg>';
-const hue = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
-function ingredientPic(id) {
-  const h = hue(id), c = "hsl(" + h + ",45%,55%)", d = "hsl(" + h + ",40%,28%)";
-  if (/Byproduct|Seed|Toadstool|Fang|Juice|Mucus|Eggs|Flies|Pellet|Moonstone|Timber|Dead|Knuts/i.test(id) && /Juice|Mucus/i.test(id))
-    return '<svg viewBox="0 0 64 64"><path d="M26 8h12v10l12 20a12 12 0 0 1-10 18H24a12 12 0 0 1-10-18l12-20z" fill="rgba(255,255,255,.15)" stroke="#e8dcc0" stroke-width="2"/><path d="M16 40h32a12 12 0 0 1-8 16H24a12 12 0 0 1-8-16z" fill="' + c + '"/><rect x="25" y="4" width="14" height="7" rx="2" fill="#9a6a3a"/></svg>';
-  if (/Moonstone/i.test(id)) return '<svg viewBox="0 0 64 64"><path d="M32 8l18 14-6 26H20l-6-26z" fill="#cfe2f2" stroke="#6a8aa8" stroke-width="2"/><path d="M32 8v40M14 22h36" stroke="#fff" opacity=".5"/></svg>';
-  if (/Timber/i.test(id)) return '<svg viewBox="0 0 64 64"><g stroke="#3a200e" stroke-width="2"><rect x="8" y="30" width="48" height="12" rx="6" fill="#8a5a30"/><rect x="12" y="18" width="44" height="12" rx="6" fill="#9a6a3a"/><rect x="6" y="42" width="46" height="12" rx="6" fill="#7a4a26"/></g></svg>';
-  if (/Knuts/i.test(id)) return '<svg viewBox="0 0 64 64"><g stroke="#4a2a10" stroke-width="2"><ellipse cx="24" cy="40" rx="14" ry="8" fill="#b87333"/><ellipse cx="40" cy="34" rx="14" ry="8" fill="#c88343"/><ellipse cx="32" cy="46" rx="14" ry="8" fill="#a86323"/></g></svg>';
-  // herb bundle / creature byproduct pouch
-  if (/Byproduct/i.test(id) && /Dittany|Fluxweed|Knotgrass|Mallowsweet|Shrivelfig|Mandrake|Cabbage|Tentacula|Toadstool/i.test(id))
-    return '<svg viewBox="0 0 64 64"><g stroke="#1e3a12" stroke-width="1.2">' + [[-30, 22], [-10, 26], [10, 24], [30, 20]].map(([r, l]) => '<ellipse cx="32" cy="' + (34 - l / 2) + '" rx="5" ry="' + l / 2 + '" fill="' + c + '" transform="rotate(' + r + ' 32 34)"/>').join("") + '</g><path d="M26 40h12l-2 16h-8z" fill="#c8a870" stroke="#5a3a1a" stroke-width="1.5"/><path d="M26 44h12" stroke="#7a3a1a" stroke-width="3"/></svg>';
-  return '<svg viewBox="0 0 64 64"><path d="M22 18c-12 8-14 22-10 30 4 8 12 10 20 10s16-2 20-10c4-8 2-22-10-30z" fill="' + c + '" stroke="' + d + '" stroke-width="2"/><path d="M20 18c4-3 20-3 24 0l-3-7c-5-3-13-3-18 0z" fill="' + d + '" stroke="#2a1a0e"/><path d="M22 20c6 3 14 3 20 0" stroke="#f2e2bc" stroke-width="2" fill="none" opacity=".7"/></svg>';
-}
-function wandPic() { return '<svg viewBox="0 0 64 64"><g transform="rotate(-45 32 32)"><rect x="29" y="2" width="6" height="44" rx="3" fill="#4a2a14" stroke="#1a0c04"/><rect x="28" y="40" width="8" height="20" rx="3" fill="#2a1a10" stroke="#000"/><rect x="27" y="40" width="10" height="3" fill="#c9a35a"/><path d="M31 6v32" stroke="#a87a4a" opacity=".6"/></g></svg>'; }
-function pic(it) {
-  if (it.wand) return wandPic();
-  const icons = window.SHOP_ICONS || {};
-  const sid = String(it.itemId || "").replace(/^shop:/, "");
-  if (icons[sid]) return icons[sid];
-  if (it.cat === "gear") {
-    const b = String(it.itemId || "").replace(/_(Basic|Common|Uncommon|Rare|Epic|Superb|Extraordinary|Legendary)$/i, "");
-    return '<img src="../../academy-clothes/ui/icons/' + b + '.webp" data-slot="' + (it.slot || "Outfit") + '" onerror="this.outerHTML=window.__line(this.dataset.slot)">';
-  }
-  if (it.cat === "ingredients") return ingredientPic(it.itemId);
-  if (it.cat === "potions") return icons.WoundCleaning || ingredientPic(it.itemId);
-  if (it.cat === "plants") return ingredientPic(it.itemId + "Byproduct");
-  if (it.cat === "tools") return '<svg viewBox="0 0 64 64"><path d="M14 50l24-24M38 26l5-12 10-3-3 10z" stroke="#e8d4a8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-  return '<svg viewBox="0 0 64 64"><path d="M16 8h26l8 8v40H16z" fill="#e8dcb8" stroke="#6a4a1e" stroke-width="2"/><path d="M22 22h20M22 30h20M22 38h14" stroke="#6a4a1e" stroke-width="2"/></svg>';
-}
-window.__line = (s) => lineSvg(s);
+$('gl').ondblclick=function(e){var el=e.target.closest('[data-k]');if(el){var it=find(el.getAttribute('data-k'));act('unequip',it)}};
+$('grid').ondblclick=function(e){var el=e.target.closest('[data-k]');if(!el)return;var it=find(el.getAttribute('data-k'));if(it.cat==='gear'&&it.slot)act('equip',it);else if(it.usable)act('use',it)};
+$('cl').onclick=function(){send('academy:inv:close')};
+document.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(e.target.tagName==='INPUT')return;if(k==='escape'||k==='i'){e.preventDefault();send('academy:inv:close')}});
+/* ---- events from the game ---- */
+window.addEventListener('academy:inv:visibility',function(e){var d=parse(e.detail);shown=!!d.visible;if(d.tab&&CATS.some(function(c){return c[0]===d.tab}))tab=d.tab;render()});
+window.addEventListener('academy:inv:data',function(e){data=Object.assign({items:[],wand:null,galleons:null,near:[],note:''},parse(e.detail));if(!Array.isArray(data.items))data.items=[];if(!Array.isArray(data.near))data.near=[];render();if(data.note)hint(data.note)});
+window.addEventListener('academy:inv:result',function(e){var d=parse(e.detail);if(d.message)hint(d.message,d.ok?'ok':'bad')});
 
-// ---- what each item is ----
-const DESC = {
-  WoundCleaning: "Wiggenweld Potion. Restores health and wakes the drowsy. Every student should carry one.",
-  PepperUp: "Pepper-Up Potion. Banishes colds and leaves steam curling from the drinker's ears.",
-  Edurus: "Edurus Potion. Hardens the skin against harm for a short while.",
-  Maxima: "Maxima Potion. Spells strike harder while it lasts.",
-  AMFillPotion: "Focus Potion. Spells recover more quickly while it lasts.",
-  InvisibilityPotion: "Invisibility Potion. You vanish from sight for a time.",
-  AutoDamagePotion: "Thunderbrew Potion. A brewing storm that strikes nearby foes.",
-  FelixFelicis: "Felix Felicis. Liquid luck. Fortune favours the drinker, briefly.",
-  PolyJuice_Complete: "Polyjuice Potion. Take on another's appearance. Brew with care.",
-};
-const NAMES = { WoundCleaning: "Wiggenweld Potion", PepperUp: "Pepper-Up Potion", Edurus: "Edurus Potion", Maxima: "Maxima Potion", AMFillPotion: "Focus Potion",
-  InvisibilityPotion: "Invisibility Potion", AutoDamagePotion: "Thunderbrew Potion", FelixFelicis: "Felix Felicis", PolyJuice_Complete: "Polyjuice Potion", PolyJuice_Incomplete: "Unfinished Polyjuice",
-  Dittany_Byproduct: "Dittany Leaves", Fluxweed_Byproduct: "Fluxweed Stem", Knotgrass_Byproduct: "Knotgrass", Mallowsweet_Byproduct: "Mallowsweet Leaves", Shrivelfig_Byproduct: "Shrivelfig",
-  Mandrake_Byproduct: "Mandrake", ChompingCabbage_Byproduct: "Chinese Chomping Cabbage", VenomousTentacula_Byproduct: "Venomous Tentacula", LeapingToadstool_Byproduct: "Leaping Toadstool Caps",
-  HorklumpJuice: "Horklump Juice", LeechJuice: "Leech Juice", LacewingFlies: "Lacewing Flies", AshwinderEggs: "Ashwinder Eggs", TrollMucus: "Troll Mucus", Spider_Fang: "Spider Fang", StenchOfTheDead: "Stench of the Dead",
-  Dugbog_Pellet: "Dugbog Tongue", Fertiliser: "Fertiliser", Moonstone: "Moonstone", Timber: "Timber", Knuts: "Knuts" };
-function nm(it) { if (it.wand) return it.name; const id = String(it.itemId || "").replace(/^shop:/, ""); if (NAMES[id]) return NAMES[id];
-  let m = /^(.+)_Seed$/.exec(id); if (m) return m[1].replace(/([a-z])([A-Z])/g, "$1 $2") + " Seeds";
-  m = /^(.+)_Byproduct$/.exec(id); if (m) return m[1].replace(/([a-z])([A-Z])/g, "$1 $2") + (/Dittany|Fluxweed|Knotgrass|Mallowsweet|Shrivelfig|Mandrake|Cabbage|Tentacula|Toadstool/.test(m[1]) ? "" : " Hair & Feathers");
-  return it.name; }
-const CAT_NAME = { potions: "Potion", plants: "Plant", tools: "Tool", quest: "Key Item", ingredients: "Resource", gear: "Clothing" };
-function describe(it) {
-  if (it.wand) return "A wand of " + (it.wood || "fine wood") + " with a " + (it.core || "magical") + " core" + (it.length ? ", " + it.length + " inches" : "") + (it.flex ? ", " + it.flex.toLowerCase() : "") + ". It chose you, and it answers to no one else.";
-  const sid = String(it.itemId || "").replace(/^shop:/, "");
-  if (DESC[sid]) return DESC[sid];
-  if (/^shop:/.test(it.itemId)) return "Bought in Hogsmeade. Use it from your satchel when the moment is right.";
-  if (/_Seed$/.test(sid)) return "Seeds for the Hogwarts greenhouses. Plant them in any greenhouse pot, as often as you like.";
-  if (it.cat === "gear") return "A piece of clothing. Wear it to change how you look; take it off to return it to your satchel.";
-  if (it.cat === "ingredients") return "A resource gathered on your travels. Used in potion-brewing and crafting.";
-  if (it.cat === "plants") return "A magical plant, ready to be used.";
-  if (it.cat === "quest") return "Something worth keeping. It may matter more than it seems.";
-  if (it.cat === "tools") return "A useful tool for life in the wizarding world.";
-  return "";
-}
-const RAR = { Basic: 1, Common: 1, Uncommon: 2, Rare: 3, Superb: 3, Epic: 4, Extraordinary: 4, Legendary: 5 };
-const IC = {
-  type: '<path d="M4 20l9-9M13 11l2-6 5-1-1 5z"/>', rar: '<path d="M12 3l2.6 5.6 6 .7-4.5 4 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4 6-.7z"/>',
-  qty: '<path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4"/>', off: '<path d="M5 19L19 5M14 5h5v5"/>', def: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
-  slot: '<path d="M9 3h6l5 4-2.5 3.5L16 9.5V21H8V9.5l-1.5 1L4 7z"/>', core: '<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
-  len: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>', flex: '<path d="M4 18c4-10 12-2 16-12"/>',
-};
-const row = (ic, k, v) => '<div class="row"><svg viewBox="0 0 24 24">' + IC[ic] + '</svg><span class="k">' + k + ':</span><span class="v">' + v + '</span></div>';
-
-// ---- tabs ----
-const TABS = [["gear", "[GEAR]", ["gear"]], ["inventory", "[INVENTORY]", ["potions", "plants", "tools"]], ["resources", "[RESOURCES]", ["ingredients"]], ["key", "[KEY ITEMS]", ["quest"]], ["map", "[MAP]", []]];
-const OLD_TAB = { wardrobe: "gear", belongings: "inventory", ingredients: "resources" };
-const SLOTS = ["Head", "Face", "Neck", "Outfit", "Back", "Hands"];
-let data = { items: [], near: [] }, tab = "inventory", sel = null, hintTimer = null;
-const keyOf = (it) => it.wand ? "wand" : it.itemId + "|" + (it.variation || "");
-const wandItem = () => data.wand ? { wand: true, itemId: "wand", name: "Wand: " + (data.wand.wood || "") + " & " + (data.wand.core || ""), wood: data.wand.wood, core: data.wand.core, length: data.wand.length, flex: data.wand.flex, cat: "wand" } : null;
-function byKey(k) { if (k === "wand") return wandItem(); return (data.items || []).find(it => keyOf(it) === k) || null; }
-function listFor(t) {
-  const cats = (TABS.find(x => x[0] === t) || [])[2] || [];
-  let l = (data.items || []).filter(it => cats.includes(it.cat) && !/_Hidden$/i.test(it.itemId));
-  if (t === "gear") { l.sort((a, b) => (b.equipped ? 1 : 0) - (a.equipped ? 1 : 0)); const w = wandItem(); if (w) l.unshift(w); }
-  return l;
-}
-function hint(text, kind) { const h = $("hint"); clearTimeout(hintTimer); h.className = kind || ""; h.textContent = text || ""; if (text) hintTimer = setTimeout(() => hint(""), 4000); }
-
-function render() {
-  const items = data.items || [];
-  const carried = items.filter(it => it.cat !== "gear").length;
-  $("stats").innerHTML = "Carried:&nbsp;<b>" + carried + "/36</b><i>&#9670;</i>Galleons:&nbsp;<b>" + (data.galleons != null ? Number(data.galleons).toLocaleString() : "0") + "</b>";
-  const TPOS = { gear: [76, 186], inventory: [291, 240], resources: [568, 226], key: [829, 208], map: [1071, 121] };
-  $("tabs").innerHTML = TABS.map(([id, label]) => { const n = id === "map" ? "" : listFor(id).length; const p = TPOS[id]; return '<div class="tab' + (tab === id ? " on" : "") + '" data-tab="' + id + '" style="left:' + p[0] + 'px;width:' + p[1] + 'px">' + label + (n ? "<small>" + n + "</small>" : "") + '</div>'; }).join("");
-  // worn clothes row on the Gear tab
-  const worn = {}; for (const it of items) if (it.cat === "gear" && it.equipped && it.slot && !/_Hidden$/i.test(it.itemId)) worn[it.slot] = it;
-
-
-
-  const list = listFor(tab);
-  const pad = (html, n) => html + '<div class="blank"></div>'.repeat(Math.max(0, 18 - n));
-  if (tab === "map") $("grid").innerHTML = '<div class="empty">Close your satchel and press <b>M</b> to unfold your map.</div>';
-  else if (!list.length) $("grid").innerHTML = '<div class="empty">' + (tab === "gear" ? "No spare clothes in your satchel." : tab === "resources" ? "No resources yet. Forage and gather on your travels." : tab === "key" ? "No key items yet." : "Your satchel is empty.") + '</div>';
-  else $("grid").innerHTML = pad(list.map(it => { const k = keyOf(it); return '<div class="it' + (sel === k ? " sel" : "") + (it.equipped ? " worn" : "") + '" data-k="' + esc(k) + '"><div class="pic">' + pic(it) + '</div><div class="tag">' + esc(it.wand ? "Your Wand" : nm(it)) + '</div>' + (it.count > 1 ? '<span class="n">' + it.count + '</span>' : "") + '</div>'; }).join(""), list.length);
-  if (sel && !byKey(sel)) sel = null;
-  if (!sel && list.length && tab !== "map") sel = keyOf(list[0]);
-  if (sel) document.querySelectorAll('.it[data-k="' + CSS.escape(sel) + '"]').forEach(e => e.classList.add("sel"));
-  inspect();
-}
-
-function inspect() {
-  const it = sel ? byKey(sel) : null, b = $("ibody");
-  $("givelist").style.display = "none";
-  if (!it) { b.innerHTML = '<div class="eyebrow">SELECTED ITEM</div><div class="nosel">Choose something from your satchel to look at it closely.</div>'; btns(null); return; }
-  let h = '<div class="eyebrow">SELECTED ITEM</div><div class="ititle"><div class="pic">' + pic(it) + '</div><h3>' + (it.wand ? "Wand — " : "") + esc(it.wand ? (it.wood || "") + " & " + (it.core || "") : nm(it)) + '</h3></div><div class="sep"></div>';
-  if (it.wand) {
-    h += row("type", "Type", "Wand") + row("core", "Core", esc(it.core || "Unknown")) + (it.length ? row("len", "Length", esc(it.length) + " inches") : "") + (it.flex ? row("flex", "Flexibility", esc(it.flex)) : "");
-  } else {
-    h += row("type", "Type", esc(CAT_NAME[it.cat] || "Item"));
-    if (it.cat === "gear") {
-      const r = RAR[it.rarity] || 0;
-      h += row("rar", "Rarity", (it.rarity ? esc(it.rarity) + " " : "") + (r ? '<span class="stars">' + "&#9733;".repeat(r) + '</span>' : "Ordinary"));
-      h += row("slot", "Worn on", esc(it.slot || "Body") + (it.equipped ? " (wearing now)" : ""));
-      if (it.stats && (it.stats.offense || it.stats.defense)) h += row("off", "Offence", "+" + (it.stats.offense || 0)) + row("def", "Defence", "+" + (it.stats.defense || 0));
-    } else h += row("qty", "Quantity", String(it.count || 1));
-  }
-  h += '<div class="sep" style="margin-top:10px"></div><div class="desc">' + esc(describe(it)) + '</div>';
-  if (it.wand) h += '<div class="notes"><b>NOTES:</b>Your wand is always with you. A new one can be bought at Ollivanders or a wandmaker\'s shop.</div>';
-  else if (/^shop:/.test(it.itemId)) h += '<div class="notes"><b>NOTES:</b>' + (/(Frog|Pasty|Cake|Fudge|Bott|Whizbee|Liquorice|Toad|Quill|Pop)/i.test(it.itemId) ? "Eating it fills your hunger." : "Best used near your unsuspecting friends.") + '</div>';
-  b.innerHTML = h; btns(it);
-}
-function primaryLabel(it) { if (!it || it.wand) return null; if (it.cat === "gear") return it.equipped ? "[TAKE OFF]" : "[EQUIP]"; if (it.usable) return /^shop:/.test(it.itemId) && /(Frog|Pasty|Cake|Fudge|Bott|Whizbee|Liquorice|Toad|Quill|Pop)/i.test(it.itemId) ? "[EAT]" : "[USE]"; if (it.tool) return "[USE]"; return null; }
-function btns(it) {
-  const p = primaryLabel(it);
-  $("b1").textContent = p || "[USE]"; $("b1").classList.toggle("off", !p);
-  $("b2").classList.toggle("off", !it || it.wand || (it.cat === "gear" && it.equipped) || /^shop:/.test(it.itemId || ""));
-}
-function primary(it) {
-  if (!it || it.wand) return;
-  if (it.cat === "gear") return act(it.equipped ? "unequip" : "equip", it);
-  if (it.usable) return act("use", it);
-  if (it.tool) return act("tool", it);
-  hint(nm(it) + " can't be used from the satchel.");
-}
-function act(action, it, extra) { if (it) send("academy:inv:action", Object.assign({ action, itemId: it.itemId, variation: it.variation || "" }, extra || {})); }
-function openGive() {
-  const it = sel ? byKey(sel) : null; if (!it || $("b2").classList.contains("off")) return;
-  const near = data.near || [], g = $("givelist");
-  g.innerHTML = '<div class="h">GIVE ' + esc(nm(it).toUpperCase()) + ' TO</div>' + (near.length ? near.map(n => '<div data-to="' + esc(n) + '">' + esc(n) + '</div>').join("") : '<div class="h" style="font:italic 600 16px Cormorant Garamond,serif;letter-spacing:0">Nobody is close enough. Stand next to someone.</div>');
-  g.style.display = g.style.display === "block" ? "none" : "block";
-}
-$("givelist").addEventListener("click", (e) => { const d = e.target.closest("[data-to]"); if (!d) return; const it = byKey(sel); $("givelist").style.display = "none"; act("give", it, { to: d.dataset.to, count: it && it.count > 1 ? it.count : 1 }); });
-
-// ---- input ----
-document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; sel = null; render(); return; }
-  const c = e.target.closest("[data-k]"); if (c) { sel = c.dataset.k; render(); return; }
-});
-document.addEventListener("dblclick", (e) => { const c = e.target.closest("[data-k]"); if (c) primary(byKey(c.dataset.k)); });
-$("b1").onclick = () => primary(sel ? byKey(sel) : null);
-$("b2").onclick = openGive;
-$("b3").onclick = () => send("academy:inv:close");
-$("cX").onclick = () => send("academy:inv:close");
-$("cGuide").onclick = () => { tab = "gear"; sel = data.wand ? "wand" : null; render(); };
-document.addEventListener("keydown", (e) => {
-  if (!$("bag").classList.contains("open")) return;
-  const k = e.key.toLowerCase();
-  if (k === "escape" || k === "i") { e.preventDefault(); send("academy:inv:close"); return; }
-  if (k === "tab") { e.preventDefault(); const i = TABS.findIndex(x => x[0] === tab); tab = TABS[(i + (e.shiftKey ? TABS.length - 1 : 1)) % TABS.length][0]; sel = null; render(); return; }
-  if (k === "e") { e.preventDefault(); primary(sel ? byKey(sel) : null); return; }
-  if (k === "g") { e.preventDefault(); openGive(); return; }
-});
-
-// the old screen showed the live character in a "hole"; this design has none, so tell the client it's hidden.
-function sendHole() { send("academy:inv:hole", { x: 0, y: 0, w: 0, h: 0, visible: false }); }
-
-window.addEventListener("academy:inv:visibility", (e) => {
-  const d = parse(e.detail);
-  $("bag").classList.toggle("open", !!d.visible);
-  if (d.visible) { if (d.tab) tab = OLD_TAB[d.tab] || (TABS.some(t => t[0] === d.tab) ? d.tab : tab); sel = null; hint(""); fit(); render(); }
-  sendHole();
-});
-window.addEventListener("academy:inv:data", (e) => { data = parse(e.detail); if (!Array.isArray(data.items)) data.items = []; render(); if (data.note) hint(data.note); });
-window.addEventListener("academy:inv:result", (e) => { const d = parse(e.detail); if (d.message) hint(d.message, d.ok ? "ok" : "bad"); });
 render();
-})();
 </script>
 </body>
 </html>
