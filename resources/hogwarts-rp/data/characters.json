@@ -40,7 +40,7 @@
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T011_M00_H001_M00"
+      "wandStyle": "T001_M02_H006_M00"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
@@ -424,12 +424,8 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_097",
-        "GA_Face_Hidden",
-        "GA_Hand_036",
-        "GA_Head_074",
-        "GA_Neck_014",
-        "GA_Outfit_021"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,

@@ -36,18 +36,16 @@
   "length": "14"
  },
  "reiss1892": {
-  "style": "T011_M00_H001_M00",
-  "wood": 11,
-  "woodFinish": 0,
-  "handle": 1,
+  "style": "T001_M02_H006_M00",
+  "bought": "2026-12-06T16:06:43.773Z",
+  "wood": 1,
+  "woodFinish": 2,
+  "handle": 6,
   "handleFinish": 0,
-  "loreWood": "Holly",
-  "core": "Dragon Heartstring",
-  "flex": "Supple",
-  "length": "14½",
-  "maker": "startedcoast",
-  "name": "",
-  "bought": "2026-11-28T19:13:17.519Z"
+  "loreWood": "Acacia",
+  "core": "Phoenix Feather",
+  "flex": "Slightly Yielding",
+  "length": "12"
  },
  "viking0355": {
   "style": "T014_M00_H009_M00",

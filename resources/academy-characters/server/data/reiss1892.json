@@ -35,7 +35,7 @@
       "pitch": 0,
       "tone": 0
     },
-    "wandStyle": "T003_M00_H001_M01"
+    "wandStyle": "T001_M02_H006_M00"
   },
   "sorting": {
     "personality": {
@@ -50,16 +50,16 @@
     "formerStudent": true,
     "completedAt": "2026-11-29T00:04:01.321Z"
   },
-  "hunger": 6,
+  "hunger": 1,
   "createdAt": "2026-11-29T00:04:01.319Z",
   "occupation": "Professor",
   "backstory": "",
   "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 366742.25,
-    "y": -456912.5,
-    "z": -82193.5,
-    "yaw": 134.26407477931048
+    "x": 368906.5,
+    "y": -462813,
+    "z": -82595.5,
+    "yaw": 2.243595479604598
   }
 }
