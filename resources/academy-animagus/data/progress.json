@@ -422,19 +422,24 @@
   "name": "Evangeline West",
   "nick": "",
   "started": 1795909271938,
-  "stage": 1,
+  "stage": 0,
   "obj": {
    "journal": {
-    "done": true,
+    "done": false,
     "count": 0,
     "last": 0,
-    "at": 1795909271938
+    "at": 0
    }
   },
   "lore": [
    "journal"
   ],
   "history": [
+   {
+    "at": 1796589618186,
+    "text": "Staff un-completed: Find the forgotten journal",
+    "by": "Alister Vance"
+   },
    {
     "at": 1795909271938,
     "text": "Stage unlocked: Research",
@@ -459,7 +464,7 @@
   "animal": null,
   "quiz": null,
   "completed": false,
-  "last": 1795909271938
+  "last": 1796589618186
  },
  "robert thorsby": {
   "name": "Robert Thorsby",
@@ -839,6 +844,16 @@
   ],
   "history": [
    {
+    "at": 1796589685101,
+    "text": "Stage complete: Completion",
+    "by": "Alister Vance"
+   },
+   {
+    "at": 1796589685101,
+    "text": "Staff set the animal to Stag",
+    "by": "Alister Vance"
+   },
+   {
     "at": 1795913109188,
     "text": "Stage complete: Completion",
     "by": "Aurellian Vance"
@@ -905,12 +920,12 @@
    }
   ],
   "animal": {
-   "name": "Wolf",
-   "at": 1795913109188,
+   "name": "Stag",
+   "at": 1796589685101,
    "how": "staff"
   },
   "quiz": null,
   "completed": true,
-  "last": 1795913109188
+  "last": 1796589685101
  }
 }
