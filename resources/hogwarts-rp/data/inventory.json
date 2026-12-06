@@ -1682,21 +1682,7 @@
   "player": [],
   "jsbiggs87": [],
   "viking0355#slot2": [],
-  "talktome2352": [
-    {
-      "itemId": "BroomWildFire",
-      "holder": "ActiveBroom",
-      "variation": "",
-      "count": 1,
-      "kind": "mount",
-      "unique": false,
-      "identified": false,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": null
-    }
-  ],
+  "talktome2352": [],
   "ale_c99": [],
   "reiss1892#slot1": [
     {
