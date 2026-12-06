@@ -2286,7 +2286,7 @@ callEvent("radial:ready", null);
   function editor(i,d){
     const r=D.rows[i];pop=document.createElement("div");pop.className="tt-pop";
     pop.innerHTML='<h3>BOOK A LESSON</h3><div class="sub">'+esc(DAYNAME[d]+" · "+hhmm(r[0])+" · "+r[2])+'</div>'+
-      '<label>SUBJECT</label><input id="ttS" maxlength="60" placeholder="e.g. Charms"><div class="tt-chips">'+SUBJECTS.map(s=>'<span>'+esc(s)+'</span>').join("")+'</div>'+
+      '<label>SUBJECT</label><input id="ttS" maxlength="60" placeholder="e.g. Charms"><div class="tt-chips">'+(D.mySubjects||SUBJECTS).map(s=>'<span>'+esc(s)+'</span>').join("")+'</div>'+
       '<label>ROOM (OPTIONAL)</label><input id="ttR" maxlength="60" placeholder="e.g. Charms Classroom">'+
       '<label>NOTE (OPTIONAL)</label><input id="ttN" maxlength="200" placeholder="e.g. Bring your wand. Years 1 to 3.">'+
       '<div class="btns"><button class="gold" id="ttOk">Book it</button><button id="ttX">Cancel</button></div>';

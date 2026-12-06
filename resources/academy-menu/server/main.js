@@ -14,6 +14,8 @@ const AFFILIATIONS = [
     [/gringotts|goblin|curse.?breaker/i, "Gringotts"],
 ];
 const CURRICULUM_FILE = path.join(DATA_DIR, "curriculum.json");
+// SUBJECT_ROLES_V1
+const TT_SUBJECTS = ["Charms","Transfiguration","Potions","Herbology","Defence Against the Dark Arts","Astronomy","History of Magic","Magical Theory","Flying","Care of Magical Creatures","Ancient Runes","Divination","Arithmancy","Quidditch Practice","Duelling Club","Detention"];
 const RESOURCES = [path.join(__dirname, "..", ".."), path.join(process.cwd(), "resources")];
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const YEAR_NAMES = ["", "First Year", "Second Year", "Third Year", "Fourth Year", "Fifth Year", "Sixth Year", "Seventh Year"];
@@ -52,9 +54,22 @@ function permissionRole(acc) {
     return String(roles[acc] || "student").toLowerCase();
 }
 
+function subjectTitle(acc) {
+    try {
+        const file = findFile(path.join("academy-ui", "data", "roles.json"));
+        const e = ((file && readJson(file, {})) || {})[acc];
+        const rs = e && Array.isArray(e.roles) ? e.roles : [];
+        const subs = TT_SUBJECTS.filter(s => rs.includes(s + " Professor"));
+        if (!subs.length) return "";
+        return "Professor of " + (subs.length === 1 ? subs[0] : subs.slice(0, -1).join(", ") + " & " + subs[subs.length - 1]);
+    } catch (_) { return ""; }
+}
+
 function occupationOf(acc) {
     const set = readJson(OCCUPATIONS_FILE, {})[acc];
-    if (set) return String(set);
+    const subj = subjectTitle(acc);
+    if (set && !(subj && /^(head )?professor$/i.test(String(set)))) return String(set);
+    if (subj) return subj;
     const role = permissionRole(acc);
     return role === "professor" ? "Professor" : role === "headprofessor" ? "Head Professor" : role === "admin" ? "Staff" : "Student";
 }
@@ -251,12 +266,27 @@ function ttIsStaff(player) {
     const ui = (f) => { const file = findFile(path.join("academy-ui", "data", f)); return (file && readJson(file, {})) || {}; };
     if (["admin", "headprofessor", "professor"].includes(ui("permissions.json")[acc])) return true;
     const e = ui("roles.json")[acc];
-    return !!(e && Array.isArray(e.roles) && e.roles.some(r => /^(admin|gamemaster|professor|head ?professor|headmaster)$/i.test(r)));
+    return !!(e && Array.isArray(e.roles) && e.roles.some(r => (/^(admin|gamemaster|professor|head ?professor|headmaster)$/i.test(r) || / professor$/i.test(r))));
+}
+function ttMySubjects(p) {
+    const acc = account(p);
+    const ui = (f) => { const file = findFile(path.join("academy-ui", "data", f)); return (file && readJson(file, {})) || {}; };
+    if (["admin", "headprofessor"].includes(ui("permissions.json")[acc])) return null;
+    const e = ui("roles.json")[acc];
+    const rs = e && Array.isArray(e.roles) ? e.roles : [];
+    if (rs.some(r => /^(admin|gamemaster|headmaster)$/i.test(r))) return null;
+    return TT_SUBJECTS.filter(s => rs.includes(s + " Professor"));
+}
+function ttCanBook(p, subject) {
+    const mine = ttMySubjects(p);
+    if (mine === null) return true;
+    const s = TT_SUBJECTS.find(x => x.toLowerCase() === String(subject || "").trim().toLowerCase());
+    return !!s && mine.includes(s);
 }
 function ttFile() { return findFile(path.join("academy-ui", "data", "lessons.json")) || path.join(__dirname, "..", "..", "academy-ui", "data", "lessons.json"); }
 function ttRaw() { const l = readJson(ttFile(), []); return Array.isArray(l) ? l : []; }
 function ttSend(p) {
-    try { p.emit("academy:timetable:data", JSON.stringify({ staff: ttIsStaff(p), today: gameWeekday(), now: (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0), rows: TT_ROWS, lessons: lessons() })); } catch (_) {}
+    try { p.emit("academy:timetable:data", JSON.stringify({ staff: ttIsStaff(p), mySubjects: ttMySubjects(p), today: gameWeekday(), now: (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0), rows: TT_ROWS, lessons: lessons() })); } catch (_) {}
 }
 const ttAll = () => { try { (PlayerManager.getAll() || []).forEach(ttSend); } catch (_) {} };
 const ttParse = (raw) => { if (raw && typeof raw === "object") return raw; try { return JSON.parse(raw); } catch (_) { return {}; } };
@@ -266,6 +296,7 @@ Events.onClient("academy:timetable:save", (p, raw) => {
     if (!ttIsStaff(p)) return;
     const d = ttParse(raw), row = TT_ROWS.find(r => r[0] === Number(d.start)), day = Number(d.day), subject = ttClean(d.subject, 60);
     if (!row || !(day >= 0 && day <= 6) || !subject) return;
+    if (!ttCanBook(p, subject)) { notify(p, "You can only book lessons for the subject(s) you teach."); console.warn("[academy-menu] Blocked booking of " + subject + " by " + p.nickname); return; }
     const list = ttRaw();
     list.push({ id: "tt" + Date.now().toString(36), subject, room: ttClean(d.room, 60), professor: p.nickname, description: ttClean(d.description, 200),
         startMinute: row[0], duration: (row[1] > row[0] ? row[1] : 1440) - row[0], days: [day], createdBy: p.nickname, createdAt: new Date().toISOString() });
@@ -277,7 +308,7 @@ Events.onClient("academy:timetable:save", (p, raw) => {
 Events.onClient("academy:timetable:remove", (p, raw) => {
     if (!ttIsStaff(p)) return;
     const d = ttParse(raw), row = TT_ROWS.find(r => r[0] === Number(d.start)), day = Number(d.day);
-    if (!row) return;
+    if (!row || !ttCanBook(p, d.subject)) return;
     const end = row[1] > row[0] ? row[1] : 1440;
     const list = ttRaw().map(l => {
         const st = Number(l.startMinute) || 0;

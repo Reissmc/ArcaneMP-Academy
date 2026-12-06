@@ -87,6 +87,22 @@ const role = player => roles[key(nickname(player))] || "student";
 const canManage = player => ["admin","headprofessor","professor"].includes(role(player));
 const isManager = player => ["admin","headprofessor"].includes(role(player));
 
+// SUBJECT_ROLES_V1: one Professor role per subject. Booking permissions are enforced here on the server.
+const SUBJECT_LIST = ["Charms","Transfiguration","Potions","Herbology","Defence Against the Dark Arts","Astronomy","History of Magic","Magical Theory","Flying","Care of Magical Creatures","Ancient Runes","Divination","Arithmancy","Quidditch Practice","Duelling Club","Detention"];
+const SUBJECT_ROLES = SUBJECT_LIST.map(s => s + " Professor");
+const canonSubject = s => SUBJECT_LIST.find(x => x.toLowerCase() === String(s || "").trim().toLowerCase()) || null;
+function taughtSubjects(player) {
+    const rs = adminRolesOf(key(nickname(player)));
+    return SUBJECT_LIST.filter(s => rs.includes(s + " Professor"));
+}
+function canBookSubject(player, subject) {
+    if (isManager(player)) return true;
+    const rs = adminRolesOf(key(nickname(player)));
+    if (rs.some(r => ADMIN_STAFF.includes(r))) return true;
+    const s = canonSubject(subject);
+    return !!s && rs.includes(s + " Professor");
+}
+
 function send(player, event, data) {
     player.emit(event, JSON.stringify(data));
 }
@@ -354,7 +370,7 @@ function sendTeachingData(player) {
             studentName: characterNameByAccount(h.student)
         })),
         learned: teaching.learned[key(nickname(player))] || [],
-        subjects: curriculumSubjects(),
+        subjects: manager ? curriculumSubjects() : taughtSubjects(player),
         staff: manager ? [...staffAccounts].filter(Boolean).map(account => ({
             account,
             name: characterNameByAccount(account),
@@ -486,6 +502,12 @@ Events.onClient("academy:management:lesson:create", (player, raw) => {
         return;
     }
 
+    if (!canBookSubject(player, item.subject)) {
+        send(player, "academy:notice", { message: "You can only book lessons for the subject(s) you teach." });
+        console.warn("[academy-management] Blocked booking of " + item.subject + " by " + nickname(player));
+        return;
+    }
+    item.subject = canonSubject(item.subject) || item.subject;
     item.id = "lesson-" + Date.now() + "-" + Math.floor(Math.random() * 10000);
     item.professor = characterName(player);
     item.professorAccount = nickname(player);
@@ -512,6 +534,12 @@ Events.onClient("academy:management:lesson:edit", (player, raw) => {
         send(player, "academy:notice", { message: "Check the lesson details." });
         return;
     }
+    if (!canBookSubject(player, item.subject)) {
+        send(player, "academy:notice", { message: "You can only book lessons for the subject(s) you teach." });
+        console.warn("[academy-management] Blocked edit to " + item.subject + " by " + nickname(player));
+        return;
+    }
+    item.subject = canonSubject(item.subject) || item.subject;
     Object.assign(existing, item);
     save(LESSONS_FILE, lessons);
     send(player, "academy:notice", { message: "Lesson updated successfully." });
@@ -794,6 +822,7 @@ const ADMIN_YEARS = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6",
 const ADMIN_ROLE_GROUPS = [
     ["Staff", ["Headmaster", "Deputy Headmaster", "Gamemaster", "Admin"]],
     ["Faction", ["Professor", "Auror", "Head Auror", "Head of Auror Office"]],
+    ["Subject Professors", SUBJECT_ROLES],
     ["Heads of House", ["Head of Gryffindor", "Head of Slytherin", "Head of Ravenclaw", "Head of Hufflepuff"]],
     ["Student", ADMIN_YEARS.concat(["Prefect", "Graduate"])],
 ];
@@ -820,6 +849,7 @@ function adminRolesOf(account) {
         if (legacy === "professor" || legacy === "headprofessor") { if (!list.includes("Professor")) list.push("Professor"); }
         else if (entry) list = list.filter(r => r !== "Professor");
     }
+    if (legacy === "student") list = list.filter(r => !SUBJECT_ROLES.includes(r));
     if (acct === ADMIN_OWNER && !list.some(r => ADMIN_STAFF.includes(r))) list.push("Admin");
     list = list.filter(r => !ADMIN_YEARS.includes(r));
     const year = Number(load(YEARS_FILE, {})[acct]);
@@ -873,7 +903,7 @@ function adminSaveRoles(acct, wanted, by) {
     // The single role everything else reads.
     const before = roles[acct] || "student";
     const legacy = list.some(r => ADMIN_STAFF.includes(r)) ? "admin"
-        : list.includes("Professor") ? (before === "headprofessor" ? "headprofessor" : "professor")
+        : (list.includes("Professor") || list.some(r => SUBJECT_ROLES.includes(r))) ? (before === "headprofessor" ? "headprofessor" : "professor")
         : "student";
     if (legacy !== before) { roles[acct] = legacy; save(PERMISSIONS_FILE, roles); }
 
