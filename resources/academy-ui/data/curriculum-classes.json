@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "cc-1796596062457-8784",
+    "owner": "talktome2352",
+    "ownerName": "Aurellian Vance",
+    "version": 1,
+    "createdAt": "2026-12-06T22:27:42.457Z",
+    "updatedAt": "2026-12-06T22:27:42.457Z",
+    "subject": "Charms",
+    "title": "DASDASDAS",
+    "years": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "description": "ASDASDASD",
+    "readings": "ASDASDASDASDASDASDAS",
+    "content": "DASDASDASDASD",
+    "resources": "ASDASDASDASDASDASDASD",
+    "exam": {
+      "enabled": false,
+      "passMark": 60,
+      "questions": []
+    }
+  }
+]

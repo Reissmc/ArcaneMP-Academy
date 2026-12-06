@@ -3,19 +3,9 @@
   "warnings": {
     "startedcoast": [
       {
-        "reason": "What do you call the useless piece of skin on a dick? The man.",
+        "reason": "How is Christmas like a day at the office? You do all the work, then some guy who only shows up once a year takes all the credit.",
         "by": "talktome2352",
-        "at": "2026-12-06T22:22:50.254Z"
-      },
-      {
-        "reason": "What does one saggy boob say to the other saggy boob? If we don’t get some support, people will think we’re nuts.",
-        "by": "talktome2352",
-        "at": "2026-12-06T22:22:21.804Z"
-      },
-      {
-        "reason": "What do a penis and a Rubik’s Cubes have in common? The more you play with it, the harder it gets.",
-        "by": "talktome2352",
-        "at": "2026-12-06T22:21:46.622Z"
+        "at": "2026-12-06T22:26:31.818Z"
       }
     ]
   },
@@ -505,6 +495,39 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-06T22:26:31.818Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "How is Christmas like a day at the office? You do all the work, then some guy who only shows up once a year takes all the credit."
+    },
+    {
+      "at": "2026-12-06T22:25:10.006Z",
+      "action": "clearwarns",
+      "target": "startedcoast",
+      "by": "talktome2352"
+    },
+    {
+      "at": "2026-12-06T22:24:51.627Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What did the husband say after his wife asked him to talk dirty to her? “Sure. The bathroom, the kitchen and the laundry, for starters.”"
+    },
+    {
+      "at": "2026-12-06T22:24:23.102Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What does the Little Mermaid wear under her clothes? An algebra."
+    },
+    {
+      "at": "2026-12-06T22:23:06.849Z",
+      "action": "clearwarns",
+      "target": "startedcoast",
+      "by": "talktome2352"
+    },
     {
       "at": "2026-12-06T22:22:50.254Z",
       "action": "warn",
