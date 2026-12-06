@@ -158,7 +158,9 @@
   "FT_Hogsmeade_West"
  ],
  ".maleficarum": [
-  "FT_HW_Boathouse"
+  "FT_HW_Boathouse",
+  "FT_HW_GreatHall",
+  "FT_HW_Grandstaircase"
  ],
  "talktome2352#slot2": [
   "FT_Hogsmeade_North",
