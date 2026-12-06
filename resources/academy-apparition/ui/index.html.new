@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apparition</title>
+<style>
+:root{--bg:#cfc8dc;--p1:#2d1b4e;--p2:#1a0f2e;--gold:#d6b25e;--gold2:#f0d78c;--ink:#f3e9cf;--mut:#b4a3d4;--row:rgba(139,92,246,.14);--line:rgba(214,178,94,.45);--bad:#ff8a7a;--ok:#9be3a8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0a14}}
+:root[data-theme="dark"]{--bg:#0d0a14}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);font:14px/1.4 Georgia,"Times New Roman",serif;color:var(--ink);display:grid;place-items:center;padding:14px}
+body.game{background:transparent}
+.card,.inv{width:340px;max-width:100%;background:linear-gradient(165deg,var(--p1),var(--p2));border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(8,2,20,.65),inset 0 0 0 1px rgba(255,255,255,.04);overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+header div{flex:1}
+small{display:block;font:600 10px Arial,sans-serif;letter-spacing:.3em;color:var(--gold)}
+header b{font-size:19px;letter-spacing:.06em;color:var(--gold2);font-weight:600}
+.x{width:28px;height:28px;border:1px solid var(--line);border-radius:7px;background:none;color:var(--mut);cursor:pointer}
+.x:hover{color:var(--gold2);border-color:var(--gold)}
+.body{padding:14px 16px}
+.save{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:rgba(10,4,24,.55);color:var(--ink);font:inherit;outline:none}
+input:focus{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(139,92,246,.35)}
+.btn{padding:9px 13px;border-radius:8px;border:1px solid var(--gold);background:linear-gradient(180deg,#e6c872,#b8923a);color:#22140a;font:700 11px Arial,sans-serif;letter-spacing:.12em;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--gold2)}
+.cnt{display:flex;justify-content:space-between;margin:16px 0 8px;font:600 10px Arial,sans-serif;letter-spacing:.22em;color:var(--mut)}
+.list{display:flex;flex-direction:column;gap:6px;max-height:min(300px,45vh);overflow-y:auto}
+.row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:var(--row);border:1px solid rgba(139,92,246,.28)}
+.row:hover{border-color:var(--gold)}
+.row i{color:var(--gold);font-style:normal}
+.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .btn{padding:6px 10px}
+.d{width:26px;height:26px;border-radius:6px;border:1px solid transparent;background:none;color:var(--mut);cursor:pointer}
+.d:hover{color:var(--bad);border-color:var(--bad)}
+.empty,.locked{padding:18px 8px;text-align:center;color:var(--mut);font-style:italic}
+.locked b{display:block;color:var(--gold2);font-style:normal;margin-bottom:4px}
+.msg{min-height:22px;padding:0 16px 8px;font-size:12px;color:var(--mut)}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+footer{padding:9px 16px;border-top:1px solid var(--line);font:10px Arial,sans-serif;letter-spacing:.18em;color:var(--mut);text-align:center}
+.inv .body{text-align:center}.inv h3{margin:6px 0;color:var(--gold2);font-size:20px}
+.inv p{margin:4px 0;color:var(--mut)}.inv .acts{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.hidden{display:none!important}
+.pv{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.pv button{background:#2d1b4e;color:#f0d78c;border:1px solid #d6b25e;border-radius:6px;padding:5px 9px;font:11px Arial,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <header><div><small>APPARITION</small><b>Saved Locations</b></div><button class="x" id="cl" aria-label="Close">✕</button></header>
+  <div class="locked hidden" id="locked"><b>You haven’t learned to Apparate yet</b>Apparition is taught in Year 6.</div>
+  <div class="body" id="main">
+    <div class="save"><input id="nm" maxlength="24" placeholder="Name this location…" autocomplete="off"><button class="btn" id="sv">SAVE HERE</button></div>
+    <div class="cnt"><span>YOUR LOCATIONS</span><span id="cn">0 / 10</span></div>
+    <div class="list" id="list"></div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <footer>Z · ESC TO CLOSE</footer>
+</div>
+<div class="inv hidden" id="inv">
+  <header><div><small>A WIZARDING INVITATION</small><b>Group Apparition</b></div></header>
+  <div class="body"><p><b id="il">A wizard</b> invites you to travel together to</p><h3 id="id">a saved location</h3><p id="ic">You have 20 seconds to respond.</p>
+    <div class="acts"><button class="btn" id="ia">ACCEPT</button><button class="btn ghost" id="ib">DECLINE</button></div></div>
+</div>
+<div class="pv hidden" id="pv"><button data-v="ok">Normal</button><button data-v="lock">Locked view</button><button data-v="inv">Group invite</button></div>
+<script>
+var PREVIEW=false; /* installed in the game */
+var $=function(i){return document.getElementById(i)};
+function P(d){if(d&&typeof d==='object')return d;try{return JSON.parse(d)}catch(e){return {}}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var st={learned:false,max:10,locations:[]},opened=false,inviteOnly=false,delId='',tm;
+function msg(t,k){var m=$('msg');m.textContent=t||'';m.className='msg '+(k||'');clearTimeout(tm);if(t)tm=setTimeout(function(){m.textContent=''},3500)}
+function send(n,d){if(PREVIEW)return mock(n,d);if(window.callEvent)window.callEvent('apparition:'+n,d==null?null:JSON.stringify(d))}
+function render(){
+  $('locked').classList.toggle('hidden',st.learned);$('main').classList.toggle('hidden',!st.learned);
+  var L=st.locations||[];$('cn').textContent=L.length+' / '+st.max;$('sv').disabled=L.length>=st.max;
+  $('list').innerHTML=L.length?L.map(function(l){
+    return delId===l.id
+      ?'<div class="row"><span class="n">Delete “'+esc(l.name)+'”?</span><button class="btn ghost" data-a="yes" data-i="'+esc(l.id)+'">YES</button><button class="btn ghost" data-a="no">NO</button></div>'
+      :'<div class="row"><i>✦</i><span class="n" title="'+esc(l.name)+'">'+esc(l.name)+'</span><button class="btn" data-a="go" data-i="'+esc(l.id)+'">APPARATE</button><button class="d" data-a="del" data-i="'+esc(l.id)+'" title="Delete">✕</button></div>';
+  }).join(''):'<div class="empty">No saved locations yet.<br>Stand somewhere you like and press Save here.</div>';
+}
+$('list').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),i=b.getAttribute('data-i');
+  if(a==='go')send('travel',{id:i});else if(a==='del'){delId=i;render()}else if(a==='no'){delId='';render()}else if(a==='yes'){delId='';send('delete',{id:i});render()}};
+$('sv').onclick=function(){var n=$('nm').value.trim();if(!n){msg('Give the location a name first.','bad');return}send('save',{name:n})};
+$('nm').addEventListener('keydown',function(e){if(e.key==='Enter')$('sv').click()});
+$('nm').addEventListener('focus',function(){send('typing',{on:true})});
+$('nm').addEventListener('blur',function(){send('typing',{on:false})});
+$('cl').onclick=function(){send('close')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){send('close');return}if(e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT')send('close')});
+window.addEventListener('apparition:open',function(){opened=true;delId='';msg('');$('main').classList.add('hidden');$('locked').classList.add('hidden');setTimeout(render,2000)});
+window.addEventListener('apparition:closed',function(){opened=false;delId=''});
+window.addEventListener('apparition:state',function(e){st=Object.assign({learned:false,max:10,locations:[]},P(e.detail));render()});
+window.addEventListener('apparition:result',function(e){var d=P(e.detail);if(d.message)msg(d.message,d.ok?'ok':'bad');if(d.ok&&d.saved)$('nm').value=''});
+function endInvite(){$('inv').classList.add('hidden');$('card').classList.remove('hidden');if(inviteOnly){inviteOnly=false;send('close')}}
+window.addEventListener('apparition:invite',function(e){var d=P(e.detail);$('il').textContent=d.leader||'A nearby wizard';$('id').textContent=d.destination||'a saved location';
+  $('ic').textContent='You have '+Math.max(1,Math.ceil((Number(d.expiresIn)||20000)/1000))+' seconds to respond.';inviteOnly=!opened;$('card').classList.add('hidden');$('inv').classList.remove('hidden')});
+window.addEventListener('apparition:invite-closed',endInvite);
+$('ia').onclick=function(){send('invite-response',{accept:true});endInvite()};
+$('ib').onclick=function(){send('invite-response',{accept:false});endInvite()};
+/* ---- preview only: fake game ---- */
+var MK=[{id:'a1',name:'Quidditch Pitch'},{id:'a2',name:'Hagrid’s Hut'},{id:'a3',name:'Astronomy Tower'}];
+function res(ok,t,saved){window.dispatchEvent(new CustomEvent('apparition:result',{detail:JSON.stringify({ok:ok,message:t,saved:!!saved})}))}
+function mock(n,d){
+  if(n==='save'){if(MK.length>=10){res(false,'You have no room for more locations.');return}MK.push({id:'m'+Date.now(),name:d.name});st.locations=MK.slice();render();res(true,'Saved “'+d.name+'”.',true)}
+  else if(n==='delete'){MK=MK.filter(function(l){return l.id!==d.id});st.locations=MK.slice();render();res(true,'Location deleted.')}
+  else if(n==='travel')res(true,'Apparating…');
+  else if(n==='close')msg('(In the game this closes the menu.)');
+}
+if(PREVIEW){$('pv').classList.remove('hidden');st.locations=MK.slice();
+  $('pv').onclick=function(e){var v=e.target.getAttribute('data-v');if(!v)return;$('inv').classList.add('hidden');$('card').classList.remove('hidden');
+    if(v==='lock'){st.learned=false;render()}else if(v==='ok'){st.learned=true;render()}else{st.learned=true;render();window.dispatchEvent(new CustomEvent('apparition:invite',{detail:JSON.stringify({leader:'Luna',destination:'Hagrid’s Hut',expiresIn:20000})}))}}}
+else document.body.className='game';
+render();
+</script>
+</body>
+</html>
