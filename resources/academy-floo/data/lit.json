@@ -89,7 +89,8 @@
   "FT_HW_Boathouse"
  ],
  "talktome2352": [
-  "FT_Hogsmeade_North"
+  "FT_Hogsmeade_North",
+  "FT_HW_GreatHall"
  ],
  "player": [
   "FT_Hogsmeade_South"
