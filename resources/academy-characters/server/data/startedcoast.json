@@ -1,34 +1,35 @@
 {
-  "first": "Johnson",
-  "last": "Row",
-  "age": 23,
+  "first": "AT",
+  "last": "AT",
+  "age": 11,
   "look": {
-    "facialHair": "M_Facial_zBase_FullBeard",
-    "facialHairColor": "#1c1410",
+    "faceGear": "GA_Face_006",
+    "facialHair": "M_Facial_zBase_WizardSquare",
+    "facialHairColor": "#3b2a1e",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Outfit_004",
-      "GA_Back_013"
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Ravenclaw",
     "name": {
-      "first": "Johnson",
-      "last": "Row"
+      "first": "AT",
+      "last": "AT"
     },
     "presets": {
-      "browColour": "EyebrowColorMale033",
-      "browShape": "EyebrowMale006",
-      "eyeColour": "EyeColorMale009",
-      "faceShape": "FaceMale005",
-      "hairColour": "PevieHCMale05",
-      "hairStyle": "GarryLong",
-      "marking0": "MarkingMale000a",
-      "marking1": "MarkingMale001a",
-      "marking2": "MarkingMale002m",
-      "marking3": "MarkingMale003a",
-      "skin": "SkinColorMale022"
+      "browColour": "EyebrowColorMale020",
+      "browShape": "EyebrowMale004",
+      "eyeColour": "EyeColorMale023",
+      "faceShape": "FaceMale006",
+      "hairColour": "HairColorMale014",
+      "hairStyle": "ZayneM",
+      "marking0": "MarkingMale000c",
+      "marking1": "MarkingMale001f",
+      "marking2": "MarkingMale002b",
+      "marking3": "NoCards03",
+      "skin": "SkinColorMale001"
     },
     "pronoun": "wizard",
     "version": 7,
@@ -44,22 +45,20 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": "Ravenclaw",
-    "ceremonyCompleted": true,
-    "assignedAt": "2026-11-28T18:21:16.972Z",
-    "formerStudent": true,
-    "completedAt": "2026-11-28T18:21:16.974Z"
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-06T21:51:03.018Z"
   },
   "hunger": 0,
-  "createdAt": "2026-11-28T18:21:16.972Z",
-  "occupation": "Hogsmeade Shopkeeper",
+  "createdAt": "2026-12-06T21:51:03.018Z",
+  "occupation": "Student",
   "backstory": "",
-  "heightRoll": 9,
+  "heightRoll": 6,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 392991.25,
-    "y": -519485.5,
-    "z": -82076,
-    "yaw": -15.411020711096885
+    "x": 372698.25,
+    "y": -465131.25,
+    "z": -87776.5,
+    "yaw": 170.16617184953878
   }
 }

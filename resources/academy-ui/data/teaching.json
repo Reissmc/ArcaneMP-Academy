@@ -217,7 +217,8 @@
       "Spell_TransformationOverland",
       "Spell_Wingardium",
       "Spell_AvadaKedavra"
-    ]
+    ],
+    "startedcoast": []
   },
   "history": [
     {
@@ -1703,6 +1704,9 @@
         "Spell_TransformationOverland",
         "Spell_Wingardium"
       ]
+    },
+    "startedcoast": {
+      "1": []
     }
   }
 }

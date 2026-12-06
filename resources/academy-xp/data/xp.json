@@ -3,7 +3,7 @@
   "xp": 1000
  },
  "startedcoast": {
-  "xp": 115
+  "xp": 0
  },
  "viking0355": {
   "xp": 1110
@@ -52,5 +52,8 @@
  },
  "talktome2352#slot2": {
   "xp": 255
+ },
+ "startedcoast#slot1": {
+  "xp": 115
  }
 }

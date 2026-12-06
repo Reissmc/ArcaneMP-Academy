@@ -112,7 +112,7 @@
       ],
       "steamId": "76561198974790774",
       "discord": "startedcoast",
-      "last": "2026-11-28T22:35:40.327Z"
+      "last": "2026-12-06T21:48:49.709Z"
     },
     "mightysatsuma48": {
       "hwids": [
@@ -469,6 +469,13 @@
       "steamId": "76561198053987350",
       "discord": "1il_mermaid",
       "last": "2026-12-06T21:28:10.476Z"
+    },
+    "melayah": {
+      "hwids": [
+        "651739507"
+      ],
+      "discord": "melayah",
+      "last": "2026-12-06T21:51:12.081Z"
     }
   },
   "log": [

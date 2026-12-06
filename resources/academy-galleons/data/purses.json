@@ -34,11 +34,6 @@
   "lastDaily": "2026-12-06",
   "started": "2026-11-26T21:42:54.207Z"
  },
- "startedcoast": {
-  "g": 880,
-  "lastDaily": "2026-11-28",
-  "started": "2026-11-28T18:21:18.474Z"
- },
  "jsbiggs87": {
   "g": 60,
   "lastDaily": "2026-11-28",
@@ -98,5 +93,15 @@
   "g": 999755,
   "lastDaily": "2026-12-06",
   "started": "2026-11-29T00:20:48.411Z"
+ },
+ "startedcoast#slot1": {
+  "g": 890,
+  "lastDaily": "2026-12-06",
+  "started": "2026-11-28T18:21:18.474Z"
+ },
+ "startedcoast": {
+  "g": 60,
+  "lastDaily": "2026-12-06",
+  "started": "2026-12-06T21:51:04.520Z"
  }
 }
