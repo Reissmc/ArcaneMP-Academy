@@ -168,15 +168,12 @@
       "by": "talktome2352",
       "at": "2026-12-05T23:32:24.864Z",
       "via": "code"
+    },
+    ".maleficarum": {
+      "by": "web:vluem",
+      "at": "2026-12-06T19:05:42.121Z",
+      "via": "code"
     }
   },
-  "pending": {
-    "UQJ8RC": {
-      "account": ".maleficarum",
-      "at": "2026-12-06T18:56:04.317Z",
-      "last": "2026-12-06T18:56:04.317Z",
-      "tries": 1,
-      "hwid": "2700464704"
-    }
-  }
+  "pending": {}
 }
