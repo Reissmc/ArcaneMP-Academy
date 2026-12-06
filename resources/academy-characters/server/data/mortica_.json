@@ -5,9 +5,9 @@
   "look": {
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_106",
-      "GA_Hand_037",
-      "GA_Outfit_083"
+      "GA_Back_Hidden",
+      "GA_Neck_Hidden",
+      "GA_Outfit_078"
     ],
     "gender": "female",
     "hood": false,
@@ -22,7 +22,7 @@
       "eyeColour": "PevieECFemale05",
       "faceShape": "Eluvia",
       "hairColour": "HairColorFemale001",
-      "hairStyle": "FemaleHair_BowBuns",
+      "hairStyle": "FemaleHair_LooseRim",
       "marking0": "MarkingFemale000a",
       "marking1": "MarkingFemale001a",
       "marking2": "MarkingFemale002a",
@@ -56,9 +56,9 @@
   "heightRoll": 7,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369207.75,
-    "y": -449634,
+    "x": 368681.5,
+    "y": -449239.5,
     "z": -81909.75,
-    "yaw": 34.813921576945624
+    "yaw": -21.715906862233126
   }
 }
