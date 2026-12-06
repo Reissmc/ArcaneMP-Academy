@@ -1,0 +1,68 @@
+{
+  "character": {
+    "first": "Daemon",
+    "last": "Hawthorn",
+    "age": 50,
+    "look": {
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Slytherin",
+      "name": {
+        "first": "Daemon",
+        "last": "Hawthorn"
+      },
+      "presets": {
+        "browColour": "PevieEYCMale05",
+        "browShape": "EyebrowMale007",
+        "eyeColour": "PevieECMale06",
+        "faceShape": "FaceMale012",
+        "hairColour": "HairColorMale004",
+        "hairStyle": "HairMale040",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale022"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      },
+      "wandStyle": "T001_M02_H006_M00"
+    },
+    "sorting": {
+      "personality": {
+        "courage": 0,
+        "ambition": 0,
+        "loyalty": 0,
+        "curiosity": 0
+      },
+      "house": "Slytherin",
+      "ceremonyCompleted": true,
+      "assignedAt": "2026-11-29T00:04:01.319Z",
+      "formerStudent": true,
+      "completedAt": "2026-12-06T16:11:58.420Z"
+    },
+    "hunger": 0,
+    "createdAt": "2026-11-29T00:04:01.319Z",
+    "occupation": "Professor",
+    "backstory": "",
+    "heightRoll": 9,
+    "lastLocation": {
+      "areaId": "Overland",
+      "x": 368587.25,
+      "y": -451621,
+      "z": -81895.75,
+      "yaw": 58.768177052840315
+    }
+  },
+  "occupation": "Professor"
+}

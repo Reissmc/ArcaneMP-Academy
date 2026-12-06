@@ -1,1 +1,67 @@
-{"first":"Daemon","last":"Hawthorn","age":50,"look":{"facialHair":"M_Facial_zBase_FullBeard","format":"arcanemp-look","gear":["GA_Back_014","GA_Outfit_002"],"gender":"male","hood":false,"house":"Slytherin","name":{"first":"Daemon","last":"Hawthorn"},"presets":{"browColour":"PevieEYCMale05","browShape":"EyebrowMale007","eyeColour":"PevieECMale06","faceShape":"FaceMale012","hairColour":"HairColorMale004","hairStyle":"HairMale040","marking0":"MarkingMale000a","marking1":"MarkingMale001a","marking2":"MarkingMale002a","marking3":"MarkingMale003a","skin":"SkinColorMale022"},"pronoun":"wizard","version":7,"voice":{"pitch":0,"tone":0},"wandStyle":"T001_M02_H006_M00"},"sorting":{"personality":{"courage":0,"ambition":0,"loyalty":0,"curiosity":0},"house":"Slytherin","ceremonyCompleted":true,"assignedAt":"2026-11-29T00:04:01.319Z","formerStudent":true,"completedAt":"2026-12-06T16:11:58.420Z"},"hunger":0,"createdAt":"2026-11-29T00:04:01.319Z","occupation":"Professor","backstory":"","heightRoll":9,"lastLocation":{"areaId":"Overland","x":368997.5,"y":-449711,"z":-81909.75,"yaw":56.83812610284021}}
+{
+  "first": "Cornelius",
+  "last": "Blackthorne",
+  "age": 24,
+  "look": {
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHairColor": "#1c1410",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_096",
+      "GA_Hand_020",
+      "GA_Outfit_072"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Cornelius",
+      "last": "Blackthorne"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale007",
+      "browShape": "EyebrowMale006",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "FaceMale001",
+      "hairColour": "HairColorMale008",
+      "hairStyle": "SunghoonShaved",
+      "marking0": "MarkingMale000d",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    },
+    "wandStyle": "T003_M00_H001_M01"
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-11-28T01:10:07.074Z",
+    "formerStudent": true,
+    "completedAt": "2026-11-28T01:10:07.079Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-11-28T01:10:07.074Z",
+  "occupation": "Auror",
+  "backstory": "",
+  "heightRoll": 8,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 368549,
+    "y": -451820.5,
+    "z": -81899.25,
+    "yaw": -100.33310883184532
+  }
+}

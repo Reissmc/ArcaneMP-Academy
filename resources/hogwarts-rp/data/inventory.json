@@ -1,64 +1,17 @@
 {
   "reiss1892": [
     {
-      "itemId": "Back_096_Rare",
-      "holder": "ActorBackpack",
-      "variation": "cd051b4989ef4f2a923c2436faf97029",
+      "itemId": "BroomWildFire",
+      "holder": "ActiveBroom",
+      "variation": "",
       "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
+      "kind": "mount",
+      "unique": false,
+      "identified": false,
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Back_110_Legendary",
-      "holder": "CostumeStorage",
-      "variation": "81f4971113014ec4accde9877c449acc",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": true,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Outfit_072_Legendary",
-      "holder": "CostumeStorage",
-      "variation": "c59a46f6246046e59b4ae859bb25b4a2",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": true,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
+      "stats": null
     }
   ],
   "viking0355": [
@@ -2694,7 +2647,47 @@
       }
     }
   ],
-  "reiss1892#slot2": [
+  "reiss1892#slot1": [
+    {
+      "itemId": "Back_096_Rare",
+      "holder": "ActorBackpack",
+      "variation": "cd051b4989ef4f2a923c2436faf97029",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_110_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "81f4971113014ec4accde9877c449acc",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
     {
       "itemId": "BroomWildFire",
       "holder": "ActiveBroom",
@@ -2707,6 +2700,26 @@
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": null
+    },
+    {
+      "itemId": "Outfit_072_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "c59a46f6246046e59b4ae859bb25b4a2",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     }
   ]
 }

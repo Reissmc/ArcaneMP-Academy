@@ -3,11 +3,12 @@
     "roles": [
       "Headmaster",
       "Admin",
+      "Auror",
       "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "talktome2352",
-    "updatedAt": "2026-12-06T16:02:12.219Z"
+    "updatedBy": "charroles",
+    "updatedAt": "2026-12-06T16:16:56.479Z"
   },
   "talktome2352": {
     "roles": [
