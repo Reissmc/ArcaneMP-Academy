@@ -12,22 +12,94 @@
  },
  "stock": [
   {
-   "id": "w6",
+   "id": "w7",
    "style": "T004_M00_H002_M00",
-   "made": "2026-12-06T22:44:24.996Z",
+   "made": "2026-12-06T22:44:33.901Z",
    "wood": 4,
    "woodFinish": 0,
    "handle": 2,
    "handleFinish": 0,
    "loreWood": "Black Walnut",
-   "core": "Phoenix Feather",
+   "core": "Dragon Heartstring",
    "flex": "Unyielding",
    "length": "15",
    "price": 500,
    "name": ""
+  },
+  {
+   "id": "w8",
+   "style": "T004_M00_H002_M00",
+   "made": "2026-12-06T22:44:38.612Z",
+   "wood": 4,
+   "woodFinish": 0,
+   "handle": 2,
+   "handleFinish": 0,
+   "loreWood": "Black Walnut",
+   "core": "Unicorn Hair",
+   "flex": "Unyielding",
+   "length": "15",
+   "price": 500,
+   "name": ""
+  },
+  {
+   "id": "w10",
+   "style": "T004_M00_H002_M00",
+   "made": "2026-12-06T22:44:49.933Z",
+   "wood": 4,
+   "woodFinish": 0,
+   "handle": 2,
+   "handleFinish": 0,
+   "loreWood": "Black Walnut",
+   "core": "Veela Hair",
+   "flex": "Unyielding",
+   "length": "15",
+   "price": 350,
+   "name": ""
+  },
+  {
+   "id": "w11",
+   "style": "T004_M00_H002_M00",
+   "made": "2026-12-06T22:44:56.894Z",
+   "wood": 4,
+   "woodFinish": 0,
+   "handle": 2,
+   "handleFinish": 0,
+   "loreWood": "Black Walnut",
+   "core": "Kelpie Hair",
+   "flex": "Unyielding",
+   "length": "15",
+   "price": 350,
+   "name": ""
+  },
+  {
+   "id": "w12",
+   "style": "T004_M00_H002_M00",
+   "made": "2026-12-06T22:44:59.083Z",
+   "wood": 4,
+   "woodFinish": 0,
+   "handle": 2,
+   "handleFinish": 0,
+   "loreWood": "Black Walnut",
+   "core": "Wampus Cat Hair",
+   "flex": "Unyielding",
+   "length": "15",
+   "price": 350,
+   "name": ""
   }
  ],
  "sales": [
+  {
+   "at": "2026-12-06T22:45:10.319Z",
+   "buyer": "Alister Vance",
+   "price": 350,
+   "wand": "15\" Black Walnut, Dittany Stalk"
+  },
+  {
+   "at": "2026-12-06T22:44:43.056Z",
+   "buyer": "Alister Vance",
+   "price": 500,
+   "wand": "15\" Black Walnut, Phoenix Feather"
+  },
   {
    "at": "2026-11-28T22:40:39.605Z",
    "buyer": "Paul Rootwell",
@@ -59,5 +131,5 @@
    "wand": "14½\" Ebony, Dragon Heartstring"
   }
  ],
- "seq": 6
+ "seq": 12
 }

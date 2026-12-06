@@ -12,13 +12,15 @@
   },
   "talktome2352": {
     "roles": [
+      "Deputy Headmaster",
       "Admin",
-      "Head of Auror Office",
+      "Professor",
+      "Defence Against the Dark Arts Professor",
       "Graduate"
     ],
     "legacy": "admin",
     "updatedBy": "charroles",
-    "updatedAt": "2026-12-06T22:40:04.901Z"
+    "updatedAt": "2026-12-06T22:48:44.629Z"
   },
   "viking0355": {
     "roles": [
