@@ -89,13 +89,7 @@
   "FT_HW_Boathouse"
  ],
  "talktome2352": [
-  "FT_HW_GreatHall",
-  "FT_HW_DadaClass",
-  "FT_OL_Forbidden_Forest_Entrance_HN_AV",
-  "FT_HW_BellTowerCourtyard",
-  "FT_OL_SNC_02_MooncalfDen_HN_AZ",
-  "FT_HW_Boathouse",
-  "FT_HW_ViaductCourtyard"
+  "FT_Hogsmeade_North"
  ],
  "player": [
   "FT_Hogsmeade_South"
@@ -136,9 +130,6 @@
   "FT_Hogsmeade_North",
   "FT_Hogsmeade_West"
  ],
- "talktome2352#slot2": [
-  "FT_Hogsmeade_North"
- ],
  "mortica_#slot1": [
   "FT_HW_GreatHall",
   "FT_HW_SouthExitHogwarts",
@@ -162,5 +153,14 @@
   "FT_HW_ViaductCourtyard",
   "FT_HW_NorthExitHogwarts",
   "FT_OL_SNC_02_MooncalfDen_HN_AZ"
+ ],
+ "talktome2352#slot1": [
+  "FT_HW_GreatHall",
+  "FT_HW_DadaClass",
+  "FT_OL_Forbidden_Forest_Entrance_HN_AV",
+  "FT_HW_BellTowerCourtyard",
+  "FT_OL_SNC_02_MooncalfDen_HN_AZ",
+  "FT_HW_Boathouse",
+  "FT_HW_ViaductCourtyard"
  ]
 }
