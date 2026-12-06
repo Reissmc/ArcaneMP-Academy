@@ -1,0 +1,95 @@
+{
+  "chars": {
+    "flamingdelta": {
+      "2026-11-26T16:45:26.806Z": {
+        "name": "Robert Thorsby",
+        "roles": [
+          "Graduate"
+        ]
+      },
+      "2026-11-26T16:50:12.425Z": {
+        "name": "Conor Bowen",
+        "roles": [
+          "Graduate"
+        ]
+      }
+    },
+    "mortica_": {
+      "2026-11-28T14:29:05.746Z": {
+        "name": "Evangeline West",
+        "roles": [
+          "Professor",
+          "Graduate"
+        ]
+      },
+      "2026-11-28T22:11:06.434Z": {
+        "name": "Penelope Snitch",
+        "roles": [
+          "Professor",
+          "Graduate"
+        ]
+      }
+    },
+    "reiss1892": {
+      "2026-11-28T01:10:07.074Z": {
+        "name": "Cornelius Blackthorne",
+        "roles": [
+          "Graduate"
+        ]
+      },
+      "2026-11-29T00:04:01.319Z": {
+        "name": "Daemon Hawthorn",
+        "roles": [
+          "Graduate"
+        ]
+      }
+    },
+    "talktome2352": {
+      "2026-11-29T00:11:46.974Z": {
+        "name": "Aurellian Vance",
+        "roles": [
+          "Deputy Headmaster",
+          "Graduate"
+        ]
+      },
+      "2026-11-29T00:20:46.910Z": {
+        "name": "Alister Vance",
+        "roles": [
+          "Head of Auror Office",
+          "Graduate"
+        ]
+      }
+    },
+    "thorleif_odinson": {
+      "2026-11-28T03:42:56.039Z": {
+        "name": "Thorleif Odinson",
+        "roles": [
+          "Auror",
+          "Graduate"
+        ]
+      }
+    },
+    "viking0355": {
+      "2026-11-26T16:45:39.744Z": {
+        "name": "Paul Rootwell",
+        "roles": [
+          "Graduate"
+        ]
+      },
+      "2026-11-28T22:45:14.769Z": {
+        "name": "chris treewood",
+        "roles": [
+          "Graduate"
+        ]
+      }
+    }
+  },
+  "migrated": {
+    "flamingdelta": "2026-12-06T00:02:26.247Z",
+    "mortica_": "2026-12-06T00:02:26.247Z",
+    "reiss1892": "2026-12-06T00:02:26.248Z",
+    "talktome2352": "2026-12-06T00:02:26.249Z",
+    "thorleif_odinson": "2026-12-06T00:02:26.250Z",
+    "viking0355": "2026-12-06T00:02:26.250Z"
+  }
+}

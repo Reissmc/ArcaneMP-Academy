@@ -241,3 +241,14 @@ Events.on("chatCommand", (player, message, command) => {
 });
 
 console.log("[academy-aurorflight] v3 (Auror Smoke) loaded. Key " + String(cfg.key).toUpperCase() + ", roles: " + ALLOWED_ROLES.join(" / ") + ".");
+
+// v3.1: a character switch or /logout ends the smoke, and the key is re-checked for the new character.
+Events.on("academy:alt:switch", (nick) => {
+    try { for (const p of PlayerManager.getAll()) if (acct(p.nickname) === acct(nick) && active.has(p.id)) deactivate(p, "character switch"); } catch (_) {}
+});
+Events.on("chatCommand", (player, message, command) => {
+    try { if (acct(command) === "logout" && active.has(player.id)) deactivate(player, "logout"); } catch (_) {}
+});
+Events.on("academy:player:entered", (nick) => {
+    setTimeout(() => { try { for (const p of PlayerManager.getAll()) if (acct(p.nickname) === acct(nick)) sendConfig(p); } catch (_) {} }, 1500);
+});

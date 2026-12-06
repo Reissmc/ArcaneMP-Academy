@@ -908,6 +908,112 @@ function adminSaveSpells(acct, wanted, by) {
     return { added, removed };
 }
 
+// ===== CHARROLES_V1: roles belong to the CHARACTER being played, not the account =====
+// Staff roles (Admin, Gamemaster, Headmaster) stay on the account. Every other role is stored per character in
+// academy-ui/data/charroles.json and put into roles.json whenever the character changes.
+// Only accounts that have an alts folder are handled. Everyone else is unchanged.
+const CR_FILE = path.join(DATA, "charroles.json");
+const CR_CHARS = path.join(__dirname, "..", "..", "academy-characters", "server", "data");
+const CR_ACCOUNT_ROLES = ["Admin", "Gamemaster", "Headmaster"];
+let crState = load(CR_FILE, {});
+if (!crState || typeof crState !== "object") crState = {};
+if (!crState.chars || typeof crState.chars !== "object") crState.chars = {};
+if (!crState.migrated || typeof crState.migrated !== "object") crState.migrated = {};
+const crSave = () => { try { save(CR_FILE, crState); } catch (e) { console.error("[academy-charroles] save error:", e); } };
+const crJson = (f) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (_) { return null; } };
+const crClean = (n) => String(n || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+const crName = (c) => (String((c && c.first) || "") + " " + String((c && c.last) || "")).trim() || "Unnamed";
+const crId = (c) => String((c && c.createdAt) || crName(c).toLowerCase());
+const crIsMulti = (a) => fs.existsSync(path.join(CR_CHARS, "alts", crClean(a), "meta.json"));
+const crCharRoles = (list) => (list || []).filter(r => !CR_ACCOUNT_ROLES.includes(r) && !ADMIN_YEARS.includes(r));
+
+function crChars(a) {
+    const out = [];
+    const act = crJson(path.join(CR_CHARS, crClean(a) + ".json"));
+    if (act && act.first !== undefined) out.push({ id: crId(act), name: crName(act), active: true });
+    try {
+        const dir = path.join(CR_CHARS, "alts", crClean(a));
+        for (const f of fs.readdirSync(dir)) {
+            if (!/^slot[0-9]+[.]json$/.test(f)) continue;
+            const b = crJson(path.join(dir, f));
+            if (b && b.character) out.push({ id: crId(b.character), name: crName(b.character), active: false });
+        }
+    } catch (_) {}
+    return out;
+}
+
+// First time an account is seen: every one of its characters gets the roles it has now. Nothing is lost; trim per character in F6.
+function crMigrate(a) {
+    if (crState.migrated[a]) return;
+    const eff = crCharRoles(adminRolesOf(a));
+    crState.chars[a] = crState.chars[a] || {};
+    for (const c of crChars(a)) crState.chars[a][c.id] = { name: c.name, roles: eff.slice() };
+    crState.migrated[a] = new Date().toISOString();
+    crSave();
+    console.log("[academy-charroles] " + a + ": every character starts with the account's current roles (" + (eff.join(", ") || "none") + "). Trim per character in the F6 Admin Menu.");
+}
+
+// Put the roles of the character being played into force.
+function crApply(account) {
+    try {
+        const a = key(account);
+        if (!a || !crIsMulti(a)) return;
+        crMigrate(a);
+        const act = crChars(a).find(c => c.active);
+        if (!act) return;
+        crState.chars[a] = crState.chars[a] || {};
+        const rec = crState.chars[a][act.id] || (crState.chars[a][act.id] = { name: act.name, roles: [] });
+        rec.name = act.name;
+        crSave();
+        const cur = adminRolesOf(a);
+        const keep = cur.filter(r => CR_ACCOUNT_ROLES.includes(r) || ADMIN_YEARS.includes(r));
+        const desired = adminSort(keep.concat(rec.roles));
+        if (desired.length === cur.length && desired.every(r => cur.includes(r))) return;
+        adminSaveRoles(a, desired, "charroles");
+        console.log("[academy-charroles] " + a + " is playing " + act.name + ": roles now " + (desired.join(", ") || "none"));
+    } catch (e) { console.error("[academy-charroles] apply error:", e); }
+}
+
+// Whenever roles are saved (F6 menu), remember them for the character being played.
+Events.on("academy:roles:changed", (account, raw) => {
+    try {
+        const a = key(account);
+        if (!a || !crIsMulti(a) || !crState.migrated[a]) return;
+        const act = crChars(a).find(c => c.active);
+        if (!act) return;
+        let list = [];
+        try { list = JSON.parse(String(raw || "[]")); } catch (_) { return; }
+        if (!Array.isArray(list)) return;
+        crState.chars[a] = crState.chars[a] || {};
+        crState.chars[a][act.id] = { name: act.name, roles: adminSort(crCharRoles(list)) };
+        crSave();
+    } catch (e) { console.error("[academy-charroles] capture error:", e); }
+});
+
+Events.on("academy:alt:switch", (nick) => setTimeout(() => crApply(nick), 400));
+Events.on("academy:character:created", (nick) => setTimeout(() => crApply(nick), 1200));
+Events.on("academy:player:entered", (nick) => setTimeout(() => crApply(nick), 800));
+setTimeout(() => {
+    try { for (const a of fs.readdirSync(path.join(CR_CHARS, "alts"))) crApply(a); } catch (_) {}
+}, 12000);
+
+// /charroles (admins): shows which roles each of your characters has.
+Events.on("chatCommand", (player, message, command) => {
+    if (String(command || "").toLowerCase() !== "charroles") return;
+    try {
+        if (!adminCanUse(player)) { player.sendChat("Only admins can use /charroles."); return; }
+        const a = key(nickname(player));
+        if (!crIsMulti(a)) { player.sendChat("[Character roles] This account has one character, so its roles are that character's roles."); return; }
+        crMigrate(a);
+        player.sendChat("[Character roles] Staff roles on the account: " + (adminRolesOf(a).filter(r => CR_ACCOUNT_ROLES.includes(r)).join(", ") || "none"));
+        for (const c of crChars(a)) {
+            const rec = (crState.chars[a] || {})[c.id];
+            player.sendChat("[Character roles] " + c.name + (c.active ? " (playing now)" : "") + ": " + ((rec && rec.roles.length) ? rec.roles.join(", ") : "no roles"));
+        }
+    } catch (e) { console.error("[academy-charroles] command error:", e); }
+});
+console.log("[academy-charroles] Per-character roles ready.");
+
 function adminOpen(player) {
     if (!adminCanUse(player)) {
         send(player, "academy:notice", { message: "Only Gamemasters and Admins can use the Admin Menu." });

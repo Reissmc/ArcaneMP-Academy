@@ -109,12 +109,7 @@
   "FT_HW_Boathouse"
  ],
  "talktome2352": [
-  "FT_HW_GreatHall",
-  "FT_HW_DadaClass",
-  "FT_OL_Forbidden_Forest_Entrance_HN_AV",
-  "FT_HW_BellTowerCourtyard",
-  "FT_OL_SNC_02_MooncalfDen_HN_AZ",
-  "FT_HW_Boathouse"
+  "FT_Hogsmeade_North"
  ],
  "player": [
   "FT_Hogsmeade_South"
@@ -158,7 +153,12 @@
  "mortica_#slot2": [
   "FT_HW_GreatHall"
  ],
- "talktome2352#slot2": [
-  "FT_Hogsmeade_North"
+ "talktome2352#slot1": [
+  "FT_HW_GreatHall",
+  "FT_HW_DadaClass",
+  "FT_OL_Forbidden_Forest_Entrance_HN_AV",
+  "FT_HW_BellTowerCourtyard",
+  "FT_OL_SNC_02_MooncalfDen_HN_AZ",
+  "FT_HW_Boathouse"
  ]
 }
