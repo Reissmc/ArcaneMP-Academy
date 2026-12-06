@@ -1,6 +1,29 @@
 {
   "bans": {},
-  "warnings": {},
+  "warnings": {
+    "startedcoast": [
+      {
+        "reason": "Why was the guitar teacher arrested? For fingering a minor.",
+        "by": "talktome2352",
+        "at": "2026-12-06T22:16:44.715Z"
+      },
+      {
+        "reason": "BEAT IT",
+        "by": "talktome2352",
+        "at": "2026-12-06T22:16:30.028Z"
+      },
+      {
+        "reason": "What does the sign on an out-of-business brothel say?",
+        "by": "talktome2352",
+        "at": "2026-12-06T22:16:17.602Z"
+      },
+      {
+        "reason": "JOHNSONS VILLIAN ARK",
+        "by": "talktome2352",
+        "at": "2026-12-06T22:15:27.593Z"
+      }
+    ]
+  },
   "seen": {
     "reiss1892": {
       "hwids": [
@@ -476,9 +499,79 @@
       ],
       "discord": "melayah",
       "last": "2026-12-06T21:51:12.081Z"
+    },
+    "nofaceo": {
+      "hwids": [
+        "4030102725"
+      ],
+      "steamId": "76561197984958238",
+      "discord": "nofaceo",
+      "last": "2026-12-06T22:15:50.241Z"
     }
   },
   "log": [
+    {
+      "at": "2026-12-06T22:16:44.715Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "Why was the guitar teacher arrested? For fingering a minor."
+    },
+    {
+      "at": "2026-12-06T22:16:30.028Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "BEAT IT"
+    },
+    {
+      "at": "2026-12-06T22:16:17.602Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What does the sign on an out-of-business brothel say?"
+    },
+    {
+      "at": "2026-12-06T22:15:27.593Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "JOHNSONS VILLIAN ARK"
+    },
+    {
+      "at": "2026-12-06T22:15:00.994Z",
+      "action": "clearwarns",
+      "target": "startedcoast",
+      "by": "talktome2352"
+    },
+    {
+      "at": "2026-12-06T22:14:47.920Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "WALKED AROUND ON MY LEASH"
+    },
+    {
+      "at": "2026-12-06T22:14:16.855Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "TUNG TUNHG TUNG AHHH SAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHR"
+    },
+    {
+      "at": "2026-12-06T22:13:54.182Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "ULTIMATE SIGMA BEAT CUCK"
+    },
+    {
+      "at": "2026-12-06T22:13:33.296Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "ULTIMATE PUPPET TO DADDY VANCE"
+    },
     {
       "at": "2026-11-26T21:18:45.259Z",
       "action": "kick",
