@@ -1037,7 +1037,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1117,7 +1117,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -2069,7 +2069,21 @@
       }
     }
   ],
-  "startedcoast": [],
+  "startedcoast": [
+    {
+      "itemId": "BroomWildFire",
+      "holder": "ActiveBroom",
+      "variation": "",
+      "count": 1,
+      "kind": "mount",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    }
+  ],
   "mightysatsuma48": [],
   "player": [],
   "jsbiggs87": [],
@@ -2207,7 +2221,6 @@
       "stats": null
     }
   ],
-  "talktome2352#slot2": [],
   "startedcoast#slot2": [
     {
       "itemId": "BroomWildFire",
@@ -2222,5 +2235,6 @@
       "appearanceOverride": "",
       "stats": null
     }
-  ]
+  ],
+  "talktome2352#slot1": []
 }

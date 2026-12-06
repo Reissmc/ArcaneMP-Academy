@@ -101,7 +101,7 @@
       "gear": [
         "GA_Back_Hidden",
         "GA_Neck_Hidden",
-        "GA_Outfit_078"
+        "GA_Outfit_088"
       ],
       "gender": "female",
       "hood": false,
@@ -419,7 +419,7 @@
     "hunger": 0,
     "look": {
       "faceGear": "GA_Face_008",
-      "facialHair": "M_Facial_PhineasBlack",
+      "facialHair": "M_Facial_zBase_FullBeard",
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
@@ -430,7 +430,7 @@
       "hood": false,
       "house": "Gryffindor",
       "name": {
-        "first": "Aurellian",
+        "first": "Alister",
         "last": "Vance"
       },
       "presets": {
@@ -439,7 +439,7 @@
         "eyeColour": "EyeColorMale013",
         "faceShape": "FaceMale007",
         "hairColour": "PevieHCMale05",
-        "hairStyle": "HairMale008",
+        "hairStyle": "HairMale009",
         "marking0": "MarkingMale000m",
         "marking1": "MarkingMale001b",
         "marking2": "MarkingMale002a",

@@ -88,6 +88,23 @@
       ],
       "updatedBy": "mortica_",
       "updatedAt": "2026-12-06T17:32:18.695Z"
+    },
+    "talktome2352#2026-11-29T00:20:46.910Z": {
+      "allowed": true,
+      "locations": [
+        {
+          "id": "lmxcfevjqw2la",
+          "name": "Hogsmead entrence",
+          "x": 386385,
+          "y": -509562.5,
+          "z": -83595.25,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-06T22:41:49.622Z"
+        }
+      ],
+      "updatedBy": "talktome2352",
+      "updatedAt": "2026-12-06T22:40:42.268Z"
     }
   }
 }
