@@ -1,14 +1,14 @@
 {
  "startedcoast": {},
  "reiss1892": {},
- "mortica_#slot1": {
-  "FizzingWhizbee": 0,
-  "HiccoughSweet": 0,
-  "StinkPellet": 0
- },
  "talktome2352": {},
  "reiss1892#slot1": {
   "ChocolateFrog": 0,
   "CauldronCake": 0
+ },
+ "mortica_": {
+  "FizzingWhizbee": 0,
+  "HiccoughSweet": 0,
+  "StinkPellet": 0
  }
 }
