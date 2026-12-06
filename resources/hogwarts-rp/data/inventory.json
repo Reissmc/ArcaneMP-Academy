@@ -1682,10 +1682,7 @@
   "player": [],
   "jsbiggs87": [],
   "viking0355#slot2": [],
-  "talktome2352": [],
-  "ale_c99": [],
-  "theyswipe": [],
-  "talktome2352#slot2": [
+  "talktome2352": [
     {
       "itemId": "Back_093_Common",
       "holder": "ActorBackpack",
@@ -2080,6 +2077,8 @@
       }
     }
   ],
+  "ale_c99": [],
+  "theyswipe": [],
   "reiss1892#slot1": [
     {
       "itemId": "Back_096_Rare",
@@ -2721,5 +2720,6 @@
       "appearanceOverride": "",
       "stats": null
     }
-  ]
+  ],
+  "talktome2352#slot1": []
 }

@@ -1,7 +1,6 @@
 {
  "startedcoast": {},
  "reiss1892": {},
- "talktome2352": {},
  "reiss1892#slot1": {
   "ChocolateFrog": 0,
   "CauldronCake": 0
@@ -10,5 +9,6 @@
   "FizzingWhizbee": 0,
   "HiccoughSweet": 0,
   "StinkPellet": 0
- }
+ },
+ "talktome2352#slot1": {}
 }
