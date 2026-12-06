@@ -1,24 +1,21 @@
 {
-  "first": "Alister",
+  "first": "Aurellian",
   "last": "Vance",
-  "age": 35,
+  "age": 38,
   "look": {
     "faceGear": "GA_Face_008",
-    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHair": "M_Facial_PhineasBlack",
     "facialHairColor": "#1c1410",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_113",
-      "GA_Hand_038",
-      "GA_Head_Hidden",
-      "GA_Neck_066",
-      "GA_Outfit_Hidden"
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
     "house": "Gryffindor",
     "name": {
-      "first": "Alister",
+      "first": "Aurellian",
       "last": "Vance"
     },
     "presets": {
@@ -27,7 +24,7 @@
       "eyeColour": "EyeColorMale013",
       "faceShape": "FaceMale007",
       "hairColour": "PevieHCMale05",
-      "hairStyle": "HairMale009",
+      "hairStyle": "HairMale008",
       "marking0": "MarkingMale000m",
       "marking1": "MarkingMale001b",
       "marking2": "MarkingMale002a",
@@ -50,20 +47,20 @@
     },
     "house": "Gryffindor",
     "ceremonyCompleted": true,
-    "assignedAt": "2026-11-29T00:20:46.910Z",
+    "assignedAt": "2026-11-29T00:11:46.974Z",
     "formerStudent": true,
-    "completedAt": "2026-11-29T00:20:46.912Z"
+    "completedAt": "2026-12-05T23:00:34.360Z"
   },
   "hunger": 0,
-  "createdAt": "2026-11-29T00:20:46.910Z",
+  "createdAt": "2026-11-29T00:11:46.974Z",
   "occupation": "Professor",
   "backstory": "",
   "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 350022.25,
-    "y": -464027.5,
-    "z": -85687.25,
-    "yaw": -173.33259290724334
+    "x": 360232.75,
+    "y": -463063.25,
+    "z": -83596.5,
+    "yaw": -44.34216865780223
   }
 }
