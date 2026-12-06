@@ -8,7 +8,8 @@
   "FT_HW_GryffindorCommonRoom",
   "FT_Hogsmeade_North",
   "FT_HW_PotionsClass",
-  "FT_HW_RoomOfRequirement"
+  "FT_HW_RoomOfRequirement",
+  "FT_Hogsmeade_South"
  ],
  "startedcoast": [
   "FT_HW_GreatHall",
