@@ -11,13 +11,13 @@
   },
   "talktome2352": {
     "roles": [
+      "Deputy Headmaster",
       "Admin",
-      "Head of Auror Office",
       "Graduate"
     ],
     "legacy": "admin",
     "updatedBy": "charroles",
-    "updatedAt": "2026-12-06T14:49:12.953Z"
+    "updatedAt": "2026-12-06T15:25:53.761Z"
   },
   "viking0355": {
     "roles": [
