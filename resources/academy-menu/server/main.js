@@ -245,7 +245,7 @@ function houseCupData() {
 }
 
 // ===== TIMETABLE_V1: the ESC timetable grid; staff book lessons into its squares =====
-const TT_ROWS = [[360,390,"Wake Up"],[390,420,"Morning Routine"],[420,450,"Breakfast"],[450,480,"Free / Prep"],[480,540,"Period 1"],[540,600,"Period 2"],[600,630,"Break"],[630,690,"Period 3"],[690,750,"Period 4"],[750,780,"Lunch"],[780,810,"Free Period"],[810,870,"Period 5"],[870,930,"Period 6"],[930,990,"Period 7"],[990,1050,"Clubs / Quidditch"],[1050,1080,"Free Time"],[1080,1140,"Dinner"],[1140,1200,"Evening Study"],[1200,1260,"Astronomy / Detention"],[1260,1320,"Common Room"],[1320,1380,"Prefect Patrol"],[1380,1440,"Curfew"],[0,360,"Lights Out"]];
+const TT_ROWS = [[420,480,"Breakfast"],[480,540,"Period 1"],[540,600,"Period 2"],[630,690,"Period 3"],[690,750,"Period 4"],[750,780,"Lunch"],[780,810,"Free Period"],[810,870,"Period 5"],[870,930,"Period 6"],[930,990,"Period 7"],[1080,1140,"Dinner"],[1140,1260,"Evening Activities"],[1380,1440,"Curfew"],[0,360,"Lights Out"]]; // TT_ROWS_V2
 function ttIsStaff(player) {
     const acc = account(player);
     const ui = (f) => { const file = findFile(path.join("academy-ui", "data", f)); return (file && readJson(file, {})) || {}; };

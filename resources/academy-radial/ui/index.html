@@ -2184,40 +2184,55 @@ callEvent("radial:ready", null);
 </script>
 <!-- /EXAMS_TAB_V1 -->
 
-<!-- TIMETABLE_UI_V1 -->
+<!-- TIMETABLE_UI_V2 -->
 <style>
 #amSchedule.tt-on #amDays,#amSchedule.tt-on #amLessons{display:none!important}
-#ttWrap{position:relative;width:min(100%,1000px);margin:0 auto 18px}
-#ttIn{position:absolute;left:0;top:0;width:1344px;height:1792px;transform-origin:0 0;background:url(timetable.jpg) 0 0/1344px 1792px no-repeat}
-.tt-band{position:absolute;pointer-events:none;background:linear-gradient(90deg,rgba(255,200,90,.42),rgba(255,200,90,.18));box-shadow:0 0 0 2px rgba(200,140,40,.85),0 0 18px rgba(255,190,80,.55);mix-blend-mode:multiply}
-.tt-nowtag{position:absolute;pointer-events:none;font:700 15px 'Cinzel',Georgia,serif;letter-spacing:1.5px;color:#fff3c8;background:#8e1b2a;padding:2px 8px;border:1px solid #e2b874;box-shadow:0 2px 6px rgba(0,0,0,.6)}
-.tt-col{position:absolute;pointer-events:none;box-shadow:inset 0 0 0 3px rgba(190,130,30,.75);background:rgba(255,205,110,.10)}
-.tt-cell{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2px 4px}
-.tt-cell.staff{cursor:pointer}.tt-cell.staff:hover{background:rgba(190,140,60,.18);box-shadow:inset 0 0 0 2px rgba(150,100,30,.6)}
-.tt-cell.full{cursor:pointer;background:linear-gradient(180deg,#efe2c2,#e4d3ab);box-shadow:inset 0 0 0 1px rgba(110,75,30,.5),inset 0 0 12px rgba(150,110,50,.25)}
-.tt-cell.full:hover{filter:brightness(1.05)}
-.tt-cell.now.full{background:linear-gradient(180deg,#f8e2a6,#eccb7c)}
-.tt-cell b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;font:700 18px 'Cormorant Garamond',Georgia,serif;line-height:1.02;color:#2e1a08;overflow:hidden}
-.tt-cell small{display:block;max-width:100%;font:italic 600 14px 'Cormorant Garamond',Georgia,serif;color:#6a4a24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tt-cell .more{font:700 12px Georgia,serif;color:#8e1b2a}
-.tt-pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:640px;padding:26px 30px 24px;z-index:5;color:#2e1d0c;
- background:radial-gradient(ellipse at 30% 20%,#f4e8ca,transparent 60%),linear-gradient(180deg,#ece0bf,#dfcda2);border:2px solid #3a2410;box-shadow:0 0 0 3px #8a6a34,0 0 0 6px #1a1208,0 30px 60px rgba(0,0,0,.75)}
-.tt-pop h3{margin:0 0 4px;font:700 30px 'Cinzel',Georgia,serif;letter-spacing:2px;color:#3e260c}
-.tt-pop .sub{font:italic 600 21px 'Cormorant Garamond',Georgia,serif;color:#6a4a24;margin-bottom:14px}
-.tt-pop label{display:block;margin:12px 0 5px;font:700 14px 'Cinzel',Georgia,serif;letter-spacing:2px;color:#5a3e1e}
-.tt-pop input{width:100%;padding:9px 12px;font:600 22px 'Cormorant Garamond',Georgia,serif;color:#24160a;background:rgba(255,250,235,.7);border:1.5px solid #8a6a34;outline:none}
-.tt-pop input:focus{border-color:#3e260c}
+#ttWrap{position:relative;width:100%;margin:0 auto 18px;--rh:clamp(40px,calc((100vh - 370px) / 14),62px);font-family:'Cormorant Garamond','Cinzel',Georgia,serif;font-size:clamp(16px,1.15vw,22px)}
+#ttIn{position:relative;border:1px solid #8a6d3b;background:rgba(18,14,24,.94);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(212,175,106,.14);color:#efe3c8;overflow:hidden}
+.tt-head,.tt-row{display:grid;grid-template-columns:clamp(120px,11vw,210px) clamp(160px,15vw,280px) repeat(7,minmax(0,1fr))}
+.tt-head{height:clamp(38px,4.6vh,56px);border-bottom:1px solid rgba(212,175,106,.45);background:rgba(212,175,106,.06);font:600 .72em 'Cinzel',Georgia,serif;letter-spacing:.16em;color:#cdbf9f}
+.tt-head>div{display:flex;align-items:center;justify-content:center;gap:8px;border-left:1px solid rgba(212,175,106,.12)}
+.tt-head>div:nth-child(-n+2){justify-content:flex-start;padding:0 24px;border-left:0;color:#b3a688}
+.tt-head .today{color:#f2d89a;background:rgba(212,175,106,.14);box-shadow:inset 0 -2px 0 #d4af6a}
+.tt-badge{font:700 .62em 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;background:#d4af6a;color:#1a1208;padding:2px 7px}
+.tt-row{height:var(--rh);border-bottom:1px solid rgba(212,175,106,.12)}
+.tt-row.k-lesson{background:rgba(212,175,106,.04)}
+.tt-row.k-free{background:rgba(150,120,200,.10)}
+.tt-row.k-night{background:rgba(0,0,0,.34)}
+.tt-row.now{background:rgba(212,175,106,.16);box-shadow:inset 3px 0 0 #d4af6a}
+.tt-time,.tt-label{display:flex;align-items:center;padding:0 24px;font-weight:700;min-width:0}
+.tt-time{justify-content:space-between;color:#efe3c8}
+.tt-label{gap:10px;color:#e6dac0}
+.tt-nowtag{font:700 .55em 'Cinzel',Georgia,serif;letter-spacing:.14em;background:#a3243a;color:#fff;padding:3px 8px}
+.tt-cell,.tt-empty{border-left:1px solid rgba(212,175,106,.12);min-width:0}
+.tt-cell.today,.tt-empty.today{background:rgba(212,175,106,.08)}
+.tt-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2px 6px}
+.tt-cell.staff{cursor:pointer;color:#8f7f5e}
+.tt-cell.staff::before{content:"+";font:400 1.5em Georgia,serif;line-height:1}
+.tt-cell.staff:hover{background:rgba(212,175,106,.2);color:#f2d89a}
+.tt-cell.full{cursor:pointer;background:linear-gradient(180deg,rgba(226,196,126,.30),rgba(184,146,74,.20));box-shadow:inset 3px 0 0 #d4af6a}
+.tt-cell.full:hover{filter:brightness(1.15)}
+.tt-cell.now.full{background:linear-gradient(180deg,rgba(242,216,154,.45),rgba(212,175,106,.32))}
+.tt-cell b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;font:700 .95em 'Cormorant Garamond',Georgia,serif;line-height:1.05;color:#fbf0d4;overflow:hidden}
+.tt-cell small{display:block;max-width:100%;font:italic 600 .75em 'Cormorant Garamond',Georgia,serif;color:#d8c9a2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-cell .more{font:700 .65em Georgia,serif;color:#f0b4a8}
+.tt-foot{display:flex;justify-content:space-between;gap:24px;padding:12px 24px;border-top:1px solid rgba(212,175,106,.3);font-style:italic;color:#b3a688;font-size:.85em}
+.tt-pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,92%);box-sizing:border-box;padding:26px 30px 24px;z-index:5;color:#efe3c8;background:linear-gradient(180deg,#1d1527,#120d19);border:1px solid #c9a45c;box-shadow:0 0 0 1px #3a2c14,0 30px 60px rgba(0,0,0,.8)}
+.tt-pop h3{margin:0 0 4px;font:700 28px 'Cinzel',Georgia,serif;letter-spacing:2px;color:#e2c47e}
+.tt-pop .sub{font:italic 600 21px 'Cormorant Garamond',Georgia,serif;color:#b3a688;margin-bottom:14px}
+.tt-pop label{display:block;margin:12px 0 5px;font:700 13px 'Cinzel',Georgia,serif;letter-spacing:2px;color:#b3a688}
+.tt-pop input{width:100%;box-sizing:border-box;padding:9px 12px;font:600 22px 'Cormorant Garamond',Georgia,serif;color:#f4e9cf;background:rgba(255,255,255,.05);border:1px solid #8a6d3b;outline:none}
+.tt-pop input:focus{border-color:#e2c47e}
 .tt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tt-chips span{padding:4px 10px;font:600 17px 'Cormorant Garamond',Georgia,serif;border:1px solid #8a6a34;cursor:pointer;background:rgba(255,250,235,.5)}
-.tt-chips span:hover{background:#d9bf86}
+.tt-chips span{padding:4px 10px;font:600 17px 'Cormorant Garamond',Georgia,serif;border:1px solid #8a6d3b;cursor:pointer;background:rgba(255,255,255,.04);color:#e6dac0}
+.tt-chips span:hover{background:rgba(212,175,106,.25)}
 .tt-pop .btns{display:flex;gap:12px;margin-top:20px}
-.tt-pop button{flex:1;height:52px;cursor:pointer;font:600 22px 'Cormorant Garamond',Georgia,serif;letter-spacing:1px;color:#f2e2bc;background:linear-gradient(180deg,#4a3420,#2a1c10);border:2px solid #1a0f06;box-shadow:inset 0 0 0 2px #8a6a3a}
-.tt-pop button.gold{color:#3a240c;background:linear-gradient(180deg,#e4c37c,#b48a44);box-shadow:inset 0 0 0 2px #f6dc98}
-.tt-pop button.red{color:#ffe1da;background:linear-gradient(180deg,#a8483a,#6e2419);box-shadow:inset 0 0 0 2px #f3b4a5}
-.tt-pop .entry{padding:10px 0;border-bottom:1px solid rgba(110,80,40,.3);font:600 21px 'Cormorant Garamond',Georgia,serif}
-.tt-pop .entry b{font-size:24px;color:#24160a}.tt-pop .entry i{display:block;color:#6a4a24}
+.tt-pop button{flex:1;height:52px;cursor:pointer;font:600 22px 'Cormorant Garamond',Georgia,serif;letter-spacing:1px;color:#e6dac0;background:rgba(255,255,255,.06);border:1px solid #8a6d3b}
+.tt-pop button.gold{color:#1a1208;background:linear-gradient(180deg,#e6c98a,#b8924a);border-color:#f2d89a}
+.tt-pop button.red{color:#ffe1da;background:linear-gradient(180deg,#a8483a,#6e2419);border-color:#f3b4a5}
+.tt-pop .entry{padding:10px 0;border-bottom:1px solid rgba(212,175,106,.25);font:600 21px 'Cormorant Garamond',Georgia,serif}
+.tt-pop .entry b{font-size:24px;color:#f4e9cf}.tt-pop .entry i{display:block;color:#b3a688}
 .tt-pop .entry button{float:right;flex:none;width:auto;height:40px;padding:0 16px;font-size:18px;margin-top:4px}
-.tt-hint{position:absolute;left:0;right:0;top:300px;text-align:center;font:italic 600 22px 'Cormorant Garamond',Georgia,serif;color:#f2dca8;text-shadow:0 2px 4px #000;pointer-events:none}
 </style>
 <script>
 (function(){
@@ -2228,30 +2243,28 @@ callEvent("radial:ready", null);
   const call=(n,d)=>{try{if(typeof callEvent==="function")callEvent(n,JSON.stringify(d||{}));}catch(_){}};
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const hhmm=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+":"+String(mm).padStart(2,"0")+(h<12?" AM":" PM");};
-  // positions measured from the picture (1344 x 1792)
-  const ROWY=[418,488,550,614,678,734,787,840,893,946,997,1046,1096,1144,1194,1245,1298,1349,1402,1454,1506,1557,1610,1665];
-  const COLX=[405,523,647,762,878,1000,1127,1250];
   const DAYS=[1,2,3,4,5,6,0], DAYNAME=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const SUBJECTS=["Charms","Transfiguration","Potions","Herbology","Defence Against the Dark Arts","Astronomy","History of Magic","Magical Theory","Flying","Care of Magical Creatures","Ancient Runes","Divination","Arithmancy","Quidditch Practice","Duelling Club","Detention"];
+  const MOON='<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="#e2c47e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>';
   let D=null,pop=null;
-  function fit(){const w=wrap.clientWidth||900,s=w/1344;inn.style.transform="scale("+s+")";wrap.style.height=Math.round(1792*s)+"px";}
-  addEventListener("resize",fit);
+  const kind=l=>/^period/i.test(l)?"lesson":/curfew|lights/i.test(l)?"night":"free";
   function rowIndex(now){return D.rows.findIndex(r=>r[1]>r[0]?(now>=r[0]&&now<r[1]):(now>=r[0]&&now<(r[1]||1440)));}
   function inRow(l,r){const end=r[1]>r[0]?r[1]:1440;return l.start>=r[0]&&l.start<end;}
   function render(){
-    fit(); if(!D){inn.innerHTML="";return;}
+    if(!D){inn.innerHTML="";return;}
     const ri=rowIndex(D.now), ci=DAYS.indexOf(D.today);
-    let h="";
-    if(ci>=0)h+='<div class="tt-col" style="left:'+COLX[ci]+'px;top:345px;width:'+(COLX[ci+1]-COLX[ci])+'px;height:'+(1665-345)+'px"></div>';
-    if(ri>=0){h+='<div class="tt-band" style="left:92px;top:'+ROWY[ri]+'px;width:'+(1250-92)+'px;height:'+(ROWY[ri+1]-ROWY[ri])+'px"></div>';
-      h+='<div class="tt-nowtag" style="left:20px;top:'+(ROWY[ri]+(ROWY[ri+1]-ROWY[ri])/2-12)+'px">NOW</div>';}
-    D.rows.forEach((r,i)=>DAYS.forEach((d,j)=>{
-      const ls=(D.lessons||[]).filter(l=>l.days.includes(d)&&inRow(l,r));
-      const st='left:'+(COLX[j]+2)+'px;top:'+(ROWY[i]+2)+'px;width:'+(COLX[j+1]-COLX[j]-4)+'px;height:'+(ROWY[i+1]-ROWY[i]-4)+'px';
-      if(ls.length){const l=ls[0];h+='<div class="tt-cell full'+(i===ri&&d===D.today?" now":"")+'" data-r="'+i+'" data-d="'+d+'" style="'+st+'"><b>'+esc(l.subject)+'</b>'+(l.professor?'<small>'+esc(l.professor)+'</small>':"")+(ls.length>1?'<span class="more">+'+(ls.length-1)+' more</span>':"")+'</div>';}
-      else if(D.staff)h+='<div class="tt-cell staff" data-r="'+i+'" data-d="'+d+'" title="Book a lesson" style="'+st+'"></div>';
-    }));
-    h+='<div class="tt-hint">'+(D.staff?"Click a + to book a lesson. Click a booked lesson to see or remove it.":"Click a lesson for details.")+'</div>';
+    let h='<div class="tt-head"><div>TIME</div><div>PERIOD</div>'+DAYS.map((d,j)=>'<div'+(j===ci?' class="today"':'')+'>'+DAYNAME[d].slice(0,3).toUpperCase()+(j===ci?'<span class="tt-badge">TODAY</span>':'')+'</div>').join("")+'</div>';
+    D.rows.forEach((r,i)=>{
+      h+='<div class="tt-row k-'+kind(r[2])+(i===ri?' now':'')+'"><div class="tt-time"><span>'+hhmm(r[0])+'</span>'+(i===ri?'<span class="tt-nowtag">NOW</span>':'')+'</div><div class="tt-label">'+(/lights out/i.test(r[2])?MOON:'')+'<span>'+esc(r[2])+'</span></div>';
+      DAYS.forEach((d,j)=>{
+        const ls=(D.lessons||[]).filter(l=>l.days.includes(d)&&inRow(l,r)), td=j===ci?" today":"";
+        if(ls.length){const l=ls[0];h+='<div class="tt-cell full'+td+(i===ri&&d===D.today?" now":"")+'" data-r="'+i+'" data-d="'+d+'"><b>'+esc(l.subject)+'</b>'+(l.professor?'<small>'+esc(l.professor)+'</small>':"")+(ls.length>1?'<span class="more">+'+(ls.length-1)+' more</span>':"")+'</div>';}
+        else if(D.staff)h+='<div class="tt-cell staff'+td+'" data-r="'+i+'" data-d="'+d+'" title="Book a lesson"></div>';
+        else h+='<div class="tt-empty'+td+'"></div>';
+      });
+      h+='</div>';
+    });
+    h+='<div class="tt-foot"><span>'+(D.staff?"Click a + to book a lesson. Click a booked lesson to see or remove it.":"Click a lesson for details.")+'</span><span>All sessions are open for RP &middot; Fill each day with classes, training and events</span></div>';
     inn.innerHTML=h; pop=null;
   }
   function closePop(){if(pop){pop.remove();pop=null;}}
@@ -2287,12 +2300,11 @@ callEvent("radial:ready", null);
   const request=()=>call("tt:request");
   window.addEventListener("tt:data",ev=>{try{D=typeof ev.detail==="string"?JSON.parse(ev.detail):ev.detail;}catch(_){return;}const keep=pop&&pop.querySelector("input");if(!keep)render();});
   window.addEventListener("menu:data",request);
-  document.addEventListener("click",e=>{if(e.target.closest('[data-am-sub="schedule"],[data-am-tab="student"]'))setTimeout(()=>{request();fit();},30);});
+  document.addEventListener("click",e=>{if(e.target.closest('[data-am-sub="schedule"],[data-am-tab="student"]'))setTimeout(request,30);});
   setInterval(()=>{if(sched.classList.contains("active")&&!(pop&&pop.querySelector("input")))request();},60000);
-  setTimeout(fit,100);
 })();
 </script>
-<!-- /TIMETABLE_UI_V1 -->
+<!-- /TIMETABLE_UI_V2 -->
 
 <!-- OWLPOST_UI_V1 -->
 <style>
