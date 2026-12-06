@@ -104,3 +104,16 @@ try {
 } catch (error) {
     console.log("[academy-admin] Spawn/animagus link error: " + error);
 }
+
+// ===== APPARITION_ADMIN_V1: link the Admin Menu to academy-apparition =====
+try {
+    if (adminView) {
+        Web.on(adminView, "academy:admin:apparition:list", () => Events.emitServer("academy:apparition:admin-list", {}));
+        Web.on(adminView, "academy:admin:apparition:set", (raw) => {
+            const d = adminParse(raw);
+            Events.emitServer("academy:apparition:admin-set", { account: String(d.account || "").slice(0, 64), allowed: d.allowed === true });
+        });
+        Events.on("academy:apparition:admin-state", (raw) => Web.emit(adminView, "academy:admin:apparition:state", adminParse(raw)));
+        Events.on("academy:apparition:admin-result", (raw) => Web.emit(adminView, "academy:admin:apparition:result", adminParse(raw)));
+    }
+} catch (error) { console.log("[academy-admin] Apparition link error: " + error); }

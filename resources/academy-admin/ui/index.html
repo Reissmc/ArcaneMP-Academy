@@ -157,12 +157,12 @@ function renderEditor() {
   $("wlBtn").classList.toggle("go", !!wl.pending.length);
   if (view === "bans") { renderBans(); return; }
   if (view === "whitelist") { renderWhitelist(); return; }
-  if (tab === "mod") renderMod(); else renderRoles();
+  if (tab === "mod") renderMod(); else if (tab === "app") renderApparition(); else renderRoles();
   const p = player(selected); if (!p) return;
   const bar = document.createElement("div"); bar.className = "tabs";
-  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")]].forEach(([id, label]) => {
+  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")], ["app", "APPARITION"]].forEach(([id, label]) => {
     const b = document.createElement("button"); b.className = "tab" + (tab === id ? " on" : ""); b.textContent = label;
-    b.onclick = () => { tab = id; renderEditor(); }; bar.appendChild(b);
+    b.onclick = () => { tab = id; if (id === "app") send("academy:admin:apparition:list"); renderEditor(); }; bar.appendChild(b);
   });
   $("editor").prepend(bar);
 }
@@ -336,6 +336,38 @@ function renderRoles() {
   });
   ed.append(h3, grid);
 }
+
+// ===== APPARITION_ADMIN_V1: Apparition on/off switch per player =====
+let appState = {}, appBusy = false;
+function renderApparition() {
+  const ed = $("editor"); ed.innerHTML = "";
+  const p = player(selected);
+  if (!p) { ed.innerHTML = '<div class="pick">Choose a player on the left.</div>'; return; }
+  const on = appState[p.account] === true;
+  const h3 = document.createElement("h3"); h3.textContent = "APPARITION";
+  const grid = document.createElement("div"); grid.className = "grid";
+  grid.append(chip("Can Apparate", on, false, appBusy, () => {
+    if (appBusy) return;
+    appBusy = true; setStatus("Working…");
+    send("academy:admin:apparition:set", { account: p.account, allowed: !on });
+    setTimeout(() => { if (appBusy) { appBusy = false; setStatus("No answer from the server.", "bad"); renderEditor(); } }, 4000);
+    renderEditor();
+  }));
+  const note = document.createElement("div"); note.className = "empty";
+  note.textContent = (p.name || p.account) + " " + (on ? "can" : "cannot") + " use the Apparition menu (Z). Apparition is taught in Year 6. This switch saves straight away; you do not need to press Apply.";
+  ed.append(h3, grid, note);
+}
+window.addEventListener("academy:admin:apparition:state", e => {
+  appState = (e.detail || {}).players || {};
+  if (tab === "app" && view === "player") renderEditor();
+});
+window.addEventListener("academy:admin:apparition:result", e => {
+  const r = e.detail || {}; appBusy = false;
+  if (r.ok && r.account) appState[r.account] = r.allowed === true;
+  setStatus(r.message || (r.ok ? "Saved." : "Something went wrong."), r.ok ? "ok" : "bad");
+  if (tab === "app" && view === "player") renderEditor();
+});
+setInterval(() => { if (tab === "app" && view === "player" && selected) send("academy:admin:apparition:list"); }, 5000);
 
 $("q").addEventListener("input", renderPlayers);
 $("close").onclick = () => send("academy:admin:close");

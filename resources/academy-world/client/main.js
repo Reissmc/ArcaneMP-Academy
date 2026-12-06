@@ -44,3 +44,34 @@
         }
     }, 1000);
 })();
+
+// ===== FIELDGUIDE_DIAG_V1 (read-only, temporary) =====
+(function () {
+    let tries = 0;
+    const rep = (s) => { try { Events.emitServer("academy:world:pages", { text: "DIAG " + String(s).slice(0, 3400) }); } catch (_) {} };
+    const timer = setInterval(() => {
+        tries++;
+        let ready = false;
+        try { ready = FieldGuide.ready(); } catch (_) { clearInterval(timer); return; }
+        if (!ready) { if (tries > 180) clearInterval(timer); return; }
+        clearInterval(timer);
+        setTimeout(() => {
+            try {
+                const s = FieldGuide.snapshot();
+                const pg = s.pages || {};
+                rep("top=" + Object.keys(s).join(",") + " pages=" + Object.keys(pg).map(k => k + ":" + (Array.isArray(pg[k]) ? pg[k].length : typeof pg[k])).join(","));
+                const cats = {};
+                for (const c of (s.collections || [])) {
+                    const k = String(c.category);
+                    if (!cats[k]) cats[k] = { n: 0, states: {}, sample: c.id, fields: Object.keys(c).join("/") };
+                    cats[k].n++; cats[k].states[c.state] = (cats[k].states[c.state] || 0) + 1;
+                }
+                rep("categories=" + JSON.stringify(cats));
+                const j = JSON.stringify(s), hits = [], re = /demiguise|flying/gi; let m;
+                while ((m = re.exec(j)) && hits.length < 6) hits.push(j.slice(Math.max(0, m.index - 60), m.index + 90));
+                rep("hits=" + hits.length + " " + hits.join(" || "));
+                rep("beaconSample=" + JSON.stringify((pg.beacons || []).slice(0, 3)));
+            } catch (e) { rep("error: " + e); }
+        }, 8000);
+    }, 1000);
+})();
