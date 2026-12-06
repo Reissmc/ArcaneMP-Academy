@@ -214,6 +214,7 @@ td select, td input { padding: 7px 10px; font-size: 15px; }
     <nav>
       <button class="nav-btn active" data-page="dashboard"><i>✧</i>DASHBOARD</button>
       <button class="nav-btn staff-only" data-page="timetable"><i>▦</i>TIMETABLE</button>
+      <button class="nav-btn staff-only" data-page="curriculum"><i>✎</i>CURRICULUM</button>
       <button class="nav-btn staff-only" data-page="teaching"><i>✦</i>CLASSES &amp; SPELLS</button>
       <button class="nav-btn staff-only" data-page="students"><i>☉</i>STUDENTS</button>
       <button class="nav-btn staff-only" data-page="points"><i>★</i>HOUSE POINTS</button>
@@ -293,6 +294,13 @@ td select, td input { padding: 7px 10px; font-size: 15px; }
       </section>
 
       <!-- STAFF -->
+      <!-- CURRICULUM_V1 -->
+      <section class="page" id="page-curriculum">
+        <div class="page-head"><div><h1>Curriculum</h1><p>Your reusable classes. Write a class once, then book it on the timetable whenever you like.</p></div><button class="btn primary" id="cc-new">NEW CLASS</button></div>
+        <div class="card" style="margin-bottom:14px"><div class="row"><input id="cc-search" placeholder="Search your classes…" style="max-width:320px"><select id="cc-subj" style="max-width:260px"><option value="">All subjects</option></select></div></div>
+        <div id="cc-list"></div>
+      </section>
+
       <section class="page" id="page-staff">
         <div class="page-head"><div><h1>Staff &amp; Roles</h1><p>Permission levels control the staff office. Occupation is what players see in their Academy menu.</p></div></div>
         <div class="card" style="margin-bottom:14px">
@@ -460,7 +468,7 @@ function renderWeek() {
 
 function lessonDetail(id) {
   const l = T.lessons.find(x => x.id === id); if (!l) return;
-  openModal(`<h2>${esc(l.subject)}</h2><div class="sub">${esc(l.description || "No description.")}</div>
+  openModal(`<h2>${esc(l.subject)}</h2>${ccLessonHead(l)}<div class="sub">${esc(l.description || "No description.")}</div>${ccLessonMat(l)}
     <div class="detail-grid">
       <div><small>WHEN</small>${l.days.map(d => SHORT[d]).join(", ")} · ${hhmm(l.startMinute)} – ${hhmm(l.startMinute + l.duration)}</div>
       <div><small>WHERE</small>${esc(l.room)}</div>
@@ -488,6 +496,7 @@ function lessonForm(l) {
   let dur = l ? l.duration : 60;
   openModal(`<h2>${l ? "Edit lesson" : "New lesson"}</h2><div class="sub">${l ? "Changes apply immediately for everyone." : "It will appear on everyone's timetable and be announced on Discord."}</div>
     <div class="form2">
+      <div class="field" style="grid-column:1/-1"><label class="f">SAVED CLASS FROM YOUR CURRICULUM (OPTIONAL)</label><select id="lf-class"><option value="">${l ? "Keep the current lesson material" : "Write my own"}</option>${(CC.classes || []).map(c => `<option value="${esc(c.id)}">${esc(c.subject + " · " + c.title)}</option>`).join("")}</select></div>
       <div class="field"><label class="f">SUBJECT</label><input id="lf-subject" list="dl-subjects" maxlength="60" placeholder="e.g. Charms" value="${esc(l ? l.subject : "")}"></div>
       <div class="field"><label class="f">CLASSROOM</label><input id="lf-room" list="dl-rooms" maxlength="60" placeholder="e.g. Charms Classroom" value="${esc(l ? l.room : "")}"></div>
       <div class="field"><label class="f">START TIME (GAME CLOCK)</label><input id="lf-start" type="time" value="${l ? hhmm(l.startMinute) : "09:00"}"></div>
@@ -505,9 +514,10 @@ function lessonForm(l) {
   document.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { const d = Number(b.dataset.day); days.has(d) ? days.delete(d) : days.add(d); syncDays(); });
   $("lf-dur").oninput = syncDur; $("lf-desc").oninput = syncCount; syncDur(); syncDays(); syncCount();
   $("lf-cancel").onclick = closeModal;
+  $("lf-class").onchange = () => { const c = (CC.classes || []).find(x => x.id === $("lf-class").value); if (c) { $("lf-subject").value = c.subject; $("lf-desc").value = (c.description || "").slice(0, 160); syncCount(); } };
   $("lf-save").onclick = () => {
     const data = { id: l ? l.id : "", subject: $("lf-subject").value.trim(), room: $("lf-room").value.trim(), start: $("lf-start").value,
-      duration: Number($("lf-dur").value), days: [...days], description: $("lf-desc").value };
+      duration: Number($("lf-dur").value), days: [...days], description: $("lf-desc").value, classId: ($("lf-class") || {}).value || "" };
     if (!data.subject || !data.room) return toast("Add a subject and a classroom.");
     if (!/^\d\d:\d\d$/.test(data.start)) return toast("Choose a start time.");
     if (!(data.duration >= 15 && data.duration <= 180)) return toast("Duration must be between 15 and 180 minutes.");
@@ -822,6 +832,127 @@ nav{padding-bottom:40px}.nav-foot{padding-left:22px}
 })();
 </script>
 <!-- /PROFESSOR_STYLE_V2 -->
+<script>
+var CC = { classes: [], subjects: [], manager: false, materials: {} };
+
+window.ccLessonHead = function (l) {
+  const m = (CC.materials || {})[l.id];
+  return m && m.title ? `<div class="sub" style="font-weight:700">${esc(m.title)}</div>` : "";
+};
+
+window.ccLessonMat = function (l) {
+  const m = (CC.materials || {})[l.id];
+  if (!m) return "";
+  const cur = (CC.classes || []).find(c => c.id === m.classId);
+  const note = !cur ? "The original class was deleted. This lesson keeps its saved copy."
+    : (cur.version || 1) > (m.classVersion || 1) ? "This class was edited after the lesson was booked. The lesson still uses the earlier saved copy. Edit the lesson and choose the class again to update it." : "";
+  const block = (label, t) => t ? `<div class="field"><label class="f">${label}</label><div style="white-space:pre-wrap">${esc(t)}</div></div>` : "";
+  const ex = m.exam && m.exam.enabled ? `<div class="hint">End-of-lesson exam: ${m.exam.questions.length} questions · pass mark ${m.exam.passMark}%</div>` : "";
+  return `<div class="card" style="margin:12px 0">${note ? `<div class="hint" style="margin-bottom:8px">${esc(note)}</div>` : ""}${block("READINGS", m.readings)}${block("LESSON CONTENT", m.content)}${block("RESOURCES", m.resources)}${ex}</div>`;
+};
+
+(function () {
+  const yrs = c => { const y = c.years || []; return y.length === 7 ? "1-7" : y.join(", "); };
+  const has = t => (t || "").trim() ? 1 : 0;
+
+  function card(c) {
+    const ex = c.exam && c.exam.enabled ? ` · EXAM ${c.exam.questions.length} Q` : "";
+    const parts = [has(c.readings) ? "readings" : "", has(c.content) ? "lesson content" : "", has(c.resources) ? "resources" : ""].filter(Boolean).join(", ") || "no material yet";
+    return `<div class="card" style="margin-bottom:12px;border-left:3px solid ${colour(c.subject)}"><h3>${esc(c.subject.toUpperCase())} <span class="count">YEARS ${esc(yrs(c))}${ex}</span></h3>
+      <div style="font-size:18px;font-weight:600">${esc(c.title)}</div>
+      <div class="hint" style="margin:6px 0">${esc(c.description || "No description.")}</div>
+      <div class="hint">Includes: ${esc(parts)}${CC.manager && c.ownerName ? " · by " + esc(c.ownerName) : ""}</div>
+      <div class="row" style="margin-top:10px"><button class="btn" data-cc-edit="${esc(c.id)}">EDIT</button><button class="btn" data-cc-del="${esc(c.id)}">DELETE</button></div></div>`;
+  }
+
+  function drawSubjects() {
+    const cur = $("cc-subj").value;
+    $("cc-subj").innerHTML = '<option value="">All subjects</option>' + [...new Set((CC.classes || []).map(c => c.subject))].sort().map(s => `<option ${s === cur ? "selected" : ""}>${esc(s)}</option>`).join("");
+  }
+
+  function drawList() {
+    const q = $("cc-search").value.toLowerCase(), sub = $("cc-subj").value;
+    const shown = (CC.classes || []).filter(c => (!sub || c.subject === sub) && (!q || (c.title + " " + c.description + " " + c.subject).toLowerCase().includes(q)))
+      .sort((a, b) => a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title));
+    $("cc-list").innerHTML = shown.length ? shown.map(card).join("")
+      : '<div class="card"><div class="hint">' + ((CC.classes || []).length ? "No classes match." : "You have no classes yet. Press NEW CLASS to write your first one.") + "</div></div>";
+    document.querySelectorAll("[data-cc-edit]").forEach(b => b.onclick = () => form((CC.classes || []).find(c => c.id === b.dataset.ccEdit)));
+    document.querySelectorAll("[data-cc-del]").forEach(b => b.onclick = async () => {
+      const c = (CC.classes || []).find(x => x.id === b.dataset.ccDel);
+      if (c && await confirmBox("Delete " + c.title + "?", "Lessons already booked from this class keep their saved material.", "DELETE", true)) emit("academy:management:cclass:delete", { id: c.id });
+    });
+  }
+
+  function form(c) {
+    c = c || {};
+    const subs = CC.subjects || [];
+    if (!subs.length) return toast("You have not been given a subject role yet. Ask an administrator to assign one.");
+    const years = new Set(c.years && c.years.length ? c.years : [1, 2, 3, 4, 5, 6, 7]);
+    let pass = c.exam && c.exam.passMark != null ? c.exam.passMark : 60;
+    let qs = ((c.exam && c.exam.questions) || []).map(q => ({ q: q.q, o: [0, 1, 2, 3].map(i => q.options[i] || ""), a: q.answer }));
+    openModal(`<h2>${c.id ? "Edit class" : "New class"}</h2><div class="sub">Saved to your curriculum. Book it on the timetable for any year, any time.</div>
+      <div class="form2">
+        <div class="field"><label class="f">SUBJECT</label><select id="cf-subject">${subs.map(s => `<option ${s === c.subject ? "selected" : ""}>${esc(s)}</option>`).join("")}</select></div>
+        <div class="field"><label class="f">CLASS TITLE</label><input id="cf-title" maxlength="80" placeholder="e.g. Introduction to Levitation" value="${esc(c.title)}"></div>
+      </div>
+      <div class="field"><label class="f">DESCRIPTION</label><textarea id="cf-desc" maxlength="400" placeholder="What is this class about?">${esc(c.description)}</textarea></div>
+      <div class="field"><label class="f">YEARS THIS CLASS IS FOR</label><div class="daypick">${[1, 2, 3, 4, 5, 6, 7].map(y => `<button data-cy="${y}">Y${y}</button>`).join("")}</div></div>
+      <div class="field"><label class="f">READINGS</label><textarea id="cf-read" maxlength="6000" placeholder="Books, chapters or passages students should read">${esc(c.readings)}</textarea></div>
+      <div class="field"><label class="f">LESSON CONTENT</label><textarea id="cf-content" maxlength="12000" style="min-height:180px" placeholder="What you will teach, step by step">${esc(c.content)}</textarea></div>
+      <div class="field"><label class="f">OTHER RESOURCES</label><textarea id="cf-res" maxlength="3000" placeholder="Links, props, ingredients, handouts">${esc(c.resources)}</textarea></div>
+      <div class="field"><label class="f"><input type="checkbox" id="cf-exam" ${c.exam && c.exam.enabled ? "checked" : ""}> END-OF-LESSON EXAM</label><div id="cf-exbox"></div></div>
+      <div class="foot"><button class="btn" id="cf-cancel">CANCEL</button><button class="btn primary" id="cf-save">${c.id ? "SAVE CHANGES" : "SAVE CLASS"}</button></div>`, true);
+
+    const syncY = () => document.querySelectorAll("[data-cy]").forEach(b => b.classList.toggle("on", years.has(Number(b.dataset.cy))));
+    document.querySelectorAll("[data-cy]").forEach(b => b.onclick = () => { const y = Number(b.dataset.cy); years.has(y) ? years.delete(y) : years.add(y); syncY(); });
+    syncY();
+
+    const drawEx = () => {
+      const box = $("cf-exbox");
+      if (!$("cf-exam").checked) { box.innerHTML = '<div class="hint">Off. Turn it on to add multiple-choice questions for the end of the lesson.</div>'; return; }
+      box.innerHTML = `<div class="row" style="margin-bottom:8px"><span class="hint">PASS MARK %</span><input id="cf-pass" type="number" min="0" max="100" value="${esc(pass)}" style="max-width:90px"></div>` +
+        qs.map((q, i) => `<div class="card" style="margin-bottom:8px"><input data-q="${i}" maxlength="300" placeholder="Question ${i + 1}" value="${esc(q.q)}">` +
+          [0, 1, 2, 3].map(j => `<div class="row" style="margin-top:6px"><input type="radio" name="qa${i}" data-a="${i}" value="${j}" ${q.a === j ? "checked" : ""} style="max-width:24px"><input data-o="${i}-${j}" maxlength="150" placeholder="Option ${j + 1}${j < 2 ? "" : " (optional)"}" value="${esc(q.o[j])}"></div>`).join("") +
+          `<div style="margin-top:8px"><button class="btn" data-qdel="${i}">REMOVE QUESTION</button></div></div>`).join("") +
+        `<button class="btn" id="cf-addq">ADD QUESTION</button><div class="hint" style="margin-top:6px">Tick the circle next to each correct answer. The exam is saved with the class.</div>`;
+      box.querySelectorAll("[data-q]").forEach(el => el.oninput = () => { qs[+el.dataset.q].q = el.value; });
+      box.querySelectorAll("[data-o]").forEach(el => el.oninput = () => { const p = el.dataset.o.split("-").map(Number); qs[p[0]].o[p[1]] = el.value; });
+      box.querySelectorAll("[data-a]").forEach(el => el.onchange = () => { qs[+el.dataset.a].a = Number(el.value); });
+      box.querySelectorAll("[data-qdel]").forEach(el => el.onclick = () => { qs.splice(+el.dataset.qdel, 1); drawEx(); });
+      $("cf-addq").onclick = () => { if (qs.length >= 20) return toast("Up to 20 questions."); qs.push({ q: "", o: ["", "", "", ""], a: 0 }); drawEx(); };
+      $("cf-pass").oninput = () => { pass = Number($("cf-pass").value); };
+    };
+    $("cf-exam").onchange = drawEx;
+    drawEx();
+
+    $("cf-cancel").onclick = closeModal;
+    $("cf-save").onclick = () => {
+      const title = $("cf-title").value.trim();
+      if (!title) return toast("Give the class a title.");
+      if (!years.size) return toast("Pick at least one year.");
+      let exam = { enabled: false, passMark: 60, questions: [] };
+      if ($("cf-exam").checked) {
+        const ser = qs.map(q => { const keep = []; q.o.forEach((t, j) => { if (t.trim()) keep.push(j); }); return { q: q.q.trim(), options: keep.map(j => q.o[j].trim()), answer: keep.indexOf(q.a) }; });
+        if (!ser.length || ser.some(q => !q.q || q.options.length < 2 || q.answer < 0)) return toast("Each exam question needs text, at least two options and a ticked correct answer.");
+        exam = { enabled: true, passMark: Math.max(0, Math.min(100, Number(pass) || 0)), questions: ser };
+      }
+      emit("academy:management:cclass:save", { id: c.id || "", subject: $("cf-subject").value, title, description: $("cf-desc").value,
+        readings: $("cf-read").value, content: $("cf-content").value, resources: $("cf-res").value, years: [...years].sort(), exam });
+      closeModal();
+    };
+  }
+
+  window.addEventListener("academy:curriculum:data", e => {
+    CC = Object.assign({ classes: [], subjects: [], manager: false, materials: {} }, e.detail || {});
+    drawSubjects(); drawList();
+  });
+  $("cc-new").onclick = () => form(null);
+  $("cc-search").oninput = drawList;
+  $("cc-subj").onchange = drawList;
+  document.querySelectorAll('[data-page="curriculum"],[data-page="timetable"]').forEach(b => b.addEventListener("click", () => emit("academy:management:cclass:request", {})));
+  drawList();
+})();
+</script>
 
 <!-- FIXSELECT_V1: the game can't draw normal dropdown lists, so every <select> gets a themed one that works in-game -->
 <style>

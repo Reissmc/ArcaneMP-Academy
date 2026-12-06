@@ -508,6 +508,10 @@ Events.onClient("academy:management:lesson:create", (player, raw) => {
         return;
     }
     item.subject = canonSubject(item.subject) || item.subject;
+    if (data.classId && !ccAttach(player, item, data.classId)) {
+        send(player, "academy:notice", { message: "You cannot use that curriculum class." });
+        return;
+    }
     item.id = "lesson-" + Date.now() + "-" + Math.floor(Math.random() * 10000);
     item.professor = characterName(player);
     item.professorAccount = nickname(player);
@@ -540,6 +544,15 @@ Events.onClient("academy:management:lesson:edit", (player, raw) => {
         return;
     }
     item.subject = canonSubject(item.subject) || item.subject;
+    if (data.classId) {
+        if (!ccAttach(player, item, data.classId)) {
+            send(player, "academy:notice", { message: "You cannot use that curriculum class." });
+            return;
+        }
+    } else if (existing.material && existing.material.subject && existing.material.subject !== item.subject) {
+        send(player, "academy:notice", { message: "This lesson uses saved " + existing.material.subject + " material. Keep the subject, or choose a " + item.subject + " class." });
+        return;
+    }
     Object.assign(existing, item);
     save(LESSONS_FILE, lessons);
     send(player, "academy:notice", { message: "Lesson updated successfully." });
@@ -568,6 +581,112 @@ Events.onClient("academy:management:lesson:delete", async (player, raw) => {
     send(player, "academy:notice", { message: "Lesson cancelled." + discordNotice });
     sendSchedule(player);
     if (canManage(player)) sendTeachingData(player);
+});
+
+// CURRICULUM_V1: reusable classes written by professors. A booking keeps its own saved copy of the class,
+// so editing or deleting a class later never changes lessons that are already on the timetable.
+const CCLASSES_FILE = path.join(DATA, "curriculum-classes.json");
+let cclasses = load(CCLASSES_FILE, []);
+if (!Array.isArray(cclasses)) cclasses = [];
+const ccStr = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, n);
+const ccNote = (player, message) => send(player, "academy:notice", { message });
+const ccManager = player => isManager(player) || adminRolesOf(key(nickname(player))).some(r => ADMIN_STAFF.includes(r));
+
+function ccClean(data) {
+    const subject = canonSubject(data.subject);
+    const title = ccStr(data.title, 80).trim();
+    if (!subject || !title) return null;
+    let years = (Array.isArray(data.years) ? data.years : []).map(Number).filter(y => Number.isInteger(y) && y >= 1 && y <= 7);
+    years = [...new Set(years)].sort((a, b) => a - b);
+    if (!years.length) years = [1, 2, 3, 4, 5, 6, 7];
+    const ex = data.exam && typeof data.exam === "object" ? data.exam : {};
+    const questions = (Array.isArray(ex.questions) ? ex.questions : []).slice(0, 20).map(q => {
+        q = q || {};
+        const options = (Array.isArray(q.options) ? q.options : []).map(o => ccStr(o, 150).trim()).filter(Boolean).slice(0, 4);
+        return { q: ccStr(q.q, 300).trim(), options, answer: Number(q.answer) };
+    }).filter(q => q.q && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length);
+    const pm = Number(ex.passMark);
+    return {
+        subject, title, years,
+        description: ccStr(data.description, 400).trim(),
+        readings: ccStr(data.readings, 6000),
+        content: ccStr(data.content, 12000),
+        resources: ccStr(data.resources, 3000),
+        exam: { enabled: !!ex.enabled && questions.length > 0, passMark: Number.isFinite(pm) ? Math.max(0, Math.min(100, pm)) : 60, questions }
+    };
+}
+
+function ccSnapshot(c) {
+    return { classId: c.id, classVersion: c.version || 1, subject: c.subject, title: c.title, description: c.description,
+        readings: c.readings, content: c.content, resources: c.resources, exam: c.exam, years: c.years, snapshotAt: new Date().toISOString() };
+}
+
+function ccOwn(player, c) {
+    return !!c && (isManager(player) || key(c.owner) === key(nickname(player)));
+}
+
+// Copies a class onto a lesson (title + saved material). Returns false if this player may not use that class.
+function ccAttach(player, item, classId) {
+    const c = cclasses.find(x => x.id === String(classId));
+    if (!ccOwn(player, c) || !canBookSubject(player, c.subject)) return false;
+    item.subject = c.subject;
+    item.title = c.title;
+    item.material = ccSnapshot(c);
+    setTimeout(() => { try { ccSend(player); } catch (_) {} }, 300);
+    return true;
+}
+
+function ccSend(player) {
+    if (!canManage(player)) return;
+    const acct = key(nickname(player));
+    const manager = ccManager(player);
+    const materials = {};
+    lessons.forEach(l => { if (l && l.material && canEditLesson(player, l)) materials[l.id] = l.material; });
+    send(player, "academy:curriculum:data", {
+        classes: cclasses.filter(c => manager || key(c.owner) === acct),
+        subjects: manager ? SUBJECT_LIST : taughtSubjects(player),
+        manager,
+        materials
+    });
+}
+
+Events.onClient("academy:management:cclass:request", player => {
+    try { ccSend(player); } catch (e) { console.error("[academy-management] curriculum request error:", e); }
+});
+
+Events.onClient("academy:management:cclass:save", (player, raw) => {
+    const data = read(raw);
+    if (!data || !canManage(player)) return;
+    const item = ccClean(data);
+    if (!item) { ccNote(player, "Choose a subject and give the class a title."); return; }
+    if (!canBookSubject(player, item.subject)) { ccNote(player, "You can only create classes for the subject(s) you teach."); return; }
+    const acct = key(nickname(player));
+    const now = new Date().toISOString();
+    if (data.id) {
+        const c = cclasses.find(x => x.id === String(data.id));
+        if (!ccOwn(player, c)) { ccNote(player, "You cannot edit that class."); return; }
+        Object.assign(c, item, { version: (c.version || 1) + 1, updatedAt: now });
+    } else {
+        if (cclasses.filter(c => key(c.owner) === acct).length >= 200) { ccNote(player, "You have reached the limit of 200 classes."); return; }
+        cclasses.push(Object.assign({
+            id: "cc-" + Date.now() + "-" + Math.floor(Math.random() * 10000),
+            owner: acct, ownerName: characterName(player), version: 1, createdAt: now, updatedAt: now
+        }, item));
+    }
+    save(CCLASSES_FILE, cclasses);
+    ccNote(player, "Class saved. Lessons already booked keep their saved material.");
+    ccSend(player);
+});
+
+Events.onClient("academy:management:cclass:delete", (player, raw) => {
+    const data = read(raw);
+    if (!data || !data.id || !canManage(player)) return;
+    const c = cclasses.find(x => x.id === String(data.id));
+    if (!ccOwn(player, c)) { ccNote(player, "You cannot delete that class."); return; }
+    cclasses = cclasses.filter(x => x.id !== c.id);
+    save(CCLASSES_FILE, cclasses);
+    ccNote(player, "Class deleted. Lessons already booked from it keep their saved material.");
+    ccSend(player);
 });
 
 Events.onClient("academy:management:role:set", (player, raw) => {

@@ -2269,13 +2269,19 @@ callEvent("radial:ready", null);
   }
   function closePop(){if(pop){pop.remove();pop=null;}}
   function stopKeys(el){el.querySelectorAll("input").forEach(t=>t.addEventListener("keydown",ev=>{if(ev.key!=="Escape")ev.stopPropagation();if(ev.key==="Enter"){const b=el.querySelector(".gold");b&&b.click();}}));}
+  function matBlock(ls){
+    return ls.map(l=>{
+      const m=(D.materials||{})[l.id]; if(!l.title&&!m) return "";
+      return '<div class="entry"><b>'+esc(l.title||l.subject)+'</b>'+(m?'<i>'+esc((m.readings||"").slice(0,300))+'</i><i>'+esc((m.content||"").slice(0,500))+'</i>'+(m.exam&&m.exam.enabled?'<i>End-of-lesson exam: '+m.exam.questions.length+' questions</i>':""):"")+'</div>';
+    }).join("");
+  }
   function openCell(i,d){
     closePop(); const r=D.rows[i], ls=(D.lessons||[]).filter(l=>l.days.includes(d)&&inRow(l,r));
     pop=document.createElement("div");pop.className="tt-pop";
     const when=DAYNAME[d]+" · "+hhmm(r[0])+" · "+r[2];
     if(ls.length&&!pop.dataset.add){
       pop.innerHTML='<h3>'+esc(r[2].toUpperCase())+'</h3><div class="sub">'+esc(when)+'</div>'+ls.map((l,k)=>'<div class="entry">'+(D.staff?'<button class="red" data-rm="'+k+'">Remove</button>':"")+'<b>'+esc(l.subject)+'</b><i>'+esc([l.professor,l.room,hhmm(l.start)+" – "+hhmm((l.start+l.duration)%1440)].filter(Boolean).join(" · "))+'</i>'+(l.description?'<i>'+esc(l.description)+'</i>':"")+'</div>').join("")+
-        '<div class="btns">'+(D.staff?'<button class="gold" id="ttAdd">Book another</button>':"")+'<button id="ttClose">Close</button></div>';
+        matBlock(ls)+'<div class="btns">'+(D.staff?'<button class="gold" id="ttAdd">Book another</button>':"")+'<button id="ttClose">Close</button></div>';
       inn.appendChild(pop);
       pop.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const l=ls[+b.dataset.rm];call("tt:remove",{start:r[0],day:d,subject:l.subject});closePop();});
       const a=pop.querySelector("#ttAdd");if(a)a.onclick=()=>{closePop();editor(i,d);};
@@ -2286,6 +2292,7 @@ callEvent("radial:ready", null);
   function editor(i,d){
     const r=D.rows[i];pop=document.createElement("div");pop.className="tt-pop";
     pop.innerHTML='<h3>BOOK A LESSON</h3><div class="sub">'+esc(DAYNAME[d]+" · "+hhmm(r[0])+" · "+r[2])+'</div>'+
+      '<label>SAVED CLASS (OPTIONAL)</label><select id="ttC" style="width:100%;height:46px;font:inherit;color:#e6dac0;background:#1a1208;border:1px solid #8a6d3b"><option value="">Write my own</option>'+(D.classes||[]).map(c=>'<option value="'+esc(c.id)+'">'+esc(c.subject+" · "+c.title)+'</option>').join("")+'</select>'+
       '<label>SUBJECT</label><input id="ttS" maxlength="60" placeholder="e.g. Charms"><div class="tt-chips">'+(D.mySubjects||SUBJECTS).map(s=>'<span>'+esc(s)+'</span>').join("")+'</div>'+
       '<label>ROOM (OPTIONAL)</label><input id="ttR" maxlength="60" placeholder="e.g. Charms Classroom">'+
       '<label>NOTE (OPTIONAL)</label><input id="ttN" maxlength="200" placeholder="e.g. Bring your wand. Years 1 to 3.">'+
@@ -2293,7 +2300,8 @@ callEvent("radial:ready", null);
     inn.appendChild(pop);stopKeys(pop);
     pop.querySelectorAll(".tt-chips span").forEach(c=>c.onclick=()=>{pop.querySelector("#ttS").value=c.textContent;});
     pop.querySelector("#ttOk").onclick=()=>{const s=pop.querySelector("#ttS").value.trim();if(!s){pop.querySelector("#ttS").focus();return;}
-      call("tt:save",{start:r[0],day:d,subject:s,room:pop.querySelector("#ttR").value,description:pop.querySelector("#ttN").value});closePop();};
+      call("tt:save",{start:r[0],day:d,subject:s,room:pop.querySelector("#ttR").value,description:pop.querySelector("#ttN").value,classId:pop.querySelector("#ttC").value});closePop();};
+    const cs=pop.querySelector("#ttC");cs.onchange=()=>{const c=(D.classes||[]).find(x=>x.id===cs.value);if(c){pop.querySelector("#ttS").value=c.subject;pop.querySelector("#ttN").value=(c.title||"").slice(0,200);}};
     pop.querySelector("#ttX").onclick=closePop;setTimeout(()=>{const f=pop&&pop.querySelector("#ttS");f&&f.focus();},50);
   }
   inn.addEventListener("click",e=>{if(e.target.closest(".tt-pop"))return;const c=e.target.closest(".tt-cell");if(c)openCell(+c.dataset.r,+c.dataset.d);else closePop();});

@@ -111,6 +111,8 @@ function lessons() {
         let professor = String(l.professor || "");
         if (professor && !/\s/.test(professor)) professor = characterName(professor.toLowerCase(), professor);
         return {
+            id: String(l.id || ""),
+            title: String(l.title || ""),
             subject: String(l.subject || "Lesson"),
             room: String(l.room || ""),
             professor,
@@ -283,10 +285,40 @@ function ttCanBook(p, subject) {
     const s = TT_SUBJECTS.find(x => x.toLowerCase() === String(subject || "").trim().toLowerCase());
     return !!s && mine.includes(s);
 }
+// CURRICULUM_V1: classes written in the F7 Curriculum page. A booking keeps its own saved copy of the class.
+function ttCcFile() { return findFile(path.join("academy-ui", "data", "curriculum-classes.json")) || path.join(__dirname, "..", "..", "academy-ui", "data", "curriculum-classes.json"); }
+function ttCcAll() { const l = readJson(ttCcFile(), []); return Array.isArray(l) ? l : []; }
+function ttMyClasses(p) {
+    if (!ttIsStaff(p)) return [];
+    const acc = String(account(p)).toLowerCase(), mine = ttMySubjects(p);
+    return ttCcAll().filter(c => (mine === null || String(c.owner || "").toLowerCase() === acc) && ttCanBook(p, c.subject))
+        .map(c => ({ id: c.id, subject: c.subject, title: c.title }));
+}
+function ttClassFor(p, id, subject) {
+    if (!id) return null;
+    const c = ttCcAll().find(x => x.id === String(id));
+    if (!c || String(c.subject).toLowerCase() !== String(subject).toLowerCase()) return null;
+    return ttMyClasses(p).some(x => x.id === c.id) ? c : null;
+}
+function ttSnapshot(c) {
+    return { classId: c.id, classVersion: c.version || 1, subject: c.subject, title: c.title, description: c.description,
+        readings: c.readings, content: c.content, resources: c.resources, exam: c.exam, years: c.years, snapshotAt: new Date().toISOString() };
+}
+function ttMaterials(p) {
+    const out = {};
+    if (!ttIsStaff(p)) return out;
+    const acc = String(account(p)).toLowerCase(), mgr = ttMySubjects(p) === null;
+    ttRaw().forEach(l => {
+        if (!l || !l.material) return;
+        const who = [l.owner, l.professorAccount, l.createdBy, l.professor].map(x => String(x || "").toLowerCase());
+        if (mgr || who.includes(acc)) out[l.id] = l.material;
+    });
+    return out;
+}
 function ttFile() { return findFile(path.join("academy-ui", "data", "lessons.json")) || path.join(__dirname, "..", "..", "academy-ui", "data", "lessons.json"); }
 function ttRaw() { const l = readJson(ttFile(), []); return Array.isArray(l) ? l : []; }
 function ttSend(p) {
-    try { p.emit("academy:timetable:data", JSON.stringify({ staff: ttIsStaff(p), mySubjects: ttMySubjects(p), today: gameWeekday(), now: (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0), rows: TT_ROWS, lessons: lessons() })); } catch (_) {}
+    try { p.emit("academy:timetable:data", JSON.stringify({ staff: ttIsStaff(p), mySubjects: ttMySubjects(p), classes: ttMyClasses(p), materials: ttMaterials(p), today: gameWeekday(), now: (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0), rows: TT_ROWS, lessons: lessons() })); } catch (_) {}
 }
 const ttAll = () => { try { (PlayerManager.getAll() || []).forEach(ttSend); } catch (_) {} };
 const ttParse = (raw) => { if (raw && typeof raw === "object") return raw; try { return JSON.parse(raw); } catch (_) { return {}; } };
@@ -298,7 +330,9 @@ Events.onClient("academy:timetable:save", (p, raw) => {
     if (!row || !(day >= 0 && day <= 6) || !subject) return;
     if (!ttCanBook(p, subject)) { notify(p, "You can only book lessons for the subject(s) you teach."); console.warn("[academy-menu] Blocked booking of " + subject + " by " + p.nickname); return; }
     const list = ttRaw();
-    list.push({ id: "tt" + Date.now().toString(36), subject, room: ttClean(d.room, 60), professor: p.nickname, description: ttClean(d.description, 200),
+    const cls = ttClassFor(p, d.classId, subject);
+    if (d.classId && !cls) { notify(p, "That curriculum class is not available for this subject."); return; }
+    list.push({ id: "tt" + Date.now().toString(36), subject, ...(cls ? { title: cls.title, material: ttSnapshot(cls) } : {}), room: ttClean(d.room, 60), professor: p.nickname, description: ttClean(d.description || (cls ? cls.description : ""), 200),
         startMinute: row[0], duration: (row[1] > row[0] ? row[1] : 1440) - row[0], days: [day], createdBy: p.nickname, createdAt: new Date().toISOString() });
     writeJson(ttFile(), list);
     try { Events.emit("academy:lessons:changed"); } catch (_) {}

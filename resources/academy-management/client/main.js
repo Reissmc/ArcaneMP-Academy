@@ -70,6 +70,24 @@ try {
     Web.on(managementView, "academy:management:lesson:edit", data =>
         Events.emitServer("academy:management:lesson:edit", data));
 
+    Web.on(managementView, "academy:management:cclass:request", () =>
+        Events.emitServer("academy:management:cclass:request", {}));
+
+    Web.on(managementView, "academy:management:cclass:save", data =>
+        Events.emitServer("academy:management:cclass:save", data));
+
+    Web.on(managementView, "academy:management:cclass:delete", data =>
+        Events.emitServer("academy:management:cclass:delete", data));
+
+    Events.on("academy:curriculum:data", raw => {
+        try {
+            const data = typeof raw === "string" ? JSON.parse(raw) : raw;
+            Web.emit(managementView, "academy:curriculum:data", data);
+        } catch (error) {
+            console.log("[academy-management] Curriculum data error: " + error);
+        }
+    });
+
     Web.on(managementView, "academy:management:lesson:delete", data =>
         Events.emitServer("academy:management:lesson:delete", data));
 
