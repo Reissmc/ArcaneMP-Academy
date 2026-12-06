@@ -844,6 +844,66 @@
   ],
   "history": [
    {
+    "at": 1796589923613,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589923613,
+    "text": "Staff set the animal to Stag",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589877175,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589877175,
+    "text": "Staff set the animal to Cat",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589875519,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589875519,
+    "text": "Staff set the animal to Owl",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589851270,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589851270,
+    "text": "Staff set the animal to Cat",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589793214,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589793214,
+    "text": "Staff set the animal to Owl",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589789911,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1796589789911,
+    "text": "Staff set the animal to Bear",
+    "by": "Aurellian Vance"
+   },
+   {
     "at": 1796589685101,
     "text": "Stage complete: Completion",
     "by": "Alister Vance"
@@ -921,11 +981,11 @@
   ],
   "animal": {
    "name": "Stag",
-   "at": 1796589685101,
+   "at": 1796589923613,
    "how": "staff"
   },
   "quiz": null,
   "completed": true,
-  "last": 1796589685101
+  "last": 1796589923613
  }
 }
