@@ -420,9 +420,6 @@
     "sortingProfile": 0.0625,
     "hunger": 0,
     "look": {
-      "faceGear": "GA_Face_008",
-      "facialHair": "M_Facial_PhineasBlack",
-      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_014",
@@ -431,22 +428,18 @@
       "gender": "male",
       "hood": false,
       "house": "Gryffindor",
-      "name": {
-        "first": "Aurellian",
-        "last": "Vance"
-      },
       "presets": {
         "browColour": "EyebrowColorMale007",
-        "browShape": "EyebrowMale010",
-        "eyeColour": "EyeColorMale013",
-        "faceShape": "FaceMale007",
-        "hairColour": "PevieHCMale05",
-        "hairStyle": "HairMale008",
-        "marking0": "MarkingMale000m",
-        "marking1": "MarkingMale001b",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
+        "marking0": "MarkingMale000d",
+        "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale002"
+        "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
       "version": 7,
