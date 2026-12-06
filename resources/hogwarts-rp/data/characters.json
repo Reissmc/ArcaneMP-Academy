@@ -15,7 +15,7 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Slytherin",
       "name": {
         "first": "Daemon",
         "last": "Hawthorn"
@@ -34,7 +34,6 @@
         "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
