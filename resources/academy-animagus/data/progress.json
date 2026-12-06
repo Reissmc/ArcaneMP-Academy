@@ -645,6 +645,21 @@
   ],
   "history": [
    {
+    "at": 1796537157944,
+    "text": "Stage complete: Completion",
+    "by": "Cornelius Blackthorne"
+   },
+   {
+    "at": 1796537157944,
+    "text": "Staff set the animal to Badger",
+    "by": "Cornelius Blackthorne"
+   },
+   {
+    "at": 1796537146679,
+    "text": "Staff completed the whole process (Badger)",
+    "by": "Cornelius Blackthorne"
+   },
+   {
     "at": 1795910368083,
     "text": "Staff completed the whole process (Badger)",
     "by": "reiss1892"
@@ -682,12 +697,12 @@
   ],
   "animal": {
    "name": "Badger",
-   "at": 1795910368083,
+   "at": 1796537157944,
    "how": "staff"
   },
   "quiz": null,
   "completed": true,
-  "last": 1795910368083
+  "last": 1796537157944
  },
  "aurellian vance": {
   "name": "Aurellian Vance",
