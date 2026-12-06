@@ -439,3 +439,11 @@ try {
     Events.on("academy:owl:unread", (payload) => { try { Web.emit(radialView, "owl:unread", payload); } catch (_) {} });
 } catch (error) { console.log("[academy-radial] owl post bridge failed: " + error); }
 // ===== /OWLPOST_BRIDGE_V1 =====
+
+
+// ===== CURRICULUM_BRIDGE_V1: ESC > Student > Curriculum talks to academy-classwork =====
+try {
+    Web.on(radialView, "curr:request", () => { try { Events.emitServer("academy:curriculum:request", {}); } catch (_) {} });
+    Events.on("academy:curriculum:mine", (payload) => { try { Web.emit(radialView, "curr:mine", payload); } catch (_) {} });
+} catch (error) { console.log("[academy-radial] curriculum bridge failed: " + error); }
+// ===== /CURRICULUM_BRIDGE_V1 =====

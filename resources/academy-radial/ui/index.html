@@ -2343,6 +2343,82 @@ callEvent("radial:ready", null);
 })();
 </script>
 
+
+<!-- CURRICULUM_TAB_V1 -->
+<style>
+.cu-prog { padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.cu-prog b { font-family: 'Cinzel', Georgia, serif; font-size: 28px; color: #ead49b; }
+.cu-track { height: 14px; border: 1px solid rgba(198,164,94,.3); border-radius: 3px; background: rgba(0,0,0,.3); overflow: hidden; }
+.cu-fill { height: 100%; background: linear-gradient(90deg, #8a6d2f, #c6a45e, #ead49b); transition: width .6s ease; }
+.cu-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cu-chip { padding: 4px 12px; border: 1px solid rgba(198,164,94,.3); border-radius: 14px; font-size: 14px; color: #b9a780; }
+.cu-chip.full { color: #9fe0b3; border-color: rgba(159,224,179,.5); }
+.cu-h { margin-top: 14px; }
+.cu-row.done .s { color: #9fe0b3; }
+</style>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const send = (name, payload) => { if (typeof callEvent === "function") callEvent(name, payload); };
+  let mine = null;
+
+  function render() {
+    const box = $("amSubjects");
+    if (!box || !mine || !mine.isStudent) return;
+    const yrs = $("amYears"), note = $("amCurrNote");
+    if (yrs) yrs.style.display = "none";
+    if (note) note.textContent = "Year " + mine.year + " curriculum. A class is ticked off when your professor marks you present.";
+    const nodes = [];
+
+    const prog = el("div", "am-card cu-prog");
+    prog.append(el("div", "am-eyebrow", "Overall progress"));
+    prog.append(el("b", "", mine.done + " of " + mine.total + " classes (" + mine.percent + "%)"));
+    const track = el("div", "cu-track"), fill = el("div", "cu-fill");
+    fill.style.width = mine.percent + "%";
+    track.append(fill); prog.append(track);
+    const chips = el("div", "cu-chips");
+    (mine.subjects || []).forEach(s => chips.append(el("span", "cu-chip" + (s.total && s.done === s.total ? " full" : ""), s.subject + " " + s.done + "/" + s.total)));
+    if (chips.childNodes.length) prog.append(chips);
+    nodes.push(prog);
+
+    if (!mine.classes.length) {
+      nodes.push(el("div", "am-empty am-card", "Your professors haven't published any classes for Year " + mine.year + " yet."));
+    } else {
+      let last = null;
+      mine.classes.forEach(c => {
+        if (c.subject !== last) { last = c.subject; nodes.push(el("div", "am-eyebrow cu-h", c.subject)); }
+        const row = el("div", "am-subject am-card cu-row" + (c.completed ? " done" : ""));
+        row.append(el("div", "s", (c.completed ? "\u2714 " : "\u25CB ") + c.title));
+        if (c.completed) row.append(el("span", "am-badge done", "COMPLETED"));
+        else if (c.retake) row.append(el("span", "am-badge now", "RETAKE"));
+        else row.append(el("span", "am-badge elective", "TO ATTEND"));
+        row.append(el("div", "m", c.description || "No description."));
+        nodes.push(row);
+      });
+    }
+
+    if ((mine.grades || []).length) {
+      nodes.push(el("div", "am-eyebrow cu-h", "Your grades"));
+      mine.grades.forEach(g => {
+        const row = el("div", "am-subject am-card");
+        row.append(el("div", "s", g.classTitle || g.subject));
+        row.append(el("span", "am-badge core", g.grade + " \u00B7 " + g.gradeName));
+        row.append(el("div", "m", [g.subject, g.score != null ? "Test: " + g.score + "%" : "", g.comment].filter(Boolean).join(" \u00B7 ")));
+        nodes.push(row);
+      });
+    }
+    box.replaceChildren(...nodes);
+  }
+
+  window.addEventListener("curr:mine", (ev) => {
+    try { mine = typeof ev.detail === "string" ? JSON.parse(ev.detail) : ev.detail; } catch (_) { return; }
+    render();
+  });
+  window.addEventListener("menu:data", () => send("curr:request", "{}"));
+  window.addEventListener("pause:show", () => send("curr:request", "{}"));
+})();
+</script>
 </body>
 </html>
 <!-- TAB_WHEEL_V2 -->
