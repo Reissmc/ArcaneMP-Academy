@@ -11,12 +11,12 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_110",
-        "GA_Outfit_072"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Slytherin",
+      "house": "Unaffiliated",
       "name": {
         "first": "Cornelius",
         "last": "Blackthorne"
@@ -170,6 +170,7 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
+      "scale": 1.0399999618530273,
       "version": 7,
       "voice": {
         "pitch": 0,
