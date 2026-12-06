@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 890
+  "xp": 860
  },
  "startedcoast": {
   "xp": 115
@@ -41,13 +41,13 @@
  "ale_c99": {
   "xp": 30
  },
- "reiss1892#slot1": {
-  "xp": 860
- },
  "mortica_#slot1": {
   "xp": 290
  },
  "talktome2352#slot2": {
   "xp": 190
+ },
+ "reiss1892#slot2": {
+  "xp": 890
  }
 }
