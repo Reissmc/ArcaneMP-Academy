@@ -3,24 +3,19 @@
   "warnings": {
     "startedcoast": [
       {
-        "reason": "Why was the guitar teacher arrested? For fingering a minor.",
+        "reason": "What do you call the useless piece of skin on a dick? The man.",
         "by": "talktome2352",
-        "at": "2026-12-06T22:16:44.715Z"
+        "at": "2026-12-06T22:22:50.254Z"
       },
       {
-        "reason": "BEAT IT",
+        "reason": "What does one saggy boob say to the other saggy boob? If we don’t get some support, people will think we’re nuts.",
         "by": "talktome2352",
-        "at": "2026-12-06T22:16:30.028Z"
+        "at": "2026-12-06T22:22:21.804Z"
       },
       {
-        "reason": "What does the sign on an out-of-business brothel say?",
+        "reason": "What do a penis and a Rubik’s Cubes have in common? The more you play with it, the harder it gets.",
         "by": "talktome2352",
-        "at": "2026-12-06T22:16:17.602Z"
-      },
-      {
-        "reason": "JOHNSONS VILLIAN ARK",
-        "by": "talktome2352",
-        "at": "2026-12-06T22:15:27.593Z"
+        "at": "2026-12-06T22:21:46.622Z"
       }
     ]
   },
@@ -510,6 +505,73 @@
     }
   },
   "log": [
+    {
+      "at": "2026-12-06T22:22:50.254Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What do you call the useless piece of skin on a dick? The man."
+    },
+    {
+      "at": "2026-12-06T22:22:21.804Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What does one saggy boob say to the other saggy boob? If we don’t get some support, people will think we’re nuts."
+    },
+    {
+      "at": "2026-12-06T22:21:46.622Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What do a penis and a Rubik’s Cubes have in common? The more you play with it, the harder it gets."
+    },
+    {
+      "at": "2026-12-06T22:21:32.214Z",
+      "action": "clearwarns",
+      "target": "startedcoast",
+      "by": "talktome2352"
+    },
+    {
+      "at": "2026-12-06T22:21:05.279Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "Why does Santa Claus have such a big sack? He only comes once a year."
+    },
+    {
+      "at": "2026-12-06T22:20:14.233Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What’s the difference between a pregnant woman and a lightbulb? You can unscrew a lightbulb."
+    },
+    {
+      "at": "2026-12-06T22:19:28.686Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What’s the best part about sex with 28-year-olds? There are twenty of them."
+    },
+    {
+      "at": "2026-12-06T22:18:23.798Z",
+      "action": "clearwarns",
+      "target": "startedcoast",
+      "by": "talktome2352"
+    },
+    {
+      "at": "2026-12-06T22:17:49.167Z",
+      "action": "warn",
+      "target": "startedcoast",
+      "by": "talktome2352",
+      "reason": "What do the Mafia and pussies have in common? One slip of the tongue, and you’re in deep shit."
+    },
+    {
+      "at": "2026-12-06T22:17:35.866Z",
+      "action": "clearwarns",
+      "target": "startedcoast",
+      "by": "talktome2352"
+    },
     {
       "at": "2026-12-06T22:16:44.715Z",
       "action": "warn",
