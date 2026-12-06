@@ -36,7 +36,7 @@
   "xp": 20
  },
  "talktome2352": {
-  "xp": 255
+  "xp": 995
  },
  "ale_c99": {
   "xp": 30
@@ -47,7 +47,10 @@
  "mortica_#slot1": {
   "xp": 290
  },
- "talktome2352#slot1": {
-  "xp": 980
+ "talktome2352#slot2": {
+  "xp": 255
+ },
+ ".maleficarum": {
+  "xp": 15
  }
 }
