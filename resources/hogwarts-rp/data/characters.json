@@ -99,9 +99,11 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_Hidden",
-        "GA_Neck_Hidden",
-        "GA_Outfit_088"
+        "GA_Back_098",
+        "GA_Hand_041",
+        "GA_Head_075",
+        "GA_Neck_032",
+        "GA_Outfit_083"
       ],
       "gender": "female",
       "hood": false,
@@ -147,6 +149,9 @@
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_Hidden",
+        "GA_Face_009",
+        "GA_Head_Hidden",
+        "GA_Neck_Hidden",
         "GA_Outfit_081"
       ],
       "gender": "male",
@@ -420,18 +425,21 @@
     "hunger": 0,
     "look": {
       "faceGear": "GA_Face_008",
-      "facialHair": "M_Facial_PhineasBlack",
+      "facialHair": "M_Facial_zBase_FullBeard",
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_110",
+        "GA_Back_112",
+        "GA_Face_041",
+        "GA_Hand_012",
+        "GA_Head_Hidden",
         "GA_Outfit_109"
       ],
       "gender": "male",
       "hood": false,
       "house": "Gryffindor",
       "name": {
-        "first": "Aurellian",
+        "first": "Alister",
         "last": "Vance"
       },
       "presets": {
@@ -440,7 +448,7 @@
         "eyeColour": "EyeColorMale013",
         "faceShape": "FaceMale007",
         "hairColour": "PevieHCMale05",
-        "hairStyle": "HairMale008",
+        "hairStyle": "HairMale009",
         "marking0": "MarkingMale000m",
         "marking1": "MarkingMale001b",
         "marking2": "MarkingMale002a",
@@ -448,6 +456,7 @@
         "skin": "SkinColorMale002"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,

@@ -131,13 +131,21 @@
       "Spell_Alohomora",
       "Spell_Alohomora_L2",
       "Spell_Alohomora_L3",
+      "Spell_Transformation",
+      "Spell_Oppugno",
       "Spell_ArrestoMomentum",
+      "Spell_AvadaKedavra",
       "Spell_Expulso",
       "Spell_Confringo",
+      "Spell_Crucio",
+      "Spell_Conjuration",
       "Spell_Depulso",
       "Spell_Descendo",
       "Spell_Diffindo",
+      "Spell_Disillusionment",
+      "Spell_Vanishment",
       "Spell_Expelliarmus",
+      "Spell_FiendFyre",
       "Spell_Flipendo",
       "Spell_Glacius",
       "Spell_Imperius",
@@ -148,9 +156,8 @@
       "Spell_Protego",
       "Spell_Reparo",
       "Spell_Revelio",
-      "Spell_Wingardium",
-      "Spell_AvadaKedavra",
-      "Spell_Crucio"
+      "Spell_TransformationOverland",
+      "Spell_Wingardium"
     ],
     "mortica_": [
       "Spell_Accio",
@@ -1671,26 +1678,18 @@
       "2": []
     },
     "talktome2352": {
-      "2": [
+      "1": [
         "Spell_Accio",
         "Spell_Alohomora",
         "Spell_Alohomora_L2",
         "Spell_Alohomora_L3",
-        "Spell_Transformation",
-        "Spell_Oppugno",
         "Spell_ArrestoMomentum",
-        "Spell_AvadaKedavra",
         "Spell_Expulso",
         "Spell_Confringo",
-        "Spell_Crucio",
-        "Spell_Conjuration",
         "Spell_Depulso",
         "Spell_Descendo",
         "Spell_Diffindo",
-        "Spell_Disillusionment",
-        "Spell_Vanishment",
         "Spell_Expelliarmus",
-        "Spell_FiendFyre",
         "Spell_Flipendo",
         "Spell_Glacius",
         "Spell_Imperius",
@@ -1701,8 +1700,9 @@
         "Spell_Protego",
         "Spell_Reparo",
         "Spell_Revelio",
-        "Spell_TransformationOverland",
-        "Spell_Wingardium"
+        "Spell_Wingardium",
+        "Spell_AvadaKedavra",
+        "Spell_Crucio"
       ]
     },
     "startedcoast": {

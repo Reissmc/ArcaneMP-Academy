@@ -1,21 +1,24 @@
 {
-  "first": "Aurellian",
+  "first": "Alister",
   "last": "Vance",
-  "age": 38,
+  "age": 35,
   "look": {
     "faceGear": "GA_Face_008",
-    "facialHair": "M_Facial_PhineasBlack",
+    "facialHair": "M_Facial_zBase_FullBeard",
     "facialHairColor": "#1c1410",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_014",
-      "GA_Outfit_002"
+      "GA_Back_113",
+      "GA_Hand_038",
+      "GA_Head_Hidden",
+      "GA_Neck_066",
+      "GA_Outfit_Hidden"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Ravenclaw",
+    "house": "Gryffindor",
     "name": {
-      "first": "Aurellian",
+      "first": "Alister",
       "last": "Vance"
     },
     "presets": {
@@ -24,7 +27,7 @@
       "eyeColour": "EyeColorMale013",
       "faceShape": "FaceMale007",
       "hairColour": "PevieHCMale05",
-      "hairStyle": "HairMale008",
+      "hairStyle": "HairMale009",
       "marking0": "MarkingMale000m",
       "marking1": "MarkingMale001b",
       "marking2": "MarkingMale002a",
@@ -36,7 +39,8 @@
     "voice": {
       "pitch": 0,
       "tone": 0
-    }
+    },
+    "wandStyle": "T004_M00_H002_M00"
   },
   "sorting": {
     "personality": {
@@ -45,22 +49,22 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": "Ravenclaw",
+    "house": "Gryffindor",
     "ceremonyCompleted": true,
-    "assignedAt": "2026-11-29T00:11:46.974Z",
+    "assignedAt": "2026-11-29T00:20:46.910Z",
     "formerStudent": true,
-    "completedAt": "2026-12-06T16:13:23.480Z"
+    "completedAt": "2026-11-29T00:20:46.912Z"
   },
   "hunger": 0,
-  "createdAt": "2026-11-29T00:11:46.974Z",
+  "createdAt": "2026-11-29T00:20:46.910Z",
   "occupation": "Professor",
   "backstory": "",
   "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 389677.75,
-    "y": -516968.25,
-    "z": -82571,
-    "yaw": 145.45707460242554
+    "x": 395220.75,
+    "y": -518232,
+    "z": -79991.25,
+    "yaw": 126.09963547569241
   }
 }
