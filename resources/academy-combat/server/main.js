@@ -95,10 +95,37 @@ function canCurse(player) {
         return /auror/i.test(typeof occ === "string" ? occ : (occ && (occ.name || occ.occupation)) || "");
     } catch (_) { return false; }
 }
+// CLASS_DUEL_V1: no dueling in or against a class whose professor has switched dueling off (state written by academy-classwork)
+let classDuelBans = [], classDuelAt = 0;
+const classDuelNote = new Map();
+function classNoDuel(p) {
+    if (!p || !p.position) return false;
+    const now = Date.now();
+    if (now - classDuelAt > 1500) {
+        classDuelAt = now;
+        classDuelBans = readJson(path.join(__dirname, "..", "..", "academy-classwork", "data", "duelstate.json"), []);
+        if (!Array.isArray(classDuelBans)) classDuelBans = [];
+    }
+    if (!classDuelBans.length) return false;
+    const me = key(p.nickname);
+    for (const b of classDuelBans) {
+        if (me === b.prof) return true;
+        const prof = online().find(x => key(x.nickname) === b.prof);
+        if (!prof || !prof.position) continue;
+        const o = prof.position, q = p.position;
+        if (Math.hypot(o.x - q.x, o.y - q.y, o.z - q.z) <= (Number(b.radius) || 2500)) return true;
+    }
+    return false;
+}
 Pvp.setPolicy((hit) => {
     const a = byId(hit.casterId), v = byId(hit.victimId);
     if (!a || !v) return false;
     if (zoneAt(a.position) || zoneAt(v.position)) return false;   // no fighting in safe zones
+    if (classNoDuel(a) || classNoDuel(v)) {   // CLASS_DUEL_V1
+        const t = Date.now();
+        if (t - (classDuelNote.get(a.id) || 0) > 3000) { classDuelNote.set(a.id, t); try { say(a, "Dueling is switched off in this class."); } catch (_) {} }
+        return false;
+    }
     if (!cfg.curses && isCurseHit(hit) && !canCurse(a)) return false;   // only Aurors (and staff) unless /pvp curses on
     if (isCurseHit(hit) && !curseReady(a)) return false;   // CURSE_COOLDOWN_V1
     return undefined;
