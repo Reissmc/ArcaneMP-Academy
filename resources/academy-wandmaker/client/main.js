@@ -30,8 +30,46 @@
   }, 150);
   Key.bind("f", () => { if (cur && view === null) Events.emitServer("academy:wandmaker:open", { where: cur }); });
 
+  // WAND_LIVE_V1: camera close-up on the wand hand while the crafting table is open
+  let camState = null;
+  function camApply(first) {
+    const s = camState; if (!s) return;
+    let p = null; try { p = LocalPlayer.getPosition(); } catch (e) {} if (!p) return;
+    const R = Math.PI / 180, y = s.yaw * R, F = { x: Math.cos(y), y: Math.sin(y) }, Rt = { x: Math.cos(y + Math.PI / 2), y: Math.sin(y + Math.PI / 2) };
+    const hand = { x: p.x + F.x * s.hf + Rt.x * s.hr, y: p.y + F.y * s.hf + Rt.y * s.hr, z: p.z + s.hz };
+    const a = (s.yaw + 150 + s.orbit) * R, el = s.pitch * R;
+    const cp = { x: hand.x + Math.cos(a) * Math.cos(el) * s.dist, y: hand.y + Math.sin(a) * Math.cos(el) * s.dist, z: hand.z + Math.sin(el) * s.dist };
+    const ly = Math.atan2(hand.y - cp.y, hand.x - cp.x), sh = s.dist * 0.36;
+    const tgt = { x: hand.x + Math.cos(ly + Math.PI / 2) * sh, y: hand.y + Math.sin(ly + Math.PI / 2) * sh, z: hand.z };
+    const dx = tgt.x - cp.x, dy = tgt.y - cp.y, dz = tgt.z - cp.z;
+    const rot = { pitch: Math.atan2(dz, Math.hypot(dx, dy)) / R, yaw: Math.atan2(dy, dx) / R, roll: 0 };
+    try { Camera.activate({ position: cp, rotation: rot, lens: { fov: 40 } }, { duration: first ? 0.7 : 0.12, curve: "easeInOut" }); }
+    catch (e) { try { Camera.activate({ position: cp, rotation: rot }, { duration: first ? 0.7 : 0.12 }); } catch (e2) {} }
+  }
+  function cam(c) {
+    c = parse(c) || {};
+    if (c.on === true) {
+      if (camState) return;
+      let yaw = 0; try { yaw = Camera.capture().rotation.yaw; } catch (e) {}
+      camState = { yaw, orbit: 0, pitch: 10, dist: 70, hf: 20, hr: 20, hz: -10 };
+      try { LocalPlayer.setRotation(yaw, { camera: false }); } catch (e) {}
+      setTimeout(() => camApply(true), 150); return;
+    }
+    if (c.on === false) { camEnd(); return; }
+    if (!camState) return;
+    if (c.dx) camState.orbit += c.dx * 0.4;
+    if (c.dy) camState.pitch = Math.max(-40, Math.min(70, camState.pitch + c.dy * 0.25));
+    if (c.zoom) camState.dist = Math.max(25, Math.min(220, camState.dist * (c.zoom > 0 ? 1.12 : 0.89)));
+    camApply(false);
+  }
+  function camEnd() {
+    if (!camState) return; camState = null;
+    try { if (Camera.stop) Camera.stop(); } catch (e) {} try { Camera.clearLookAt(); } catch (e) {}
+    try { Camera.restore({ duration: 0.5 }); } catch (e) {}
+  }
   function close() {
     if (view === null) return;
+    camEnd();
     try { Web.destroyView(view); } catch (e) {}
     view = null; ready = false; shown = "";
     Events.emitServer("academy:wandmaker:closed", { mode });
@@ -46,6 +84,7 @@
     Web.on(v, "wm:ready", () => { ready = true; if (queued) { Web.emit(v, "wm:data", queued); queued = null; } });
     Web.on(v, "wm:buy", (c) => Events.emitServer("academy:wandmaker:buy", { id: c && c.id }));
     Web.on(v, "wm:try", (c) => Events.emitServer("academy:wandmaker:try", c || {}));
+    Web.on(v, "wm:cam", (c) => cam(c));   // WAND_LIVE_V1
     Web.on(v, "wm:craft", (c) => Events.emitServer("academy:wandmaker:craft", c || {}));
     Web.on(v, "wm:manage", (c) => Events.emitServer("academy:wandmaker:manage", Object.assign({ from: mode }, c || {})));
     Web.on(v, "wm:close", () => close());

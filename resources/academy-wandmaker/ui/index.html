@@ -53,6 +53,16 @@ input,select{font:inherit;font-size:16px;background:#0c1516;color:var(--ink);bor
 .counterlist{width:280px;border-left:1px solid rgba(201,163,90,.3);padding:14px 16px;overflow:auto}
 .ci{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(201,163,90,.12);font-size:14px}
 .ci button{font-size:12px;padding:3px 7px}
+
+/* WAND_LIVE_V1 */
+body.live{background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 34%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.8) 100%)!important;cursor:grab}
+body.live .win{left:auto;right:2.5vw;transform:translateY(-50%) scale(.84);transform-origin:right center}
+body.live .stage{height:auto;min-height:150px;background:rgba(0,0,0,.25)}
+.livehint{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px}
+.livehint b{font-size:19px;color:var(--acc2);font-weight:500;letter-spacing:.04em}
+.livehint span{font-size:13px;font-style:italic;color:var(--mute);line-height:1.4}
+.livehint .camb{display:flex;gap:5px;margin-top:4px}
+.livehint .camb button{padding:3px 9px;font-size:15px;min-width:32px}
 </style></head><body><div class="win">
 <div class="head"><div><h1 id="title">Wands</h1><div class="tag" id="tag"></div></div><div class="purse"><div class="coin"></div><span id="gal">0</span>&nbsp;Galleons</div></div>
 <div id="content" class="body"></div>
@@ -322,6 +332,42 @@ send("wm:ready",null);
     return '<canvas class="w3d" width="' + px * 2 + '" height="' + h * 2 + '" style="width:' + px + 'px;height:' + h + 'px;display:block;margin:0 auto" data-live="' + (big ? 1 : 0) + '" data-w="' + data + '"></canvas>';
   };
   try { wandSVG = window.wandSVG; } catch (_) {}
+})();
+</script>
+
+<script>/* WAND_LIVE_V1: at the crafting table, the preview is your real hand holding the real wand */
+(function () {
+  const base = window.wandSVG;
+  let t = null, last = "";
+  const isLive = () => document.body.classList.contains("live");
+  const HINT = '<div class="livehint"><b>&#9664; Your wand, live</b><span>Every change goes straight into your hand.<br>Drag the open space to look around it, scroll to zoom.</span>' +
+    '<div class="camb"><button data-cam="l" title="Turn left">&#10226;</button><button data-cam="in" title="Closer">+</button><button data-cam="out" title="Further">&minus;</button><button data-cam="r" title="Turn right">&#10227;</button><button data-cam="up" title="Higher">&#9650;</button><button data-cam="down" title="Lower">&#9660;</button></div></div>';
+  function liveTry(w) {
+    const c = { wood: w.wood, woodFinish: w.woodFinish, handle: w.handle, handleFinish: w.handleFinish };
+    const k = JSON.stringify(c); if (k === last) return; last = k;
+    clearTimeout(t); t = setTimeout(() => send("wm:try", c), 300);
+  }
+  window.wandSVG = function (w, W) { if (isLive() && W === 330) { liveTry(w); return HINT; } return base(w, W); };
+  try { wandSVG = window.wandSVG; } catch (_) {}
+  const _bench = bench, _counter = counter;
+  bench = function () { if (!isLive()) { document.body.classList.add("live"); last = ""; send("wm:cam", { on: true }); } return _bench.apply(this, arguments); };
+  counter = function () { if (isLive()) { document.body.classList.remove("live"); send("wm:cam", { on: false }); } return _counter.apply(this, arguments); };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-cam]"); if (!b || !isLive()) return;
+    const k = b.dataset.cam;
+    send("wm:cam", k === "l" ? { dx: -30 } : k === "r" ? { dx: 30 } : k === "in" ? { zoom: -1 } : k === "out" ? { zoom: 1 } : k === "up" ? { dy: 20 } : { dy: -20 });
+  });
+  // drag or scroll on the see-through part of the screen moves the camera
+  let drag = null, pend = { dx: 0, dy: 0 }, ptimer = null;
+  const open = (e) => e.target === document.body || e.target === document.documentElement;
+  document.addEventListener("mousedown", (e) => { if (isLive() && open(e)) { drag = [e.clientX, e.clientY]; e.preventDefault(); } });
+  window.addEventListener("mouseup", () => { drag = null; });
+  window.addEventListener("mousemove", (e) => {
+    if (!drag) return;
+    pend.dx += e.clientX - drag[0]; pend.dy += drag[1] - e.clientY; drag = [e.clientX, e.clientY];
+    if (!ptimer) ptimer = setTimeout(() => { ptimer = null; if (pend.dx || pend.dy) send("wm:cam", { dx: pend.dx, dy: pend.dy }); pend = { dx: 0, dy: 0 }; }, 60);
+  });
+  document.addEventListener("wheel", (e) => { if (isLive() && open(e)) send("wm:cam", { zoom: e.deltaY > 0 ? 1 : -1 }); }, { passive: true });
 })();
 </script>
 </body></html>
