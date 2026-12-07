@@ -54,15 +54,7 @@ input,select{font:inherit;font-size:16px;background:#0c1516;color:var(--ink);bor
 .ci{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(201,163,90,.12);font-size:14px}
 .ci button{font-size:12px;padding:3px 7px}
 
-/* WAND_LIVE_V1 */
-body.live{background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 34%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.8) 100%)!important;cursor:grab}
-body.live .win{left:auto;right:2.5vw;transform:translateY(-50%) scale(.84);transform-origin:right center}
-body.live .stage{height:auto;min-height:150px;background:rgba(0,0,0,.25)}
-.livehint{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px}
-.livehint b{font-size:19px;color:var(--acc2);font-weight:500;letter-spacing:.04em}
-.livehint span{font-size:13px;font-style:italic;color:var(--mute);line-height:1.4}
-.livehint .camb{display:flex;gap:5px;margin-top:4px}
-.livehint .camb button{padding:3px 9px;font-size:15px;min-width:32px}
+
 </style></head><body><div class="win">
 <div class="head"><div><h1 id="title">Wands</h1><div class="tag" id="tag"></div></div><div class="purse"><div class="coin"></div><span id="gal">0</span>&nbsp;Galleons</div></div>
 <div id="content" class="body"></div>
@@ -164,6 +156,9 @@ $("close").onclick=()=>send("wm:close",null);
 window.addEventListener("keydown",e=>{if(e.key==="Escape")send("wm:close",null);});
 send("wm:ready",null);
 </script>
+
+
+
 <script>/* WAND3D_V1: real-time 3D wands for the wand shop (one shared WebGL renderer, drawn into any number of canvases) */
 (function () {
   const OLD = window.wandSVG;
@@ -280,9 +275,9 @@ send("wm:ready",null);
     const W = target.width, H = target.height;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const g = build(w), asp = W / H, sc = 1.75;
+    const g = build(w), asp = W / H, sc = W >= 640 ? 2.15 : 1.75;
     const proj = [sc, 0, 0, 0, 0, sc * asp, 0, 0, 0, 0, -0.5, 0, 0, 0, 0, 1];
-    const model = mul(rotZ(tilt || 0.10), mul(rotY(0.18 * Math.sin(spin * 0.7)), rotX(spin)));
+    const model = mul(rotZ(tilt == null ? 0.04 : tilt), mul(rotY(0.18 * Math.sin(spin * 0.7)), rotX(spin)));
     gl.uniformMatrix4fv(loc.mvp, false, new Float32Array(mul(proj, model)));
     gl.uniformMatrix3fv(loc.nm, false, new Float32Array([model[0], model[1], model[2], model[4], model[5], model[6], model[8], model[9], model[10]]));
     const s = (w.wood || 0) | 0, wc = hex(STYLECOL[s % STYLECOL.length]);
@@ -304,14 +299,14 @@ send("wm:ready",null);
   function setup(c) {
     if (c.__w3d) return; c.__w3d = true;
     let w; try { w = JSON.parse(c.dataset.w); } catch (_) { return; }
-    const st = { w, spin: 0.35, tilt: 0.10, drag: null, idle: 0 };
+    const st = { w, spin: 0.35, tilt: 0.04, drag: null, idle: 0 };
     c.__st = st;
     if (!draw(c, w, st.spin, st.tilt)) { c.outerHTML = OLD ? OLD(w, c.width) : ""; return; }
     if (c.dataset.live === "1") {
       live.add(c); c.style.cursor = "grab";
       c.addEventListener("mousedown", e => { st.drag = [e.clientX, e.clientY, st.spin, st.tilt]; c.style.cursor = "grabbing"; e.preventDefault(); });
       window.addEventListener("mouseup", () => { st.drag = null; st.idle = performance.now(); c.style.cursor = "grab"; });
-      window.addEventListener("mousemove", e => { if (!st.drag) return; st.spin = st.drag[2] + (e.clientX - st.drag[0]) * 0.02 + (e.clientY - st.drag[1]) * 0.02; st.tilt = Math.max(-0.6, Math.min(0.6, st.drag[3] + (e.clientY - st.drag[1]) * 0.004)); });
+      window.addEventListener("mousemove", e => { if (!st.drag) return; st.spin = st.drag[2] + (e.clientX - st.drag[0]) * 0.02; /* drag left/right to turn it; it stays level */ });
     }
   }
   function tick(t) {
@@ -329,45 +324,9 @@ send("wm:ready",null);
     if (!init()) return OLD ? OLD(w, W) : "";
     const px = W || 300, big = px >= 320, h = Math.round(px * (big ? 0.42 : 0.2));
     const data = JSON.stringify({ wood: w.wood, handle: w.handle, length: w.length, woodFinish: w.woodFinish, handleFinish: w.handleFinish }).replace(/"/g, "&quot;");
-    return '<canvas class="w3d" width="' + px * 2 + '" height="' + h * 2 + '" style="width:' + px + 'px;height:' + h + 'px;display:block;margin:0 auto" data-live="' + (big ? 1 : 0) + '" data-w="' + data + '"></canvas>';
+    return '<canvas class="w3d" width="' + px * 2 + '" height="' + h * 2 + '" style="width:' + px + 'px!important;height:' + h + 'px!important;max-width:100%;display:block;margin:0 auto;transform:none!important" data-live="' + (big ? 1 : 0) + '" data-w="' + data + '"></canvas>';
   };
   try { wandSVG = window.wandSVG; } catch (_) {}
-})();
-</script>
-
-<script>/* WAND_LIVE_V1: at the crafting table, the preview is your real hand holding the real wand */
-(function () {
-  const base = window.wandSVG;
-  let t = null, last = "";
-  const isLive = () => document.body.classList.contains("live");
-  const HINT = '<div class="livehint"><b>&#9664; Your wand, live</b><span>Every change goes straight into your hand.<br>Drag the open space to look around it, scroll to zoom.</span>' +
-    '<div class="camb"><button data-cam="l" title="Turn left">&#10226;</button><button data-cam="in" title="Closer">+</button><button data-cam="out" title="Further">&minus;</button><button data-cam="r" title="Turn right">&#10227;</button><button data-cam="up" title="Higher">&#9650;</button><button data-cam="down" title="Lower">&#9660;</button></div></div>';
-  function liveTry(w) {
-    const c = { wood: w.wood, woodFinish: w.woodFinish, handle: w.handle, handleFinish: w.handleFinish };
-    const k = JSON.stringify(c); if (k === last) return; last = k;
-    clearTimeout(t); t = setTimeout(() => send("wm:try", c), 300);
-  }
-  window.wandSVG = function (w, W) { if (isLive() && W === 330) { liveTry(w); return HINT; } return base(w, W); };
-  try { wandSVG = window.wandSVG; } catch (_) {}
-  const _bench = bench, _counter = counter;
-  bench = function () { if (!isLive()) { document.body.classList.add("live"); last = ""; send("wm:cam", { on: true }); } return _bench.apply(this, arguments); };
-  counter = function () { if (isLive()) { document.body.classList.remove("live"); send("wm:cam", { on: false }); } return _counter.apply(this, arguments); };
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest("[data-cam]"); if (!b || !isLive()) return;
-    const k = b.dataset.cam;
-    send("wm:cam", k === "l" ? { dx: -30 } : k === "r" ? { dx: 30 } : k === "in" ? { zoom: -1 } : k === "out" ? { zoom: 1 } : k === "up" ? { dy: 20 } : { dy: -20 });
-  });
-  // drag or scroll on the see-through part of the screen moves the camera
-  let drag = null, pend = { dx: 0, dy: 0 }, ptimer = null;
-  const open = (e) => e.target === document.body || e.target === document.documentElement;
-  document.addEventListener("mousedown", (e) => { if (isLive() && open(e)) { drag = [e.clientX, e.clientY]; e.preventDefault(); } });
-  window.addEventListener("mouseup", () => { drag = null; });
-  window.addEventListener("mousemove", (e) => {
-    if (!drag) return;
-    pend.dx += e.clientX - drag[0]; pend.dy += drag[1] - e.clientY; drag = [e.clientX, e.clientY];
-    if (!ptimer) ptimer = setTimeout(() => { ptimer = null; if (pend.dx || pend.dy) send("wm:cam", { dx: pend.dx, dy: pend.dy }); pend = { dx: 0, dy: 0 }; }, 60);
-  });
-  document.addEventListener("wheel", (e) => { if (isLive() && open(e)) send("wm:cam", { zoom: e.deltaY > 0 ? 1 : -1 }); }, { passive: true });
 })();
 </script>
 </body></html>

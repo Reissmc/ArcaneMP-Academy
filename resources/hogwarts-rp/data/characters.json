@@ -176,8 +176,7 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T000_M00_H000_M00"
+      }
     },
     "createdAt": "2026-11-25T03:10:46.498Z",
     "migratedFrom": "academy-characters"
