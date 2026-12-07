@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 1120
+  "xp": 895
  },
  "startedcoast": {
   "xp": 130
@@ -41,9 +41,6 @@
  "ale_c99": {
   "xp": 30
  },
- "reiss1892#slot1": {
-  "xp": 895
- },
  ".maleficarum": {
   "xp": 145
  },
@@ -60,6 +57,9 @@
   "xp": 895
  },
  "reissm_ssc#slot2": {
+  "xp": 1120
+ },
+ "reiss1892#slot2": {
   "xp": 1120
  }
 }

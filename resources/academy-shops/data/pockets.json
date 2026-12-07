@@ -1,6 +1,5 @@
 {
- "reiss1892": {},
- "reiss1892#slot1": {
+ "reiss1892": {
   "ChocolateFrog": 0,
   "CauldronCake": 0
  },
@@ -17,5 +16,6 @@
   "ChocolateFrog": 0,
   "CauldronCake": 0
  },
- "reissm_ssc#slot2": {}
+ "reissm_ssc#slot2": {},
+ "reiss1892#slot2": {}
 }
