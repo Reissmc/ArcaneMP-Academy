@@ -689,7 +689,60 @@
       }
     }
   ],
-  "mortica_": [],
+  "mortica_": [
+    {
+      "itemId": "BroomWildFire",
+      "holder": "ActiveBroom",
+      "variation": "",
+      "count": 1,
+      "kind": "mount",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Quest_AM_WandMaterial",
+      "holder": "MissionItems",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Quest_DM_OllivanderWand",
+      "holder": "MissionItems",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Recipe_Wand14_Var2",
+      "holder": "RecipeInventory",
+      "variation": "",
+      "count": 1,
+      "kind": "item",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    }
+  ],
   "flamingdelta": [
     {
       "itemId": "Back_006_Common",
@@ -1588,245 +1641,10 @@
   "player": [],
   "jsbiggs87": [],
   "viking0355#slot2": [],
-  "talktome2352": [
-    {
-      "itemId": "Back_089_Epic",
-      "holder": "ActorBackpack",
-      "variation": "899b714d8a0e4b158d78a9137a182728",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Back_110_Legendary",
-      "holder": "CostumeStorage",
-      "variation": "519758b733a943319bc114467940aa0b",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": true,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Back_112_Legendary",
-      "holder": "CostumeStorage",
-      "variation": "55a333a353614f3b82ecb01b4b1eb958",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Face_039_Legendary",
-      "holder": "CostumeStorage",
-      "variation": "4d1ad0b318474d41988d5b802beaf047",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Face_041_Legendary",
-      "holder": "CostumeStorage",
-      "variation": "db622c7845444279afe9ec48db2dfe5f",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": true,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Face_Hidden",
-      "holder": "ActorBackpack",
-      "variation": "b05f0c89df5e43608de3df954fb941e1",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Hand_012_Common",
-      "holder": "ActorBackpack",
-      "variation": "c9351af9901242f3aec2ee2ae4d9024b",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": true,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Head_031_Basic",
-      "holder": "ActorBackpack",
-      "variation": "da8e877c49bf4239b0d0952a7956ea67",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    },
-    {
-      "itemId": "Head_Hidden",
-      "holder": "ActorBackpack",
-      "variation": "a997a53cc3474fb2905de226e6aeccd1",
-      "count": 1,
-      "kind": "gear",
-      "unique": true,
-      "identified": true,
-      "equipped": true,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": {
-        "level": 1,
-        "offense": 0,
-        "defense": 0,
-        "cooldown": 0,
-        "upgrades": 0,
-        "traits": []
-      }
-    }
-  ],
+  "talktome2352": [],
   "ale_c99": [],
   "theyswipe": [],
   ".maleficarum": [],
-  "mortica_#slot2": [
-    {
-      "itemId": "BroomWildFire",
-      "holder": "ActiveBroom",
-      "variation": "",
-      "count": 1,
-      "kind": "mount",
-      "unique": false,
-      "identified": false,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": null
-    },
-    {
-      "itemId": "Quest_AM_WandMaterial",
-      "holder": "MissionItems",
-      "variation": "",
-      "count": 1,
-      "kind": "item",
-      "unique": false,
-      "identified": false,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": null
-    },
-    {
-      "itemId": "Quest_DM_OllivanderWand",
-      "holder": "MissionItems",
-      "variation": "",
-      "count": 1,
-      "kind": "item",
-      "unique": false,
-      "identified": false,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": null
-    },
-    {
-      "itemId": "Recipe_Wand14_Var2",
-      "holder": "RecipeInventory",
-      "variation": "",
-      "count": 1,
-      "kind": "item",
-      "unique": false,
-      "identified": false,
-      "equipped": false,
-      "hoodUp": false,
-      "appearanceOverride": "",
-      "stats": null
-    }
-  ],
   "startedcoast#slot2": [
     {
       "itemId": "BroomWildFire",
@@ -2108,5 +1926,6 @@
         "traits": []
       }
     }
-  ]
+  ],
+  "mortica_#slot1": []
 }

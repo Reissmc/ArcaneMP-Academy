@@ -106,20 +106,19 @@
       "hood": false,
       "house": "Gryffindor",
       "name": {
-        "first": "Evangeline",
-        "last": "West"
+        "first": "Penelope",
+        "last": "Snitch"
       },
       "presets": {
-        "browColour": "EyebrowColorFemale027",
-        "browShape": "EyebrowFemale008",
-        "eyeColour": "PevieECFemale05",
-        "faceShape": "Eluvia",
-        "hairColour": "PevieHCFemale05",
-        "hairStyle": "Victorian_Romantic2",
+        "browColour": "PevieEYCFemale03",
+        "browShape": "EyebrowFemale007",
+        "eyeColour": "PevieECFemale06",
+        "faceShape": "PennySTIFF",
+        "hairColour": "PevieHCFemale02",
+        "hairStyle": "FemaleHair_LowUntidyPonytail",
         "marking0": "MarkingFemale000a",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
-        "marking3": "MarkingMale003a",
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
@@ -422,11 +421,8 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_110",
-        "GA_Face_041",
-        "GA_Hand_012",
-        "GA_Head_Hidden",
-        "GA_Outfit_109"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
@@ -449,13 +445,11 @@
         "skin": "SkinColorMale002"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T004_M00_H002_M00"
+      }
     },
     "createdAt": "2026-11-29T00:11:46.974Z",
     "migratedFrom": "academy-characters"
