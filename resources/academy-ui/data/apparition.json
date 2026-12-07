@@ -118,6 +118,16 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-07T10:32:17.886Z"
+        },
+        {
+          "id": "lmxd4zalrv6fr",
+          "name": "Potions Class",
+          "x": 356597.25,
+          "y": -462950,
+          "z": -85549.25,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:37:32.655Z"
         }
       ],
       "updatedBy": "reissm_ssc",
@@ -135,6 +145,56 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-07T10:36:14.441Z"
+        },
+        {
+          "id": "lmxd4ywmi9ahh",
+          "name": "Potions Class",
+          "x": 356774.25,
+          "y": -462860.5,
+          "z": -85545.75,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:37:14.538Z"
+        },
+        {
+          "id": "lmxd4zzy5mjyl",
+          "name": "Herbology",
+          "x": 355982.5,
+          "y": -472093,
+          "z": -86393.5,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:38:05.501Z"
+        },
+        {
+          "id": "lmxd5180lli22",
+          "name": "Divination",
+          "x": 359152.5,
+          "y": -466309.25,
+          "z": -80395.75,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:39:02.613Z"
+        },
+        {
+          "id": "lmxd534rs7l3p",
+          "name": "Transfig Class",
+          "x": 346829.75,
+          "y": -461589.5,
+          "z": -85595.75,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:40:31.720Z"
+        },
+        {
+          "id": "lmxd53lbadoyd",
+          "name": "History Of Magic",
+          "x": 345831.25,
+          "y": -464567.5,
+          "z": -85595,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:40:53.158Z"
         }
       ],
       "updatedBy": "reissm_ssc",

@@ -188,7 +188,10 @@
   "FT_HW_QuadCourtyard",
   "FT_HW_RoomOfRequirement",
   "FT_Hogsmeade_North",
-  "FT_Hogsmeade_South"
+  "FT_Hogsmeade_South",
+  "FT_HW_Greenhouses",
+  "FT_HW_DivinationClass",
+  "FT_HW_TransfigurationClass"
  ],
  "reissm_ssc#slot2": [
   "FT_HW_GreatHall",
