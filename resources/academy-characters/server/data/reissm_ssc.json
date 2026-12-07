@@ -1,39 +1,43 @@
 {
-  "first": "Daemon",
-  "last": "Hawthorn",
-  "age": 40,
+  "first": "Cornelius",
+  "last": "Blackthorne",
+  "age": 24,
   "look": {
+    "facialHair": "M_Facial_zBase_FullBeard",
+    "facialHairColor": "#1c1410",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_014",
-      "GA_Outfit_118"
+      "GA_Back_096",
+      "GA_Hand_020",
+      "GA_Outfit_072"
     ],
     "gender": "male",
     "hood": false,
     "house": "Unaffiliated",
     "name": {
-      "first": "Daemon",
-      "last": "Hawthorn"
+      "first": "Cornelius",
+      "last": "Blackthorne"
     },
     "presets": {
       "browColour": "EyebrowColorMale007",
-      "browShape": "EyebrowMale004",
+      "browShape": "EyebrowMale006",
       "eyeColour": "EyeColorMale008",
-      "faceShape": "FaceMale009",
-      "hairColour": "PevieHCMale01",
-      "hairStyle": "Sunghoon",
+      "faceShape": "FaceMale001",
+      "hairColour": "HairColorMale008",
+      "hairStyle": "SunghoonShaved",
       "marking0": "MarkingMale000d",
       "marking1": "MarkingMale001a",
       "marking2": "MarkingMale002a",
       "marking3": "MarkingMale003a",
-      "skin": "SkinColorMale021"
+      "skin": "SkinColorMale001"
     },
     "pronoun": "wizard",
     "version": 7,
     "voice": {
       "pitch": 0,
       "tone": 0
-    }
+    },
+    "wandStyle": "T003_M00_H001_M01"
   },
   "sorting": {
     "personality": {
@@ -44,20 +48,20 @@
     },
     "house": null,
     "ceremonyCompleted": true,
-    "assignedAt": "2026-12-07T10:25:42.985Z",
+    "assignedAt": "2026-11-28T01:10:07.074Z",
     "formerStudent": true,
-    "completedAt": "2026-12-07T10:25:42.987Z"
+    "completedAt": "2026-11-28T01:10:07.079Z"
   },
   "hunger": 0,
-  "createdAt": "2026-12-07T10:25:42.985Z",
-  "occupation": "Professor",
+  "createdAt": "2026-11-28T01:10:07.074Z",
+  "occupation": "Auror",
   "backstory": "",
-  "heightRoll": 3,
+  "heightRoll": 8,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 367954.75,
-    "y": -452211.5,
-    "z": -81918.5,
-    "yaw": 80.00181450306259
+    "x": 368575.25,
+    "y": -451971.25,
+    "z": -81899.25,
+    "yaw": -157.5577655851003
   }
 }

@@ -3145,5 +3145,20 @@
       }
     }
   ],
-  "reissm_ssc": []
+  "reissm_ssc": [
+    {
+      "itemId": "BroomWildFire",
+      "holder": "ActiveBroom",
+      "variation": "",
+      "count": 1,
+      "kind": "mount",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    }
+  ],
+  "reissm_ssc#slot1": []
 }

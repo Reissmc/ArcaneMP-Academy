@@ -645,11 +645,13 @@
   "reissm_ssc": {
     "first": "Daemon",
     "last": "Hawthorn",
-    "age": 40,
+    "age": 35,
     "house": null,
-    "sortingProfile": 0.37490585374817886,
+    "sortingProfile": 0.9661388628865325,
     "hunger": 0,
     "look": {
+      "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_014",
@@ -657,32 +659,33 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Slytherin",
       "name": {
-        "first": "Daemon",
-        "last": "Hawthorn"
+        "first": "Cornelius",
+        "last": "Blackthorne"
       },
       "presets": {
         "browColour": "EyebrowColorMale007",
-        "browShape": "EyebrowMale004",
+        "browShape": "EyebrowMale006",
         "eyeColour": "EyeColorMale008",
-        "faceShape": "FaceMale009",
-        "hairColour": "PevieHCMale01",
-        "hairStyle": "Sunghoon",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale008",
+        "hairStyle": "SunghoonShaved",
         "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale021"
+        "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T003_M00_H001_M01"
     },
-    "createdAt": "2026-12-07T10:25:42.985Z",
+    "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
   }
 }

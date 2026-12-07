@@ -86,5 +86,17 @@
   "maker": "startedcoast",
   "name": "",
   "bought": "2026-12-06T22:45:10.318Z"
+ },
+ "reissm_ssc": {
+  "style": "T003_M00_H001_M01",
+  "bought": "2026-11-26T21:46:30.933Z",
+  "wood": 3,
+  "woodFinish": 0,
+  "handle": 1,
+  "handleFinish": 1,
+  "loreWood": "Fir",
+  "core": "Unicorn Hair",
+  "flex": "Unyielding",
+  "length": "14"
  }
 }

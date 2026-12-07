@@ -987,5 +987,199 @@
   "quiz": null,
   "completed": true,
   "last": 1796589923613
+ },
+ "reissm_ssc": {
+  "name": "reiss1892",
+  "nick": "",
+  "started": 1795910344106,
+  "stage": 7,
+  "obj": {
+   "journal": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910344106
+   },
+   "lore1": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "lore2": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "lore3": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "lore4": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "exam": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "leaf": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "phial": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "spoon": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "chrysalis": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "meditate": {
+    "done": true,
+    "count": 3,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "keepleaf": {
+    "done": true,
+    "count": 4,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "moon": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "dew": {
+    "done": true,
+    "count": 2,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "hide": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "brew": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "drink": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "control": {
+    "done": true,
+    "count": 2,
+    "last": 0,
+    "at": 1795910359321
+   },
+   "quiz": {
+    "done": true,
+    "count": 0,
+    "last": 0,
+    "at": 1795910368083
+   }
+  },
+  "lore": [
+   "journal",
+   "lore1",
+   "lore2",
+   "lore3",
+   "lore4",
+   "leaf",
+   "chrysalis",
+   "moon",
+   "hide",
+   "drink"
+  ],
+  "history": [
+   {
+    "at": 1796537157944,
+    "text": "Stage complete: Completion",
+    "by": "Cornelius Blackthorne"
+   },
+   {
+    "at": 1796537157944,
+    "text": "Staff set the animal to Badger",
+    "by": "Cornelius Blackthorne"
+   },
+   {
+    "at": 1796537146679,
+    "text": "Staff completed the whole process (Badger)",
+    "by": "Cornelius Blackthorne"
+   },
+   {
+    "at": 1795910368083,
+    "text": "Staff completed the whole process (Badger)",
+    "by": "reiss1892"
+   },
+   {
+    "at": 1795910363437,
+    "text": "Staff reset the animal quiz.",
+    "by": "reiss1892"
+   },
+   {
+    "at": 1795910359321,
+    "text": "Staff completed the whole process (Horse)",
+    "by": "reiss1892"
+   },
+   {
+    "at": 1795910344106,
+    "text": "Stage unlocked: Research",
+    "by": "reiss1892"
+   },
+   {
+    "at": 1795910344106,
+    "text": "Stage complete: Discovery",
+    "by": "reiss1892"
+   },
+   {
+    "at": 1795910344106,
+    "text": "Staff completed: Find the forgotten journal",
+    "by": "reiss1892"
+   },
+   {
+    "at": 1795910344106,
+    "text": "Staff began the journey for them.",
+    "by": "reiss1892"
+   }
+  ],
+  "animal": {
+   "name": "Badger",
+   "at": 1796537157944,
+   "how": "staff"
+  },
+  "quiz": null,
+  "completed": true,
+  "last": 1796537157944
  }
 }

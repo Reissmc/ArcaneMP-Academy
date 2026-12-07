@@ -97,6 +97,21 @@
         "name": "AT AT",
         "roles": []
       }
+    },
+    "reissm_ssc": {
+      "2026-11-28T01:10:07.074Z": {
+        "name": "Cornelius Blackthorne",
+        "roles": [
+          "Auror",
+          "Graduate"
+        ]
+      },
+      "2026-11-29T00:04:01.319Z": {
+        "name": "Daemon Hawthorn",
+        "roles": [
+          "Graduate"
+        ]
+      }
     }
   },
   "migrated": {
@@ -106,6 +121,7 @@
     "talktome2352": "2026-12-06T00:02:26.249Z",
     "thorleif_odinson": "2026-12-06T00:02:26.250Z",
     "viking0355": "2026-12-06T00:02:26.250Z",
-    "startedcoast": "2026-12-06T21:50:09.018Z"
+    "startedcoast": "2026-12-06T21:50:09.018Z",
+    "reissm_ssc": "2026-12-06T00:02:26.248Z"
   }
 }
