@@ -3147,6 +3147,26 @@
   ],
   "reissm_ssc": [
     {
+      "itemId": "Back_096_Rare",
+      "holder": "ActorBackpack",
+      "variation": "7623940d569946f09c34154ca61b97bf",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "BroomWildFire",
       "holder": "ActiveBroom",
       "variation": "",
@@ -3158,9 +3178,29 @@
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": null
+    },
+    {
+      "itemId": "Outfit_118_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "7d3c713dbf7c46e1a477a2208a395939",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     }
   ],
-  "reissm_ssc#slot2": [
+  "reissm_ssc#slot1": [
     {
       "itemId": "BroomWildFire",
       "holder": "ActiveBroom",

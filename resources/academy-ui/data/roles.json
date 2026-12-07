@@ -96,12 +96,12 @@
   },
   "reissm_ssc": {
     "roles": [
-      "Headmaster",
       "Admin",
+      "Auror",
       "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "reissm_ssc",
-    "updatedAt": "2026-12-07T10:45:43.347Z"
+    "updatedBy": "charroles",
+    "updatedAt": "2026-12-07T10:49:31.286Z"
   }
 }

@@ -179,6 +179,18 @@
   "FT_HW_QuadCourtyard"
  ],
  "reissm_ssc": [
+  "FT_HW_GreatHall",
+  "FT_HW_QuadCourtyard",
+  "FT_HW_FlyingClass",
+  "FT_HW_HospitalWing",
+  "FT_HW_Library",
+  "FT_HW_GryffindorCommonRoom",
+  "FT_Hogsmeade_North",
+  "FT_HW_PotionsClass",
+  "FT_HW_RoomOfRequirement",
+  "FT_Hogsmeade_South"
+ ],
+ "reissm_ssc#slot1": [
   "FT_HW_FlyingClass",
   "FT_HW_GreatHall",
   "FT_HW_GryffindorCommonRoom",
@@ -192,17 +204,5 @@
   "FT_HW_Greenhouses",
   "FT_HW_DivinationClass",
   "FT_HW_TransfigurationClass"
- ],
- "reissm_ssc#slot2": [
-  "FT_HW_GreatHall",
-  "FT_HW_QuadCourtyard",
-  "FT_HW_FlyingClass",
-  "FT_HW_HospitalWing",
-  "FT_HW_Library",
-  "FT_HW_GryffindorCommonRoom",
-  "FT_Hogsmeade_North",
-  "FT_HW_PotionsClass",
-  "FT_HW_RoomOfRequirement",
-  "FT_Hogsmeade_South"
  ]
 }
