@@ -61,20 +61,6 @@
   "name": "",
   "bought": "2026-11-28T22:40:39.604Z"
  },
- "talktome2352#slot2": {
-  "style": "T004_M00_H002_M00",
-  "wood": 4,
-  "woodFinish": 0,
-  "handle": 2,
-  "handleFinish": 0,
-  "loreWood": "Black Walnut",
-  "core": "Dittany Stalk",
-  "flex": "Unyielding",
-  "length": "15",
-  "maker": "startedcoast",
-  "name": "",
-  "bought": "2026-12-06T22:45:10.318Z"
- },
  "reissm_ssc": {
   "style": "T001_M02_H006_M00",
   "bought": "2026-12-06T16:06:43.773Z",
@@ -110,5 +96,19 @@
   "core": "Unicorn Hair",
   "flex": "Unyielding",
   "length": "14"
+ },
+ "talktome2352#slot2": {
+  "style": "T004_M00_H002_M00",
+  "wood": 4,
+  "woodFinish": 0,
+  "handle": 2,
+  "handleFinish": 0,
+  "loreWood": "Black Walnut",
+  "core": "Dittany Stalk",
+  "flex": "Unyielding",
+  "length": "15",
+  "maker": "startedcoast",
+  "name": "",
+  "bought": "2026-12-06T22:45:10.318Z"
  }
 }

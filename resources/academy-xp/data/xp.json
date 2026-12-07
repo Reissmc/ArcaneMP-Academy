@@ -36,7 +36,7 @@
   "xp": 20
  },
  "talktome2352": {
-  "xp": 1715
+  "xp": 255
  },
  "ale_c99": {
   "xp": 30
@@ -46,9 +46,6 @@
  },
  "startedcoast#slot2": {
   "xp": 220
- },
- "talktome2352#slot2": {
-  "xp": 255
  },
  "reissm_ssc": {
   "xp": 895
@@ -61,5 +58,8 @@
  },
  "mortica_#slot1": {
   "xp": 555
+ },
+ "talktome2352#slot1": {
+  "xp": 1715
  }
 }

@@ -421,8 +421,8 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_112",
+        "GA_Outfit_109"
       ],
       "gender": "male",
       "hood": false,
@@ -449,7 +449,8 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T004_M00_H002_M00"
     },
     "createdAt": "2026-11-29T00:11:46.974Z",
     "migratedFrom": "academy-characters"

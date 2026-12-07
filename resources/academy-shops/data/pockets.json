@@ -4,9 +4,6 @@
   "CauldronCake": 0
  },
  "startedcoast": {},
- "talktome2352": {
-  "FilibusterFireworks": 0
- },
  "reissm_ssc": {
   "ChocolateFrog": 0,
   "CauldronCake": 0
@@ -17,5 +14,8 @@
   "FizzingWhizbee": 0,
   "HiccoughSweet": 0,
   "StinkPellet": 0
+ },
+ "talktome2352": {
+  "FilibusterFireworks": 0
  }
 }
