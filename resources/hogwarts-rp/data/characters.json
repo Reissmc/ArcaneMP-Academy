@@ -114,8 +114,8 @@
         "browShape": "EyebrowFemale008",
         "eyeColour": "PevieECFemale05",
         "faceShape": "Eluvia",
-        "hairColour": "HairColorFemale001",
-        "hairStyle": "LongHair_Ringlets",
+        "hairColour": "PevieHCFemale05",
+        "hairStyle": "Victorian_Romantic2",
         "marking0": "MarkingFemale000a",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
@@ -123,7 +123,6 @@
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
-      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,

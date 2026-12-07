@@ -21,8 +21,8 @@
       "browShape": "EyebrowFemale008",
       "eyeColour": "PevieECFemale05",
       "faceShape": "Eluvia",
-      "hairColour": "HairColorFemale001",
-      "hairStyle": "LongHair_Ringlets",
+      "hairColour": "PevieHCFemale05",
+      "hairStyle": "Victorian_Romantic2",
       "marking0": "MarkingFemale000a",
       "marking1": "MarkingFemale001a",
       "marking2": "MarkingFemale002a",
@@ -56,9 +56,9 @@
   "heightRoll": 7,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 393830.5,
-    "y": -519150.75,
-    "z": -82083.5,
-    "yaw": 26.059220740349648
+    "x": 394324,
+    "y": -518898.75,
+    "z": -82089.25,
+    "yaw": 27.591141671177006
   }
 }
