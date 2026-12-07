@@ -750,8 +750,9 @@ setInterval(async () => {
 const HUNGER_DRAIN_PER_MIN = 1;
 const HUNGER_DRAIN_MS = 60000;
 const hungerOnline = new Map();
-const MEAL_WEEKDAY = [[480, 540, "breakfast"], [750, 810, "lunch"], [1080, 1125, "dinner"], [1125, 1140, "dessert"]];
-const MEAL_WEEKEND = [[540, 600, "breakfast"], [780, 840, "lunch"], [1080, 1125, "dinner"], [1125, 1140, "dessert"]];
+// MEALS_V3: the same times as the timetable - Breakfast 07:00, Lunch 12:30, Dinner 18:00 (dessert for the last quarter hour)
+const MEAL_WEEKDAY = [[420, 480, "breakfast"], [750, 780, "lunch"], [1080, 1125, "dinner"], [1125, 1140, "dessert"]];
+const MEAL_WEEKEND = MEAL_WEEKDAY;
 
 Events.on("playerConnect", (player) => { hungerOnline.set(player.id, player); });
 Events.on("playerDisconnect", (player) => { hungerOnline.delete(player.id); });
@@ -787,7 +788,7 @@ function scheduledMeal() {
     const list = (d === 0 || d === 6) ? MEAL_WEEKEND : MEAL_WEEKDAY;
     const hit = list.find(m => now >= m[0] && now < m[1]);
     if (hit) return hit[2];
-    return (now >= 420 && now < 1200) ? "prep" : "none";
+    return (now >= 360 && now < 1200) ? "prep" : "none";
 }
 
 setInterval(() => {

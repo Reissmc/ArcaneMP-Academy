@@ -23,6 +23,7 @@
         <div class="eyebrow">Now</div>
         <div id="schedule-current" class="activity-name">Awaiting timetable</div>
         <div id="schedule-detail" class="activity-detail"></div>
+        <div id="period-left" class="period-left"><div class="pl-row"><span id="pl-text"></span><em id="pl-real"></em></div><div class="pl-bar"><i id="pl-fill"></i></div></div>
     </div>
 
     <div id="next-row" class="info-row">
@@ -226,6 +227,25 @@ window.addEventListener("academy:schedule:data", event => {
         }
     }
     setText("curfew-countdown", label);
+
+    // TIMELEFT_V1: how long the current period has left (game minutes, and real minutes at the clock's speed)
+    const pl = document.getElementById("period-left");
+    const ends = toMinutes(data.ends);
+    if (pl && ends != null) {
+        let left = ends - now; if (left < 0) left += 1440;
+        const start = (() => { const l = activeLesson ? toMinutes(activeLesson.start) : null; return l != null ? l : now - (Number(data.elapsedMin) || 0); })();
+        const total = activeLesson ? Number(activeLesson.duration || 0) : null;
+        const h = Math.floor(left / 60), m = left % 60;
+        setText("pl-text", (h ? h + "h " + String(m).padStart(2, "0") + "m" : m + " min") + " left · ends " + data.ends);
+        const real = Math.max(1, Math.round(left / (Number(data.speed) || 4)));
+        setText("pl-real", "≈ " + real + " real min");
+        let frac = total ? Math.min(1, Math.max(0, (now - start) / total)) : null;
+        if (frac == null && Number.isFinite(window.__plStart) && window.__plEnds === ends) frac = Math.min(1, Math.max(0, (now - window.__plStart) / Math.max(1, ends - window.__plStart)));
+        if (window.__plEnds !== ends) { window.__plEnds = ends; window.__plStart = now; }
+        document.getElementById("pl-fill").style.width = Math.round((frac || 0) * 100) + "%";
+        pl.classList.toggle("soon", left <= 10);
+        pl.style.display = "";
+    } else if (pl) pl.style.display = "none";
 });
 
 window.addEventListener("academy:notice", event => {
@@ -539,6 +559,15 @@ if (typeof callEvent === "function") callEvent("academy:ready", null);
 #schedule-panel .curfew-row span{color:#e8957f!important}
 #schedule-current{color:#f6e2b0!important}
 #schedule-panel .info-row,#schedule-panel .now-block{border-color:rgba(208,166,86,.35)!important}
+
+/* TIMELEFT_V1 */
+#schedule-panel .period-left{margin-top:7px}
+#schedule-panel .pl-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:#e2c07a;letter-spacing:.02em}
+#schedule-panel .pl-row em{font-style:italic;font-size:11px;color:rgba(232,214,170,.6)}
+#schedule-panel .pl-bar{height:3px;margin-top:4px;background:rgba(208,166,86,.22)}
+#schedule-panel .pl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b38a45,#f0d08a);transition:width .8s}
+#schedule-panel .period-left.soon .pl-row span{color:#f0a080}
+#schedule-panel .period-left.soon .pl-bar i{background:linear-gradient(90deg,#b5523c,#f0a080)}
 </style>
 <script>
 (function(){const p=document.getElementById("schedule-panel");if(!p)return;

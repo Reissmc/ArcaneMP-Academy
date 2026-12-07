@@ -120,32 +120,7 @@ async function announceLesson(item) {
         const start = String(hours).padStart(2, "0") + ":" +
                       String(minutes).padStart(2, "0");
 
-        // TIMETABLE_HUD_V1: same as the ESC timetable
-const weekdays = [
-    [360,390,"Wake Up"],
-    [390,420,"Morning Routine"],
-    [420,450,"Breakfast"],
-    [450,480,"Free / Prep"],
-    [480,540,"Period 1"],
-    [540,600,"Period 2"],
-    [600,630,"Break"],
-    [630,690,"Period 3"],
-    [690,750,"Period 4"],
-    [750,780,"Lunch"],
-    [780,810,"Free Period"],
-    [810,870,"Period 5"],
-    [870,930,"Period 6"],
-    [930,990,"Period 7"],
-    [990,1050,"Clubs / Quidditch"],
-    [1050,1080,"Free Time"],
-    [1080,1140,"Dinner"],
-    [1140,1200,"Evening Study"],
-    [1200,1260,"Astronomy / Detention"],
-    [1260,1320,"Common Room"],
-    [1320,1380,"Prefect Patrol"],
-    [1380,1440,"Curfew"],
-    [0,360,"Lights Out"]
-];
+        const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];   // SCHEDULE_V3: day names for the Discord lesson post
 
         const days = item.days.map(day => weekdays[day]);
 
@@ -235,13 +210,13 @@ function formatTime(total) {
         String(total % 60).padStart(2, "0");
 }
 
-const weekdays = [
-    [480,540,"Breakfast"], [540,600,"Period 1"],
-    [600,660,"Period 2"], [660,690,"Morning Break"],
-    [690,750,"Period 3"], [750,810,"Lunch"],
-    [810,870,"Period 4"], [870,930,"Period 5"],
-    [930,1080,"Free Time & Clubs"], [1080,1140,"Dinner"],
-    [1140,1260,"Evening Activities"], [1260,1440,"Curfew"]
+const weekdays = [   // SCHEDULE_V3: matches the ESC timetable (meals included)
+    [0,360,"Lights Out"], [360,420,"Wake Up"], [420,480,"Breakfast"],
+    [480,540,"Period 1"], [540,600,"Period 2"], [600,630,"Morning Break"],
+    [630,690,"Period 3"], [690,750,"Period 4"], [750,780,"Lunch"],
+    [780,810,"Free Period"], [810,870,"Period 5"], [870,930,"Period 6"],
+    [930,990,"Period 7"], [990,1080,"Clubs & Free Time"], [1080,1140,"Dinner"],
+    [1140,1260,"Evening Activities"], [1260,1380,"Common Room"], [1380,1440,"Curfew"]
 ];
 
 const weekends = weekdays;
@@ -263,7 +238,10 @@ function sendSchedule(player) {
         .filter(x => Number(x.startMinute) > now)
         .sort((a,b) => Number(a.startMinute) - Number(b.startMinute))[0];
 
-    let next = nextBlock ? { start: nextBlock[0], name: nextBlock[2] } : null;
+    const wrapBlock = nextBlock || routine.slice().sort((x, y) => x[0] - y[0])[0];   // SCHEDULE_V3: after the last block comes Lights Out
+    let next = wrapBlock ? { start: wrapBlock[0], name: wrapBlock[2] } : null;
+    let periodEnd = active ? Number(active.startMinute) + Number(active.duration) : (block ? block[1] : null);
+    if (!active && nextLesson && periodEnd != null && Number(nextLesson.startMinute) < periodEnd) periodEnd = Number(nextLesson.startMinute);
     if (nextLesson && (!next || Number(nextLesson.startMinute) < next.start)) {
         next = { start: Number(nextLesson.startMinute), name: nextLesson.subject };
     }
@@ -275,7 +253,10 @@ function sendSchedule(player) {
         day: names[day],
         time: formatTime(now),
         period: active ? active.subject : (block ? block[2] : "Free Time"),
-        curfew: "21:00",
+        curfew: "23:00",
+        ends: periodEnd != null ? formatTime(periodEnd) : null,
+        leftMin: periodEnd != null ? Math.max(0, periodEnd - now) : null,
+        speed: 4,
         current: active ? active.subject : (block ? block[2] : "Free Time"),
         detail: active ? active.professor + " · " + active.room :
             (block ? block[2] : "No scheduled activity"),
