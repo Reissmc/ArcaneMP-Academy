@@ -23,7 +23,7 @@
         "eyeColour": "PevieECMale06",
         "faceShape": "FaceMale012",
         "hairColour": "HairColorMale004",
-        "hairStyle": "HairMale040",
+        "hairStyle": "HairMale049",
         "marking0": "MarkingMale000a",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
@@ -54,15 +54,15 @@
     "hunger": 0,
     "createdAt": "2026-11-29T00:04:01.319Z",
     "occupation": "Professor",
-    "backstory": "",
+    "backstory": "Headmaster of Hogwarts",
     "heightRoll": 9,
     "lastLocation": {
       "areaId": "Overland",
-      "x": 368587.25,
-      "y": -451621,
-      "z": -81895.75,
-      "yaw": 58.768177052840315
+      "x": 393900.75,
+      "y": -518964.5,
+      "z": -82085.5,
+      "yaw": 36.75045779156266
     }
   },
-  "occupation": "Professor"
+  "occupation": "Headmaster"
 }
