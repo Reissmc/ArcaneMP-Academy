@@ -153,4 +153,175 @@ window.addEventListener("wm:data",e=>{D=e.detail;if(D.mode==="bench")bench();els
 $("close").onclick=()=>send("wm:close",null);
 window.addEventListener("keydown",e=>{if(e.key==="Escape")send("wm:close",null);});
 send("wm:ready",null);
-</script></body></html>
+</script>
+<script>/* WAND3D_V1: real-time 3D wands for the wand shop (one shared WebGL renderer, drawn into any number of canvases) */
+(function () {
+  const OLD = window.wandSVG;
+  const STYLECOL = ["#c9a27a","#5a3a24","#8e3a2a","#2a1e1a","#d8c8a8","#7a4a2a","#b07a4a","#3a2a22","#a8764a","#e0d4b8","#6a4a30","#9a6e3e"];
+  const hex = (h) => [parseInt(h.slice(1,3),16)/255, parseInt(h.slice(3,5),16)/255, parseInt(h.slice(5,7),16)/255];
+  const LENIN = (v) => { const n = parseFloat(String(v == null ? 12 : v).replace(/[^0-9.]/g, "")); return isFinite(n) ? Math.max(8, Math.min(15, n)) : 12; };
+  let gl = null, cv = null, prog = null, loc = {}, cache = new Map();
+  function init() {
+    if (gl !== null) return !!gl;
+    cv = document.createElement("canvas"); cv.width = 900; cv.height = 300;
+    gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: true }) || false;
+    if (!gl) return false;
+    const vs = `attribute vec3 p;attribute vec3 n;attribute vec2 m;uniform mat4 mvp;uniform mat3 nm;varying vec3 vn;varying vec2 vm;varying vec3 vp;
+      void main(){vn=normalize(nm*n);vm=m;vp=p;gl_Position=mvp*vec4(p,1.0);}`;
+    const fs = `precision mediump float;varying vec3 vn;varying vec2 vm;varying vec3 vp;
+      uniform vec3 wood;uniform vec3 hand;uniform vec2 fin;uniform float seed;
+      float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7))+seed)*43758.5453);}
+      float nz(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      void main(){
+        vec3 N=normalize(vn);float mat=vm.y;vec3 base;float spec;float shin;
+        if(mat<0.5){float g=nz(vec2(vm.x*6.0,vp.y*9.0+vp.z*9.0))*0.6+nz(vec2(vm.x*40.0,(vp.y+vp.z)*30.0))*0.4;
+          float rings=0.5+0.5*sin(vm.x*90.0+g*7.0);base=wood*(0.72+0.38*g)*(0.88+0.16*rings);spec=fin.x;shin=fin.y;}
+        else if(mat<1.5){float g=nz(vec2(vm.x*30.0,(vp.y+vp.z)*20.0));base=hand*(0.8+0.3*g);spec=fin.x*0.9;shin=fin.y;}
+        else{base=vec3(0.86,0.66,0.3);spec=0.9;shin=60.0;}
+        vec3 L1=normalize(vec3(0.3,0.8,0.6)),L2=normalize(vec3(-0.6,-0.2,-0.5)),V=vec3(0.0,0.0,1.0);
+        float d1=max(dot(N,L1),0.0),d2=max(dot(N,L2),0.0);
+        vec3 H1=normalize(L1+V);float s1=pow(max(dot(N,H1),0.0),shin)*spec;
+        float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.35;
+        vec3 c=base*(0.28+0.85*d1+0.25*d2)+vec3(1.0,0.95,0.85)*s1+vec3(1.0,0.85,0.6)*rim*0.6;
+        gl_FragColor=vec4(c,1.0);}`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = false; return false; }
+    gl.useProgram(prog);
+    ["p","n","m"].forEach(a => loc[a] = gl.getAttribLocation(prog, a));
+    ["mvp","nm","wood","hand","fin","seed"].forEach(u => loc[u] = gl.getUniformLocation(prog, u));
+    gl.enable(gl.DEPTH_TEST);
+    return true;
+  }
+  // ---- the shape: a lathe along X, from the pommel (x=0) to the tip (x=len) ----
+  function build(w) {
+    const s = (w.wood || 0) | 0, hd = (w.handle || 0) | 0, inch = LENIN(w.length);
+    const key = s + ":" + hd + ":" + inch;
+    if (cache.has(key)) return cache.get(key);
+    const len = 0.55 + 0.45 * (inch - 8) / 7;   // 15" fills the frame
+    const hl = 0.30 * len / (0.55 + 0.45 * 0.5) * 0.62 + 0.05, sx = hl;      // handle length
+    const grip = hd % 5, pom = Math.floor(hd / 5) % 3, shaft = s % 5, var2 = Math.floor(s / 5) % 6;
+    const R1 = 0.030, R0 = 0.009, GR = 0.040;
+    const bend = [0, 0.02, 0, -0.015, 0, 0.012][var2];
+    const NX = 220, NA = 28, pos = [], mat = [], uu = [];
+    const prof = (x, a) => {   // radius at x and angle a, plus material
+      if (x < 0.035) {   // pommel
+        const t = x / 0.035;
+        let r = pom === 0 ? GR * 1.25 * Math.sqrt(Math.max(0, 1 - (1 - t) * (1 - t))) :
+                pom === 1 ? GR * (0.6 + 0.9 * t) * (t < 0.15 ? t / 0.15 : 1) :
+                            GR * 1.1 * Math.sin(Math.PI * Math.min(1, t * 0.95 + 0.05));
+        return [Math.max(0.002, r), 1];
+      }
+      if (x < sx - 0.012) {   // grip
+        const t = (x - 0.035) / (sx - 0.047);
+        let r = GR;
+        if (grip === 1) r = GR * (0.9 + 0.22 * Math.sin(Math.PI * t));                          // bulb
+        if (grip === 2) r = GR * (1.05 - 0.2 * Math.sin(Math.PI * t));                          // waisted
+        if (grip === 3) r = GR * (0.93 + 0.09 * (Math.sin(t * Math.PI * 14) > 0 ? 1 : 0));      // carved rings
+        if (grip === 4) r = GR * (0.96 + 0.07 * Math.sin(a * 2 + t * 40));                      // spiral grip
+        if (grip === 0) r = GR * (1 - 0.08 * t);
+        return [r, 1];
+      }
+      if (x < sx) return [GR * 0.82, 2];   // brass band
+      const u = (x - sx) / (len - sx);
+      let r = R1 * (1 - u) + R0 * u;
+      if (shaft === 1) r += 0.006 * Math.exp(-Math.pow((u * 6 % 1) - 0.5, 2) * 60) * (1 - u);          // knots
+      if (shaft === 2) r *= 1 + 0.1 * Math.pow(Math.abs(Math.sin(u * Math.PI * 7)), 18);                  // rings
+      if (shaft === 3) r *= 1 + 0.12 * Math.sin(a * 3 + u * 26) * (1 - u * 0.6);                          // twisted flutes
+      if (shaft === 4) r *= 1 + 0.06 * Math.sin(u * 40) * Math.sin(a * 5);                                // gnarled
+      if (u > 0.97) r *= Math.sqrt(Math.max(0, (1 - u) / 0.03));                                         // rounded tip
+      return [Math.max(0.0008, r), 0];
+    };
+    const grid = [];
+    for (let i = 0; i <= NX; i++) {
+      const x = len * i / NX, row = [];
+      for (let j = 0; j <= NA; j++) {
+        const a = 2 * Math.PI * j / NA, [r, m] = prof(x, a);
+        const by = bend * Math.sin(Math.PI * Math.max(0, (x - sx) / (len - sx)));
+        row.push([x - len / 2, r * Math.cos(a) + by, r * Math.sin(a), m, x / len]);
+      }
+      grid.push(row);
+    }
+    const P = [], N = [], M = [], I = [];
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const nrm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+    for (let i = 0; i <= NX; i++) for (let j = 0; j <= NA; j++) {
+      const v = grid[i][j], ip = grid[Math.min(NX, i + 1)][j], im = grid[Math.max(0, i - 1)][j];
+      const jp = grid[i][(j + 1) % NA], jm = grid[i][(j - 1 + NA) % NA];
+      let n = nrm(crs(sub(ip, im), sub(jp, jm)));
+      const rad = [0, v[1], v[2]]; if (n[1] * rad[1] + n[2] * rad[2] < 0) n = [-n[0], -n[1], -n[2]];
+      if (i === 0) n = [-1, 0, 0];
+      P.push(v[0], v[1], v[2]); N.push(n[0], n[1], n[2]); M.push(v[4], v[3]);
+    }
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NA; j++) { const a = i * (NA + 1) + j, b = a + NA + 1; I.push(a, b, a + 1, a + 1, b, b + 1); }
+    const mk = (arr, T) => { const b = gl.createBuffer(); gl.bindBuffer(T, b); gl.bufferData(T, arr, gl.STATIC_DRAW); return b; };
+    const g = { p: mk(new Float32Array(P), gl.ARRAY_BUFFER), n: mk(new Float32Array(N), gl.ARRAY_BUFFER), m: mk(new Float32Array(M), gl.ARRAY_BUFFER), i: mk(new Uint16Array(I), gl.ELEMENT_ARRAY_BUFFER), count: I.length };
+    cache.set(key, g);
+    return g;
+  }
+  // ---- matrices ----
+  const mul = (a, b) => { const o = new Array(16).fill(0); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+  const rotX = (t) => [1,0,0,0, 0,Math.cos(t),Math.sin(t),0, 0,-Math.sin(t),Math.cos(t),0, 0,0,0,1];
+  const rotY = (t) => [Math.cos(t),0,-Math.sin(t),0, 0,1,0,0, Math.sin(t),0,Math.cos(t),0, 0,0,0,1];
+  const rotZ = (t) => [Math.cos(t),Math.sin(t),0,0, -Math.sin(t),Math.cos(t),0,0, 0,0,1,0, 0,0,0,1];
+  function draw(target, w, spin, tilt) {
+    if (!init()) return false;
+    const W = target.width, H = target.height;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const g = build(w), asp = W / H, sc = 1.75;
+    const proj = [sc, 0, 0, 0, 0, sc * asp, 0, 0, 0, 0, -0.5, 0, 0, 0, 0, 1];
+    const model = mul(rotZ(tilt || 0.10), mul(rotY(0.18 * Math.sin(spin * 0.7)), rotX(spin)));
+    gl.uniformMatrix4fv(loc.mvp, false, new Float32Array(mul(proj, model)));
+    gl.uniformMatrix3fv(loc.nm, false, new Float32Array([model[0], model[1], model[2], model[4], model[5], model[6], model[8], model[9], model[10]]));
+    const s = (w.wood || 0) | 0, wc = hex(STYLECOL[s % STYLECOL.length]);
+    const hc = hex(["#2a1a10", STYLECOL[s % STYLECOL.length], "#5a3a1e", "#1a1a1a", "#7a5a30"][s % 5]);
+    const F = [[0.08, 6], [0.35, 22], [0.85, 70]];
+    gl.uniform3fv(loc.wood, wc); gl.uniform3fv(loc.hand, hc);
+    gl.uniform2fv(loc.fin, F[(w.woodFinish || 0) % 3]); gl.uniform1f(loc.seed, s * 1.7 + 3.1);
+    const bind = (b, a, n) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, n, gl.FLOAT, false, 0, 0); };
+    bind(g.p, loc.p, 3); bind(g.n, loc.n, 3); bind(g.m, loc.m, 2);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.i);
+    gl.drawElements(gl.TRIANGLES, g.count, gl.UNSIGNED_SHORT, 0);
+    const ctx = target.getContext("2d"); ctx.clearRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = .35; ctx.filter = "blur(8px)"; ctx.drawImage(cv, 4, 14); ctx.restore();   // soft shadow
+    ctx.drawImage(cv, 0, 0);
+    return true;
+  }
+  // ---- canvases on the page ----
+  const live = new Set();
+  function setup(c) {
+    if (c.__w3d) return; c.__w3d = true;
+    let w; try { w = JSON.parse(c.dataset.w); } catch (_) { return; }
+    const st = { w, spin: 0.35, tilt: 0.10, drag: null, idle: 0 };
+    c.__st = st;
+    if (!draw(c, w, st.spin, st.tilt)) { c.outerHTML = OLD ? OLD(w, c.width) : ""; return; }
+    if (c.dataset.live === "1") {
+      live.add(c); c.style.cursor = "grab";
+      c.addEventListener("mousedown", e => { st.drag = [e.clientX, e.clientY, st.spin, st.tilt]; c.style.cursor = "grabbing"; e.preventDefault(); });
+      window.addEventListener("mouseup", () => { st.drag = null; st.idle = performance.now(); c.style.cursor = "grab"; });
+      window.addEventListener("mousemove", e => { if (!st.drag) return; st.spin = st.drag[2] + (e.clientX - st.drag[0]) * 0.02 + (e.clientY - st.drag[1]) * 0.02; st.tilt = Math.max(-0.6, Math.min(0.6, st.drag[3] + (e.clientY - st.drag[1]) * 0.004)); });
+    }
+  }
+  function tick(t) {
+    for (const c of live) {
+      if (!c.isConnected) { live.delete(c); continue; }
+      const st = c.__st; if (!st.drag && t - st.idle > 1200) st.spin += 0.006;
+      draw(c, st.w, st.spin, st.tilt);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  new MutationObserver(() => document.querySelectorAll("canvas.w3d").forEach(setup)).observe(document.documentElement, { childList: true, subtree: true });
+  // the shop page asks for a wand picture: give it a 3D canvas instead
+  window.wandSVG = function (w, W) {
+    if (!init()) return OLD ? OLD(w, W) : "";
+    const px = W || 300, big = px >= 320, h = Math.round(px * (big ? 0.42 : 0.2));
+    const data = JSON.stringify({ wood: w.wood, handle: w.handle, length: w.length, woodFinish: w.woodFinish, handleFinish: w.handleFinish }).replace(/"/g, "&quot;");
+    return '<canvas class="w3d" width="' + px * 2 + '" height="' + h * 2 + '" style="width:' + px + 'px;height:' + h + 'px;display:block;margin:0 auto" data-live="' + (big ? 1 : 0) + '" data-w="' + data + '"></canvas>';
+  };
+  try { wandSVG = window.wandSVG; } catch (_) {}
+})();
+</script>
+</body></html>

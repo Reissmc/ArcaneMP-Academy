@@ -1,8 +1,5 @@
 {
- "reiss1892": {
-  "ChocolateFrog": 0,
-  "CauldronCake": 0
- },
+ "reiss1892": {},
  "mortica_": {
   "FizzingWhizbee": 0,
   "HiccoughSweet": 0,
@@ -17,5 +14,8 @@
   "CauldronCake": 0
  },
  "reissm_ssc#slot2": {},
- "reiss1892#slot2": {}
+ "reiss1892#slot1": {
+  "ChocolateFrog": 0,
+  "CauldronCake": 0
+ }
 }

@@ -8,39 +8,39 @@
     "hunger": 0,
     "look": {
       "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_110",
-        "GA_Outfit_072"
+        "GA_Back_096",
+        "GA_Outfit_118"
       ],
       "gender": "male",
       "hood": false,
       "house": "Slytherin",
       "name": {
-        "first": "Daemon",
-        "last": "Hawthorn"
+        "first": "Cornelius",
+        "last": "Blackthorne"
       },
       "presets": {
-        "browColour": "PevieEYCMale05",
-        "browShape": "EyebrowMale007",
-        "eyeColour": "PevieECMale06",
-        "faceShape": "FaceMale012",
-        "hairColour": "HairColorMale004",
-        "hairStyle": "HairMale049",
-        "marking0": "MarkingMale000a",
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale006",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale008",
+        "hairStyle": "SunghoonShaved",
+        "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale022"
+        "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T001_M02_H006_M00"
+      "wandStyle": "T003_M00_H001_M01"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
