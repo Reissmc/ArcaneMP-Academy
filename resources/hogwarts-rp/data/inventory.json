@@ -3145,7 +3145,8 @@
       }
     }
   ],
-  "reissm_ssc": [
+  "reissm_ssc": [],
+  "reissm_ssc#slot2": [
     {
       "itemId": "BroomWildFire",
       "holder": "ActiveBroom",
@@ -3159,6 +3160,5 @@
       "appearanceOverride": "",
       "stats": null
     }
-  ],
-  "reissm_ssc#slot1": []
+  ]
 }

@@ -57,9 +57,9 @@
   "xp": 255
  },
  "reissm_ssc": {
-  "xp": 1115
- },
- "reissm_ssc#slot1": {
   "xp": 0
+ },
+ "reissm_ssc#slot2": {
+  "xp": 1115
  }
 }

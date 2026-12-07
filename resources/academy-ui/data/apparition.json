@@ -105,6 +105,40 @@
       ],
       "updatedBy": "talktome2352",
       "updatedAt": "2026-12-06T22:40:42.268Z"
+    },
+    "reissm_ssc#2026-11-28T01:10:07.074Z": {
+      "allowed": true,
+      "locations": [
+        {
+          "id": "lmxd4sjq6dtc4",
+          "name": "Great Hall",
+          "x": 368575.25,
+          "y": -451971.25,
+          "z": -81899.25,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:32:17.886Z"
+        }
+      ],
+      "updatedBy": "reissm_ssc",
+      "updatedAt": "2026-12-07T10:35:53.343Z"
+    },
+    "reissm_ssc#2026-11-29T00:04:01.319Z": {
+      "allowed": true,
+      "locations": [
+        {
+          "id": "lmxd4xm95p4la",
+          "name": "Great Hall",
+          "x": 368575.25,
+          "y": -451971.25,
+          "z": -81895.75,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:36:14.441Z"
+        }
+      ],
+      "updatedBy": "reissm_ssc",
+      "updatedAt": "2026-12-07T10:36:07.772Z"
     }
   }
 }

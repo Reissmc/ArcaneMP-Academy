@@ -1063,7 +1063,7 @@ function adminSaveSpells(acct, wanted, by) {
 // Only accounts that have an alts folder are handled. Everyone else is unchanged.
 const CR_FILE = path.join(DATA, "charroles.json");
 const CR_CHARS = path.join(__dirname, "..", "..", "academy-characters", "server", "data");
-const CR_ACCOUNT_ROLES = ["Admin", "Gamemaster", "Headmaster"];
+const CR_ACCOUNT_ROLES = ["Admin", "Gamemaster"];   // Headmaster is per character (Daemon only)
 let crState = load(CR_FILE, {});
 if (!crState || typeof crState !== "object") crState = {};
 if (!crState.chars || typeof crState.chars !== "object") crState.chars = {};
