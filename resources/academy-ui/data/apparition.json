@@ -128,6 +128,16 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-07T10:37:32.655Z"
+        },
+        {
+          "id": "lmxd5njo3r2jd",
+          "name": "Hogsmede Square",
+          "x": 393744.75,
+          "y": -519086.5,
+          "z": -82083,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:56:24.147Z"
         }
       ],
       "updatedBy": "reissm_ssc",
@@ -195,6 +205,16 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-07T10:40:53.158Z"
+        },
+        {
+          "id": "lmxd5naj61xjk",
+          "name": "Hogsmede Square",
+          "x": 393744.75,
+          "y": -519086.5,
+          "z": -82079.5,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-07T10:56:12.306Z"
         }
       ],
       "updatedBy": "reissm_ssc",

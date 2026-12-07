@@ -88,6 +88,18 @@
   "bought": "2026-12-06T22:45:10.318Z"
  },
  "reissm_ssc": {
+  "style": "T001_M02_H006_M00",
+  "bought": "2026-12-06T16:06:43.773Z",
+  "wood": 1,
+  "woodFinish": 2,
+  "handle": 6,
+  "handleFinish": 0,
+  "loreWood": "Acacia",
+  "core": "Phoenix Feather",
+  "flex": "Slightly Yielding",
+  "length": "12"
+ },
+ "reissm_ssc#slot2": {
   "style": "T003_M00_H001_M01",
   "bought": "2026-11-26T21:46:30.933Z",
   "wood": 3,
