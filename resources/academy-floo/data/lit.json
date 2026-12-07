@@ -177,5 +177,8 @@
   "FT_HW_GreatHall",
   "FT_HW_HospitalWing",
   "FT_HW_QuadCourtyard"
+ ],
+ "reissm_ssc": [
+  "FT_HW_GreatHall"
  ]
 }

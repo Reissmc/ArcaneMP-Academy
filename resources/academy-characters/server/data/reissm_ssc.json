@@ -1,0 +1,63 @@
+{
+  "first": "Daemon",
+  "last": "Hawthorn",
+  "age": 40,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_118"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Daemon",
+      "last": "Hawthorn"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale007",
+      "browShape": "EyebrowMale004",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "FaceMale009",
+      "hairColour": "PevieHCMale01",
+      "hairStyle": "Sunghoon",
+      "marking0": "MarkingMale000d",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale021"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-07T10:25:42.985Z",
+    "formerStudent": true,
+    "completedAt": "2026-12-07T10:25:42.987Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-07T10:25:42.985Z",
+  "occupation": "Professor",
+  "backstory": "",
+  "heightRoll": 3,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 367954.75,
+    "y": -452211.5,
+    "z": -81918.5,
+    "yaw": 80.00181450306259
+  }
+}
