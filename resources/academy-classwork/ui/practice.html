@@ -91,8 +91,8 @@ function toKeys(){
 function finish(){
   phase="done";$("keys").classList.remove("on");
   const secs=(performance.now()-t0)/1000,score=Math.max(20,Math.round(100-slips*6-wrongKeys*10-Math.max(0,secs-25)*1.2));
-  const words=score>=90?"Flawless wandwork!":score>=70?"Very well cast.":score>=50?"A decent attempt.":"You got there in the end.";
-  $("done").innerHTML=`<h2>${esc(cur.name)} PRACTISED</h2><div class="score">${score}%</div><p>${words}</p><button class="btn" id="dClose">FINISH</button>`;
+  const pass=score>=60,words=!pass?"Not quite. You need 60% to learn it. Type /practice to try again.":score>=90?"Flawless wandwork!":score>=70?"Very well cast.":"A decent attempt.";
+  $("done").innerHTML=`<h2>${esc(cur.name)} ${pass?"LEARNED":"NOT YET LEARNED"}</h2><div class="score">${score}%</div><p>${words}</p><button class="btn" id="dClose">FINISH</button>`;
   $("done").classList.add("on");$("hint").textContent="";
   send("practice:done",{spell:cur.spell,score});
   spells=spells.filter(s=>s.spell!==cur.spell);

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Class Controls</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:#f1e4c4;font-family:'Cormorant Garamond',Georgia,serif}
+#dock{position:fixed;top:4vh;right:22px;bottom:4vh;width:min(460px,94vw);display:none;flex-direction:column;border:2px solid #b38a45;
+  background:radial-gradient(ellipse at 70% 10%,rgba(60,40,70,.35),transparent 60%),radial-gradient(ellipse at 12% 92%,rgba(110,60,25,.22),transparent 55%),linear-gradient(160deg,rgba(27,20,32,.97),rgba(16,12,18,.97) 55%,rgba(11,8,11,.97));
+  box-shadow:0 0 0 5px #0d0a0c,0 0 0 6.5px #7d5d2c,inset 0 0 0 4px rgba(13,10,12,.7),inset 0 0 0 5px rgba(208,166,86,.4),0 24px 70px rgba(0,0,0,.7)}
+#dock.on{display:flex}
+header{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 12px;border-bottom:1px solid rgba(208,166,86,.5);background:linear-gradient(180deg,rgba(0,0,0,.3),transparent)}
+.brand{flex:1}.brand small{display:block;font:600 10px 'Cinzel',serif;letter-spacing:4px;color:#d9be86}
+.brand b{font:700 21px 'Cinzel',serif;letter-spacing:2.5px;background:linear-gradient(180deg,#fbe5aa,#d8a74e 55%,#9e7128);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid #8a6630;font:700 10px 'Cinzel',serif;letter-spacing:2px;color:#d9be86;background:rgba(0,0,0,.35)}
+.pill.live{color:#0f2a17;border-color:#9fe0b3;background:linear-gradient(180deg,#d7f0dc,#9fd3ad)}
+.pill.wait{color:#2b1c0c;border-color:#f0cd7c;background:linear-gradient(180deg,#fbeec6,#e8cf8e)}
+.x{width:34px;height:34px;border:1.5px solid #8a6630;border-radius:2px;background:rgba(0,0,0,.35);color:#e6cf9a;font-size:16px;cursor:pointer}
+.body{flex:1;min-height:0;overflow-y:auto;padding:14px 20px;display:flex;flex-direction:column;gap:12px}
+.body::-webkit-scrollbar{width:7px}.body::-webkit-scrollbar-thumb{background:rgba(208,166,86,.4)}
+h3{margin:4px 0 0;font:700 11px 'Cinzel',serif;letter-spacing:3px;color:#e2c07a}
+.note{font-style:italic;color:#bba982;font-size:15px;margin:0}
+.card{padding:11px 13px;border:1.5px solid #8a6630;border-radius:2px;background:linear-gradient(170deg,rgba(40,28,22,.88),rgba(18,12,10,.9));box-shadow:0 0 0 1.5px #120d09,0 0 0 2.5px rgba(138,102,48,.5)}
+.card b{font-size:18px;color:#f3e6c4}.card small{display:block;color:#bba982;font-style:italic;font-size:14.5px;margin-top:1px}
+.card.click{cursor:pointer}.card.click:hover{border-color:#e6bf6a}
+.card.sel{border-color:#f0cd7c;box-shadow:0 0 0 1.5px #120d09,0 0 0 3px #d9ad55,0 0 14px rgba(240,195,100,.3)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.btn{padding:9px 16px;border:1.5px solid #e6bf6a;border-radius:2px;cursor:pointer;font:700 11px 'Cinzel',serif;letter-spacing:2px;color:#f6e0a4;background:linear-gradient(180deg,#3d2814,#1c120a);box-shadow:0 0 0 2px #120c09,0 0 0 3px #b38a45}
+.btn:hover{filter:brightness(1.15)}.btn[disabled]{opacity:.4;cursor:default;filter:none}
+.btn.alt{color:#2b1c0c;border-color:#8a6630;background:linear-gradient(180deg,#e9d6a8,#cfb47b 55%,#b9995c);box-shadow:0 0 0 1.5px #140e0a}
+.btn.red{color:#ffe1da;border-color:#f3b4a5;background:linear-gradient(180deg,#a8483a,#6e2419);box-shadow:0 0 0 1.5px #140e0a,0 0 0 2.5px #8f3426}
+.btn.green{color:#0f2a17;border-color:#9fe0b3;background:linear-gradient(180deg,#d7f0dc,#9fd3ad 55%,#6fae82);box-shadow:0 0 0 1.5px #140e0a}
+.btn.wide{width:100%;padding:12px}
+.btn.sm{padding:5px 10px;font-size:10px;letter-spacing:1.5px}
+.toggle{display:flex;align-items:center;gap:12px}
+.toggle .lbl{flex:1}.toggle .lbl b{display:block;font:700 12px 'Cinzel',serif;letter-spacing:2px;color:#f3e6c4}.toggle .lbl small{font-size:14px}
+.sw{position:relative;width:86px;height:30px;border:1.5px solid #8a6630;background:rgba(0,0,0,.45);cursor:pointer;font:700 10px 'Cinzel',serif;letter-spacing:2px;color:#bba982;padding:0}
+.sw i{position:absolute;top:2px;left:2px;width:40px;height:23px;background:linear-gradient(180deg,#5a4630,#2a1d12);border:1px solid #8a6630;transition:left .15s}
+.sw span{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:9px}
+.sw.on{border-color:#9fe0b3;color:#0f2a17;background:linear-gradient(180deg,#d7f0dc,#9fd3ad)}
+.sw.on i{left:42px;background:linear-gradient(180deg,#f7fff8,#c9ecd2);border-color:#6fae82}
+.sw.on span{justify-content:flex-start;padding-left:9px}
+.sw[disabled]{cursor:default;opacity:.75}
+select{width:100%;padding:8px 10px;border:1.5px solid #8a6630;border-radius:2px;background:#16100c;color:#f1e4c4;font:600 16px 'Cormorant Garamond',serif;outline:none}
+select:focus{border-color:#e6bf6a}
+.stu{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(138,102,48,.6);background:rgba(0,0,0,.28)}
+.dot{width:9px;height:9px;border-radius:50%;background:#5d5044;flex:none}.dot.in{background:#8fe0a6;box-shadow:0 0 8px #8fe0a6}
+.stu .nm{flex:1;min-width:0}.stu .nm b{font-size:16.5px;color:#f3e6c4;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stu .nm small{font-size:13.5px;color:#bba982}
+.tag{font:700 9.5px 'Cinzel',serif;letter-spacing:1.5px;padding:2px 6px;border:1px solid}
+.tag.ok{color:#9fe0b3;border-color:#5f9c70}.tag.no{color:#f3b4a5;border-color:#8f3426}
+.mk{padding:5px 8px;border:1.5px solid #8a6630;background:rgba(0,0,0,.35);color:#d9be86;font:700 9.5px 'Cinzel',serif;letter-spacing:1px;cursor:pointer}
+.mk.p.on{background:linear-gradient(180deg,#d7f0dc,#9fd3ad);color:#0f2a17;border-color:#9fe0b3}
+.mk.a.on{background:linear-gradient(180deg,#a8483a,#6e2419);color:#ffe1da;border-color:#f3b4a5}
+.mk[disabled]{opacity:.35;cursor:default}
+.gr{width:62px;padding:4px 6px;font-size:14px}
+footer{padding:12px 20px 14px;border-top:1px solid rgba(208,166,86,.5);background:linear-gradient(0deg,rgba(0,0,0,.3),transparent)}
+#toast{position:fixed;right:30px;bottom:calc(4vh + 12px);max-width:420px;padding:10px 14px;border:1.5px solid #e6bf6a;background:#1c120a;color:#f6e0a4;font-size:16px;box-shadow:0 0 0 2px #120c09,0 8px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:5}
+#toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="dock">
+  <header>
+    <div class="brand"><small>PROFESSOR</small><b>CLASS CONTROLS</b><br><span class="pill" id="status">NO CLASS</span></div>
+    <button class="x" id="close" title="Close (Esc)">✕</button>
+  </header>
+  <div class="body" id="main"></div>
+  <footer id="foot"></footer>
+</div>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const send=(n,d)=>{if(typeof callEvent==="function")callEvent(n,JSON.stringify(d||{}));};
+const act=(action,extra)=>send("class:action",Object.assign({action},extra||{}));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mmss=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+let D={},pick=null,confirmEnd=0,toastT=0;
+function toast(m){if(!m)return;const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),5000);}
+function sw(on,disabled,attr){return `<button class="sw${on?" on":""}" ${disabled?"disabled":""} ${attr}><i></i><span>${on?"ON":"OFF"}</span></button>`;}
+function spellPicker(ls){
+  const opts=(ls.spells||[]).map(s=>`<option value="${esc(s.id)}"${s.id===ls.spell?" selected":""}>${esc(s.name)}</option>`).join("");
+  return `<div class="card"><h3>SPELL THIS CLASS TEACHES</h3>
+  <select id="spellSel" style="margin-top:8px"><option value="none"${ls.spell?"":" selected"}>No spell</option>${opts}</select>
+  <p class="note" style="margin-top:6px">${ls.spell?(ls.practice?"Students marked present get <b>"+esc(ls.spellName)+"</b> practice and learn it at "+ls.pass+"%+.":"Students marked present learn <b>"+esc(ls.spellName)+"</b> straight away."):"Pick a spell to teach it in this class."}</p></div>`;
+}
+function render(){
+  const s=D.session,ls=D.ls||{};
+  const st=$("status");
+  if(!s){st.className="pill";st.textContent="NO CLASS";}
+  else if(s.status==="active"){st.className="pill live";st.textContent="RUNNING · "+mmss(s.totalSeconds);}
+  else{st.className="pill wait";st.textContent="ENDED · TAKE ATTENDANCE";}
+  let h="";
+  if(!s){
+    const L=D.lessons||[];
+    if(pick&&!L.some(l=>l.id===pick))pick=null;
+    h+=`<h3>YOUR LESSONS</h3>`;
+    if(!L.length)h+=`<p class="note">You have no booked lessons. Book one in ESC &gt; Timetable first.</p>`;
+    h+=L.map(l=>`<div class="card click${l.id===pick?" sel":""}" data-pick="${esc(l.id)}"><b>${esc(l.title||l.subject)}</b><small>${esc(l.label)}${l.hasTest?" · has test":""}</small></div>`).join("");
+    h+=`<button class="btn green wide" id="start" ${pick?"":"disabled"}>START CLASS</button>`;
+    const H=D.history||[];
+    if(H.length){h+=`<h3>RECENT CLASSES</h3>`+H.slice(0,5).map(a=>`<div class="stu"><div class="nm"><b>${esc(a.title||a.subject)}</b><small>${esc(a.subject)} · ${a.endedAt?new Date(a.endedAt).toLocaleString():""}</small></div><span class="tag ok">${a.present}/${a.total}</span></div>`).join("");}
+  } else {
+    const inClass=s.students.filter(x=>x.inClass).length;
+    h+=`<div class="card"><b>${esc(s.title)}</b><small>${esc(s.subject)} · ${s.status==="active"?inClass+" in class now · counted within "+Math.round((s.radius||0)/100)+" m":"ran "+mmss(s.totalSeconds)+" · students need "+mmss(s.requiredSeconds)+" (50%)"}</small></div>`;
+    if(s.status==="active"){
+      h+=`<div class="card toggle"><div class="lbl"><b>DUELING</b><small>${s.duel?"Students may duel in this class.":"Dueling is blocked in this class."}</small></div>${sw(s.duel,false,'id="duel"')}</div>`;
+    }
+    h+=spellPicker(ls);
+    if(s.hasTest){
+      const t=s.test;
+      h+=`<div class="card"><div class="row"><div class="sp"><h3>END-OF-LESSON TEST</h3><small>${t?esc(t.title)+" · "+(t.open?"OPEN":"closed")+" · "+t.papers.length+" paper(s)":"Not opened yet"}</small></div>`+
+        (s.status==="active"?(t&&t.open?`<button class="btn sm red" id="tclose">CLOSE</button>`:`<button class="btn sm alt" id="topen">OPEN TEST</button>`):"")+`</div></div>`;
+    }
+    const G={};(s.grades||[]).forEach(g=>G[g.nick]=g.grade);
+    const P={};((s.test&&s.test.papers)||[]).forEach(p=>P[p.nick]=p);
+    h+=`<h3>STUDENTS (${s.students.length})</h3>`;
+    if(!s.students.length)h+=`<p class="note">${s.status==="active"?"Students within range of you will appear here.":"Nobody attended this class."}</p>`;
+    h+=s.students.map(x=>{
+      const paper=P[x.nick];
+      let right=`<span class="tag ${x.qualifies?"ok":"no"}">${x.qualifies?"ELIGIBLE":"UNDER 50%"}</span>`;
+      if(s.status==="ended"){
+        right=`<button class="mk p${x.mark==="present"?" on":""}" data-mark="${esc(x.nick)}" data-p="1" ${x.qualifies?"":"disabled title='Under 50% - cannot be marked present'"}>PRESENT</button><button class="mk a${x.mark==="absent"?" on":""}" data-mark="${esc(x.nick)}" data-p="0">ABSENT</button>`;
+        if(s.hasTest)right+=`<select class="gr" data-grade="${esc(x.nick)}"><option value="">—</option>${["O","E","A","P","D","T"].map(g=>`<option${G[x.nick]===g?" selected":""}>${g}</option>`).join("")}</select>`;
+      }
+      return `<div class="stu"><span class="dot${x.inClass?" in":""}"></span><div class="nm"><b>${esc(x.name)}</b><small>${x.minutes} min · ${x.percent}%${paper&&paper.percent!=null?" · test "+paper.percent+"% (suggest "+paper.suggested+")":""}</small></div>${right}</div>`;
+    }).join("");
+    if(s.status==="active"){
+      h+=`<button class="btn red wide" id="end">${Date.now()-confirmEnd<4000?"CLICK AGAIN TO END CLASS":"END CLASS"}</button>`;
+    } else {
+      const un=s.students.filter(x=>!x.mark).length, pres=s.students.filter(x=>x.mark==="present").length;
+      if(s.students.length)h+=`<div class="row"><button class="btn sm alt" id="allElig">ALL ELIGIBLE PRESENT</button><button class="btn sm alt" id="restAbs" ${un?"":"disabled"}>REST ABSENT</button></div>`;
+      const what=ls.spell&&pres?(ls.practice?pres+" student(s) will get "+esc(ls.spellName)+" practice.":pres+" student(s) will learn "+esc(ls.spellName)+"."):"";
+      h+=`<p class="note">${un?un+" student(s) still unmarked.":"Everyone is marked."} ${what}</p><button class="btn green wide" id="submit" ${un?"disabled":""}>SUBMIT ATTENDANCE</button>`;
+    }
+  }
+  $("main").innerHTML=h;
+  $("foot").innerHTML=`<div class="toggle"><div class="lbl"><b>SPELL PRACTICE</b><small>${ls.practice?"Students must pass the practice mini-game ("+(ls.pass||60)+"%+) to learn a class's spell.":"Students marked present learn the class's spell straight away."}${ls.canToggle?"":" Only Head Professors can change this."}</small></div>${sw(!!ls.practice,!ls.canToggle,'id="prac"')}</div>`;
+  wire();
+}
+function wire(){
+  document.querySelectorAll("[data-pick]").forEach(e=>e.onclick=()=>{pick=e.dataset.pick;render();});
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
+  on("start",()=>pick&&act("start",{lessonId:pick}));
+  on("duel",()=>act("duel",{on:!D.session.duel}));
+  on("prac",()=>{if(D.ls&&D.ls.canToggle)act("practice",{on:!D.ls.practice});});
+  on("topen",()=>act("test:open"));on("tclose",()=>act("test:close"));
+  on("end",()=>{if(Date.now()-confirmEnd<4000){confirmEnd=0;act("end");}else{confirmEnd=Date.now();render();setTimeout(render,4100);}});
+  on("allElig",()=>act("mark:eligible"));
+  on("restAbs",()=>act("mark",{nicks:D.session.students.filter(x=>!x.mark).map(x=>x.nick),present:false}));
+  on("submit",()=>act("submit"));
+  const ss=$("spellSel");if(ss)ss.onchange=()=>act("spell",{spell:ss.value});
+  document.querySelectorAll("[data-mark]").forEach(e=>e.onclick=()=>{if(!e.disabled)act("mark",{nicks:[e.dataset.mark],present:e.dataset.p==="1"});});
+  document.querySelectorAll("[data-grade]").forEach(e=>e.onchange=()=>{if(e.value)act("grade",{sessionId:D.session.id,student:e.dataset.grade,grade:e.value});});
+}
+$("close").onclick=()=>{$("dock").classList.remove("on");send("class:close",{});};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dock").classList.contains("on")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$("close").click();});
+window.addEventListener("class:open",()=>{$("dock").classList.add("on");render();});
+window.addEventListener("class:data",e=>{D=e.detail||{};if(document.activeElement&&document.activeElement.tagName==="SELECT")return;render();});
+window.addEventListener("class:notice",e=>toast((e.detail||{}).message||""));
+</script>
+</body>
+</html>

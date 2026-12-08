@@ -23,3 +23,16 @@ if (prac) {
     Web.on(prac, "practice:done", (d) => { try { Events.emitServer("academy:classwork:practice:done", str(d)); } catch (_) {} });
     Web.on(prac, "practice:close", () => { pracOpen = false; closeView(prac); });
 }
+
+// ===== CLASS_PANEL_V1: Class Controls panel (/class or /class panel) =====
+let cpanel = null, cpOpen = false, cpTimer = null;
+try { cpanel = Web.createView(BASE + "class.html", { visible: false, focus: false, zIndex: 6305 }); } catch (e) { console.log("[academy-classwork] class panel view failed: " + e); }
+if (cpanel) {
+    const cpAsk = () => { try { Events.emitServer("academy:class:action", str({ action: "refresh" })); } catch (_) {} };
+    Events.on("academy:class:open", () => { cpOpen = true; openView(cpanel); Web.emit(cpanel, "class:open", {}); cpAsk(); if (!cpTimer) cpTimer = setInterval(() => { if (cpOpen) cpAsk(); }, 3000); });
+    Events.on("academy:class:data", (raw) => { if (cpOpen) Web.emit(cpanel, "class:data", parse(raw)); });
+    Events.on("academy:class:notice", (raw) => { if (cpOpen) Web.emit(cpanel, "class:notice", parse(raw)); });
+    Web.on(cpanel, "class:action", (d) => { try { Events.emitServer("academy:class:action", str(d)); } catch (_) {} });
+    Web.on(cpanel, "class:close", () => { cpOpen = false; if (cpTimer) { clearInterval(cpTimer); cpTimer = null; } Web.focusView(cpanel, false); Web.hideView(cpanel); if (!deskOpen && !pracOpen) menuVisible(false); });
+}
+// ===== /CLASS_PANEL_V1 =====

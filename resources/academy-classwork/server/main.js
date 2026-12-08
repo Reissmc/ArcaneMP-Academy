@@ -95,13 +95,22 @@ Events.onClient("academy:classwork:practice:done", (player, raw) => {
     const d = parse(raw), k = key(player.nickname);
     const list = practice.pending[k] || [], item = list.find(x => x.spell === d.spell);
     if (!item) return;
+    const score = Math.max(0, Math.min(100, Math.round(Number(d.score) || 0)));
+    practice.done.unshift({ student: k, spell: item.spell, by: item.byNick, at: new Date().toISOString(), score, passed: score >= LS_PASS });
+    practice.done = practice.done.slice(0, 500);
+    const prof = findOnline(item.byNick);
+    if (score < LS_PASS) {
+        savePractice();
+        say(player, "Not quite: " + score + "%. You need " + LS_PASS + "% to learn " + item.name + ". Type /practice to try again.");
+        if (prof) say(prof, charName(k) + " scored " + score + "% practising " + item.name + " (needs " + LS_PASS + "%).");
+        return;
+    }
     practice.pending[k] = list.filter(x => x !== item);
     if (!practice.pending[k].length) delete practice.pending[k];
-    practice.done.unshift({ student: k, spell: item.spell, by: item.byNick, at: new Date().toISOString(), score: Math.max(0, Math.min(100, Math.round(Number(d.score) || 0))) });
-    practice.done = practice.done.slice(0, 500);
     savePractice();
-    say(player, "Well done! You've practised " + item.name + ".");
-    const prof = findOnline(item.byNick); if (prof) say(prof, charName(k) + " finished practising " + item.name + ".");
+    lsGrant(k, item.spell, item.byNick, item.lesson || "Spell practice");
+    say(player, "Well done! You've learned " + item.name + ". It's now in your spell book.");
+    if (prof) say(prof, charName(k) + " passed " + item.name + " practice (" + score + "%) and learned the spell.");
 });
 
 // =====================================================================
@@ -400,6 +409,7 @@ function csPush(p) {
     send(p, "academy:class:data", {
         lessons: csLessons(p).map(l => ({ id: l.id, subject: l.subject, title: l.title || "", label: csLabel(l), classId: (l.material && l.material.classId) || null, hasTest: csHasTest(l) })),
         session: csView(csSess.sessions[me]),
+        ls: lsPanel(p, csSess.sessions[me]),
         history: csAtt.filter(a => a.prof === me).slice(0, 15).map(a => ({ id: a.id, subject: a.subject, title: a.title, endedAt: a.endedAt, present: a.students.filter(x => x.present).length, total: a.students.length }))
     });
 }
@@ -416,6 +426,7 @@ function csStart(p, lessonId) {
         lessonId: l.id, subject: l.subject, title: l.title || l.subject, classId: m.classId || null, years: Array.isArray(m.years) ? m.years : null,
         scheduledMinutes: l.duration, hasTest: csHasTest(l), startedAt: Date.now(), lastTick: Date.now(), activeSeconds: 0, duel: true, radius: CS_RADIUS, students: {}
     };
+    lsDefaultSpell(csSess.sessions[me]);
     csSaveSess(); csWriteDuel();
     return { ok: true, msg: "Class started: " + (l.title || l.subject) + ". Students within " + (CS_RADIUS / 100) + " m of you are counted." };
 }
@@ -479,6 +490,7 @@ function csSubmit(p) {
     csAtt.unshift({ id: s.id, lessonId: s.lessonId, classId: s.classId, subject: s.subject, title: s.title, prof: s.prof, profName: s.profName,
         startedAt: s.startedAt, endedAt: s.endedAt, submittedAt: nowIso, totalSeconds: Math.round(s.total), requiredSeconds: Math.round(s.total * CS_FRACTION), students });
     csSaveAtt();
+    const lsNote = lsAfterAttendance(s, students);
     delete csSess.sessions[me]; csSaveSess(); csWriteDuel();
     students.forEach(r => {
         const sp = findOnline(r.nick); if (!sp) return;
@@ -486,7 +498,7 @@ function csSubmit(p) {
         else if (!r.present) say(sp, "You were marked absent for " + s.title + ". You will need to retake this class.");
         csPushStudent(sp);
     });
-    return { ok: true, msg: "Attendance submitted. " + credited.length + " student(s) ticked off" + (s.classId ? "" : " (this lesson has no reusable class, so nothing to tick)") + "." + (skipped.length ? " Not in this class's years: " + skipped.join(", ") + "." : "") };
+    return { ok: true, msg: "Attendance submitted. " + lsNote + credited.length + " student(s) ticked off" + (s.classId ? "" : " (this lesson has no reusable class, so nothing to tick)") + "." + (skipped.length ? " Not in this class's years: " + skipped.join(", ") + "." : "") };
 }
 function csDuel(p, on) {
     const s = csSess.sessions[key(p.nickname)];
@@ -588,6 +600,8 @@ Events.onClient("academy:class:action", (player, raw) => {
         }
         case "submit": return reply(csSubmit(player));
         case "duel": return reply(csDuel(player, !!d.on));
+        case "spell": return reply(lsSetSpell(player, String(d.spell || "")));
+        case "practice": return reply(lsSetPractice(player, !!d.on));
         case "test:open": return reply(csTestOpen(player));
         case "test:close": return reply(csTestClose(player));
         case "grade": return reply(csSetGrade(player, d));
@@ -608,6 +622,8 @@ Events.on("chatCommand", (player, message, command, args) => {
     if (!isProfessor(player)) { say(player, "Only professors can run a class."); return; }
     const a = (args || []).map(String), sub = key(a[0]), me = key(player.nickname), s = csSess.sessions[me];
     const out = (r) => say(player, r.msg);
+    if (sub === "spell" || sub === "practice") return;
+    if (sub === "" || sub === "panel") { send(player, "academy:class:open", {}); return csPush(player); }
     if (sub === "list") {
         const list = csLessons(player); csLast.set(me, list.map(l => l.id));
         if (!list.length) return say(player, "You have no booked lessons. Book one in ESC > Timetable first.");
@@ -644,8 +660,85 @@ Events.on("chatCommand", (player, message, command, args) => {
         s.radius = Math.round(m * 100); csSaveSess(); csWriteDuel(); return say(player, "Class radius is now " + m + " m.");
     }
     if (s) say(player, "Class: " + s.title + " (" + (s.status === "active" ? "running, dueling " + (s.duel ? "ON" : "OFF") : "ended, waiting for attendance") + ").");
-    say(player, "/class list | start <n> | end | report | present <n..>|all | absent <n..>|all|rest | submit | duel on|off | test | test close | results | grade <n> <O/E/A/P/D/T> [comment] | radius <m>");
+    say(player, "/class list | start <n> | end | report | present <n..>|all | absent <n..>|all|rest | submit | duel on|off | spell <name|none> | practice on|off | test | test close | results | grade <n> <O/E/A/P/D/T> [comment] | radius <m>");
 });
 
 csWriteDuel();
 console.log("[academy-classwork] Class sessions ready: " + Object.values(csSess.sessions).length + " open session(s), " + csAtt.length + " attendance record(s).");
+
+// ===== LESSON_SPELLS_V1: classes teach spells. Practice switch ON = students must pass /practice (60%+) to learn it;
+// OFF = students marked present learn it straight away. Bridge to academy-management's grantSpell via an event. =====
+const LS_FILE = path.join(DATA, "lesson-spells.json");
+const LS_PASS = 60;
+const lsCfg = Object.assign({ practice: true, lastSpell: {} }, readJson(LS_FILE, {}) || {});
+if (!lsCfg.lastSpell || typeof lsCfg.lastSpell !== "object") lsCfg.lastSpell = {};
+const lsSave = () => writeJson(LS_FILE, lsCfg);
+const lsName = (id) => SPELL_NAMES[id] || id;
+function lsFind(text) {
+    const t = key(text).replace(/[^a-z0-9]/g, "");
+    if (!t) return null;
+    return Object.keys(SPELL_NAMES).find(id => key(id).replace(/[^a-z0-9]/g, "") === t || key(id).replace(/^spell_/, "").replace(/[^a-z0-9]/g, "") === t || key(SPELL_NAMES[id]).replace(/[^a-z0-9]/g, "") === t) || null;
+}
+function lsGrant(nick, spellId, teacherNick, lessonName) {
+    try { Events.emit("academy:spells:grant", key(nick), spellId, key(teacherNick), String(lessonName || "Lesson")); }
+    catch (e) { console.error("[academy-classwork] spell grant failed: " + e.message); }
+}
+function lsDefaultSpell(s) { if (s && !s.spell) s.spell = lsCfg.lastSpell[s.classId || s.lessonId] || null; }
+function lsHowText(spell) { return lsCfg.practice ? "students marked present get " + lsName(spell) + " practice and learn it when they score " + LS_PASS + "%+." : "students marked present learn " + lsName(spell) + " straight away."; }
+function lsSetSpell(p, text) {
+    const s = csSess.sessions[key(p.nickname)];
+    if (!s) return { ok: false, msg: "Start a class first, then choose the spell it teaches." };
+    if (["none", "off", "clear", "-"].includes(key(text))) { s.spell = null; delete lsCfg.lastSpell[s.classId || s.lessonId]; lsSave(); csSaveSess(); return { ok: true, msg: "This class teaches no spell." }; }
+    const id = lsFind(text);
+    if (!id) return { ok: false, msg: "Unknown spell '" + text + "'. Example: /class spell accio" };
+    s.spell = id; lsCfg.lastSpell[s.classId || s.lessonId] = id; lsSave(); csSaveSess();
+    return { ok: true, msg: "This class teaches " + lsName(id) + ". After attendance, " + lsHowText(id) };
+}
+function lsSetPractice(p, on) {
+    if (!csHead(p)) return { ok: false, msg: "Only Head Professors and Admins can switch spell practice on or off." };
+    lsCfg.practice = !!on; lsSave();
+    let granted = 0;
+    if (!on) {   // nobody is left stuck: waiting practice becomes the spell itself
+        Object.keys(practice.pending).forEach(st => {
+            (practice.pending[st] || []).forEach(it => {
+                lsGrant(st, it.spell, it.byNick || p.nickname, it.lesson || "Spell practice"); granted++;
+                const sp = findOnline(st); if (sp) say(sp, "You've learned " + it.name + ". It's now in your spell book.");
+            });
+        });
+        practice.pending = {}; savePractice();
+    }
+    online().forEach(x => { try { if (isProfessor(x)) csPush(x); } catch (_) {} });
+    return { ok: true, msg: "Spell practice is now " + (on ? "ON: students must pass the practice mini-game (" + LS_PASS + "%+) to learn a class's spell." : "OFF: students marked present learn the class's spell straight away.") + (granted ? " " + granted + " waiting practice(s) were turned into learned spells." : "") };
+}
+function lsAfterAttendance(s, students) {
+    if (!s || !s.spell) return "";
+    const present = students.filter(r => r.present).map(r => r.nick);
+    if (!present.length) return "";
+    if (lsCfg.practice) {
+        enablePractice({ nickname: s.prof }, s.spell, present, s.title);
+        return lsName(s.spell) + " practice opened for " + present.length + " student(s). ";
+    }
+    present.forEach(n => { lsGrant(n, s.spell, s.prof, s.title); const sp = findOnline(n); if (sp) say(sp, "You learned " + lsName(s.spell) + " in " + s.title + ". It's now in your spell book."); });
+    return present.length + " student(s) learned " + lsName(s.spell) + ". ";
+}
+Events.on("chatCommand", (player, message, command, args) => {
+    if (key(command).replace(/^\//, "") !== "class") return;
+    const a = (args || String(message || "").trim().split(/\s+/).slice(1)).map(String), sub = key(a[0]);
+    if (sub !== "spell" && sub !== "practice") return;
+    if (sub === "practice") {
+        if (a[1] === "on" || a[1] === "off") return say(player, lsSetPractice(player, a[1] === "on").msg);
+        return say(player, "Spell practice is " + (lsCfg.practice ? "ON" : "OFF") + ". Head Professors: /class practice on|off");
+    }
+    if (!isProfessor(player)) return say(player, "Only professors can run a class.");
+    if (!a[1]) { const s = csSess.sessions[key(player.nickname)]; return say(player, s && s.spell ? "This class teaches " + lsName(s.spell) + ". Change it: /class spell <name> or /class spell none" : "No spell set. Example: /class spell accio"); }
+    say(player, lsSetSpell(player, a.slice(1).join(" ")).msg);
+});
+console.log("[academy-classwork] Lesson spells ready. Spell practice is " + (lsCfg.practice ? "ON" : "OFF") + ".");
+// ===== /LESSON_SPELLS_V1 =====
+
+// ===== CLASS_PANEL_V1 (server): extra data for the Class Controls panel =====
+function lsPanel(p, s) {
+    return { practice: !!lsCfg.practice, canToggle: csHead(p), pass: LS_PASS, spell: (s && s.spell) || null, spellName: s && s.spell ? lsName(s.spell) : "",
+        spells: Object.keys(SPELL_NAMES).map(id => ({ id, name: SPELL_NAMES[id] })).sort((a, b) => a.name.localeCompare(b.name)) };
+}
+// ===== /CLASS_PANEL_V1 =====

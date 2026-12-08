@@ -1652,3 +1652,12 @@ try {
     Events.on("academy:lessons:changed", __ttReload);
     setInterval(__ttReload, 30000);
 } catch (_) {}
+
+// ===== LESSON_SPELLS_BRIDGE: academy-classwork asks for a spell to be granted after a class / passed practice =====
+Events.on("academy:spells:grant", (student, spellId, teacher, lesson) => {
+    try {
+        const ok = grantSpell(String(student || ""), String(spellId || ""), String(teacher || ""), String(lesson || "Lesson"));
+        console.log("[academy-management] Lesson spell " + spellId + " -> " + student + (ok ? " granted" : " (already known or not a valid spell)"));
+    } catch (e) { console.error("[academy-management] Lesson spell grant failed: " + e.message); }
+});
+// ===== /LESSON_SPELLS_BRIDGE =====
