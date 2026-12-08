@@ -2419,6 +2419,208 @@ callEvent("radial:ready", null);
   window.addEventListener("pause:show", () => send("curr:request", "{}"));
 })();
 </script>
+<!-- SPELLBOOK_B_V1: new spell book screen (design B, Glass HUD). Same route: TAB wheel > SPELLBOOK. -->
+<style id="sbB-style">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+#spellbookScreen .spellbook-panel{display:none !important}
+#sbB{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--sbs,1));box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:18px;background:rgba(7,10,18,.94);border:1px solid rgba(255,255,255,.08);border-radius:16px;font-family:Inter,system-ui,sans-serif;color:#eef1f7;z-index:50;text-align:left}
+#sbB *{box-sizing:border-box}
+#sbB button{font:inherit;cursor:pointer}
+#sbB .top{height:44px;display:flex;align-items:center;justify-content:space-between}
+#sbB h1{margin:0;font-family:Cinzel,Georgia,serif;font-size:28px;font-weight:700;color:#e8c76a;letter-spacing:1px}
+#sbB h2{margin:0;font-family:Cinzel,Georgia,serif;font-size:24px;font-weight:700;color:#eef1f7}
+#sbB .muted{font-size:14px;color:#a4adc2}
+#sbB .search{display:flex;align-items:center;gap:10px}
+#sbB .search input{width:220px;height:38px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#eef1f7;font-size:14px;outline:none}
+#sbB .back{height:38px;padding:0 14px;border-radius:8px;border:1px solid rgba(232,199,106,.5);background:transparent;color:#e8c76a;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:13px;letter-spacing:1px}
+#sbB .body{height:472px;display:flex;gap:24px}
+#sbB nav{width:180px;flex:none;display:flex;flex-direction:column;gap:6px}
+#sbB .cat{height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#eef1f7;font-size:15px;font-weight:500;text-align:left}
+#sbB .cat.on{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+#sbB .dot{width:10px;height:10px;border-radius:50%;flex:none}
+#sbB .cat .n{margin-left:auto;font-size:13px;color:#a4adc2}
+#sbB .grid{width:728px;flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:104px;gap:10px;align-content:start;overflow-y:auto;padding-right:4px}
+#sbB .empty{grid-column:1/-1;padding:40px 0;text-align:center;color:#a4adc2;font-size:15px}
+#sbB .tile{position:relative;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.035);color:#eef1f7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 6px}
+#sbB .tile.sel{border-color:#e8c76a;background:rgba(255,255,255,.10)}
+#sbB .tile.lock{opacity:.5}
+#sbB .rune{border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-weight:700}
+#sbB .tile .rune{width:40px;height:40px;font-size:18px}
+#sbB .tile .nm{font-size:12px;font-weight:600;line-height:1.2;text-align:center}
+#sbB .tile svg{position:absolute;top:8px;right:8px}
+#sbB aside{width:260px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);padding:22px;display:flex;flex-direction:column;gap:12px}
+#sbB .chip{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+#sbB .desc{margin:0;font-size:15px;line-height:1.5;color:#d6dbe6}
+#sbB .hr{height:1px;background:rgba(255,255,255,.10)}
+#sbB .assign{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#sbB .assign button{height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#eef1f7;font-size:15px;font-weight:600}
+#sbB .assign button:disabled{color:#6f788c;border-color:rgba(255,255,255,.08);cursor:default}
+#sbB .dock{height:104px;flex:none;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);padding:0 24px;display:flex;align-items:center;gap:28px}
+#sbB .sets{display:flex;gap:6px}
+#sbB .set{position:relative;width:44px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#d6dbe6;font-family:Cinzel,Georgia,serif;font-size:14px;font-weight:700}
+#sbB .set.on{background:#e8c76a;border-color:#e8c76a;color:#10131c}
+#sbB .set.live::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:#74d6a0}
+#sbB .slots{flex:1;display:flex;justify-content:center;gap:28px}
+#sbB .slot{display:flex;align-items:center;gap:10px}
+#sbB .slot .rune{position:relative;width:64px;height:64px;font-size:24px;background:rgba(255,255,255,.04)}
+#sbB .slot .num{position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:#1b2232;border:1px solid rgba(255,255,255,.2);color:#eef1f7;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+#sbB .slot .sn{width:92px;font-size:13px;font-weight:500;line-height:1.25}
+#sbB .kbd{border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:2px 7px;color:#eef1f7}
+</style>
+<script>
+(function () {
+  if (window.__sbB) return; window.__sbB = 1;
+  var screen = document.getElementById("spellbookScreen");
+  if (!screen) { console.error("[spellbook-b] #spellbookScreen not found"); return; }
+
+  var ORDER = ["Essential", "Utility", "Control", "Force", "Damage", "Unforgivable", "Other"];
+  var COL = { Essential: "#e8d9a8", Utility: "#9fc0e6", Control: "#e6c35c", Force: "#c39cf5", Damage: "#f28a6c", Unforgivable: "#74d6a0", Other: "#cfd5e3" };
+  var CAT = { Stupefy: "Essential", Protego: "Essential", Revelio: "Essential", Alohomora: "Essential", Alohomora_L2: "Essential", Alohomora_L3: "Essential", Petrificus: "Essential",
+    Lumos: "Utility", Reparo: "Utility", Disillusionment: "Utility", Conjuration: "Utility", Evanesco: "Utility",
+    Levioso: "Control", Glacius: "Control", ArrestoMomentum: "Control", Transformation: "Control",
+    Accio: "Force", Depulso: "Force", Descendo: "Force", Flipendo: "Force", Oppugno: "Force", WingardiumLeviosa: "Force",
+    Incendio: "Damage", Confringo: "Damage", Diffindo: "Damage", Expelliarmus: "Damage", Expulso: "Damage", Bombarda: "Damage",
+    AvadaKedavra: "Unforgivable", Crucio: "Unforgivable", Imperius: "Unforgivable" };
+  var NAME = { Petrificus: "Petrificus Totalus", Imperius: "Imperio", Alohomora_L2: "Alohomora II", Alohomora_L3: "Alohomora III" };
+  var DESC = { Stupefy: "Stuns an opponent and breaks their guard.", Protego: "Raises a shield that blocks incoming spells.", Revelio: "Reveals hidden objects and paths nearby.",
+    Alohomora: "Unlocks simple locks on doors and chests.", Alohomora_L2: "Unlocks tougher locks.", Alohomora_L3: "Unlocks the hardest locks.", Petrificus: "Freezes an unaware target completely.",
+    Lumos: "Lights the tip of your wand.", Reparo: "Repairs broken objects.", Disillusionment: "Blends you into your surroundings.", Conjuration: "Conjures furniture and decorations.",
+    Levioso: "Lifts a target off the ground.", Glacius: "Freezes a target in place.", ArrestoMomentum: "Slows a target almost to a stop.", Transformation: "Turns a target into a harmless object.",
+    Accio: "Pulls a target towards you.", Depulso: "Pushes a target away with force.", Descendo: "Slams a target into the ground.", Flipendo: "Flips a target head over heels.",
+    Oppugno: "Sends a nearby object hurtling at a target.", WingardiumLeviosa: "Lifts and moves objects through the air.",
+    Incendio: "Sets a target on fire.", Confringo: "Fires a burning blast at range.", Diffindo: "Slices through a target.", Expelliarmus: "Disarms an opponent.",
+    Expulso: "Makes a target explode violently.", Bombarda: "Explodes on impact.",
+    AvadaKedavra: "The Killing Curse.", Crucio: "The Cruciatus Curse.", Imperius: "The Imperius Curse." };
+  var NOSLOT = { Stupefy: 1, Protego: 1, Revelio: 1, Alohomora: 1, Alohomora_L2: 1, Alohomora_L3: 1, Petrificus: 1 };
+  var ALL = ["Accio", "Alohomora", "Alohomora_L2", "Alohomora_L3", "ArrestoMomentum", "AvadaKedavra", "Confringo", "Conjuration", "Crucio", "Depulso", "Descendo", "Diffindo",
+    "Disillusionment", "Expelliarmus", "Expulso", "Flipendo", "Glacius", "Imperius", "Incendio", "Levioso", "Lumos", "Oppugno", "Petrificus", "Protego", "Reparo", "Revelio", "Stupefy", "Transformation"];
+  var SETS = ["I", "II", "III", "IV"];
+  var LOCK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a4adc2" stroke-width="2" stroke-linecap="round" role="img" aria-label="Not learned"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+
+  var data = { unlocked: [], currentLoadout: 0, loadouts: [] };
+  var st = { cat: "All", sel: null, view: null, q: "" };
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function bare(x) { if (!x) return ""; if (typeof x !== "string") x = x.spell || x.name || x.id || x.spellName || ""; return String(x).replace(/^Spell_/, ""); }
+  function nice(id) { return NAME[id] || id.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " "); }
+  function spells() {
+    var un = {}; (data.unlocked || []).forEach(function (s) { var b = bare(s); if (b) un[b] = 1; });
+    var ids = ALL.slice(); Object.keys(un).forEach(function (k) { if (ids.indexOf(k) < 0) ids.push(k); });
+    return ids.map(function (id) { var c = CAT[id] || "Other"; return { id: id, n: nice(id), c: c, col: COL[c], l: !!un[id], slot: !NOSLOT[id], d: DESC[id] || "A spell from your studies." }; })
+      .sort(function (a, b) { return (ORDER.indexOf(a.c) - ORDER.indexOf(b.c)) || a.n.localeCompare(b.n); });
+  }
+  function slotsOf(i) { var l = (data.loadouts || [])[i] || {}; var s = Array.isArray(l) ? l : (l.slots || []); var out = []; for (var k = 0; k < 4; k++) out.push(bare(s[k])); return out; }
+  function send(name, payload) {
+    try { if (typeof callEvent === "function") { callEvent(name, payload); return; } } catch (e) { console.error("[spellbook-b] " + e); }
+    console.error("[spellbook-b] callEvent is not available");
+  }
+
+  var sb = document.createElement("div");
+  sb.id = "sbB"; sb.setAttribute("role", "dialog"); sb.setAttribute("aria-label", "Spell Book");
+  sb.innerHTML =
+    '<div class="top"><div style="display:flex;align-items:baseline;gap:16px"><h1>Spell Book</h1><span class="muted" id="sbB-count"></span></div>' +
+    '<div class="search"><label for="sbB-q" class="muted" style="font-size:13px">Search</label><input id="sbB-q" placeholder="Spell name" autocomplete="off">' +
+    '<button class="back" data-a="back">BACK TO MENU</button></div></div>' +
+    '<div class="body"><nav id="sbB-nav" aria-label="Spell types"></nav><div class="grid" id="sbB-grid"></div><aside id="sbB-aside"></aside></div>' +
+    '<div class="dock"><div style="display:flex;flex-direction:column;gap:8px"><span class="muted" style="font-size:12px;font-weight:600;letter-spacing:2px">QUICK-CAST SET</span>' +
+    '<div class="sets" id="sbB-sets"></div></div><div class="slots" id="sbB-slots"></div>' +
+    '<span class="muted" style="font-size:13px"><span class="kbd">Tab</span> Close</span></div>';
+  screen.appendChild(sb);
+  function $(id) { return document.getElementById(id); }
+
+  function shown(list) {
+    var q = st.q.trim().toLowerCase();
+    return list.filter(function (s) { return (st.cat === "All" || s.c === st.cat) && (!q || s.n.toLowerCase().indexOf(q) >= 0); });
+  }
+  function renderGrid(list) {
+    var rows = shown(list);
+    $("sbB-grid").innerHTML = rows.length ? rows.map(function (s) {
+      return '<button class="tile' + (s.id === st.sel ? " sel" : "") + (s.l ? "" : " lock") + '" data-a="sel" data-v="' + esc(s.id) + '">' +
+        '<span class="rune" style="border-color:' + s.col + ';color:' + s.col + '">' + esc(s.n.charAt(0)) + '</span>' +
+        '<span class="nm">' + esc(s.n) + '</span>' + (s.l ? "" : LOCK) + '</button>';
+    }).join("") : '<div class="empty">No spells match.</div>';
+  }
+  function renderAll() {
+    var list = spells();
+    if (st.view === null || st.view === undefined) st.view = Number(data.currentLoadout) || 0;
+    var learned = list.filter(function (s) { return s.l; });
+    if (!st.sel || !list.some(function (s) { return s.id === st.sel; })) st.sel = (learned[0] || list[0] || {}).id || null;
+    $("sbB-count").textContent = learned.length + " of " + list.length + " spells learned";
+
+    var cats = ["All"].concat(ORDER.filter(function (c) { return list.some(function (s) { return s.c === c; }); }));
+    $("sbB-nav").innerHTML = cats.map(function (c) {
+      var n = c === "All" ? list.length : list.filter(function (s) { return s.c === c; }).length;
+      return '<button class="cat' + (c === st.cat ? " on" : "") + '" data-a="cat" data-v="' + c + '"><span class="dot" style="background:' + (c === "All" ? "#e8c76a" : COL[c]) + '"></span>' + c + '<span class="n">' + n + '</span></button>';
+    }).join("");
+
+    renderGrid(list);
+
+    var s = null; list.forEach(function (x) { if (x.id === st.sel) s = x; });
+    if (s) {
+      var status = s.c === "Unforgivable" ? (s.l ? "Unlocked: Aurors and staff only." : "Aurors and staff only.")
+        : !s.l ? "Not learned yet. A professor can teach it in class."
+        : !s.slot ? "Always ready. It has its own key, so it needs no slot." : "Learned in class.";
+      var can = s.l && s.slot;
+      var btns = ""; for (var i = 0; i < 4; i++) btns += '<button data-a="put" data-v="' + i + '"' + (can ? "" : " disabled") + ' aria-label="Put in slot ' + (i + 1) + '">' + (i + 1) + '</button>';
+      $("sbB-aside").innerHTML =
+        '<span class="chip" style="color:' + s.col + '">' + s.c + '</span><h2>' + esc(s.n) + '</h2><p class="desc">' + esc(s.d) + '</p>' +
+        '<span class="muted" style="font-size:13px">' + status + '</span><div class="hr"></div>' +
+        '<span style="font-size:13px;font-weight:600">Add to quick-cast slot (Set ' + SETS[st.view] + ')</span><div class="assign">' + btns + '</div>';
+    } else {
+      $("sbB-aside").innerHTML = '<span class="muted">Spells you learn in lessons appear here.</span>';
+    }
+
+    $("sbB-sets").innerHTML = SETS.map(function (t, i) {
+      return '<button class="set' + (i === st.view ? " on" : "") + (i === Number(data.currentLoadout) ? " live" : "") + '" data-a="set" data-v="' + i + '" aria-label="Set ' + t + (i === Number(data.currentLoadout) ? " (in use)" : "") + '">' + t + '</button>';
+    }).join("");
+
+    var byId = {}; list.forEach(function (x) { byId[x.id] = x; });
+    $("sbB-slots").innerHTML = slotsOf(st.view).map(function (id, i) {
+      var x = byId[id], col = x ? x.col : "rgba(255,255,255,.25)";
+      return '<div class="slot"><span class="rune" style="border-color:' + col + ';color:' + col + '">' + (x ? esc(x.n.charAt(0)) : "") +
+        '<span class="num">' + (i + 1) + '</span></span><span class="sn">' + (x ? esc(x.n) : id ? esc(nice(id)) : '<span class="muted" style="font-size:13px">Empty</span>') + '</span></div>';
+    }).join("");
+  }
+
+  sb.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-a]") : null; if (!b || b.disabled) return;
+    var a = b.getAttribute("data-a"), v = b.getAttribute("data-v");
+    if (a === "back") { var old = $("spellbookBack"); if (old) old.click(); return; }
+    if (a === "cat") st.cat = v;
+    else if (a === "sel") st.sel = v;
+    else if (a === "set") st.view = Number(v);
+    else if (a === "put") {
+      var i = Number(v), s = null; spells().forEach(function (x) { if (x.id === st.sel) s = x; });
+      if (!s || !s.l || !s.slot) return;
+      data.loadouts = data.loadouts || [];
+      var l = data.loadouts[st.view]; if (!l || Array.isArray(l)) l = data.loadouts[st.view] = { index: st.view, slots: slotsOf(st.view) };
+      l.slots = slotsOf(st.view); l.slots[i] = s.id;
+      send("spellbook:assign", JSON.stringify({ slot: i, loadout: st.view, spell: "Spell_" + s.id }));
+    }
+    renderAll();
+  });
+  $("sbB-q").addEventListener("input", function (e) { st.q = e.target.value || ""; renderGrid(spells()); });
+
+  function fit() { var s = Math.min(window.innerWidth / 1340, window.innerHeight / 780); sb.style.setProperty("--sbs", String(Math.max(0.55, Math.min(s, 1.6)))); }
+  window.addEventListener("resize", fit);
+
+  window.addEventListener("spellbook:data", function (e) {
+    var d = e.detail || {};
+    if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { return; } }
+    data = d || data;
+    renderAll();
+  });
+  window.addEventListener("radial:show-spellbook", function () {
+    st.view = Number(data.currentLoadout) || 0; st.q = ""; $("sbB-q").value = "";
+    fit(); renderAll();
+  });
+
+  fit(); renderAll();
+  console.log("[spellbook-b] ready");
+})();
+</script>
+<!-- /SPELLBOOK_B_V1 -->
+
 </body>
 </html>
 <!-- TAB_WHEEL_V2 -->

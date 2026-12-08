@@ -278,15 +278,11 @@ try {
                 return;
             }
 
-            const currentLoadout = Spells.currentLoadout();
-            if (currentLoadout !== loadout) {
-                console.log("[academy-radial] Assignment rejected: loadout is no longer active.");
-                return;
-            }
+            // SPELLBOOK_B_V1: any of the 4 sets can be edited, not only the one in use
 
             // Spell locks use the Spell_ prefix; the loadout API takes the spell name.
             const spellName = spell.replace(/^Spell_/, "");
-            const success = Spells.setLoadoutSlot(slot, spellName);
+            const success = Spells.setLoadoutSlot(slot, spellName, loadout);
 
             console.log(
                 "[academy-radial] Spell assignment: " +
