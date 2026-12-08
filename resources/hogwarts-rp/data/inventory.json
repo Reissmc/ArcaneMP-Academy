@@ -794,7 +794,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Back_086_Epic",
@@ -807,7 +814,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Back_089_Epic",
@@ -820,7 +834,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Back_093_Common",
@@ -833,7 +854,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Back_098_Rare",
@@ -906,7 +934,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Back_122_Legendary",
@@ -992,7 +1027,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Hand_037_Legendary",
@@ -1025,7 +1067,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Hand_039_Legendary",
@@ -1058,7 +1107,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Hand_041_Legendary",
@@ -1068,7 +1124,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1088,10 +1144,17 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Hand_043_Epic",
@@ -1104,7 +1167,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Hand_Hidden",
@@ -1114,10 +1184,17 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Head_069_Basic",
@@ -1130,7 +1207,14 @@
       "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Head_072_Common",
@@ -1140,10 +1224,17 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Head_075_Legendary",
@@ -1153,7 +1244,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1173,10 +1264,17 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
-      "stats": null
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     },
     {
       "itemId": "Maxima",
@@ -1643,7 +1741,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1734,6 +1832,19 @@
         "upgrades": 0,
         "traits": []
       }
+    },
+    {
+      "itemId": "Outfit_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "604d0a2d58294664979c9c6b24b24a87",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
     },
     {
       "itemId": "PolyJuice_Complete",

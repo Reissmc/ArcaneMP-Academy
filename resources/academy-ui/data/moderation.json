@@ -32,7 +32,7 @@
       ],
       "steamId": "76561198668045360",
       "discord": "mortica_",
-      "last": "2026-12-07T22:24:23.429Z"
+      "last": "2026-12-08T23:15:08.297Z"
     },
     "sivbrit": {
       "hwids": [
@@ -625,6 +625,14 @@
       "steamId": "76561198316820261",
       "discord": "chariotsoffire._",
       "last": "2026-12-08T23:08:38.816Z"
+    },
+    "dirtycam": {
+      "hwids": [
+        "3538900488"
+      ],
+      "steamId": "76561199660495923",
+      "discord": "dirtycam",
+      "last": "2026-12-08T23:13:23.249Z"
     }
   },
   "log": [
