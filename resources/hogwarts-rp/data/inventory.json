@@ -2664,7 +2664,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -2684,7 +2684,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -2943,7 +2943,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -2963,7 +2963,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {

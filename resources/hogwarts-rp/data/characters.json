@@ -144,7 +144,7 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_Hidden",
+        "GA_Back_096",
         "GA_Face_009",
         "GA_Head_Hidden",
         "GA_Neck_Hidden",
@@ -177,7 +177,7 @@
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T003_M00_H010_M00"
+      "wandStyle": "T003_M00_H007_M00"
     },
     "createdAt": "2026-11-25T03:10:46.498Z",
     "migratedFrom": "academy-characters"
@@ -427,10 +427,10 @@
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_110",
-        "GA_Face_041",
+        "GA_Face_Hidden",
         "GA_Hand_012",
         "GA_Head_Hidden",
-        "GA_Outfit_109"
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
@@ -453,12 +453,12 @@
         "skin": "SkinColorMale002"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T004_M00_H002_M00"
+      }
     },
     "createdAt": "2026-11-29T00:11:46.974Z",
     "migratedFrom": "academy-characters"
