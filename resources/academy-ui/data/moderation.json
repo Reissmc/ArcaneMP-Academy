@@ -1,14 +1,6 @@
 {
   "bans": {},
-  "warnings": {
-    "startedcoast": [
-      {
-        "reason": "How is Christmas like a day at the office? You do all the work, then some guy who only shows up once a year takes all the credit.",
-        "by": "talktome2352",
-        "at": "2026-12-06T22:26:31.818Z"
-      }
-    ]
-  },
+  "warnings": {},
   "seen": {
     "reiss1892": {
       "hwids": [
@@ -625,9 +617,23 @@
       "steamId": "76561198077382087",
       "discord": "j.dinkalage_morgoone",
       "last": "2026-12-08T23:03:49.451Z"
+    },
+    "chariotsoffire._": {
+      "hwids": [
+        "2751579110"
+      ],
+      "steamId": "76561198316820261",
+      "discord": "chariotsoffire._",
+      "last": "2026-12-08T23:08:38.816Z"
     }
   },
   "log": [
+    {
+      "at": "2026-12-08T23:07:17.647Z",
+      "action": "clearwarns",
+      "target": "startedcoast",
+      "by": "talktome2352"
+    },
     {
       "at": "2026-12-06T22:26:31.818Z",
       "action": "warn",
