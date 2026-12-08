@@ -196,6 +196,7 @@ Events.on("playerAppearanceChanged", (player, look) => {
 });
 Events.on("playerDisconnect", () => pushPlayerList());
 Events.on("playerInventoryUpdated", (player, items) => {
+  if (bagGuardSkip(player, items)) return;   // BAG_GUARD_V1
   state.inventory[account(player)] = items; save("inventory"); update(player);
 });
 Events.on("housePointsChange", (house, points) => {
@@ -347,7 +348,7 @@ Events.on("academy:alt:switch", (nick, fromSlot, toSlot) => {
     const p = PlayerManager.getAll().find(x => String(x.nickname || "").trim().toLowerCase() === n);
     const acc = p ? account(p) : n;
     let current = state.inventory[acc];
-    if (p) { try { current = p.inventory.list(); } catch (_) {} }
+    if (p) { try { const live = p.inventory.list(); if (Array.isArray(live) && (live.length || !(Array.isArray(current) && current.length))) current = live; } catch (_) {} }   // BAG_GUARD_V1
     if (Array.isArray(current)) state.inventory[acc + "#slot" + fromSlot] = current; else delete state.inventory[acc + "#slot" + fromSlot];
     const next = state.inventory[acc + "#slot" + toSlot];
     state.inventory[acc] = Array.isArray(next) ? next : [];
@@ -357,3 +358,21 @@ Events.on("academy:alt:switch", (nick, fromSlot, toSlot) => {
     console.log("[hogwarts-rp] satchel swapped for " + acc + ": slot " + fromSlot + " -> " + toSlot);
   } catch (e) { console.warn("[hogwarts-rp] alt bag swap error", e && e.message); }
 });
+
+// ===== BAG_GUARD_V1: never let an empty or half-loaded bag overwrite a saved one =====
+const bagReady = new Map();
+Events.on("loadingFinished", (player) => { bagReady.set(player.id, Date.now() + 8000); });
+Events.on("playerDisconnect", (player) => { if (player) bagReady.delete(player.id); });
+function bagGuardSkip(player, items) {
+  try {
+    const t = bagReady.get(player.id);
+    if (!t || Date.now() < t) return true;   // still loading: the saved bag is being put back
+    const saved = state.inventory[account(player)];
+    if (Array.isArray(items) && items.length === 0 && Array.isArray(saved) && saved.length > 0) {
+      console.warn("[hogwarts-rp] BAG_GUARD kept " + account(player) + "'s saved bag (" + saved.length + " stacks) - the game reported it empty");
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+console.log("[hogwarts-rp] BAG_GUARD_V1 ready");
