@@ -36,7 +36,7 @@
   "xp": 20
  },
  "talktome2352": {
-  "xp": 1830
+  "xp": 1835
  },
  "ale_c99": {
   "xp": 30
@@ -56,10 +56,10 @@
  "reiss1892#slot2": {
   "xp": 1120
  },
- "talktome2352#slot2": {
-  "xp": 255
- },
  "mortica_#slot2": {
   "xp": 150
+ },
+ "talktome2352#slot2": {
+  "xp": 255
  }
 }

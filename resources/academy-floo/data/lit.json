@@ -212,13 +212,13 @@
   "FT_HW_RoomOfRequirement",
   "FT_Hogsmeade_South"
  ],
+ "mortica_#slot2": [
+  "FT_HW_GreatHall"
+ ],
  "talktome2352#slot2": [
   "FT_Hogsmeade_North",
   "FT_HW_GreatHall",
   "FT_HW_HospitalWing",
   "FT_HW_QuadCourtyard"
- ],
- "mortica_#slot2": [
-  "FT_HW_GreatHall"
  ]
 }
