@@ -126,5 +126,19 @@
   "maker": "startedcoast",
   "name": "",
   "bought": "2026-12-08T23:31:27.391Z"
+ },
+ "talktome2352": {
+  "style": "T028_M00_H004_M00",
+  "wood": 28,
+  "woodFinish": 0,
+  "handle": 4,
+  "handleFinish": 0,
+  "loreWood": "Willow",
+  "core": "Phoenix Feather",
+  "flex": "Whippy",
+  "length": "15",
+  "maker": "startedcoast",
+  "name": "",
+  "bought": "2026-12-08T23:35:54.985Z"
  }
 }
