@@ -418,21 +418,21 @@
     "hunger": 0,
     "look": {
       "faceGear": "GA_Face_008",
-      "facialHair": "M_Facial_PhineasBlack",
+      "facialHair": "M_Facial_zBase_FullBeard",
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_110",
+        "GA_Back_Hidden",
         "GA_Face_041",
         "GA_Hand_012",
         "GA_Head_Hidden",
-        "GA_Outfit_002"
+        "GA_Outfit_109"
       ],
       "gender": "male",
       "hood": false,
       "house": "Gryffindor",
       "name": {
-        "first": "Aurellian",
+        "first": "Alister",
         "last": "Vance"
       },
       "presets": {
@@ -441,7 +441,7 @@
         "eyeColour": "EyeColorMale013",
         "faceShape": "FaceMale007",
         "hairColour": "PevieHCMale05",
-        "hairStyle": "HairMale008",
+        "hairStyle": "HairMale009",
         "marking0": "MarkingMale000m",
         "marking1": "MarkingMale001b",
         "marking2": "MarkingMale002a",
@@ -453,7 +453,8 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T004_M00_H002_M00"
     },
     "createdAt": "2026-11-29T00:11:46.974Z",
     "migratedFrom": "academy-characters"
