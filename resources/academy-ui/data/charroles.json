@@ -89,7 +89,9 @@
     "startedcoast": {
       "2026-11-28T18:21:16.972Z": {
         "name": "Johnson Row",
-        "roles": []
+        "roles": [
+          "Graduate"
+        ]
       },
       "2026-12-06T21:51:03.018Z": {
         "name": "AT AT",

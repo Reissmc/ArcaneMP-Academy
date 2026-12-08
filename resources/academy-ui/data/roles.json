@@ -84,11 +84,12 @@
   },
   "startedcoast": {
     "roles": [
-      "Admin"
+      "Admin",
+      "Graduate"
     ],
     "legacy": "admin",
     "updatedBy": "reiss1892",
-    "updatedAt": "2026-12-08T23:10:12.335Z"
+    "updatedAt": "2026-12-08T23:58:07.824Z"
   },
   "reissm_ssc": {
     "roles": [

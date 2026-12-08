@@ -487,6 +487,8 @@ Events.onClient("academy:housepoints:award", (player, data) => {
 
 
 
+
+
 // ===== INCARCEROUS_V1: the detention spell =====
 // Staff and prefects hit a student with their basic left-click cast: ropes bind them where they stand,
 // and the caster picks 5-120 minutes (prefects up to their own limit) and a reason.
@@ -542,22 +544,53 @@ function incRelease(nick, msg) {
 function incMax(p) { return isStaffNick(p.nickname) ? 120 : SETTINGS.prefectMaxMinutes; }
 // ---- INCBASIC_V1: a staff member's or prefect's basic left-click cast that hits a student binds them ----
 const incLastCast = new Map();
-const INC_BASIC = /basic/i;            // the basic cast's spell name contains "Basic"
+const INC_BASIC = /DA_Stupefy(Heavy)?SpellRecord|basic/i;   // the left-click basic cast is the game's Stupefy record
 let incSeen = 0;
 function incName(spell) { return typeof spell === "string" ? spell : [spell && spell.id, spell && spell.name, spell && spell.path].filter(Boolean).join(" "); }
-Events.on("pvpHit", (casterId, victimId, spell) => {
-    try {
-        const name = String(incName(spell) || "");
-        if (incSeen < 15) { incSeen++; console.log("[academy-detention] pvpHit spell: " + name); }
-        if (!INC_BASIC.test(name)) return;
-        const caster = online().find(p => p.id === casterId), target = online().find(p => p.id === victimId);
-        if (!caster || !target || caster.id === target.id || !canUse(caster)) return;
-        if (Date.now() - (incLastCast.get(caster.id) || 0) < 1500) return;
-        if (incBinds.has(key(target.nickname))) return;
-        incLastCast.set(caster.id, Date.now());
-        if (!state.spot) { say(caster, "No detention room set yet. A staff member must stand in it and type /setdetention."); return; }
-        incBind(caster, target);
-    } catch (e) { console.log("[academy-detention] Incarcerous: " + (e && e.message || e)); }
+function incLog(kind, name) { if (incSeen < 10) { incSeen++; console.log("[academy-detention] " + kind + " spell: " + name); } }
+function incTry(caster, target) {
+    if (!caster || !target || caster.id === target.id || !canUse(caster)) return;
+    if (Date.now() - (incLastCast.get(caster.id) || 0) < 1500) return;
+    if (incBinds.has(key(target.nickname))) return;
+    incLastCast.set(caster.id, Date.now());
+    if (!state.spot) { say(caster, "No detention room set yet. A staff member must stand in it and type /setdetention."); return; }
+    incBind(caster, target);
+}
+// 1) the game reports a spell hitting a player
+try { Events.on("pvpHit", (casterId, victimId, spell) => {
+    try { const name = String(incName(spell) || ""); incLog("pvpHit", name);
+        if (INC_BASIC.test(name)) incTry(online().find(p => p.id === casterId), online().find(p => p.id === victimId)); } catch (e) { console.log("[academy-detention] Incarcerous: " + (e && e.message || e)); }
+}); } catch (_) {}
+// 2) the game reports a cast: ask the caster's camera where they aimed
+const incAskAim = (player) => { try { if (canUse(player)) send(player, "academy:incarcerous:aim", {}); } catch (_) {} };
+try { Events.on("playerSpellCast", (player, spell) => {
+    try { const name = String(incName(spell) || ""); incLog("playerSpellCast", name); if (INC_BASIC.test(name)) setTimeout(() => incAskAim(player), 200); } catch (_) {}
+}); } catch (_) {}
+// 3) the caster's own game reports the cast
+Events.onClient("academy:incarcerous:fired", (player, raw) => {
+    let d = raw; try { if (typeof raw === "string") d = JSON.parse(raw); } catch (_) {}
+    const name = String((d && d.path) || ""); incLog("client spellCast", name);
+    if (INC_BASIC.test(name)) incAskAim(player);
+});
+// the caster's camera answer: pick the student they were aiming at
+Events.onClient("academy:incarcerous:cast", (player, raw) => {
+    if (!canUse(player)) return;
+    let d = raw; try { if (typeof raw === "string") d = JSON.parse(raw); } catch (_) { return; }
+    const R = Math.PI / 180, s = { x: +d.x, y: +d.y, z: +d.z }, pi = +d.pitch * R, ya = +d.yaw * R;
+    if (![s.x, s.y, s.z, pi, ya].every(Number.isFinite)) return;
+    const f = { x: Math.cos(pi) * Math.cos(ya), y: Math.cos(pi) * Math.sin(ya), z: Math.sin(pi) };
+    let best = null, bestScore = 1e9;
+    for (const o of online()) {
+        if (o.id === player.id) continue;
+        let p; try { p = o.position; } catch (_) { continue; }
+        const v = { x: p.x - s.x, y: p.y - s.y, z: p.z - s.z }, along = v.x * f.x + v.y * f.y + v.z * f.z;
+        if (along < 50 || along > INC.range) continue;
+        const off = Math.hypot(v.x - f.x * along, v.y - f.y * along, v.z - f.z * along);
+        if (off > 110 + along * 0.05) continue;
+        const score = off + along * 0.05;
+        if (score < bestScore) { bestScore = score; best = o; }
+    }
+    if (best) incTry(player, best);     // a miss is silent: it was just a normal basic cast
 });
 function incBind(player, best) {
     const staff = isStaffNick(player.nickname);
