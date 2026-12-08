@@ -422,7 +422,10 @@
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
+        "GA_Back_110",
+        "GA_Face_041",
+        "GA_Hand_012",
+        "GA_Head_Hidden",
         "GA_Outfit_002"
       ],
       "gender": "male",

@@ -115,7 +115,7 @@ function isAurorForSpells(player) {
 function applySpellPolicy(player) {
   // UNFORGIVABLES_V1: Aurors (and staff) have all three Unforgivable Curses unlocked.
   const curses = (isAurorForSpells(player) || isStaff(player)) ? ["Spell_AvadaKedavra", "Spell_Crucio", "Spell_Imperius"] : [];
-  const learned = [...new Set(["Spell_Stupefy", ...curses, ...(state.teaching[account(player)] || [])])];
+  const learned = [...new Set(["Spell_Stupefy", ...curses, ...(state.teaching[account(player)] || []), ...mgmtLearned(player)])];   // SPELL_SYNC_V1
   const unlocked = new Set(learned);
   send(player, "hogwarts-rp:spell-policy", {
     unlocked: learned,
@@ -376,3 +376,14 @@ function bagGuardSkip(player, items) {
   return false;
 }
 console.log("[hogwarts-rp] BAG_GUARD_V1 ready");
+
+// ===== SPELL_SYNC_V1: use the learned spells academy-management keeps (per character), so both send the same list =====
+function mgmtLearned(player) {
+  try {
+    const t = JSON.parse(fs.readFileSync(path.join(ROOT, "../academy-ui/data/teaching.json"), "utf8"));
+    const l = (t && t.learned) || {};
+    const list = l[account(player)] || l[String(player.nickname || "").trim().toLowerCase()] || [];
+    return Array.isArray(list) ? list.filter(x => /^Spell_/.test(String(x))) : [];
+  } catch (_) { return []; }
+}
+console.log("[hogwarts-rp] SPELL_SYNC_V1 ready");
