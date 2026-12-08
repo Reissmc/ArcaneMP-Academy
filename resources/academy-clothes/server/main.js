@@ -240,7 +240,8 @@ Events.on("chatCommand", (player, message, command) => {
     }
     if (sub === "open") { anywhere.add(player.id); show(player); return; }
     if (sub === "reload") { loadShop(); stock = null; say(player, "Reloaded: " + buildStock().length + " pieces in stock."); return; }
-    say(player, "Use /gladrags here (stand at the counter), /gladrags open, or /gladrags reload.");
+    if (["lock","unlock","locked","lockall","unlockall"].includes(sub)) return;
+    say(player, "Use /gladrags here, open, reload, lock, unlock, locked, lockall, unlockall.");
 });
 
 setTimeout(() => { try { buildStock(); } catch (_) {} for (const p of online()) sendSpot(p); }, 2000);
@@ -266,3 +267,90 @@ Events.on("chatCommand", (player, message, command) => {
     console.log("[academy-clothes] CATINFO catalog: " + cat + " || inventory: " + inv + " || example: " + ex);
     say(player, "Catalog: " + cat.slice(0, 300)); say(player, "Inventory: " + inv.slice(0, 300));
 });
+
+// ===== GLADRAGS_LOCK_V1: staff-only clothes. Locked pieces vanish from the shop for students and can't be bought. =====
+// /gladrags lock robe 48 | robe 40-55 | robe 3 7 12 | Back_048     /gladrags unlock ...     /gladrags locked
+// /gladrags lockall robe     /gladrags unlockall robe        (robe, outfit, hat, scarf, gloves, glasses)
+const LOCK_TAG = "Staff Only";
+const SLOT_WORD = { robe: "Back", robes: "Back", back: "Back", outfit: "Outfit", outfits: "Outfit", hat: "Head", hats: "Head", head: "Head",
+    scarf: "Neck", scarves: "Neck", neck: "Neck", gloves: "Hand", glove: "Hand", hand: "Hand", glasses: "Face", face: "Face" };
+const numOf = (base) => parseInt(String(base).split("_")[1], 10);
+const restrictedMap = () => { if (!shop.restricted || typeof shop.restricted !== "object") shop.restricted = {}; return shop.restricted; };
+const isLocked = (base) => { const r = restrictedMap()[base]; return Array.isArray(r) && r.includes(LOCK_TAG); };
+function lockPiece(base) { if (isLocked(base)) return false; restrictedMap()[base] = [LOCK_TAG]; return true; }
+function unlockPiece(base) {
+    if (!isLocked(base)) return false;
+    const left = restrictedMap()[base].filter(r => r !== LOCK_TAG);
+    if (left.length) restrictedMap()[base] = left; else delete restrictedMap()[base];
+    return true;
+}
+function pickPieces(words) {
+    const out = new Set(), bad = [];
+    let slot = null;
+    for (const w of words) {
+        const lw = key(w);
+        if (!lw) continue;
+        if (SLOT_WORD[lw]) { slot = SLOT_WORD[lw]; continue; }
+        if (/^[a-z]+_\d+/i.test(w)) {
+            const base = w.replace(RARITY, "");
+            const hit = buildStock().find(s => key(s.base) === key(base));
+            if (hit) out.add(hit.base); else bad.push(w);
+            continue;
+        }
+        const m = /^(\d+)(?:-(\d+))?$/.exec(lw);
+        if (m && slot) {
+            const a = +m[1], b = m[2] ? +m[2] : a, lo = Math.min(a, b), hi = Math.max(a, b);
+            const hits = buildStock().filter(s => s.slot === slot && !s.mod && numOf(s.base) >= lo && numOf(s.base) <= hi);
+            if (hits.length) hits.forEach(s => out.add(s.base)); else bad.push(w);
+            continue;
+        }
+        bad.push(m ? w + " (say which kind first, e.g. robe " + w + ")" : w);
+    }
+    return { bases: [...out], bad };
+}
+function ranges(nums) {
+    nums = [...new Set(nums)].sort((a, b) => a - b);
+    const out = [];
+    for (let i = 0; i < nums.length;) {
+        let j = i; while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+        out.push(i === j ? String(nums[i]) : nums[i] + "-" + nums[j]); i = j + 1;
+    }
+    return out.join(", ");
+}
+function sayLong(player, text) { for (let i = 0; i < text.length; i += 180) say(player, text.slice(i, i + 180)); }
+const LOCK_SUBS = ["lock", "unlock", "locked", "lockall", "unlockall"];
+Events.on("chatCommand", (player, message, command) => {
+    if (key(command) !== "gladrags" || !isStaff(player)) return;
+    const words = String(message || "").trim().split(/\s+/);
+    const sub = key(words[1]), rest = words.slice(2);
+    if (!LOCK_SUBS.includes(sub)) return;
+    if (sub === "locked") {
+        const bySlot = {};
+        for (const s of buildStock()) if (isLocked(s.base)) (bySlot[s.slot] = bySlot[s.slot] || []).push(numOf(s.base));
+        const slots = Object.keys(bySlot);
+        if (!slots.length) { say(player, "Nothing is locked. Students can buy everything."); return; }
+        for (const sl of slots) sayLong(player, (SLOT_NAME[sl] || sl) + " (" + bySlot[sl].length + "): " + ranges(bySlot[sl]));
+        return;
+    }
+    if (sub === "lockall" || sub === "unlockall") {
+        const slot = SLOT_WORD[key(rest[0])];
+        if (!slot) { say(player, "Example: /gladrags " + sub + " robe   (robe, outfit, hat, scarf, gloves, glasses)"); return; }
+        let n = 0;
+        for (const s of buildStock()) if (s.slot === slot && !s.mod) n += (sub === "lockall" ? lockPiece(s.base) : unlockPiece(s.base)) ? 1 : 0;
+        saveShop();
+        say(player, (sub === "lockall" ? "Locked " : "Unlocked ") + n + " " + SLOT_NAME[slot].toLowerCase() + " pieces.");
+        return;
+    }
+    if (!rest.length) { say(player, "Example: /gladrags " + sub + " robe 48   or   robe 40-55   or   robe 3 7 12"); return; }
+    const { bases, bad } = pickPieces(rest);
+    let n = 0;
+    for (const b of bases) n += (sub === "lock" ? lockPiece(b) : unlockPiece(b)) ? 1 : 0;
+    if (n) saveShop();
+    const nums = {};
+    for (const b of bases) { const s = buildStock().find(x => x.base === b); if (s) (nums[s.slot] = nums[s.slot] || []).push(numOf(b)); }
+    const what = Object.keys(nums).map(sl => (SLOT_NAME[sl] || sl) + " " + ranges(nums[sl])).join("; ");
+    say(player, (sub === "lock" ? "Locked " : "Unlocked ") + n + " piece(s)" + (what ? ": " + what : "") + (bases.length > n ? " (" + (bases.length - n) + " already " + (sub === "lock" ? "locked" : "unlocked") + ")" : "") + ".");
+    if (bad.length) say(player, "Didn't understand: " + bad.join(", "));
+});
+console.log("[academy-clothes] Staff-only lock ready (" + Object.keys(restrictedMap()).filter(isLocked).length + " pieces locked).");
+// ===== /GLADRAGS_LOCK_V1 =====
