@@ -131,3 +131,56 @@ try {
         });
     }
 } catch (error) { console.log("[academy-admin] Teleport link error: " + error); }
+
+// ===== NOCLIP_V1: only switches on when the server says so (staff checked there) =====
+(() => {
+    const nTry = (f) => { try { return f(); } catch (_) { return undefined; } };
+    const nDown = (...names) => names.some(n => nTry(() => Key.isDown(n)));
+    let ncOn = false, ncT = null, ncLast = 0, ncPaused = false;
+    function ncTick() {
+        if (!ncOn) return;
+        const now = Date.now(), dt = Math.min(0.05, (now - ncLast) / 1000); ncLast = now;
+        nTry(() => LocalPlayer.resetFall());
+        if (adminOpen || ncPaused) return;
+        const p = nTry(() => LocalPlayer.getPosition()); if (!p) return;
+        const cam = nTry(() => Camera.capture()); if (!cam || !cam.rotation) return;
+        const R = Math.PI / 180, yaw = cam.rotation.yaw * R, pitch = cam.rotation.pitch * R;
+        const f = { x: Math.cos(pitch) * Math.cos(yaw), y: Math.cos(pitch) * Math.sin(yaw), z: Math.sin(pitch) };
+        const r = { x: -Math.sin(yaw), y: Math.cos(yaw) };
+        let vx = 0, vy = 0, vz = 0;
+        if (nDown("w")) { vx += f.x; vy += f.y; vz += f.z; }
+        if (nDown("s")) { vx -= f.x; vy -= f.y; vz -= f.z; }
+        if (nDown("d")) { vx += r.x; vy += r.y; }
+        if (nDown("a")) { vx -= r.x; vy -= r.y; }
+        if (nDown("space")) vz += 1;
+        if (nDown("ctrl", "control", "leftcontrol", "lcontrol", "lctrl")) vz -= 1;
+        const len = Math.hypot(vx, vy, vz); if (len < 0.01) return;
+        const speed = (nDown("shift", "leftshift", "lshift") ? 3500 : nDown("alt", "lalt") ? 250 : 1000) * dt;
+        const nx = p.x + vx / len * speed, ny = p.y + vy / len * speed, nz = p.z + vz / len * speed;
+        nTry(() => LocalPlayer.setPosition(nx, ny, nz));
+        if (Math.hypot(vx, vy) > 0.1) nTry(() => LocalPlayer.setRotation(Math.atan2(vy, vx) / R, { camera: false }));
+    }
+    function ncStart() {
+        if (ncOn) return; ncOn = true;
+        nTry(() => LocalPlayer.suspendGravity());
+        nTry(() => LocalPlayer.setCollision(false));
+        nTry(() => LocalPlayer.resetFall());
+        ncLast = Date.now(); ncT = setInterval(ncTick, 16);
+    }
+    function ncStop() {
+        if (!ncOn) return; ncOn = false; clearInterval(ncT); ncT = null;
+        const p = nTry(() => LocalPlayer.getPosition());
+        nTry(() => LocalPlayer.resetFall());
+        nTry(() => LocalPlayer.setCollision(true));
+        nTry(() => LocalPlayer.restoreGravity());
+        if (p) {
+            const g = nTry(() => World.lineTrace({ x: p.x, y: p.y, z: p.z }, { x: p.x, y: p.y, z: p.z - 100000 }, { channel: "camera" }));
+            if (g && g.location) nTry(() => LocalPlayer.setPosition(p.x, p.y, g.location.z + 100));
+        }
+        setTimeout(() => nTry(() => LocalPlayer.resetFall()), 150);
+        setTimeout(() => nTry(() => LocalPlayer.resetFall()), 600);
+    }
+    Events.on("academy:noclip:set", (raw) => { const d = adminParse(raw); if (d.on === true) ncStart(); else ncStop(); });
+    Events.on("academy:menu:visible", (open) => { ncPaused = open === true || open === "true"; });
+    if (adminView) Web.on(adminView, "academy:admin:noclip", () => Events.emitServer("academy:noclip:toggle", {}));
+})();

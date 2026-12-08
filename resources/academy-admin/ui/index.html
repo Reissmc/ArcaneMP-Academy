@@ -742,8 +742,8 @@ function renderTeleport() {
   });
   r3.append(...ins, btn("GO TO COORDINATES", go));
   const r4 = mk("div", "tp-row");
-  r4.append(btn("SHOW MY POSITION", () => tpSend({ action: "whereami" })), btn("BACK TO WHERE I WAS", () => tpSend({ action: "back" })));
-  ed.append(r3, r4, mk("div", "note", "Chat commands work too: /tp name, /bring name, /send name name, /back, /tpc X Y Z, /pos"));
+  r4.append(btn("SHOW MY POSITION", () => tpSend({ action: "whereami" })), btn("BACK TO WHERE I WAS", () => tpSend({ action: "back" })), btn("NOCLIP ON / OFF", () => { send("academy:admin:noclip", {}); setStatus("Noclip switched. Close the menu (F6) to fly. Result shows in chat.", "ok"); }));
+  ed.append(r3, r4, mk("div", "note", "Chat commands work too: /tp name, /bring name, /send name name, /back, /tpc X Y Z, /pos, /noclip"));
 }
 </script>
 <!-- /ADMIN_TP_V1 -->

@@ -135,3 +135,22 @@ Events.onClient("academy:tp:admin", (player, raw) => {
     else if (["tp", "bring", "back", "send"].includes(act)) handle(player, act, [String(d.name || "").slice(0, 64), String(d.to || "").slice(0, 64)].filter(Boolean));
 });
 console.log("[academy-teleport] Admin Menu teleport tab ready (+ /tpc /pos)");
+
+// ===== NOCLIP_V1: staff noclip (/noclip and the Admin Menu button) =====
+const noclipOn = new Set();
+function setNoclip(player, on) {
+    if (on && !isStaff(player)) { say(player, "Only staff can use noclip."); return; }
+    try { player.emit("academy:noclip:set", JSON.stringify({ on: !!on })); }
+    catch (e) { console.log("[academy-teleport] noclip emit failed: " + e.message); say(player, "Couldn't reach your game."); return; }
+    if (on) noclipOn.add(player.id); else noclipOn.delete(player.id);
+    console.log("[academy-teleport] " + player.nickname + " noclip " + (on ? "ON" : "OFF"));
+    say(player, on ? "Noclip ON. W/A/S/D fly where you look, Space up, Ctrl down, Shift fast, Alt slow. /noclip again to land."
+                   : "Noclip OFF. You've been put down on the ground below you.");
+}
+Events.on("chatCommand", (player, message, command) => {
+    if (key(command) !== "noclip") return;
+    setNoclip(player, !noclipOn.has(player.id));
+});
+Events.onClient("academy:noclip:toggle", (player) => setNoclip(player, !noclipOn.has(player.id)));
+Events.on("playerDisconnect", (p) => noclipOn.delete(p.id));
+console.log("[academy-teleport] Noclip ready (/noclip)");
