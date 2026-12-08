@@ -262,7 +262,9 @@ function houseCupData() {
 }
 
 // ===== TIMETABLE_V1: the ESC timetable grid; staff book lessons into its squares =====
-const TT_ROWS = [[420,480,"Breakfast"],[480,540,"Period 1"],[540,600,"Period 2"],[630,690,"Period 3"],[690,750,"Period 4"],[750,780,"Lunch"],[780,810,"Free Period"],[810,870,"Period 5"],[870,930,"Period 6"],[930,990,"Period 7"],[1080,1140,"Dinner"],[1140,1260,"Evening Activities"],[1380,1440,"Curfew"],[0,360,"Lights Out"]]; // TT_ROWS_V2
+const TT_ROWS = [[390,420,"Wake Up"],[420,480,"Breakfast"],[480,510,"Period 1"],[510,540,"Period 2"],[540,570,"Period 3"],[570,600,"Period 4"],[600,630,"Morning Break"],[630,660,"Period 5"],[660,690,"Period 6"],[690,720,"Period 7"],[720,750,"Period 8"],[750,780,"Lunch"],[780,810,"Free Period"],[810,840,"Period 9"],[840,870,"Period 10"],[870,900,"Period 11"],[900,930,"Period 12"],[930,960,"Period 13"],[960,990,"Period 14"],[990,1020,"Clubs"],[1020,1050,"Free Time"],[1050,1080,"Study Hall"],[1080,1140,"Dinner"],[1140,1170,"Evening Activities 1"],[1170,1200,"Evening Activities 2"],[1200,1230,"Evening Activities 3"],[1230,1260,"Evening Activities 4"],[1260,1290,"Common Room 1"],[1290,1320,"Common Room 2"],[1320,1350,"Common Room 3"],[1350,1380,"Common Room 4"],[1380,1410,"Curfew"],[1410,1440,"Lights Out"],[0,390,"Lights Out"]]; // TT_ROWS_V3_30MIN
+const TT_BOOKABLE = (r) => !!r && /^Period \d+$/.test(r[2]);  // only Periods 1-14 can hold a lesson
+const ttHm30 = (m) => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 function ttIsStaff(player) {
     const acc = account(player);
     const ui = (f) => { const file = findFile(path.join("academy-ui", "data", f)); return (file && readJson(file, {})) || {}; };
@@ -328,12 +330,19 @@ Events.onClient("academy:timetable:save", (p, raw) => {
     if (!ttIsStaff(p)) return;
     const d = ttParse(raw), row = TT_ROWS.find(r => r[0] === Number(d.start)), day = Number(d.day), subject = ttClean(d.subject, 60);
     if (!row || !(day >= 0 && day <= 6) || !subject) return;
+    // DOUBLE_PERIOD_V1: single = 30 min, double = two back-to-back periods; never into meals, breaks, curfew or lights out
+    if (!TT_BOOKABLE(row)) { notify(p, row[2] + " can't be booked. Lessons go in Periods 1-14 only."); ttSend(p); return; }
+    const dbl = d.double === true || d.double === "true" || Number(d.periods) === 2;
+    if (dbl) {
+        const nx = TT_ROWS.find(r => r[0] === row[1]);
+        if (!nx || !TT_BOOKABLE(nx)) { notify(p, "A double period starting " + ttHm30(row[0]) + " would run into " + (nx ? nx[2] : "the end of the day") + ". Book it as a single, or start a period earlier."); ttSend(p); return; }
+    }
     if (!ttCanBook(p, subject)) { notify(p, "You can only book lessons for the subject(s) you teach."); console.warn("[academy-menu] Blocked booking of " + subject + " by " + p.nickname); return; }
     const list = ttRaw();
     const cls = ttClassFor(p, d.classId, subject);
     if (d.classId && !cls) { notify(p, "That curriculum class is not available for this subject."); return; }
     list.push({ id: "tt" + Date.now().toString(36), subject, ...(cls ? { title: cls.title, material: ttSnapshot(cls) } : {}), room: ttClean(d.room, 60), professor: p.nickname, description: ttClean(d.description || (cls ? cls.description : ""), 200),
-        startMinute: row[0], duration: (row[1] > row[0] ? row[1] : 1440) - row[0], days: [day], createdBy: p.nickname, createdAt: new Date().toISOString() });
+        startMinute: row[0], duration: dbl ? 60 : 30, days: [day], createdBy: p.nickname, createdAt: new Date().toISOString() });
     writeJson(ttFile(), list);
     try { Events.emit("academy:lessons:changed"); } catch (_) {}
     console.log("[academy-menu] " + p.nickname + " booked " + subject + " on day " + day + " at " + row[0]);
@@ -346,7 +355,7 @@ Events.onClient("academy:timetable:remove", (p, raw) => {
     const end = row[1] > row[0] ? row[1] : 1440;
     const list = ttRaw().map(l => {
         const st = Number(l.startMinute) || 0;
-        if (st >= row[0] && st < end && String(l.subject) === String(d.subject) && Array.isArray(l.days) && l.days.map(Number).includes(day)) {
+        if (st < end && st + (Number(l.duration) || 30) > row[0] && String(l.subject) === String(d.subject) && Array.isArray(l.days) && l.days.map(Number).includes(day)) {
             return Object.assign({}, l, { days: l.days.map(Number).filter(x => x !== day) });
         }
         return l;
