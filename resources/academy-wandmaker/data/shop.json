@@ -72,21 +72,6 @@
    "name": ""
   },
   {
-   "id": "w12",
-   "style": "T004_M00_H002_M00",
-   "made": "2026-12-06T22:44:59.083Z",
-   "wood": 4,
-   "woodFinish": 0,
-   "handle": 2,
-   "handleFinish": 0,
-   "loreWood": "Black Walnut",
-   "core": "Wampus Cat Hair",
-   "flex": "Unyielding",
-   "length": "15",
-   "price": 350,
-   "name": ""
-  },
-  {
    "id": "w13",
    "style": "T000_M00_H000_M00",
    "made": "2026-12-08T23:00:53.744Z",
@@ -100,9 +85,36 @@
    "length": "11",
    "price": 500,
    "name": ""
+  },
+  {
+   "id": "w15",
+   "style": "T000_M00_H000_M00",
+   "made": "2026-12-08T23:28:41.627Z",
+   "wood": 0,
+   "woodFinish": 0,
+   "handle": 0,
+   "handleFinish": 0,
+   "loreWood": "Holly",
+   "core": "Wampus Cat Hair",
+   "flex": "Supple",
+   "length": "11",
+   "price": 350,
+   "name": ""
   }
  ],
  "sales": [
+  {
+   "at": "2026-12-08T23:31:27.391Z",
+   "buyer": "Evangeline West",
+   "price": 500,
+   "wand": "13\" Ebony, Phoenix Feather"
+  },
+  {
+   "at": "2026-12-08T23:27:40.826Z",
+   "buyer": "Daemon Hawthorn",
+   "price": 350,
+   "wand": "15\" Black Walnut, Wampus Cat Hair"
+  },
   {
    "at": "2026-12-06T22:45:10.319Z",
    "buyer": "Alister Vance",
@@ -146,5 +158,5 @@
    "wand": "14½\" Ebony, Dragon Heartstring"
   }
  ],
- "seq": 13
+ "seq": 16
 }

@@ -40,7 +40,7 @@
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T001_M02_H006_M00"
+      "wandStyle": "T004_M00_H002_M00"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
@@ -126,11 +126,13 @@
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
+      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T006_M02_H003_M02"
     },
     "createdAt": "2026-11-25T02:08:42.078Z",
     "migratedFrom": "academy-characters"
