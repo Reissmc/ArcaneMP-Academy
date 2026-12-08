@@ -1,6 +1,6 @@
 {
  "sell": {
-  "dailyCap": 60,
+  "dailyCap": 350,
   "prices": {
    "Dittany_Byproduct": 3,
    "Knotgrass_Byproduct": 3,

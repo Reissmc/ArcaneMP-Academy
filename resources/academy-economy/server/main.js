@@ -59,7 +59,7 @@ const DEFAULTS = {
     ChompingCabbage_Byproduct: 6, Mandrake_Byproduct: 8, VenomousTentacula_Byproduct: 10,
     WoundCleaning: 2, PepperUp: 2, Edurus: 4, Maxima: 4, AMFillPotion: 4, InvisibilityPotion: 5, AutoDamagePotion: 5,
     PolyJuice_Complete: 12, FelixFelicis: 15 } },
-  jobs: { payPerShift: 6, shiftMinutes: 10, maxShiftsPerDay: 4 },
+  jobs: { payPerShift: 6, shiftMinutes: 10, maxShiftsPerDay: 4, tasksPerShift: 3, taskSeconds: 60 },
   board: { tasksPerDay: 3, deliverPay: 8, gatherBonus: 1.5 }
 };
 const SHOPS = { pippins: "J. Pippin's Potions", zonkos: "Zonko's Joke Shop", honeydukes: "Honeydukes" };
@@ -143,20 +143,49 @@ Events.onClient("academy:econ:sell", (p, raw) => {
 });
 
 // ----- part-time jobs -----
-const shifts = new Map();   // account -> { jobId, start, warned }
-function sendShift(p) { const s = shifts.get(key(p.nickname)); send(p, "academy:econ:shift", s ? { on: true, jobId: s.jobId, endsAt: s.start + cfg.jobs.shiftMinutes * 60000 } : { on: false }); }
+// During a shift the worker gets tasks at random moments. Each must be done (press F at the post)
+// within taskSeconds. Miss one and the shift ends unpaid. Finish the shift with every task done to be paid.
+const TASKS = ["Serve a customer", "Wipe down the counter", "Restock the shelves", "Sweep the floor", "Sort the deliveries",
+  "Take an order", "Polish the glasses", "Tidy the display", "Carry boxes to the back", "Count the till"];
+const shifts = new Map();   // account -> { jobId, start, warned, due: [ms], task: { text, until } | null, done, need }
+const shiftMs = () => int(cfg.jobs.shiftMinutes, 1, 240, 10) * 60000;
+function plan(s) {
+  const n = int(cfg.jobs.tasksPerShift, 0, 10, 3), win = int(cfg.jobs.taskSeconds, 20, 300, 60) * 1000, len = shiftMs();
+  const usable = Math.max(0, len - win - 15000), due = [];
+  for (let i = 0; i < n; i++) {
+    const lo = s.start + 15000 + usable * i / n, hi = s.start + 15000 + usable * (i + 1) / n;
+    due.push(Math.round(lo + Math.random() * Math.max(0, hi - lo - 5000)));
+  }
+  s.due = due; s.task = null; s.done = 0; s.need = n;
+}
+function sendShift(p) {
+  const s = shifts.get(key(p.nickname));
+  send(p, "academy:econ:shift", s ? { on: true, jobId: s.jobId, endsAt: s.start + shiftMs(), task: s.task ? s.task.text : null, taskUntil: s.task ? s.task.until : 0, done: s.done, need: s.need } : { on: false });
+}
 function endShift(p, k, why) { shifts.delete(k); if (p) { if (why) say(p, why); sendShift(p); } }
 Events.onClient("academy:econ:job:toggle", (p, raw) => {
   let d = raw; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = {}; } d = d || {};
   const k = key(p.nickname), cur = shifts.get(k);
-  if (cur) { endShift(p, k, "You clocked out. Only finished shifts are paid."); return; }
+  if (cur) {
+    const job = state.jobs.find(j => j.id === cur.jobId);
+    if (cur.task) {
+      if (!job || !near(p, job, USE_CM)) { say(p, "Get back to your post to do the task."); return; }
+      cur.task = null; cur.done += 1;
+      say(p, "Done! (" + cur.done + " of " + cur.need + " tasks this shift)");
+      sendShift(p); return;
+    }
+    endShift(p, k, "You clocked out. Only finished shifts are paid."); return;
+  }
   const job = state.jobs.find(j => j.id === String(d.id || ""));
   if (!job) return;
   if (!near(p, job, USE_CM)) { say(p, "Walk up to the job first."); return; }
   const dd = day(p.nickname), max = int(cfg.jobs.maxShiftsPerDay, 0, 50, 4);
   if (dd.shifts >= max) { say(p, "You've worked " + max + " shifts today. Come back tomorrow."); return; }
-  shifts.set(k, { jobId: job.id, start: Date.now(), warned: false });
-  say(p, "Shift started at " + job.name + ". Stay nearby for " + cfg.jobs.shiftMinutes + (cfg.jobs.shiftMinutes === 1 ? " minute" : " minutes") + " to earn " + (job.pay || cfg.jobs.payPerShift) + " Galleons. Press F again to clock out.");
+  const s = { jobId: job.id, start: Date.now(), warned: false }; plan(s); shifts.set(k, s);
+  const mins = int(cfg.jobs.shiftMinutes, 1, 240, 10);
+  say(p, "Shift started at " + job.name + ". Stay nearby for " + mins + (mins === 1 ? " minute" : " minutes") + " to earn " + (job.pay || cfg.jobs.payPerShift) + " Galleons." +
+    (s.need ? " You'll be given " + s.need + " task" + (s.need === 1 ? "" : "s") + ": press F at your post within " + int(cfg.jobs.taskSeconds, 20, 300, 60) + " seconds each time." : "") +
+    " Press F with no task showing to clock out.");
   sendShift(p);
 });
 setInterval(() => {
@@ -166,20 +195,30 @@ setInterval(() => {
     if (!p) { shifts.delete(k); continue; }
     if (!job) { endShift(p, k, "That job no longer exists. Shift ended."); continue; }
     if (!near(p, job, POST_CM)) {
-      if (s.warned) { endShift(p, k, "You left your post, so your shift ended without pay."); continue; }
-      s.warned = true; say(p, "Get back to your post or your shift will end."); continue;
+      if (s.warned && now - s.warned > 12000) { endShift(p, k, "You left your post, so your shift ended without pay."); continue; }
+      if (!s.warned) { s.warned = now; say(p, "Get back to your post or your shift will end."); }
+      continue;
     }
     s.warned = false;
-    if (now - s.start >= cfg.jobs.shiftMinutes * 60000) {
+    if (s.task && now > s.task.until) { endShift(p, k, "You missed a task (" + s.task.text + "), so this shift isn't paid."); continue; }
+    if (!s.task && s.due.length && now >= s.due[0]) {
+      s.due.shift();
+      const win = int(cfg.jobs.taskSeconds, 20, 300, 60);
+      s.task = { text: TASKS[Math.floor(Math.random() * TASKS.length)], until: now + win * 1000 };
+      say(p, "Task: " + s.task.text + "! Press F at your post within " + win + " seconds.");
+      sendShift(p); continue;
+    }
+    if (!s.task && now - s.start >= shiftMs()) {
+      if (s.done < s.need) { endShift(p, k, "Shift over, but not every task was done, so it isn't paid."); continue; }
       const amount = Math.round(Number(job.pay) || cfg.jobs.payPerShift), dd = day(k);
       dd.shifts += 1; saveState();
       pay(k, amount, "shift at " + job.name);
       const max = int(cfg.jobs.maxShiftsPerDay, 0, 50, 4);
       if (dd.shifts >= max) endShift(p, k, "Shift done: +" + amount + " Galleons. That's all your shifts for today.");
-      else { s.start = now; say(p, "Shift done: +" + amount + " Galleons. Your next shift has started (" + dd.shifts + " of " + max + " today)."); sendShift(p); }
+      else { s.start = now; plan(s); say(p, "Shift done: +" + amount + " Galleons. Your next shift has started (" + dd.shifts + " of " + max + " today)."); sendShift(p); }
     }
   }
-}, 15000);
+}, 3000);
 Events.on("playerDisconnect", (p) => { try { shifts.delete(key(p.nickname)); } catch (_) {} });
 
 // ----- odd-jobs board -----
@@ -282,6 +321,8 @@ Events.onClient("academy:econ:admin", (p, raw) => {
     cfg.jobs.payPerShift = int(d.jobPay, 0, 100000, cfg.jobs.payPerShift);
     cfg.jobs.shiftMinutes = int(d.shiftMinutes, 1, 240, cfg.jobs.shiftMinutes);
     cfg.jobs.maxShiftsPerDay = int(d.maxShifts, 0, 50, cfg.jobs.maxShiftsPerDay);
+    if (d.tasksPerShift !== undefined) cfg.jobs.tasksPerShift = int(d.tasksPerShift, 0, 10, cfg.jobs.tasksPerShift);
+    if (d.taskSeconds !== undefined) cfg.jobs.taskSeconds = int(d.taskSeconds, 20, 300, cfg.jobs.taskSeconds);
     cfg.board.deliverPay = int(d.deliverPay, 0, 100000, cfg.board.deliverPay);
     cfg.board.gatherBonus = num(d.gatherBonus, 1, 10, cfg.board.gatherBonus);
     cfg.board.tasksPerDay = int(d.tasksPerDay, 1, 6, cfg.board.tasksPerDay);

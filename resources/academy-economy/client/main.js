@@ -26,7 +26,11 @@ function econNear() {
 function econLabel(n) {
     if (n.kind === "sell") return "Sell herbs & potions";
     if (n.kind === "board") return "Odd-jobs board";
-    return econShift && econShift.jobId === n.id ? "Clock out: " + n.name : "Start a shift: " + n.name;
+    if (econShift && econShift.jobId === n.id) {
+        if (econShift.task) return "Task: " + econShift.task + " (" + Math.max(0, Math.ceil((econShift.taskUntil - Date.now()) / 1000)) + "s)";
+        return "Clock out: " + n.name + " (" + (econShift.done || 0) + "/" + (econShift.need || 0) + " tasks)";
+    }
+    return "Start a shift: " + n.name;
 }
 function econHidePrompt() { if (econPrompt) { try { Hud.hidePrompt(); } catch (_) {} econPrompt = ""; } }
 
@@ -71,7 +75,11 @@ function econClose() {
 }
 
 Events.on("academy:econ:spots", (raw) => { const d = econParse(raw); if (d) econSpots = d; econPrompt = econPrompt ? "refresh" : ""; });
-Events.on("academy:econ:shift", (raw) => { const d = econParse(raw) || {}; econShift = d.on ? d : null; econPrompt = econPrompt ? "refresh" : ""; });
+Events.on("academy:econ:shift", (raw) => {
+    const d = econParse(raw) || {}, had = econShift && econShift.task;
+    econShift = d.on ? d : null; econPrompt = econPrompt ? "refresh" : "";
+    if (econShift && econShift.task && econShift.task !== had) { try { Game.notify("Task: " + econShift.task + " - press F at your post"); } catch (_) {} }
+});
 Events.on("academy:econ:sell:data", (raw) => econShow("sell", econParse(raw) || {}));
 Events.on("academy:econ:board:data", (raw) => econShow("board", econParse(raw) || {}));
 
