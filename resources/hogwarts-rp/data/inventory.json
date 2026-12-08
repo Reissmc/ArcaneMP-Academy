@@ -871,7 +871,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -991,7 +991,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1402,7 +1402,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -1734,6 +1734,19 @@
       "stats": null
     },
     {
+      "itemId": "Outfit_082_Common",
+      "holder": "ActorBackpack",
+      "variation": "2cce651fd9ab4d90af18beaf23eb7178",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Outfit_083_Rare",
       "holder": "ActorBackpack",
       "variation": "05822bb8eeb448a1ace5b43135f9f88c",
@@ -1774,6 +1787,32 @@
       }
     },
     {
+      "itemId": "Outfit_086_Basic",
+      "holder": "ActorBackpack",
+      "variation": "953917dc3cc4477b8c6a943bbe1d5696",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Outfit_087_Basic",
+      "holder": "ActorBackpack",
+      "variation": "32a79562dbea4a12ae66cb863a6adc4d",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Outfit_088_Legendary",
       "holder": "CostumeStorage",
       "variation": "16f08beca6c94d50b48354172c44954d",
@@ -1794,6 +1833,19 @@
       }
     },
     {
+      "itemId": "Outfit_089_Rare",
+      "holder": "ActorBackpack",
+      "variation": "c606a2acbbc94fa89f594f1c2a811657",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Outfit_090_Legendary",
       "holder": "CostumeStorage",
       "variation": "d66ac09e9d0e48c1a1c67cbdd73ae25f",
@@ -1812,6 +1864,32 @@
         "upgrades": 0,
         "traits": []
       }
+    },
+    {
+      "itemId": "Outfit_100_Basic",
+      "holder": "ActorBackpack",
+      "variation": "b55baace2d204ebbb9606b39a0647b75",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
+      "itemId": "Outfit_102_Common",
+      "holder": "ActorBackpack",
+      "variation": "ea6966d597c94408bbead640acd7ee62",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
     },
     {
       "itemId": "Outfit_104_Legendary",
