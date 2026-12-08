@@ -68,17 +68,12 @@ if (panel) {
 }
 
 
+
 // ===== INCARCEROUS_V1 (client) =====
 (function () {
     const URL = "fw://resources/academy-detention/ui/incarcerous.html";
     const parse = (v) => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch (_) { return null; } };
     let view = null, ready = false, pending = null, bound = false;
-    // the spell itself: if the server misses the cast, the client tells it
-    Events.on("spellCast", (path) => { try { if (/incarcerous/i.test(String(path || ""))) Events.emitServer("academy:incarcerous:fired", {}); } catch (_) {} });
-    setTimeout(() => { try { Events.emitServer("academy:spells:extra:ask", {}); } catch (_) {} }, 4000);
-    Events.on("academy:incarcerous:aim", () => {
-        try { const c = Camera.capture(); Events.emitServer("academy:incarcerous:cast", { x: c.position.x, y: c.position.y, z: c.position.z, pitch: c.rotation.pitch, yaw: c.rotation.yaw }); } catch (_) {}
-    });
     function close() {
         if (view === null) return;
         try { Web.destroyView(view); } catch (_) {}

@@ -486,8 +486,9 @@ Events.onClient("academy:housepoints:award", (player, data) => {
 });
 
 
+
 // ===== INCARCEROUS_V1: the detention spell =====
-// Staff and prefects cast Incarcerous from the spell wheel at a student: ropes bind them where they stand,
+// Staff and prefects hit a student with their basic left-click cast: ropes bind them where they stand,
 // and the caster picks 5-120 minutes (prefects up to their own limit) and a reason.
 const INC = { range: 2500, maxBindMs: 90000, quickReasons: ["Out of bounds after curfew", "Disrupting a lesson", "Duelling in the corridors", "Disrespecting a professor", "Breaking school rules", "Bullying another student"] };
 const incBinds = new Map();   // target nick -> { by, byId, until }
@@ -539,85 +540,40 @@ function incRelease(nick, msg) {
     const t = findOnline(k); if (t) { incRings(t, false); send(t, "academy:incarcerous:free", {}); if (msg) say(t, msg); }
 }
 function incMax(p) { return isStaffNick(p.nickname) ? 120 : SETTINGS.prefectMaxMinutes; }
-// ---- INCSPELL_V1: Incarcerous is a real spell on the spell wheel (staff + prefects only) ----
-let INC_SPELL = null;                       // { id, lock } once defined
-const INC_BASES = ["Stupefy", "Glacius", "Levioso", "Depulso"];
-(function incDefine() {
-    if (typeof Spells === "undefined" || !Spells.define) { console.log("[academy-detention] this server has no Spells.define - using the chat incantation instead"); return; }
-    try { if (Spells.get && Spells.get("Incarcerous")) Spells.remove("Incarcerous"); } catch (_) {}
-    for (const base of INC_BASES) {
-        try {
-            const info = Spells.define({ id: "Incarcerous", base, name: "Incarcerous",
-                description: "Conjures ropes that bind a student where they stand, so a member of staff or a prefect can send them to detention.",
-                incantation: "none", stats: { damage: 0, objectDamage: 0, cooldown: 4, range: 2500 } });
-            INC_SPELL = { id: (info && info.id) || "Incarcerous", lock: (info && info.lock) || "Spell_Incarcerous", base };
-            console.log("[academy-detention] Incarcerous spell defined (looks like " + base + ")"); break;
-        } catch (e) { console.log("[academy-detention] Incarcerous with base " + base + " failed: " + (e && e.message || e)); }
-    }
-})();
-// tell each player's spell wheel whether they may have it (hogwarts-rp applies it with its own spell policy)
-const incGranted = new Map();   // player id -> "nick|yes/no"
-function incSyncSpell(p, force) {
-    if (!INC_SPELL) return;
-    let ok = false; try { ok = !!canUse(p); } catch (_) {}
-    const tag = (p.nickname || "") + "|" + ok;
-    if (!force && incGranted.get(p.id) === tag) return;
-    incGranted.set(p.id, tag);
-    try { p.emit("academy:spells:extra", JSON.stringify({ from: "incarcerous", grant: ok ? [INC_SPELL.lock] : [], revoke: ok ? [] : [INC_SPELL.lock] })); } catch (_) {}
-}
-let incTick = 0;
-setInterval(() => { incTick++; for (const p of online()) incSyncSpell(p, incTick % 12 === 0); }, 5000);
-Events.onClient("academy:spells:extra:ask", (player) => incSyncSpell(player, true));
+// ---- INCBASIC_V1: a staff member's or prefect's basic left-click cast that hits a student binds them ----
 const incLastCast = new Map();
-function incTrigger(player) {
-    if (!canUse(player)) return;
-    if (Date.now() - (incLastCast.get(player.id) || 0) < 1500) return;
-    incLastCast.set(player.id, Date.now());
-    if (!state.spot) { say(player, "No detention room set yet. A staff member must stand in it and type /setdetention."); return; }
-    send(player, "academy:incarcerous:aim", {});
-}
-const incIsMine = (spell) => { const t = typeof spell === "string" ? spell : [spell && spell.id, spell && spell.name, spell && spell.path].join(" "); return /incarcerous/i.test(String(t || "")); };
-Events.on("playerSpellCast", (player, spell) => { try { if (incIsMine(spell)) setTimeout(() => incTrigger(player), 250); } catch (_) {} });
-Events.onClient("academy:incarcerous:fired", (player) => setTimeout(() => incTrigger(player), 250));
-// backup only if the spell could not be made: say the word in chat
-const INC_WORD = /\bincarc[ae]r[ou]+s\b|\bincararus\b/i;
-Events.on("chatMessage", (player, message) => { if (!INC_SPELL && INC_WORD.test(String(message || ""))) incTrigger(player); });
-const incLastResolve = new Map();
-Events.onClient("academy:incarcerous:cast", (player, raw) => {
-    if (!canUse(player)) return;
-    if (Date.now() - (incLastResolve.get(player.id) || 0) < 1200) return;
-    incLastResolve.set(player.id, Date.now());
-    let d = raw; try { if (typeof raw === "string") d = JSON.parse(raw); } catch (_) { return; }
-    const R = Math.PI / 180, s = { x: +d.x, y: +d.y, z: +d.z }, pi = +d.pitch * R, ya = +d.yaw * R;
-    if (![s.x, s.y, s.z, pi, ya].every(Number.isFinite)) return;
-    const f = { x: Math.cos(pi) * Math.cos(ya), y: Math.cos(pi) * Math.sin(ya), z: Math.sin(pi) };
-    let best = null, bestScore = 1e9;
-    for (const o of online()) {
-        if (o.id === player.id) continue;
-        let p; try { p = o.position; } catch (_) { continue; }
-        const v = { x: p.x - s.x, y: p.y - s.y, z: p.z - s.z }, along = v.x * f.x + v.y * f.y + v.z * f.z;
-        if (along < 50 || along > INC.range) continue;
-        const off = Math.hypot(v.x - f.x * along, v.y - f.y * along, v.z - f.z * along);
-        if (off > 140 + along * 0.06) continue;
-        const score = off + along * 0.05;
-        if (score < bestScore) { bestScore = score; best = o; }
-    }
-    if (!best) { say(player, "The ropes fly past and hit nothing. Aim straight at the student and cast again."); return; }
+const INC_BASIC = /basic/i;            // the basic cast's spell name contains "Basic"
+let incSeen = 0;
+function incName(spell) { return typeof spell === "string" ? spell : [spell && spell.id, spell && spell.name, spell && spell.path].filter(Boolean).join(" "); }
+Events.on("pvpHit", (casterId, victimId, spell) => {
+    try {
+        const name = String(incName(spell) || "");
+        if (incSeen < 15) { incSeen++; console.log("[academy-detention] pvpHit spell: " + name); }
+        if (!INC_BASIC.test(name)) return;
+        const caster = online().find(p => p.id === casterId), target = online().find(p => p.id === victimId);
+        if (!caster || !target || caster.id === target.id || !canUse(caster)) return;
+        if (Date.now() - (incLastCast.get(caster.id) || 0) < 1500) return;
+        if (incBinds.has(key(target.nickname))) return;
+        incLastCast.set(caster.id, Date.now());
+        if (!state.spot) { say(caster, "No detention room set yet. A staff member must stand in it and type /setdetention."); return; }
+        incBind(caster, target);
+    } catch (e) { console.log("[academy-detention] Incarcerous: " + (e && e.message || e)); }
+});
+function incBind(player, best) {
     const staff = isStaffNick(player.nickname);
     if (isStaffNick(best.nickname)) { say(player, "The ropes dissolve before they reach a member of staff."); return; }
     if (!staff && isPrefectNick(best.nickname)) { say(player, "Only staff can bind a prefect."); return; }
     if (state.active[key(best.nickname)]) { say(player, character(best.nickname).name + " is already in detention."); return; }
     const me = character(player.nickname), them = character(best.nickname);
     incBinds.set(key(best.nickname), { by: me.name, byId: player.id, until: Date.now() + INC.maxBindMs });
-    incStreak(player, best);
-    setTimeout(() => incPlayFx(best), 380);
+    incPlayFx(best);
     send(best, "academy:incarcerous:bound", { by: me.name });
     incRings(best, true);
     incNear(player, "* " + me.name + " casts Incarcerous! Ropes lash around " + them.name + ".");
     const max = incMax(player);
     send(player, "academy:incarcerous:open", { nick: best.nickname, name: them.name, house: them.house || "", max, min: 5,
         presets: [5, 10, 15, 30, 45, 60, 90, 120].filter(m => m <= max), reasons: INC.quickReasons });
-});
+}
 Events.onClient("academy:incarcerous:send", (player, raw) => {
     let d = raw; try { if (typeof raw === "string") d = JSON.parse(raw); } catch (_) { return; }
     d = d || {};
