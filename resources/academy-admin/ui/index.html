@@ -157,10 +157,10 @@ function renderEditor() {
   $("wlBtn").classList.toggle("go", !!wl.pending.length);
   if (view === "bans") { renderBans(); return; }
   if (view === "whitelist") { renderWhitelist(); return; }
-  if (tab === "mod") renderMod(); else if (tab === "app") renderApparition(); else renderRoles();
+  if (tab === "mod") renderMod(); else if (tab === "app") renderApparition(); else if (tab === "tp") renderTeleport(); else renderRoles();
   const p = player(selected); if (!p) return;
   const bar = document.createElement("div"); bar.className = "tabs";
-  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")], ["app", "APPARITION"]].forEach(([id, label]) => {
+  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")], ["app", "APPARITION"], ["tp", "TELEPORT"]].forEach(([id, label]) => {
     const b = document.createElement("button"); b.className = "tab" + (tab === id ? " on" : ""); b.textContent = label;
     b.onclick = () => { tab = id; if (id === "app") send("academy:admin:apparition:list"); renderEditor(); }; bar.appendChild(b);
   });
@@ -692,6 +692,61 @@ textarea,select,.mini-in{border:1.5px solid #8a6630;border-radius:2px;background
 })();
 </script>
 <!-- /ADMIN_SPAWN_V1 -->
+
+<!-- ADMIN_TP_V1: Teleport tab -->
+<style>
+.tp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.tp-row .mini-in{width:150px}
+</style>
+<script>
+let tpTo = "", tpXYZ = ["", "", ""];
+function tpSend(payload) { send("academy:admin:tp", payload); setStatus("Sent. The result shows in chat.", "ok"); }
+function renderTeleport() {
+  const ed = $("editor"); ed.innerHTML = "";
+  const p = player(selected);
+  if (!p) { ed.innerHTML = '<div class="pick">Choose a player on the left.</div>'; return; }
+  const self = p.account === data.me;
+  const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+  const btn = (label, fn) => { const b = mk("button", "btn", label); b.onclick = fn; return b; };
+  ed.append(mk("h2", "", p.name || p.account), mk("div", "sub", "Account: " + p.account + (self ? " (you)" : "")));
+  if (!self) {
+    ed.appendChild(mk("h3", "", "THIS PLAYER"));
+    const r = mk("div", "tp-row");
+    r.append(btn("GO TO THEM", () => tpSend({ action: "tp", name: p.account })),
+             btn("BRING TO ME", () => tpSend({ action: "bring", name: p.account })),
+             btn("SEND THEM BACK", () => tpSend({ action: "back", name: p.account })));
+    ed.appendChild(r);
+    const others = data.players.filter(o => o.account !== p.account);
+    if (others.length) {
+      ed.appendChild(mk("h3", "", "SEND THEM TO SOMEONE"));
+      const r2 = mk("div", "tp-row"); const s = document.createElement("select");
+      others.forEach(o => { const op = document.createElement("option"); op.value = o.account; op.textContent = (o.name || o.account) + (o.account === data.me ? " (you)" : ""); s.appendChild(op); });
+      if (others.some(o => o.account === tpTo)) s.value = tpTo; else tpTo = s.value;
+      s.addEventListener("change", () => { tpTo = s.value; });
+      r2.append(s, btn("SEND", () => tpSend({ action: "send", name: p.account, to: s.value })));
+      ed.appendChild(r2);
+    }
+  }
+  ed.appendChild(mk("h3", "", "YOU"));
+  const r3 = mk("div", "tp-row");
+  const ins = ["X", "Y", "Z"].map((a, k) => { const i = mk("input", "mini-in"); i.placeholder = a; i.value = tpXYZ[k]; i.addEventListener("input", () => { tpXYZ[k] = i.value; }); return i; });
+  const go = () => {
+    const v = ins.map(i => Number(i.value.trim()));
+    if (ins.some(i => i.value.trim() === "") || v.some(n => !Number.isFinite(n))) { setStatus("Enter numbers for X, Y and Z.", "bad"); return; }
+    tpSend({ action: "coords", x: v[0], y: v[1], z: v[2] });
+  };
+  ins.forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") go(); }));
+  ins[0].addEventListener("paste", e => {
+    const t = e.clipboardData ? e.clipboardData.getData("text") : ""; const n = t.split(/[\s,]+/).filter(Boolean);
+    if (n.length === 3) { e.preventDefault(); n.forEach((v, k) => { ins[k].value = v; tpXYZ[k] = v; }); }
+  });
+  r3.append(...ins, btn("GO TO COORDINATES", go));
+  const r4 = mk("div", "tp-row");
+  r4.append(btn("SHOW MY POSITION", () => tpSend({ action: "whereami" })), btn("BACK TO WHERE I WAS", () => tpSend({ action: "back" })));
+  ed.append(r3, r4, mk("div", "note", "Chat commands work too: /tp name, /bring name, /send name name, /back, /tpc X Y Z, /pos"));
+}
+</script>
+<!-- /ADMIN_TP_V1 -->
 
 </body>
 </html>

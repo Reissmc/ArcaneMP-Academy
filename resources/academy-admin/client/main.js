@@ -117,3 +117,17 @@ try {
         Events.on("academy:apparition:admin-result", (raw) => Web.emit(adminView, "academy:admin:apparition:result", adminParse(raw)));
     }
 } catch (error) { console.log("[academy-admin] Apparition link error: " + error); }
+
+// ===== ADMIN_TP_V1: Teleport tab -> academy-teleport (the server checks staff) =====
+try {
+    if (adminView) {
+        Web.on(adminView, "academy:admin:tp", (raw) => {
+            const d = adminParse(raw);
+            Events.emitServer("academy:tp:admin", {
+                action: String(d.action || "").slice(0, 16),
+                name: String(d.name || "").slice(0, 64), to: String(d.to || "").slice(0, 64),
+                x: Number(d.x), y: Number(d.y), z: Number(d.z),
+            });
+        });
+    }
+} catch (error) { console.log("[academy-admin] Teleport link error: " + error); }

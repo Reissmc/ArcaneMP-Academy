@@ -103,3 +103,35 @@ Events.on("chatCommand", (player, message, command) => {
         });
     } catch (e) { say(player, "Couldn't clear it."); }
 });
+
+// ===== ADMIN_TP_V1: Teleport tab in the Admin Menu + /tpc X Y Z + /pos =====
+function tpCoords(player, x, y, z) {
+    x = Number(x); y = Number(y); z = Number(z);
+    if (![x, y, z].every(Number.isFinite) || [x, y, z].some(v => Math.abs(v) > 5000000)) { say(player, "Those coordinates aren't valid. Use /tpc X Y Z"); return; }
+    const from = where(player);
+    if (!moveTo(player, { x, y, z })) { say(player, "The server wouldn't move you (see the log)."); return; }
+    if (from) backs.set(player.id, from);
+    console.log("[academy-teleport] " + player.nickname + " -> coords " + Math.round(x) + " " + Math.round(y) + " " + Math.round(z));
+    say(player, "Teleported to " + Math.round(x) + ", " + Math.round(y) + ", " + Math.round(z) + ". /back to return.");
+}
+function tpWhere(player) {
+    const p = where(player);
+    say(player, p ? "You are at X " + p.x.toFixed(1) + "  Y " + p.y.toFixed(1) + "  Z " + p.z.toFixed(1) : "Couldn't read your position.");
+}
+Events.on("chatCommand", (player, message, command) => {
+    const cmd = key(command); if (cmd !== "tpc" && cmd !== "pos") return;
+    if (!isStaff(player)) { say(player, "Only staff can do that."); return; }
+    const a = String(message || "").trim().split(/[\s,]+/).filter(Boolean);
+    if (a.length && key(a[0].replace(/^\//, "")) === cmd) a.shift();
+    if (cmd === "pos") tpWhere(player); else tpCoords(player, a[0], a[1], a[2]);
+});
+Events.onClient("academy:tp:admin", (player, raw) => {
+    let d = raw; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = {}; }
+    d = d || {};
+    if (!isStaff(player)) { say(player, "Only staff can teleport."); return; }
+    const act = String(d.action || "");
+    if (act === "coords") tpCoords(player, d.x, d.y, d.z);
+    else if (act === "whereami") tpWhere(player);
+    else if (["tp", "bring", "back", "send"].includes(act)) handle(player, act, [String(d.name || "").slice(0, 64), String(d.to || "").slice(0, 64)].filter(Boolean));
+});
+console.log("[academy-teleport] Admin Menu teleport tab ready (+ /tpc /pos)");
