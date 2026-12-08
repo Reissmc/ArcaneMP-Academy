@@ -113,20 +113,6 @@
   "name": "",
   "bought": "2026-12-06T22:45:10.318Z"
  },
- "mortica_": {
-  "style": "T006_M02_H003_M02",
-  "wood": 6,
-  "woodFinish": 2,
-  "handle": 3,
-  "handleFinish": 2,
-  "loreWood": "Ebony",
-  "core": "Phoenix Feather",
-  "flex": "Supple",
-  "length": "13",
-  "maker": "startedcoast",
-  "name": "",
-  "bought": "2026-12-08T23:31:27.391Z"
- },
  "talktome2352": {
   "style": "T028_M00_H004_M00",
   "wood": 28,
@@ -140,5 +126,19 @@
   "maker": "startedcoast",
   "name": "",
   "bought": "2026-12-08T23:35:54.985Z"
+ },
+ "mortica_#slot1": {
+  "style": "T006_M02_H003_M02",
+  "wood": 6,
+  "woodFinish": 2,
+  "handle": 3,
+  "handleFinish": 2,
+  "loreWood": "Ebony",
+  "core": "Phoenix Feather",
+  "flex": "Supple",
+  "length": "13",
+  "maker": "startedcoast",
+  "name": "",
+  "bought": "2026-12-08T23:31:27.391Z"
  }
 }

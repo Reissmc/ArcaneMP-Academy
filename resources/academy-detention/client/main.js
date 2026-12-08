@@ -66,3 +66,67 @@ if (panel) {
         try { Events.emitServer("academy:detention:points", { nick: String(d.nick || ""), amount: Number(d.amount), reason: String(d.reason || "") }); } catch (_) {}
     });
 }
+
+
+// ===== INCARCEROUS_V1 (client) =====
+(function () {
+    const URL = "fw://resources/academy-detention/ui/incarcerous.html";
+    const parse = (v) => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch (_) { return null; } };
+    let view = null, ready = false, pending = null, bound = false;
+    // the spell itself: if the server misses the cast, the client tells it
+    Events.on("spellCast", (path) => { try { if (/incarcerous/i.test(String(path || ""))) Events.emitServer("academy:incarcerous:fired", {}); } catch (_) {} });
+    setTimeout(() => { try { Events.emitServer("academy:spells:extra:ask", {}); } catch (_) {} }, 4000);
+    Events.on("academy:incarcerous:aim", () => {
+        try { const c = Camera.capture(); Events.emitServer("academy:incarcerous:cast", { x: c.position.x, y: c.position.y, z: c.position.z, pitch: c.rotation.pitch, yaw: c.rotation.yaw }); } catch (_) {}
+    });
+    function close() {
+        if (view === null) return;
+        try { Web.destroyView(view); } catch (_) {}
+        view = null; ready = false; pending = null;
+        try { Events.emit("academy:menu:visible", false); } catch (_) {}
+    }
+    Events.on("academy:incarcerous:open", (raw) => {
+        const d = parse(raw); if (!d) return;
+        close();
+        pending = d;
+        try { view = Web.createView(URL, { focus: true, zIndex: 6300 }); } catch (e) { view = null; return; }
+        try { Events.emit("academy:menu:visible", true); } catch (_) {}
+        const v = view;
+        Web.on(v, "inc:ready", () => { ready = true; if (pending) Web.emit(v, "inc:open", pending); });
+        Web.on(v, "inc:send", (r) => { const x = parse(r) || {}; try { Events.emitServer("academy:incarcerous:send", { nick: String(x.nick || ""), minutes: Number(x.minutes), reason: String(x.reason || "") }); } catch (_) {} });
+        Web.on(v, "inc:cancel", (r) => { const x = parse(r) || {}; try { Events.emitServer("academy:incarcerous:cancel", { nick: String(x.nick || "") }); } catch (_) {} close(); });
+        Web.on(v, "inc:close", () => close());
+    });
+    Events.on("academy:incarcerous:result", (raw) => { const d = parse(raw) || {}; if (view !== null && ready) Web.emit(view, "inc:result", d); if (d.ok) setTimeout(close, 1600); });
+    // the student being bound
+    Events.on("academy:incarcerous:bound", (raw) => {
+        const d = parse(raw) || {};
+        if (!bound) { bound = true; try { LocalPlayer.stopPlayerInput(); } catch (_) {} }
+        try { Game.notify("Ropes bind you! " + (d.by || "Someone") + " cast Incarcerous."); } catch (_) {}
+    });
+    Events.on("academy:incarcerous:free", () => { if (bound) { bound = false; try { LocalPlayer.restorePlayerInput(); } catch (_) {} } });
+    // three rings of light circling a frozen student (everyone sees them)
+    const rings = new Map();   // entity -> { keys, t }
+    const RING = [{ z: -70, r: 58 }, { z: -10, r: 50 }, { z: 50, r: 44 }];
+    function drawRings(entity, phase) {
+        const r = rings.get(entity); if (!r) return;
+        r.keys.forEach(k => { try { Shapes.destroy(k); } catch (_) {} }); r.keys = [];
+        RING.forEach((g, i) => {
+            const k = "incarc:" + entity + ":" + i, bob = Math.sin(phase + i * 2.1) * 6, glow = 0.65 + 0.35 * Math.sin(phase * 1.7 + i);
+            try { Shapes.create(k, { type: "cylinder", center: { x: 0, y: 0, z: g.z + bob }, radius: g.r, height: 3, segments: 48,
+                color: { r: 1, g: 0.78 * glow + 0.1, b: 0.3 * glow, a: 1 }, fill: { r: 0.9, g: 0.6, b: 0.2, a: 0.12 }, attachTo: entity }); r.keys.push(k); } catch (_) {}
+        });
+    }
+    Events.on("academy:incarcerous:rings", (raw) => {
+        const d = parse(raw) || {}, e = d.entity;
+        const old = rings.get(e);
+        if (old) { clearInterval(old.t); old.keys.forEach(k => { try { Shapes.destroy(k); } catch (_) {} }); rings.delete(e); }
+        if (!d.on) return;
+        const r = { keys: [], t: null, phase: 0 }; rings.set(e, r);
+        drawRings(e, 0);
+        r.t = setInterval(() => { r.phase += 0.35; drawRings(e, r.phase); }, 120);
+        setTimeout(() => { const x = rings.get(e); if (x === r) { clearInterval(r.t); r.keys.forEach(k => { try { Shapes.destroy(k); } catch (_) {} }); rings.delete(e); } }, 95000);
+    });
+    Events.on("resourceStop", (name) => { if (name === "academy-detention") { rings.forEach(r => { clearInterval(r.t); r.keys.forEach(k => { try { Shapes.destroy(k); } catch (_) {} }); }); rings.clear(); close(); if (bound) { try { LocalPlayer.restorePlayerInput(); } catch (_) {} } } });
+})();
+// ===== /INCARCEROUS_V1 =====

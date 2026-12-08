@@ -43,15 +43,11 @@
   },
   "mortica_": {
     "roles": [
-      "Admin",
-      "Professor",
-      "History of Magic Professor",
-      "Head of Gryffindor",
-      "Graduate"
+      "Admin"
     ],
     "legacy": "admin",
     "updatedBy": "charroles",
-    "updatedAt": "2026-12-07T22:26:41.008Z"
+    "updatedAt": "2026-12-08T23:44:36.332Z"
   },
   "flamingdelta": {
     "roles": [

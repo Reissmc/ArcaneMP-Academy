@@ -12,8 +12,8 @@ const CHARACTERS_DIR = path.join(HERE, "../../academy-characters/server/data");
 
 const SETTINGS = {
     prefectMaxMinutes: 15,
-    staffMaxMinutes: 60,
-    durations: [5, 10, 15, 20, 30, 45, 60],  // real minutes offered in the panel
+    staffMaxMinutes: 120,
+    durations: [5, 10, 15, 20, 30, 45, 60, 90, 120],  // real minutes offered in the panel
     leashCm: 1500,                            // pulled back if they get further than 15 m from the spot
     dungeonFastTravel: "FT_HW_SlytherinCommonRoom",
     logSize: 60,
@@ -484,3 +484,167 @@ Events.onClient("academy:housepoints:award", (player, data) => {
     send(player, "academy:housepoints:data", hpPanelData());
     console.log("[academy-detention] F7 " + player.nickname + " " + (amount > 0 ? "+" : "") + amount + " " + house + (c ? " (" + data.nick + ")" : "") + ": " + reason);
 });
+
+
+// ===== INCARCEROUS_V1: the detention spell =====
+// Staff and prefects cast Incarcerous from the spell wheel at a student: ropes bind them where they stand,
+// and the caster picks 5-120 minutes (prefects up to their own limit) and a reason.
+const INC = { range: 2500, maxBindMs: 90000, quickReasons: ["Out of bounds after curfew", "Disrupting a lesson", "Duelling in the corridors", "Disrespecting a professor", "Breaking school rules", "Bullying another student"] };
+const incBinds = new Map();   // target nick -> { by, byId, until }
+let incFx = undefined;
+function incFxPath() {
+    if (incFx !== undefined) return incFx;
+    let list = []; try { list = Fx.catalog() || []; } catch (_) {}
+    const text = (e) => [e.name, e.category, e.path].join(" ");
+    const hit = [/incarcer|rope|bind|bound|entangl/i, /petrif|arresto|stun|levioso/i, /impact|hit|spark/i].map(re => list.find(e => re.test(text(e)))).find(Boolean);
+    incFx = hit ? hit.path : null;
+    return incFx;
+}
+let incSeq = 0, incBolt = undefined;
+function incBoltPath() {
+    if (incBolt !== undefined) return incBolt;
+    let list = []; try { list = Fx.catalog() || []; } catch (_) {}
+    const text = (e) => [e.name, e.category, e.path].join(" ");
+    const hit = [/bolt|projectile|beam|trail|missile/i, /spark|glow|magic/i].map(re => list.find(e => re.test(text(e)))).find(Boolean);
+    incBolt = hit ? hit.path : null; return incBolt;
+}
+// a streak of light from the caster's wand to the student
+function incStreak(caster, target) {
+    const p = incBoltPath(); if (!p) return;
+    let a, b; try { a = caster.position; b = target.position; } catch (_) { return; }
+    let map; try { map = caster.location().areaId; } catch (_) {}
+    for (let i = 1; i <= 7; i++) setTimeout(() => {
+        const t = i / 7;
+        try { const fx = Fx.create("academy-detention:incbolt:" + (++incSeq), p, { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + 40 + (b.z - a.z) * t, scale: 0.6, ttl: 1.2 });
+            if (fx && fx.setVirtualWorld && map) fx.setVirtualWorld(caster.virtualWorld || 0, map); } catch (_) {}
+    }, i * 45);
+}
+function incPlayFx(target) {
+    const p = incFxPath(); if (!p) return;
+    try { const pos = target.position; const fx = Fx.create("academy-detention:incarc:" + (++incSeq), p, { x: pos.x, y: pos.y, z: pos.z + 20, scale: 1.2, ttl: 5 });
+        let map; try { map = target.location().areaId; } catch (_) {}
+        if (fx && fx.setVirtualWorld && map) fx.setVirtualWorld(target.virtualWorld || 0, map); } catch (_) {}
+}
+function incNear(player, text) {
+    for (const o of online()) { try { const a = o.position, b = player.position; if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) <= 2500) o.emit("academy:chat:local", text); } catch (_) {} }
+}
+// three glowing rings around the frozen student, seen by everyone
+function incRings(target, on) {
+    const d = JSON.stringify({ entity: target.id, on: !!on });
+    for (const o of online()) { try { o.emit("academy:incarcerous:rings", d); } catch (_) {} }
+}
+function incRelease(nick, msg) {
+    const k = key(nick), b = incBinds.get(k); if (!b) return;
+    incBinds.delete(k);
+    const t = findOnline(k); if (t) { incRings(t, false); send(t, "academy:incarcerous:free", {}); if (msg) say(t, msg); }
+}
+function incMax(p) { return isStaffNick(p.nickname) ? 120 : SETTINGS.prefectMaxMinutes; }
+// ---- INCSPELL_V1: Incarcerous is a real spell on the spell wheel (staff + prefects only) ----
+let INC_SPELL = null;                       // { id, lock } once defined
+const INC_BASES = ["Stupefy", "Glacius", "Levioso", "Depulso"];
+(function incDefine() {
+    if (typeof Spells === "undefined" || !Spells.define) { console.log("[academy-detention] this server has no Spells.define - using the chat incantation instead"); return; }
+    try { if (Spells.get && Spells.get("Incarcerous")) Spells.remove("Incarcerous"); } catch (_) {}
+    for (const base of INC_BASES) {
+        try {
+            const info = Spells.define({ id: "Incarcerous", base, name: "Incarcerous",
+                description: "Conjures ropes that bind a student where they stand, so a member of staff or a prefect can send them to detention.",
+                incantation: "none", stats: { damage: 0, objectDamage: 0, cooldown: 4, range: 2500 } });
+            INC_SPELL = { id: (info && info.id) || "Incarcerous", lock: (info && info.lock) || "Spell_Incarcerous", base };
+            console.log("[academy-detention] Incarcerous spell defined (looks like " + base + ")"); break;
+        } catch (e) { console.log("[academy-detention] Incarcerous with base " + base + " failed: " + (e && e.message || e)); }
+    }
+})();
+// tell each player's spell wheel whether they may have it (hogwarts-rp applies it with its own spell policy)
+const incGranted = new Map();   // player id -> "nick|yes/no"
+function incSyncSpell(p, force) {
+    if (!INC_SPELL) return;
+    let ok = false; try { ok = !!canUse(p); } catch (_) {}
+    const tag = (p.nickname || "") + "|" + ok;
+    if (!force && incGranted.get(p.id) === tag) return;
+    incGranted.set(p.id, tag);
+    try { p.emit("academy:spells:extra", JSON.stringify({ from: "incarcerous", grant: ok ? [INC_SPELL.lock] : [], revoke: ok ? [] : [INC_SPELL.lock] })); } catch (_) {}
+}
+let incTick = 0;
+setInterval(() => { incTick++; for (const p of online()) incSyncSpell(p, incTick % 12 === 0); }, 5000);
+Events.onClient("academy:spells:extra:ask", (player) => incSyncSpell(player, true));
+const incLastCast = new Map();
+function incTrigger(player) {
+    if (!canUse(player)) return;
+    if (Date.now() - (incLastCast.get(player.id) || 0) < 1500) return;
+    incLastCast.set(player.id, Date.now());
+    if (!state.spot) { say(player, "No detention room set yet. A staff member must stand in it and type /setdetention."); return; }
+    send(player, "academy:incarcerous:aim", {});
+}
+const incIsMine = (spell) => { const t = typeof spell === "string" ? spell : [spell && spell.id, spell && spell.name, spell && spell.path].join(" "); return /incarcerous/i.test(String(t || "")); };
+Events.on("playerSpellCast", (player, spell) => { try { if (incIsMine(spell)) setTimeout(() => incTrigger(player), 250); } catch (_) {} });
+Events.onClient("academy:incarcerous:fired", (player) => setTimeout(() => incTrigger(player), 250));
+// backup only if the spell could not be made: say the word in chat
+const INC_WORD = /\bincarc[ae]r[ou]+s\b|\bincararus\b/i;
+Events.on("chatMessage", (player, message) => { if (!INC_SPELL && INC_WORD.test(String(message || ""))) incTrigger(player); });
+const incLastResolve = new Map();
+Events.onClient("academy:incarcerous:cast", (player, raw) => {
+    if (!canUse(player)) return;
+    if (Date.now() - (incLastResolve.get(player.id) || 0) < 1200) return;
+    incLastResolve.set(player.id, Date.now());
+    let d = raw; try { if (typeof raw === "string") d = JSON.parse(raw); } catch (_) { return; }
+    const R = Math.PI / 180, s = { x: +d.x, y: +d.y, z: +d.z }, pi = +d.pitch * R, ya = +d.yaw * R;
+    if (![s.x, s.y, s.z, pi, ya].every(Number.isFinite)) return;
+    const f = { x: Math.cos(pi) * Math.cos(ya), y: Math.cos(pi) * Math.sin(ya), z: Math.sin(pi) };
+    let best = null, bestScore = 1e9;
+    for (const o of online()) {
+        if (o.id === player.id) continue;
+        let p; try { p = o.position; } catch (_) { continue; }
+        const v = { x: p.x - s.x, y: p.y - s.y, z: p.z - s.z }, along = v.x * f.x + v.y * f.y + v.z * f.z;
+        if (along < 50 || along > INC.range) continue;
+        const off = Math.hypot(v.x - f.x * along, v.y - f.y * along, v.z - f.z * along);
+        if (off > 140 + along * 0.06) continue;
+        const score = off + along * 0.05;
+        if (score < bestScore) { bestScore = score; best = o; }
+    }
+    if (!best) { say(player, "The ropes fly past and hit nothing. Aim straight at the student and cast again."); return; }
+    const staff = isStaffNick(player.nickname);
+    if (isStaffNick(best.nickname)) { say(player, "The ropes dissolve before they reach a member of staff."); return; }
+    if (!staff && isPrefectNick(best.nickname)) { say(player, "Only staff can bind a prefect."); return; }
+    if (state.active[key(best.nickname)]) { say(player, character(best.nickname).name + " is already in detention."); return; }
+    const me = character(player.nickname), them = character(best.nickname);
+    incBinds.set(key(best.nickname), { by: me.name, byId: player.id, until: Date.now() + INC.maxBindMs });
+    incStreak(player, best);
+    setTimeout(() => incPlayFx(best), 380);
+    send(best, "academy:incarcerous:bound", { by: me.name });
+    incRings(best, true);
+    incNear(player, "* " + me.name + " casts Incarcerous! Ropes lash around " + them.name + ".");
+    const max = incMax(player);
+    send(player, "academy:incarcerous:open", { nick: best.nickname, name: them.name, house: them.house || "", max, min: 5,
+        presets: [5, 10, 15, 30, 45, 60, 90, 120].filter(m => m <= max), reasons: INC.quickReasons });
+});
+Events.onClient("academy:incarcerous:send", (player, raw) => {
+    let d = raw; try { if (typeof raw === "string") d = JSON.parse(raw); } catch (_) { return; }
+    d = d || {};
+    const fail = (m) => send(player, "academy:incarcerous:result", { ok: false, message: m });
+    if (!canUse(player)) return;
+    const k = key(d.nick), b = incBinds.get(k);
+    if (!b || b.byId !== player.id) return fail("The ropes have already fallen away. Cast again.");
+    const target = findOnline(k); if (!target) { incBinds.delete(k); return fail("They're no longer here."); }
+    const max = incMax(player), minutes = Math.round(Number(d.minutes));
+    if (!Number.isFinite(minutes) || minutes < 5 || minutes > max) return fail("Choose between 5 and " + max + " minutes.");
+    const reason = String(d.reason || "").replace(/\s+/g, " ").trim().slice(0, 140);
+    if (reason.length < 3) return fail("Please give a reason.");
+    incBinds.delete(k); incRings(target, false); send(target, "academy:incarcerous:free", {});
+    startDetention(player, target, minutes, reason);
+    incNear(player, "* " + character(player.nickname).name + " sends " + character(target.nickname).name + " to detention for " + minutes + " minutes.");
+    send(player, "academy:incarcerous:result", { ok: true, message: character(target.nickname).name + " has been sent to detention for " + minutes + " minutes." });
+});
+Events.onClient("academy:incarcerous:cancel", (player, raw) => {
+    let d = raw; try { if (typeof raw === "string") d = JSON.parse(raw); } catch (_) {}
+    const k = key(d && d.nick), b = incBinds.get(k);
+    if (b && b.byId === player.id) { incRelease(k, "The ropes loosen and fall away."); incNear(player, "* The ropes around " + character(k).name + " fall away."); }
+});
+setInterval(() => {
+    for (const [k, b] of incBinds) {
+        const caster = online().find(p => p.id === b.byId);
+        if (Date.now() > b.until || !caster) incRelease(k, "The ropes loosen and fall away.");
+    }
+}, 2000);
+console.log("[academy-detention] Incarcerous ready.");
+// ===== /INCARCEROUS_V1 =====

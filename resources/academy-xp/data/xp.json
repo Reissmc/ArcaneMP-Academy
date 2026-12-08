@@ -18,7 +18,7 @@
   "xp": 120
  },
  "mortica_": {
-  "xp": 555
+  "xp": 150
  },
  "flamingdelta#slot2": {
   "xp": 25
@@ -56,10 +56,10 @@
  "reiss1892#slot2": {
   "xp": 1120
  },
- "mortica_#slot2": {
-  "xp": 150
- },
  "talktome2352#slot2": {
   "xp": 255
+ },
+ "mortica_#slot1": {
+  "xp": 555
  }
 }

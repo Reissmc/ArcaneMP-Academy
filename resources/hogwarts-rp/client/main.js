@@ -129,7 +129,7 @@ Events.on("mapCaptured", result => {
   if (!result || result.name !== "hogwarts-rp" || !result.ok) return;
   try { mapImage = MapCapture.lastImage(); if (view) Web.emit(view, "hrp:map-image", mapImage); } catch (_) {}
 });
-Events.on("hogwarts-rp:spell-policy", policy => { try { Spells.setPolicy(policy.unlocked || [], policy.spellSets || 1, policy.revoked || []); } catch (error) { console.log("[hogwarts-rp] spell policy failed", error); } });
+Events.on("hogwarts-rp:spell-policy", policy => { try { __xsLast = policy; __xsApply(); } catch (error) { console.log("[hogwarts-rp] spell policy failed", error); } });
 Events.on("creatorChanged", current => { if (view && Creator.isActive()) Web.emit(view, "hrp:creator-state", current); });
 
 Key.bind("tab", "both", (_, state) => {
@@ -190,3 +190,21 @@ setInterval(() => {
     if (loadout) Web.emit(view, "hrp:spell-slots", loadout.slots || []);
   } catch (_) {}
 }, 1000);
+
+// ===== INCSPELL_V1: extra spells other resources grant (e.g. Incarcerous for staff + prefects) =====
+var __xsLast = null, __xsGrant = {}, __xsRevoke = {}, __xsSig = "";
+function __xsApply() {
+    if (!__xsLast) return;
+    const g = [].concat(...Object.values(__xsGrant)), r = [].concat(...Object.values(__xsRevoke));
+    const unlocked = [...new Set([...(__xsLast.unlocked || []).filter(x => !r.includes(x)), ...g])];
+    const revoked = [...new Set([...(__xsLast.revoked || []).filter(x => !g.includes(x)), ...r])];
+    try { Spells.setPolicy(unlocked, __xsLast.spellSets || 1, revoked); } catch (error) { console.log("[hogwarts-rp] spell policy: " + (error && error.message || error)); }
+}
+Events.on("academy:spells:extra", raw => {
+    let d = raw; try { if (typeof raw === "string") d = JSON.parse(raw); } catch (_) { return; }
+    if (!d || !d.from) return;
+    const sig = JSON.stringify(d); if (sig === __xsSig) return; __xsSig = sig;
+    __xsGrant[d.from] = d.grant || []; __xsRevoke[d.from] = d.revoke || [];
+    __xsApply();
+});
+// ===== /INCSPELL_V1 =====

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;user-select:none;font-family:'Cormorant Garamond',Georgia,serif;color:#2a1a0e;background:radial-gradient(ellipse at center,rgba(20,4,4,.45),rgba(4,1,1,.85) 80%)}
+#card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;width:640px;padding:36px 44px 30px;transition:.35s;
+ background:radial-gradient(ellipse at 20% 10%,rgba(120,80,30,.16),transparent 50%),radial-gradient(ellipse at center,#f0e4c6 55%,#d2bb8f 100%);
+ box-shadow:inset 0 0 50px rgba(110,70,30,.35),0 0 0 3px #3a1a10,0 0 0 6px #8e6a34,0 30px 80px rgba(0,0,0,.8)}
+#card.on{opacity:1;transform:translate(-50%,-50%)}
+/* rope border */
+#card:before,#card:after{content:"";position:absolute;left:14px;right:14px;height:10px;border-radius:5px;
+ background:repeating-linear-gradient(115deg,#8a6234 0 6px,#b98d52 6px 10px,#6e4a22 10px 13px)}
+#card:before{top:12px}#card:after{bottom:12px}
+.k{text-align:center;font:700 13px Cinzel,serif;letter-spacing:6px;color:#7c1d1d}
+h1{text-align:center;font:700 40px Cinzel,serif;letter-spacing:4px;color:#3a1408;margin:4px 0 2px}
+.who{text-align:center;font:italic 600 22px 'Cormorant Garamond',serif;color:#5a3e1e;margin-bottom:18px}
+.who b{font-style:normal;color:#2a1a0e}
+label{display:block;font:700 13px Cinzel,serif;letter-spacing:3px;color:#7a5a34;margin:16px 0 8px}
+.mins{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 4px}
+.mins b{font:700 64px Cinzel,serif;color:#7c1d1d;line-height:1}
+.mins span{font:italic 600 22px 'Cormorant Garamond',serif;color:#5a3e1e}
+input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:4px;background:linear-gradient(90deg,#7c1d1d var(--p,0%),rgba(90,60,30,.25) var(--p,0%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d65a4a,#7c1d1d 70%);border:2px solid #3a0c0c;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;justify-content:center}
+.chip{padding:5px 13px;border:1.5px solid rgba(90,60,30,.45);border-radius:3px;font:700 17px 'Cormorant Garamond',serif;color:#3e2a14;cursor:pointer;background:rgba(255,250,235,.35)}
+.chip:hover{background:rgba(200,160,90,.25)}.chip.on{background:#5a1a12;color:#f6e3c4;border-color:#3a0c0c}
+.chip.r{font-size:15px;font-weight:600}
+textarea{width:100%;height:70px;resize:none;padding:10px 12px;font:600 19px 'Cormorant Garamond',serif;color:#2a1a0e;background:rgba(255,250,235,.6);border:1.5px solid #8a6a34;outline:none}
+textarea:focus{border-color:#3a1408}
+.acts{display:flex;gap:12px;margin-top:22px}
+.btn{flex:1;height:54px;border:0;cursor:pointer;font:700 17px Cinzel,serif;letter-spacing:2px;color:#f6e3c4;background:linear-gradient(180deg,#a8302a,#5e1410);box-shadow:inset 0 0 0 2px #f3b4a5,0 3px 8px rgba(0,0,0,.35)}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:default}
+.btn.alt{flex:.6;color:#3a240c;background:linear-gradient(180deg,#e4cfa0,#b8955a);box-shadow:inset 0 0 0 2px #f6e2b0,0 3px 8px rgba(0,0,0,.3)}
+#msg{min-height:24px;margin-top:12px;text-align:center;font:italic 700 19px 'Cormorant Garamond',serif;color:#7c1d1d}
+#msg.ok{color:#2f6a2a}
+.hint{text-align:center;font:italic 600 15px 'Cormorant Garamond',serif;color:#8a6f55;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="card">
+  <div class="k">✦ INCARCEROUS ✦</div>
+  <h1>DETENTION</h1>
+  <div class="who">Ropes bind <b id="name"></b><span id="house"></span></div>
+  <label>HOW LONG</label>
+  <div class="mins"><b id="mv">15</b><span>minutes</span></div>
+  <input type="range" id="range" min="5" max="120" step="5" value="15">
+  <div class="chips" id="pre"></div>
+  <label>REASON</label>
+  <textarea id="reason" maxlength="140" placeholder="Why are they being sent to detention?"></textarea>
+  <div class="chips" id="rs"></div>
+  <div class="acts"><button class="btn alt" id="free">Release them</button><button class="btn" id="go">Send to detention</button></div>
+  <div id="msg"></div>
+  <div class="hint">The ropes fall away on their own after 90 seconds if you don't decide.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const call=(n,d)=>{if(typeof callEvent==="function")callEvent(n,JSON.stringify(d||{}));else console.log(n,d);};
+const parse=v=>{try{return typeof v==="string"?JSON.parse(v):v}catch(_){return null}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D=null;
+function setMin(m){m=Math.max(D.min||5,Math.min(D.max,m));$("range").value=m;$("mv").textContent=m;
+  $("range").style.setProperty("--p",((m-(D.min||5))/Math.max(1,D.max-(D.min||5))*100)+"%");
+  document.querySelectorAll("#pre .chip").forEach(c=>c.classList.toggle("on",+c.dataset.m===m));}
+window.addEventListener("inc:open",e=>{D=parse(e.detail);if(!D)return;
+  $("name").textContent=D.name;$("house").textContent=D.house?" of "+D.house:"";
+  $("range").min=D.min||5;$("range").max=D.max;
+  $("pre").innerHTML=(D.presets||[]).map(m=>'<span class="chip" data-m="'+m+'">'+(m>=60?(m/60)+(m===60?" hour":" hours"):m+" min")+'</span>').join("");
+  document.querySelectorAll("#pre .chip").forEach(c=>c.onclick=()=>setMin(+c.dataset.m));
+  $("rs").innerHTML=(D.reasons||[]).map(r=>'<span class="chip r">'+esc(r)+'</span>').join("");
+  document.querySelectorAll("#rs .chip").forEach(c=>c.onclick=()=>{$("reason").value=c.textContent;});
+  setMin(Math.min(15,D.max));$("card").classList.add("on");setTimeout(()=>$("reason").focus(),200);});
+$("range").oninput=()=>setMin(+$("range").value);
+$("go").onclick=()=>{const r=$("reason").value.trim();if(r.length<3){$("msg").className="";$("msg").textContent="Please give a reason.";return;}
+  $("go").disabled=true;$("msg").className="";$("msg").textContent="...";call("inc:send",{nick:D.nick,minutes:+$("range").value,reason:r});};
+$("free").onclick=()=>call("inc:cancel",{nick:D&&D.nick});
+window.addEventListener("inc:result",e=>{const d=parse(e.detail)||{};$("go").disabled=!!d.ok;$("msg").className=d.ok?"ok":"";$("msg").textContent=d.message||"";});
+window.addEventListener("keydown",e=>{if(e.key==="Escape")call("inc:cancel",{nick:D&&D.nick});});
+call("inc:ready");
+if(typeof callEvent!=="function")setTimeout(()=>window.dispatchEvent(new CustomEvent("inc:open",{detail:{nick:"ada",name:"Ada Finch",house:"Ravenclaw",max:120,min:5,presets:[5,10,15,30,45,60,90,120],reasons:["Out of bounds after curfew","Disrupting a lesson","Duelling in the corridors","Disrespecting a professor"]}})),100);
+</script>
+</body>
+</html>
