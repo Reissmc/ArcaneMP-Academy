@@ -1,0 +1,34 @@
+{
+ "sell": {
+  "dailyCap": 60,
+  "prices": {
+   "Dittany_Byproduct": 3,
+   "Knotgrass_Byproduct": 3,
+   "Mallowsweet_Byproduct": 4,
+   "Fluxweed_Byproduct": 5,
+   "Shrivelfig_Byproduct": 5,
+   "ChompingCabbage_Byproduct": 6,
+   "Mandrake_Byproduct": 8,
+   "VenomousTentacula_Byproduct": 10,
+   "WoundCleaning": 2,
+   "PepperUp": 2,
+   "Edurus": 4,
+   "Maxima": 4,
+   "AMFillPotion": 4,
+   "InvisibilityPotion": 5,
+   "AutoDamagePotion": 5,
+   "PolyJuice_Complete": 12,
+   "FelixFelicis": 15
+  }
+ },
+ "jobs": {
+  "payPerShift": 6,
+  "shiftMinutes": 10,
+  "maxShiftsPerDay": 4
+ },
+ "board": {
+  "tasksPerDay": 3,
+  "deliverPay": 8,
+  "gatherBonus": 1.5
+ }
+}

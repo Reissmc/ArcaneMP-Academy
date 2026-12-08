@@ -184,3 +184,11 @@ try {
     Events.on("academy:menu:visible", (open) => { ncPaused = open === true || open === "true"; });
     if (adminView) Web.on(adminView, "academy:admin:noclip", () => Events.emitServer("academy:noclip:toggle", {}));
 })();
+
+// ===== ECONOMY_V1: Admin Menu ECONOMY tab -> academy-economy (the server checks staff) =====
+try {
+    if (adminView) {
+        Web.on(adminView, "academy:admin:econ", (raw) => { try { Events.emitServer("academy:econ:admin", adminParse(raw) || {}); } catch (_) {} });
+        Events.on("academy:econ:admin:state", (raw) => { try { Web.emit(adminView, "academy:admin:econ:state", adminParse(raw)); } catch (_) {} });
+    }
+} catch (error) { console.log("[academy-admin] Economy link error: " + error); }

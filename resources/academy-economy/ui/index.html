@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jobs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+#wrap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,6,10,.55)}
+#wrap.on{display:flex}
+#box{width:760px;max-height:560px;transform:scale(var(--s,1));box-sizing:border-box;padding:28px;display:flex;flex-direction:column;gap:16px;background:rgba(7,10,18,.96);border:1px solid rgba(255,255,255,.10);border-radius:16px;font-family:Inter,system-ui,sans-serif;color:#eef1f7}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+h1{margin:0;font-family:Cinzel,Georgia,serif;font-size:26px;font-weight:700;color:#e8c76a;letter-spacing:1px}
+.muted{color:#a4adc2;font-size:14px}
+button{font:inherit;cursor:pointer}
+.close{height:38px;padding:0 14px;border-radius:8px;border:1px solid rgba(232,199,106,.5);background:transparent;color:#e8c76a;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:13px;letter-spacing:1px}
+.list{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:400px;padding-right:4px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.035)}
+.rune{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:18px}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:15px;font-weight:600}
+.nm span{display:block;font-size:13px;color:#a4adc2;margin-top:3px}
+.pay{font-weight:600;color:#e8c76a;font-size:14px;white-space:nowrap}
+.btn{height:40px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#eef1f7;font-size:14px;font-weight:600;white-space:nowrap}
+.btn.gold{background:#e8c76a;border-color:#e8c76a;color:#10131c}
+.btn:disabled{color:#6f788c;border-color:rgba(255,255,255,.08);background:transparent;cursor:default}
+.empty{padding:28px 8px;text-align:center;color:#a4adc2;font-size:15px;line-height:1.5}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:#e8c76a}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="box" role="dialog" aria-labelledby="ttl">
+    <div class="top">
+      <div><h1 id="ttl">Jobs</h1><div class="muted" id="sub" style="margin-top:6px"></div></div>
+      <button class="close" id="closeBtn">CLOSE</button>
+    </div>
+    <div id="meter"></div>
+    <div class="list" id="list"></div>
+    <div class="muted" id="foot" style="font-size:13px"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var mode = "", data = {};
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function call(name, obj) { try { if (typeof callEvent === "function") callEvent(name, JSON.stringify(obj || {})); } catch (e) { console.error(e); } }
+  function fit() { var s = Math.min(window.innerWidth / 820, window.innerHeight / 620); document.getElementById("box").style.setProperty("--s", String(Math.max(0.6, Math.min(s, 1.6)))); }
+  function close() { $("wrap").className = ""; call("econ:close"); }
+
+  function renderSell() {
+    var rows = data.rows || [], earned = Number(data.earned) || 0, cap = Number(data.cap) || 0, left = Math.max(0, cap - earned);
+    $("ttl").textContent = "Sell Counter";
+    $("sub").textContent = "Earned here today: " + earned + " of " + cap + " Galleons";
+    $("meter").innerHTML = '<div class="bar"><i style="width:' + (cap ? Math.min(100, Math.round(earned / cap * 100)) : 0) + '%"></i></div>';
+    $("list").innerHTML = rows.length ? rows.map(function (r) {
+      var col = r.kind === "herb" ? "#74d6a0" : "#c39cf5", can = left >= r.price;
+      return '<div class="row"><span class="rune" style="border-color:' + col + ';color:' + col + '">' + esc(String(r.name).charAt(0)) + '</span>' +
+        '<div class="nm"><b>' + esc(r.name) + '</b><span>You have ' + r.count + ' · ' + r.price + ' G each</span></div>' +
+        '<button class="btn" data-a="sell" data-id="' + esc(r.id) + '" data-n="1"' + (can ? '' : ' disabled') + '>Sell 1</button>' +
+        '<button class="btn gold" data-a="sell" data-id="' + esc(r.id) + '" data-n="all"' + (can ? '' : ' disabled') + '>Sell all · ' + (r.count * r.price) + ' G</button></div>';
+    }).join("") : '<div class="empty">You have nothing this counter buys.<br>It buys herbs you grow and potions you brew.</div>';
+    $("foot").textContent = "The daily limit resets at midnight.";
+  }
+  function renderBoard() {
+    var tasks = data.tasks || [];
+    $("ttl").textContent = "Odd-Jobs Board";
+    $("sub").textContent = "New jobs every day. Each one can be done once.";
+    $("meter").innerHTML = "";
+    $("list").innerHTML = tasks.length ? tasks.map(function (t) {
+      var col = t.kind === "deliver" ? "#e8c76a" : "#74d6a0", btn;
+      if (t.status === "done") btn = '<button class="btn" disabled>Done</button>';
+      else if (t.status === "open") btn = '<button class="btn gold" data-a="accept" data-id="' + esc(t.id) + '">Take job</button>';
+      else if (t.kind === "gather") btn = '<button class="btn gold" data-a="handin" data-id="' + esc(t.id) + '"' + (t.have >= t.qty ? '' : ' disabled') + '>Hand in ' + Math.min(t.have, t.qty) + '/' + t.qty + '</button>';
+      else btn = '<button class="btn" disabled>Walk to ' + esc(t.place) + '</button>';
+      return '<div class="row"><span class="rune" style="border-color:' + col + ';color:' + col + '">' + (t.kind === "deliver" ? "P" : "G") + '</span>' +
+        '<div class="nm"><b>' + esc(t.title) + '</b><span>' + esc(t.text) + '</span></div><span class="pay">+' + t.pay + ' G</span>' + btn + '</div>';
+    }).join("") : '<div class="empty">No jobs posted today.</div>';
+    $("foot").textContent = "Parcels are delivered as soon as you reach the shop.";
+  }
+  function render() { if (mode === "sell") renderSell(); else if (mode === "board") renderBoard(); }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-a]") : null;
+    if (!b || b.disabled) return;
+    var a = b.getAttribute("data-a"), id = b.getAttribute("data-id");
+    b.disabled = true;
+    if (a === "sell") call("econ:sell", { item: id, count: b.getAttribute("data-n") === "all" ? "all" : 1 });
+    else if (a === "accept") call("econ:accept", { id: id });
+    else if (a === "handin") call("econ:handin", { id: id });
+  });
+  $("closeBtn").addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("resize", fit);
+  window.addEventListener("econ:data", function (e) {
+    var d = e.detail || {};
+    if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { return; } }
+    mode = d.mode || ""; data = d.data || {};
+    if (typeof data === "string") { try { data = JSON.parse(data); } catch (_) { data = {}; } }
+    fit(); render(); $("wrap").className = "on";
+  });
+  fit();
+})();
+</script>
+</body>
+</html>

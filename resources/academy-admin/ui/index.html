@@ -157,10 +157,10 @@ function renderEditor() {
   $("wlBtn").classList.toggle("go", !!wl.pending.length);
   if (view === "bans") { renderBans(); return; }
   if (view === "whitelist") { renderWhitelist(); return; }
-  if (tab === "mod") renderMod(); else if (tab === "app") renderApparition(); else if (tab === "tp") renderTeleport(); else renderRoles();
+  if (tab === "mod") renderMod(); else if (tab === "app") renderApparition(); else if (tab === "tp") renderTeleport(); else if (tab === "econ") renderEconomy(); else renderRoles();
   const p = player(selected); if (!p) return;
   const bar = document.createElement("div"); bar.className = "tabs";
-  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")], ["app", "APPARITION"], ["tp", "TELEPORT"]].forEach(([id, label]) => {
+  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")], ["app", "APPARITION"], ["tp", "TELEPORT"], ["econ", "ECONOMY"]].forEach(([id, label]) => {
     const b = document.createElement("button"); b.className = "tab" + (tab === id ? " on" : ""); b.textContent = label;
     b.onclick = () => { tab = id; if (id === "app") send("academy:admin:apparition:list"); renderEditor(); }; bar.appendChild(b);
   });
@@ -747,6 +747,90 @@ function renderTeleport() {
 }
 </script>
 <!-- /ADMIN_TP_V1 -->
+
+<!-- ECONOMY_V1: Admin Menu ECONOMY tab -->
+<style>
+.ec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:8px}
+.ec-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;opacity:.85}
+.ec-grid input{height:32px;box-sizing:border-box;padding:0 8px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font:inherit}
+.ec-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.ec-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;font-size:13px}
+.ec-item{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:6px}
+</style>
+<script>
+var econState = null;
+function econSend(o) { send("academy:admin:econ", o); }
+function renderEconomy() {
+  var ed = $("editor"); ed.innerHTML = "";
+  var mk = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+  var btn = function (label, fn) { var b = mk("button", "btn", label); b.onclick = fn; return b; };
+  var field = function (label, val, step) { var l = mk("label"); l.appendChild(document.createTextNode(label)); var i = mk("input"); i.type = "number"; i.min = "0"; i.step = step || "1"; i.value = val; l.appendChild(i); return { l: l, i: i }; };
+  var h = mk("h2", "", "Economy"); h.id = "ec-title"; ed.append(h, mk("div", "sub", "Ways for students to earn Galleons. These settings apply to everyone."));
+  if (!econState) { ed.appendChild(mk("div", "pick", "Loading...")); econSend({ action: "get" }); return; }
+  var c = econState.cfg, names = econState.names || {};
+
+  ed.appendChild(mk("h3", "", "RATES & DAILY LIMITS"));
+  var g = mk("div", "ec-grid");
+  var f = {
+    sellCap: field("Sell counter: max Galleons per day", c.sell.dailyCap),
+    jobPay: field("Job: default pay per shift", c.jobs.payPerShift),
+    shiftMinutes: field("Job: minutes per shift", c.jobs.shiftMinutes),
+    maxShifts: field("Job: shifts per day", c.jobs.maxShiftsPerDay),
+    deliverPay: field("Board: pay per delivery", c.board.deliverPay),
+    gatherBonus: field("Board: gather pay × sell price", c.board.gatherBonus, "0.1"),
+    tasksPerDay: field("Board: jobs per day (1-6)", c.board.tasksPerDay)
+  };
+  Object.keys(f).forEach(function (k) { g.appendChild(f[k].l); });
+  ed.appendChild(g);
+
+  ed.appendChild(mk("h3", "", "SELL PRICES (GALLEONS EACH, 0 = NOT BOUGHT)"));
+  var pg = mk("div", "ec-grid"), pf = {};
+  Object.keys(c.sell.prices).forEach(function (id) { pf[id] = field(names[id] || id, c.sell.prices[id]); pg.appendChild(pf[id].l); });
+  ed.appendChild(pg);
+  var r0 = mk("div", "ec-row");
+  r0.appendChild(btn("SAVE RATES", function () {
+    var prices = {}; Object.keys(pf).forEach(function (id) { prices[id] = pf[id].i.value; });
+    econSend({ action: "save", sellCap: f.sellCap.i.value, jobPay: f.jobPay.i.value, shiftMinutes: f.shiftMinutes.i.value, maxShifts: f.maxShifts.i.value,
+      deliverPay: f.deliverPay.i.value, gatherBonus: f.gatherBonus.i.value, tasksPerDay: f.tasksPerDay.i.value, prices: prices });
+    setStatus("Saving...", "ok");
+  }));
+  ed.appendChild(r0);
+
+  ed.appendChild(mk("h3", "", "PLACES (STAND WHERE YOU WANT IT, THEN PRESS)"));
+  var r1 = mk("div", "ec-row");
+  r1.append(btn("SET SELL COUNTER HERE", function () { econSend({ action: "spot", which: "sell" }); }),
+            btn("SET JOB BOARD HERE", function () { econSend({ action: "spot", which: "board" }); }));
+  ed.appendChild(r1);
+  ed.appendChild(mk("div", "sub", "Sell counter: " + (econState.sellSpot ? "set" : "not set") + " · Job board: " + (econState.boardSpot ? "set" : "not set")));
+
+  ed.appendChild(mk("h3", "", "JOB SPOTS"));
+  var r2 = mk("div", "ec-row");
+  var jn = mk("input", "mini-in"); jn.placeholder = "Job name, e.g. Barkeep at the Three Broomsticks"; jn.style.width = "320px";
+  var jp = mk("input", "mini-in"); jp.type = "number"; jp.min = "0"; jp.value = c.jobs.payPerShift; jp.style.width = "90px"; jp.setAttribute("aria-label", "Pay per shift");
+  r2.append(jn, jp, btn("ADD JOB HERE", function () { econSend({ action: "jobadd", name: jn.value, pay: jp.value }); }));
+  ed.appendChild(r2);
+  var jl = mk("div", "ec-list");
+  (econState.jobs || []).forEach(function (j) {
+    var it = mk("div", "ec-item"); it.append(mk("span", "", j.name + " · " + j.pay + " G per shift"), btn("REMOVE", function () { econSend({ action: "jobdel", id: j.id }); }));
+    jl.appendChild(it);
+  });
+  if (!(econState.jobs || []).length) jl.appendChild(mk("div", "sub", "No job spots yet."));
+  ed.appendChild(jl);
+
+  ed.appendChild(mk("h3", "", "RECENT /PAY"));
+  var pl = mk("div", "ec-list");
+  (econState.paylog || []).forEach(function (x) { pl.appendChild(mk("div", "", String(x.at).slice(0, 16).replace("T", " ") + "  " + x.from + " → " + x.to + "  " + x.n + " G")); });
+  if (!(econState.paylog || []).length) pl.appendChild(mk("div", "sub", "No payments yet."));
+  ed.appendChild(pl);
+}
+window.addEventListener("academy:admin:econ:state", function (e) {
+  var d = e.detail || {}; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { return; } }
+  econState = d;
+  if (d.msg) setStatus(d.msg, "ok");
+  if (document.getElementById("ec-title")) renderEconomy();
+});
+</script>
+<!-- /ECONOMY_V1 -->
 
 </body>
 </html>

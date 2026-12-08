@@ -243,7 +243,7 @@ Events.on("chatCommand", (player, message, command, argsIn) => {
         addGalleons(player.nickname, -n); addGalleons(t.nickname, n);
         say(player, "You gave " + n + " Galleons to " + t.nickname + ".");
         say(t, player.nickname + " gave you " + n + " Galleons.");
-        console.log("[academy-galleons] " + player.nickname + " paid " + t.nickname + " " + n);
+        console.log("[academy-galleons] " + player.nickname + " paid " + t.nickname + " " + n); try { Events.emit("academy:econ:paylog", player.nickname, t.nickname, n); } catch (_) {}
         return;
     }
     if (cmd === "wandshop") {
