@@ -284,7 +284,7 @@ function sendSchedule(player) {
         curfew: formatTime((routine.find(x => x[2] === "Curfew") || [1380])[0]),
         ends: periodEnd != null ? formatTime(periodEnd) : null,
         leftMin: periodEnd != null ? Math.max(0, periodEnd - now) : null,
-        speed: 4,
+        speed: (() => { const m = now, b = (m >= 1410 || m < 390) ? 420 : ((routine.find(x => m >= x[0] && m < x[1]) || [0, 30])[1] - (routine.find(x => m >= x[0] && m < x[1]) || [0, 30])[0]); return b / 30; })(),   // FLEXCLOCK_V1: in-game min per real min
         current: active ? active.subject : (block ? block[2] : "Free Time"),
         detail: active ? active.professor + " · " + active.room :
             (block ? block[2] : "No scheduled activity"),

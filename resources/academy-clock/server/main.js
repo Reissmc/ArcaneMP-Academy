@@ -2,7 +2,7 @@
 //
 // MODE = "real"  -> follow real time in TIME_ZONE
 // MODE = number  -> in-game minutes per real second (1 = 24-minute days, 0.5 = 48-minute days, ...)
-const MODE = 1 / 15;   // 4 in-game days per real day (6 real hours per in-game day)   // 4-hour days
+const MODE = "flex";   // FLEXCLOCK_V1: every timetable block lasts 30 real minutes (the whole night, 23:30-06:30, is one block)
 const TIME_ZONE = "Europe/London";
 
 function realNow() {
@@ -27,6 +27,24 @@ if (MODE === "real") {
     const t = realNow();
     console.log("[academy-clock] World clock locked to " + TIME_ZONE + " time (" +
         String(t.hour).padStart(2, "0") + ":" + String(t.minute).padStart(2, "0") + ", " + (smooth ? "smooth" : "stepped") + ").");
+} else if (MODE === "flex") {
+    // FLEXCLOCK_V1: block starts (in-game minutes) - keep in step with the timetable (academy-menu TT_ROWS / academy-management weekdays)
+    const STARTS = [390,420,480,510,540,570,600,630,660,690,720,750,780,810,840,870,900,930,960,990,1020,1050,1080,1140,1170,1200,1230,1260,1290,1320,1350,1380,1410];
+    const REAL_MIN = 30;
+    const blockAt = (m) => {
+        if (m >= 1410) return [1410, 1440 + 390];
+        if (m < 390) return [-30, 390];
+        let i = 0; while (i + 1 < STARTS.length && STARTS[i + 1] <= m) i++;
+        return [STARTS[i], STARTS[i + 1]];
+    };
+    let rate = null;
+    const tick = () => {
+        const m = (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0) + (Number(World.second) || 0) / 60;
+        const b = blockAt(m), r = (b[1] - b[0]) / (REAL_MIN * 60);   // in-game minutes per real second
+        if (rate === null || Math.abs(r - rate) > 1e-9) { rate = r; try { World.setTimeScale(r); } catch (e) { console.error("[academy-clock] setTimeScale:", e.message); } }
+    };
+    setTimeout(tick, 1500); setInterval(tick, 2000);
+    console.log("[academy-clock] Flexible clock: every period lasts " + REAL_MIN + " real minutes.");
 } else {
     World.setTimeScale(Number(MODE));
     console.log("[academy-clock] World time scale set to " + MODE + " in-game minutes per second.");

@@ -50,16 +50,16 @@
     "formerStudent": true,
     "completedAt": "2026-12-06T16:11:58.420Z"
   },
-  "hunger": 75,
+  "hunger": 71,
   "createdAt": "2026-11-29T00:04:01.319Z",
   "occupation": "Professor",
   "backstory": "Headmaster of Hogwarts",
   "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 393702.5,
-    "y": -519163,
-    "z": -82076.25,
-    "yaw": 87.66299180825577
+    "x": 393652.5,
+    "y": -519030.75,
+    "z": -82083.75,
+    "yaw": 107.55943531334047
   }
 }
