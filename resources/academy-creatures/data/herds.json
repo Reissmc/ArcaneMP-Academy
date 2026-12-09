@@ -35,6 +35,15 @@
    "x": 313097,
    "y": -469804,
    "z": -80500
+  },
+  {
+   "id": "hmxgnkr2i",
+   "species": "Thestral",
+   "count": 5,
+   "radius": 1000,
+   "x": 344004,
+   "y": -541073,
+   "z": -87578
   }
  ],
  "catchable": false
