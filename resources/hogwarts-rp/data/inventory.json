@@ -1678,6 +1678,26 @@
       }
     },
     {
+      "itemId": "Back_135_Legendary",
+      "holder": "ActorBackpack",
+      "variation": "450bd9c04a734d1bb3efac509af2ac18",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Back_Hidden",
       "holder": "ActorBackpack",
       "variation": "25d0a2901e864fe48a6ca6d2923a494f",
