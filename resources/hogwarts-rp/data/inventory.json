@@ -3697,5 +3697,26 @@
       "stats": null
     }
   ],
-  "zarpzy": []
+  "zarpzy": [
+    {
+      "itemId": "Back_005_Basic",
+      "holder": "ActorBackpack",
+      "variation": "ce9bb66b1e164e02aec2357dc4e06ec6",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    }
+  ]
 }

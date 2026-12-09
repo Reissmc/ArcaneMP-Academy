@@ -1,7 +1,7 @@
 {
  "reiss1892": {
   "ChocolateFrog": 0,
-  "CauldronCake": 0
+  "CauldronCake": 8
  },
  "startedcoast": {},
  "reissm_ssc": {
@@ -17,5 +17,12 @@
   "FizzingWhizbee": 0,
   "HiccoughSweet": 0,
   "StinkPellet": 0
+ },
+ "harley5001": {
+  "ChocolateFrog": 0
+ },
+ "zarpzy": {
+  "ChocolateFrog": 0,
+  "PumpkinPasty": 0
  }
 }

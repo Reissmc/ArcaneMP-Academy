@@ -740,12 +740,12 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
+        "GA_Back_005",
         "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Gryffindor",
       "name": {
         "first": "Tiberius",
         "last": "Kaine"
@@ -764,7 +764,6 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 0.949999988079071,
       "version": 7,
       "voice": {
         "pitch": 0,
