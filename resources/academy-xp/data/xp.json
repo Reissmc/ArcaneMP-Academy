@@ -36,7 +36,7 @@
   "xp": 20
  },
  "talktome2352": {
-  "xp": 1985
+  "xp": 255
  },
  "ale_c99": {
   "xp": 30
@@ -52,9 +52,6 @@
  },
  "reissm_ssc#slot2": {
   "xp": 1120
- },
- "talktome2352#slot2": {
-  "xp": 255
  },
  "harley5001": {
   "xp": 30
@@ -73,5 +70,8 @@
  },
  "reiss1892#slot2": {
   "xp": 1120
+ },
+ "talktome2352#slot1": {
+  "xp": 1990
  }
 }

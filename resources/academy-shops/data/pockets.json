@@ -9,9 +9,6 @@
   "CauldronCake": 0
  },
  "reissm_ssc#slot2": {},
- "talktome2352": {
-  "FilibusterFireworks": 0
- },
  "harley5001": {
   "ChocolateFrog": 0
  },
@@ -24,5 +21,8 @@
   "HiccoughSweet": 0,
   "StinkPellet": 0
  },
- "reiss1892#slot2": {}
+ "reiss1892#slot2": {},
+ "talktome2352#slot1": {
+  "FilibusterFireworks": 0
+ }
 }
