@@ -17,6 +17,38 @@
  "active": {},
  "log": [
   {
+   "at": "2026-12-09T03:50:33.227Z",
+   "type": "released",
+   "target": "Isaac Matthews",
+   "targetNick": "harley5001",
+   "by": "Daemon Hawthorn"
+  },
+  {
+   "at": "2026-12-09T03:50:32.249Z",
+   "type": "released",
+   "target": "Tiberius Kaine",
+   "targetNick": "zarpzy",
+   "by": "Daemon Hawthorn"
+  },
+  {
+   "at": "2026-12-09T03:49:41.064Z",
+   "type": "detention",
+   "target": "Isaac Matthews",
+   "targetNick": "harley5001",
+   "by": "Daemon Hawthorn",
+   "minutes": 15,
+   "reason": "Out of bounds after curfew"
+  },
+  {
+   "at": "2026-12-09T03:48:38.819Z",
+   "type": "detention",
+   "target": "Tiberius Kaine",
+   "targetNick": "zarpzy",
+   "by": "Daemon Hawthorn",
+   "minutes": 5,
+   "reason": "Out of bounds after curfew"
+  },
+  {
    "at": "2026-12-09T00:02:37.510Z",
    "type": "served",
    "target": "Johnson Row",

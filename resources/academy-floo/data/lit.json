@@ -223,9 +223,11 @@
   "FT_HW_GrandstaircaseTower"
  ],
  "zarpzy": [
-  "FT_HW_Boathouse"
+  "FT_HW_Boathouse",
+  "FT_Hogsmeade_North"
  ],
  "harley5001": [
-  "FT_HW_GreatHall"
+  "FT_HW_GreatHall",
+  "FT_Hogsmeade_North"
  ]
 }

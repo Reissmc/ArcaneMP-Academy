@@ -47,16 +47,16 @@
     "assignedAt": "2026-12-09T03:31:19.617Z",
     "completedAt": "2026-12-09T03:38:48.145Z"
   },
-  "hunger": 85,
+  "hunger": 79,
   "createdAt": "2026-12-09T03:31:19.617Z",
   "occupation": "Student",
   "backstory": "Trained by my parents in the Dark Arts at a young age, and was brought to Hogwarts to expand my skills. I believe all this training leads me to believe that there's more to this decision than meets the eye, but I won't know until I find out what.",
   "heightRoll": 4,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 389487.75,
-    "y": -515010,
-    "z": -83188.5,
-    "yaw": 138.7927497462174
+    "x": 394120.25,
+    "y": -523943,
+    "z": -81616.75,
+    "yaw": 107.19150668313021
   }
 }
