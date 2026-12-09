@@ -827,5 +827,53 @@
     },
     "createdAt": "2026-12-09T20:16:41.389Z",
     "migratedFrom": "academy-characters"
+  },
+  "gummiebuns": {
+    "first": "Grisellda",
+    "last": "Honeybottom",
+    "age": 11,
+    "house": null,
+    "sortingProfile": 0.27524990579523956,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_004",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Outfit_006",
+        "GA_Back_017",
+        "GA_Head_006",
+        "GA_Hand_001"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Grisellda",
+        "last": "Honeybottom"
+      },
+      "presets": {
+        "browColour": "EyebrowColorFemale027",
+        "browShape": "EyebrowFemale015",
+        "eyeColour": "EyeColorFemale022",
+        "faceShape": "Face2JawEdit",
+        "hairColour": "HairColorFemale030",
+        "hairStyle": "FemaleHair_BowBuns",
+        "marking0": "MarkingFemale000k",
+        "marking1": "MarkingFemale001b",
+        "marking2": "MarkingFemale002f",
+        "marking3": "MArkingFemale003a",
+        "skin": "SkinColorFemale005"
+      },
+      "pronoun": "wizard",
+      "scale": 1.1200000047683716,
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      },
+      "wandStyle": "T014_M01_H002_M02"
+    },
+    "createdAt": "2026-12-09T21:12:19.275Z",
+    "migratedFrom": "academy-characters"
   }
 }

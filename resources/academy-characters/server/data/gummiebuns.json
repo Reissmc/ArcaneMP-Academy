@@ -1,0 +1,65 @@
+{
+  "first": "Grisellda",
+  "last": "Honeybottom",
+  "age": 11,
+  "look": {
+    "faceGear": "GA_Face_004",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Outfit_006",
+      "GA_Back_017",
+      "GA_Head_006",
+      "GA_Hand_001"
+    ],
+    "gender": "female",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Grisellda",
+      "last": "Honeybottom"
+    },
+    "presets": {
+      "browColour": "EyebrowColorFemale027",
+      "browShape": "EyebrowFemale015",
+      "eyeColour": "EyeColorFemale022",
+      "faceShape": "Face2JawEdit",
+      "hairColour": "HairColorFemale030",
+      "hairStyle": "FemaleHair_BowBuns",
+      "marking0": "MarkingFemale000k",
+      "marking1": "MarkingFemale001b",
+      "marking2": "MarkingFemale002f",
+      "marking3": "MArkingFemale003a",
+      "skin": "SkinColorFemale005"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    },
+    "wandStyle": "T014_M01_H002_M02"
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-09T21:12:19.275Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-09T21:12:19.275Z",
+  "occupation": "Student",
+  "backstory": "clumsy half blood who gets lost often",
+  "heightRoll": 8,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 2446.5,
+    "y": 3517,
+    "z": 214.25,
+    "yaw": -107.85668514601942
+  }
+}

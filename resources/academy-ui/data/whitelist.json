@@ -204,5 +204,13 @@
       "via": "code"
     }
   },
-  "pending": {}
+  "pending": {
+    "RPZQAX": {
+      "account": "_tempeststorm",
+      "at": "2026-12-09T21:14:29.516Z",
+      "last": "2026-12-09T21:14:29.516Z",
+      "tries": 1,
+      "hwid": "410510219"
+    }
+  }
 }

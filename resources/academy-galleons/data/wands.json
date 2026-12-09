@@ -154,5 +154,17 @@
   "maker": "startedcoast",
   "name": "",
   "bought": "2026-12-09T20:37:40.895Z"
+ },
+ "gummiebuns": {
+  "style": "T014_M01_H002_M02",
+  "bought": "2026-12-09T21:14:31.853Z",
+  "wood": 14,
+  "woodFinish": 1,
+  "handle": 2,
+  "handleFinish": 2,
+  "loreWood": "Apple",
+  "core": "Unicorn Hair",
+  "flex": "Slightly Yielding",
+  "length": "12"
  }
 }
