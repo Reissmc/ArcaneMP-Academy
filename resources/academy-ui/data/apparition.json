@@ -299,6 +299,23 @@
       ],
       "updatedBy": "reissm_ssc",
       "updatedAt": "2026-12-07T10:36:07.772Z"
+    },
+    "startedcoast#2026-11-28T18:21:16.972Z": {
+      "allowed": true,
+      "locations": [
+        {
+          "id": "lmxgkze25ua5y",
+          "name": "shop front",
+          "x": 386294.5,
+          "y": -509502.5,
+          "z": -83597.25,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-09T20:28:49.517Z"
+        }
+      ],
+      "updatedBy": "reiss1892",
+      "updatedAt": "2026-12-09T20:27:42.990Z"
     }
   }
 }

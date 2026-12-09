@@ -724,7 +724,7 @@
       ],
       "steamId": "76561198042188531",
       "discord": ".gingerdeadman",
-      "last": "2026-12-09T20:07:30.158Z"
+      "last": "2026-12-09T20:29:18.338Z"
     },
     "dariuszrichter": {
       "hwids": [
@@ -733,9 +733,24 @@
       "steamId": "76561198822432386",
       "discord": "dariuszrichter",
       "last": "2026-12-09T20:09:20.662Z"
+    },
+    "sami6106": {
+      "hwids": [
+        "3964945256"
+      ],
+      "steamId": "76561199480178726",
+      "discord": "sami6106",
+      "last": "2026-12-09T20:28:04.910Z"
     }
   },
   "log": [
+    {
+      "at": "2026-12-09T20:29:06.867Z",
+      "action": "kick",
+      "target": ".gingerdeadman",
+      "by": "reiss1892",
+      "reason": ""
+    },
     {
       "at": "2026-12-08T23:07:17.647Z",
       "action": "clearwarns",

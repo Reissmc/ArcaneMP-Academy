@@ -7,11 +7,11 @@
     "format": "arcanemp-look",
     "gear": [
       "GA_Back_014",
-      "GA_Outfit_001"
+      "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Hufflepuff",
     "name": {
       "first": "Christian",
       "last": "Darian"
@@ -43,9 +43,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-12-09T20:16:41.389Z"
+    "house": "Hufflepuff",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-09T20:16:41.389Z",
+    "completedAt": "2026-12-09T20:28:30.219Z"
   },
   "hunger": 0,
   "createdAt": "2026-12-09T20:16:41.389Z",
@@ -54,9 +55,9 @@
   "heightRoll": 4,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 367632.75,
-    "y": -456467.75,
-    "z": -81914.25,
-    "yaw": 22.91752325989325
+    "x": 393624.25,
+    "y": -519288.5,
+    "z": -82094.5,
+    "yaw": -177.58857940172666
   }
 }

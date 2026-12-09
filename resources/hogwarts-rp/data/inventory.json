@@ -3759,5 +3759,19 @@
       }
     }
   ],
-  ".gingerdeadman": []
+  ".gingerdeadman": [
+    {
+      "itemId": "Back_001_Basic",
+      "holder": "ActorBackpack",
+      "variation": "f599587e861a4acb97d59d54a4759918",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    }
+  ]
 }
