@@ -114,7 +114,8 @@
   "FT_HW_GreatHall",
   "FT_HW_HospitalWing",
   "FT_HW_QuadCourtyard",
-  "FT_HW_BellTowerCourtyard"
+  "FT_HW_BellTowerCourtyard",
+  "FT_HW_GrandStaircaseTower"
  ],
  "player": [
   "FT_Hogsmeade_South"
