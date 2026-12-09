@@ -8,6 +8,33 @@
    "x": 355689,
    "y": -425818,
    "z": -87074
+  },
+  {
+   "id": "hmxgncn4v",
+   "species": "Mooncalf",
+   "count": 7,
+   "radius": 1500,
+   "x": 371694,
+   "y": -505788,
+   "z": -85818
+  },
+  {
+   "id": "hmxgne8ud",
+   "species": "Fwooper",
+   "count": 5,
+   "radius": 1000,
+   "x": 362154,
+   "y": -507940,
+   "z": -85075
+  },
+  {
+   "id": "hmxgng9l2",
+   "species": "Diricawl",
+   "count": 5,
+   "radius": 1000,
+   "x": 313097,
+   "y": -469804,
+   "z": -80500
   }
  ],
  "catchable": false

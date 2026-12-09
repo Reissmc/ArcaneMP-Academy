@@ -243,6 +243,8 @@
   "FT_HW_Grandstaircase"
  ],
  "gummiebuns": [
-  "FT_HW_Boathouse"
+  "FT_HW_Boathouse",
+  "FT_HW_GreatHall",
+  "FT_HW_ViaductCourtyard"
  ]
 }
