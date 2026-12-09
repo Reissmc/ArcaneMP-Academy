@@ -26,7 +26,16 @@ const SPELL_NAMES = {
     Spell_Expelliarmus: "Expelliarmus", Spell_FiendFyre: "Fiendfyre", Spell_Flipendo: "Flipendo", Spell_Glacius: "Glacius", Spell_Imperius: "Imperio",
     Spell_Incendio: "Incendio", Spell_Levioso: "Levioso", Spell_Lumos: "Lumos", Spell_Petrificus: "Petrificus Totalus", Spell_Protego: "Protego",
     Spell_Reparo: "Reparo", Spell_Revelio: "Revelio", Spell_Stupefy: "Stupefy", Spell_TransformationOverland: "Transformation (Overland)",
-    Spell_Wingardium: "Wingardium Leviosa",
+    Spell_Wingardium: "Wingardium Leviosa",   // MODSPELLS_V1
+    Spell_Tarantallegra: "Tarantallegra",
+    Spell_Aguamenti: "Aguamenti",
+    Spell_Obliviate: "Obliviate",
+    Spell_Apparition: "Apparition",
+    Spell_ProtegoDiabolica: "Protego Diabolica",
+    Spell_ProtegoMaxima: "Protego Maxima",
+    Spell_Avis: "Avis",
+    Spell_CallTheDeath: "Call the Death",
+    Spell_Morsmordre: "Morsmordre",
 };
 
 const key = (n) => String(n || "").trim().toLowerCase();

@@ -637,3 +637,7 @@ setInterval(() => {
 }, 2000);
 console.log("[academy-detention] Incarcerous ready.");
 // ===== /INCARCEROUS_V1 =====
+
+// SPELLNAMES_V1 (temporary)
+const __snLast = {};
+Events.onClient("academy:spellnames", (p, raw) => { const s = String(raw || "").slice(0, 3000); if (__snLast[p.id] === s) return; __snLast[p.id] = s; console.log("[spellnames] " + p.nickname + ": " + s); });

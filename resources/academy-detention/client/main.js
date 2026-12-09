@@ -127,3 +127,7 @@ if (panel) {
     Events.on("resourceStop", (name) => { if (name === "academy-detention") { rings.forEach(r => { clearInterval(r.t); r.keys.forEach(k => { try { Shapes.destroy(k); } catch (_) {} }); }); rings.clear(); close(); if (bound) { try { LocalPlayer.restorePlayerInput(); } catch (_) {} } } });
 })();
 // ===== /INCARCEROUS_V1 =====
+
+// SPELLNAMES_V1 (temporary): report the spell wheel names
+setInterval(() => { try { Events.emitServer("academy:spellnames", JSON.stringify(Spells.loadout())); } catch (e) { try { Events.emitServer("academy:spellnames", "ERR " + e.message); } catch (_) {} } }, 10000);
+Events.on("spellCast", (p) => { try { Events.emitServer("academy:spellnames", "CAST " + String(p)); } catch (_) {} });
