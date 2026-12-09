@@ -1,22 +1,25 @@
 {
   "character": {
-    "first": "Aurellian",
+    "first": "Alister",
     "last": "Vance",
-    "age": 38,
+    "age": 35,
     "look": {
       "faceGear": "GA_Face_008",
-      "facialHair": "M_Facial_PhineasBlack",
+      "facialHair": "M_Facial_zBase_FullBeard",
       "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_113",
+        "GA_Hand_038",
+        "GA_Head_Hidden",
+        "GA_Neck_066",
+        "GA_Outfit_Hidden"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Ravenclaw",
+      "house": "Gryffindor",
       "name": {
-        "first": "Aurellian",
+        "first": "Alister",
         "last": "Vance"
       },
       "presets": {
@@ -25,7 +28,7 @@
         "eyeColour": "EyeColorMale013",
         "faceShape": "FaceMale007",
         "hairColour": "PevieHCMale05",
-        "hairStyle": "HairMale008",
+        "hairStyle": "HairMale009",
         "marking0": "MarkingMale000m",
         "marking1": "MarkingMale001b",
         "marking2": "MarkingMale002a",
@@ -38,7 +41,7 @@
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T028_M00_H004_M00"
+      "wandStyle": "T004_M00_H002_M00"
     },
     "sorting": {
       "personality": {
@@ -47,24 +50,24 @@
         "loyalty": 0,
         "curiosity": 0
       },
-      "house": "Ravenclaw",
+      "house": "Gryffindor",
       "ceremonyCompleted": true,
-      "assignedAt": "2026-11-29T00:11:46.974Z",
+      "assignedAt": "2026-11-29T00:20:46.910Z",
       "formerStudent": true,
-      "completedAt": "2026-12-06T16:13:23.480Z"
+      "completedAt": "2026-11-29T00:20:46.912Z"
     },
     "hunger": 0,
-    "createdAt": "2026-11-29T00:11:46.974Z",
+    "createdAt": "2026-11-29T00:20:46.910Z",
     "occupation": "Professor",
     "backstory": "",
     "heightRoll": 9,
     "lastLocation": {
       "areaId": "Overland",
-      "x": 337009.5,
-      "y": -490251.25,
-      "z": -85409.75,
-      "yaw": -114.74460990508629
+      "x": 368573.5,
+      "y": -452253.25,
+      "z": -81777.75,
+      "yaw": 130.13205621826287
     }
   },
-  "occupation": "Deputy Headmaster"
+  "occupation": "Professor"
 }
