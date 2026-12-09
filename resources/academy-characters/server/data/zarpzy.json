@@ -1,0 +1,61 @@
+{
+  "first": "Tiberius",
+  "last": "Kaine",
+  "age": 18,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Outfit_001",
+      "GA_Back_011"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Tiberius",
+      "last": "Kaine"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale006",
+      "browShape": "EyebrowMale004",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "FaceMale003",
+      "hairColour": "HairColorMale007",
+      "hairStyle": "HairMale002",
+      "marking0": "MarkingMale000d",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-09T03:31:19.617Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-09T03:31:19.617Z",
+  "occupation": "Student",
+  "backstory": "Trained by my parents in the Dark Arts at a young age, and was brought to Hogwarts to expand my skills. I believe all this training leads me to believe that there's more to this decision than meets the eye, but I won't know until I find out what.",
+  "heightRoll": 4,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 400343.75,
+    "y": -487979,
+    "z": -85073.25,
+    "yaw": 138.00029753833417
+  }
+}
