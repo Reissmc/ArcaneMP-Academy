@@ -177,15 +177,12 @@
     "reissm_ssc": {
       "by": "existing player",
       "at": "2026-11-26T21:11:26.935Z"
+    },
+    "harley5001": {
+      "by": "web:reiss",
+      "at": "2026-12-09T03:01:20.435Z",
+      "via": "code"
     }
   },
-  "pending": {
-    "YMWVT4": {
-      "account": "harley5001",
-      "at": "2026-12-09T03:00:44.000Z",
-      "last": "2026-12-09T03:00:44.000Z",
-      "tries": 1,
-      "hwid": "279800260"
-    }
-  }
+  "pending": {}
 }
