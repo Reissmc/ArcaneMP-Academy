@@ -35,7 +35,7 @@
       "pitch": 0,
       "tone": 0
     },
-    "wandStyle": "T004_M00_H002_M00"
+    "wandStyle": "T028_M01_H002_M01"
   },
   "sorting": {
     "personality": {
@@ -57,9 +57,9 @@
   "heightRoll": 9,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 368462.5,
-    "y": -451986.25,
+    "x": 368405.75,
+    "y": -451930,
     "z": -81895.75,
-    "yaw": 43.89667298428273
+    "yaw": 32.91998866727655
   }
 }

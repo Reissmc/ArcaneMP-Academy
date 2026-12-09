@@ -104,6 +104,12 @@
  ],
  "sales": [
   {
+   "at": "2026-12-09T20:20:56.774Z",
+   "buyer": "Daemon Hawthorn",
+   "price": 350,
+   "wand": "14½\" Ebony, Wampus Cat Hair"
+  },
+  {
    "at": "2026-12-08T23:35:54.985Z",
    "buyer": "Aurellian Vance",
    "price": 0,
@@ -164,5 +170,5 @@
    "wand": "14½\" Ebony, Dragon Heartstring"
   }
  ],
- "seq": 17
+ "seq": 18
 }

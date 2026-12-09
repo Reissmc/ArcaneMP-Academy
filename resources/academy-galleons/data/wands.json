@@ -36,18 +36,18 @@
   "length": "14"
  },
  "reiss1892": {
-  "style": "T004_M00_H002_M00",
-  "wood": 4,
-  "woodFinish": 0,
+  "style": "T028_M01_H002_M01",
+  "wood": 28,
+  "woodFinish": 1,
   "handle": 2,
-  "handleFinish": 0,
-  "loreWood": "Black Walnut",
+  "handleFinish": 1,
+  "loreWood": "Ebony",
   "core": "Wampus Cat Hair",
   "flex": "Unyielding",
-  "length": "15",
+  "length": "14½",
   "maker": "startedcoast",
   "name": "",
-  "bought": "2026-12-08T23:27:40.826Z"
+  "bought": "2026-12-09T20:20:56.773Z"
  },
  "viking0355": {
   "style": "T014_M00_H009_M00",

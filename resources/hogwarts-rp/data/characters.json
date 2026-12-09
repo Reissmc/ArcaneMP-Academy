@@ -35,12 +35,13 @@
         "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T004_M00_H002_M00"
+      "wandStyle": "T028_M01_H002_M01"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
@@ -791,7 +792,7 @@
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_014",
-        "GA_Outfit_001"
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
@@ -814,6 +815,7 @@
         "skin": "SkinColorMale021"
       },
       "pronoun": "wizard",
+      "scale": 0.949999988079071,
       "version": 7,
       "voice": {
         "pitch": 0,
