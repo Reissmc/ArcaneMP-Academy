@@ -46,16 +46,16 @@
     "ceremonyCompleted": false,
     "assignedAt": "2026-12-09T03:14:26.235Z"
   },
-  "hunger": 4,
+  "hunger": 3,
   "createdAt": "2026-12-09T03:14:26.235Z",
   "occupation": "Student",
   "backstory": "",
   "heightRoll": 7,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 393834.75,
-    "y": -524307.25,
-    "z": -81601.75,
-    "yaw": 70.50904683984962
+    "x": 394984.5,
+    "y": -521997.5,
+    "z": -81792,
+    "yaw": 127.40556764499885
   }
 }
