@@ -838,7 +838,7 @@
       "faceGear": "GA_Face_004",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
+        "GA_Back_004",
         "GA_Outfit_002"
       ],
       "gender": "female",
@@ -867,8 +867,7 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T014_M01_H002_M02"
+      }
     },
     "createdAt": "2026-12-09T21:12:19.275Z",
     "migratedFrom": "academy-characters"

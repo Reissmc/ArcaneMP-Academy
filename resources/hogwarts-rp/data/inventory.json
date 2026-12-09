@@ -3820,5 +3820,27 @@
         "traits": []
       }
     }
+  ],
+  "gummiebuns": [
+    {
+      "itemId": "Back_004_Basic",
+      "holder": "ActorBackpack",
+      "variation": "2ee59cdc654e44e081a96e0e9dbf4c4e",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    }
   ]
 }

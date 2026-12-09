@@ -10,24 +10,6 @@
    "z": -87074
   },
   {
-   "id": "hmxgncn4v",
-   "species": "Mooncalf",
-   "count": 7,
-   "radius": 1500,
-   "x": 371694,
-   "y": -505788,
-   "z": -85818
-  },
-  {
-   "id": "hmxgne8ud",
-   "species": "Fwooper",
-   "count": 5,
-   "radius": 1000,
-   "x": 362154,
-   "y": -507940,
-   "z": -85075
-  },
-  {
    "id": "hmxgng9l2",
    "species": "Diricawl",
    "count": 5,
@@ -53,6 +35,24 @@
    "x": 367575,
    "y": -623301,
    "z": -82227
+  },
+  {
+   "id": "hmxgo2acc",
+   "species": "Mooncalf",
+   "count": 5,
+   "radius": 300,
+   "x": 371402,
+   "y": -505632,
+   "z": -85837
+  },
+  {
+   "id": "hmxgo4667",
+   "species": "Fwooper",
+   "count": 5,
+   "radius": 300,
+   "x": 362363,
+   "y": -508224,
+   "z": -85023
   }
  ],
  "catchable": false
