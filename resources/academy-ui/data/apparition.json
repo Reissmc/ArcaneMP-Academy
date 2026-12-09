@@ -312,6 +312,16 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-09T20:28:49.517Z"
+        },
+        {
+          "id": "lmxgl1vilui3e",
+          "name": "bed room",
+          "x": 385182.5,
+          "y": -509431.5,
+          "z": -83505.5,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-09T20:30:45.453Z"
         }
       ],
       "updatedBy": "reiss1892",
