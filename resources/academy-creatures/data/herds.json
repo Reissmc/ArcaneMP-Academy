@@ -44,6 +44,15 @@
    "x": 344004,
    "y": -541073,
    "z": -87578
+  },
+  {
+   "id": "hmxgnnv8p",
+   "species": "Graphorn",
+   "count": 2,
+   "radius": 1000,
+   "x": 367575,
+   "y": -623301,
+   "z": -82227
   }
  ],
  "catchable": false
