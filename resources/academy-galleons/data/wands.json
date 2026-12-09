@@ -127,20 +127,6 @@
   "name": "",
   "bought": "2026-12-08T23:35:54.985Z"
  },
- "mortica_#slot1": {
-  "style": "T006_M02_H003_M02",
-  "wood": 6,
-  "woodFinish": 2,
-  "handle": 3,
-  "handleFinish": 2,
-  "loreWood": "Ebony",
-  "core": "Phoenix Feather",
-  "flex": "Supple",
-  "length": "13",
-  "maker": "startedcoast",
-  "name": "",
-  "bought": "2026-12-08T23:31:27.391Z"
- },
  ".gingerdeadman": {
   "style": "T001_M00_H002_M00",
   "wood": 1,
@@ -166,5 +152,19 @@
   "core": "Unicorn Hair",
   "flex": "Slightly Yielding",
   "length": "12"
+ },
+ "mortica_": {
+  "style": "T006_M02_H003_M02",
+  "wood": 6,
+  "woodFinish": 2,
+  "handle": 3,
+  "handleFinish": 2,
+  "loreWood": "Ebony",
+  "core": "Phoenix Feather",
+  "flex": "Supple",
+  "length": "13",
+  "maker": "startedcoast",
+  "name": "",
+  "bought": "2026-12-08T23:31:27.391Z"
  }
 }

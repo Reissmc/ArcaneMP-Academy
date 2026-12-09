@@ -18,7 +18,7 @@
   "xp": 120
  },
  "mortica_": {
-  "xp": 150
+  "xp": 555
  },
  "flamingdelta#slot2": {
   "xp": 25
@@ -59,9 +59,6 @@
  "talktome2352#slot2": {
   "xp": 255
  },
- "mortica_#slot1": {
-  "xp": 555
- },
  "harley5001": {
   "xp": 30
  },
@@ -73,5 +70,8 @@
  },
  "gummiebuns": {
   "xp": 30
+ },
+ "mortica_#slot2": {
+  "xp": 150
  }
 }
