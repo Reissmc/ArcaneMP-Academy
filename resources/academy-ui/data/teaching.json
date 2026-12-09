@@ -124,16 +124,7 @@
       "Spell_Reparo",
       "Spell_Revelio",
       "Spell_TransformationOverland",
-      "Spell_Wingardium",
-      "Spell_Tarantallegra",
-      "Spell_Aguamenti",
-      "Spell_Obliviate",
-      "Spell_Apparition",
-      "Spell_ProtegoDiabolica",
-      "Spell_ProtegoMaxima",
-      "Spell_Avis",
-      "Spell_CallTheDeath",
-      "Spell_Morsmordre"
+      "Spell_Wingardium"
     ],
     "talktome2352": [
       "Spell_Accio",
@@ -263,6 +254,69 @@
     ]
   },
   "history": [
+    {
+      "student": "reiss1892",
+      "spell": "Spell_Morsmordre",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
+    {
+      "student": "reiss1892",
+      "spell": "Spell_CallTheDeath",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
+    {
+      "student": "reiss1892",
+      "spell": "Spell_Avis",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
+    {
+      "student": "reiss1892",
+      "spell": "Spell_ProtegoMaxima",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
+    {
+      "student": "reiss1892",
+      "spell": "Spell_ProtegoDiabolica",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
+    {
+      "student": "reiss1892",
+      "spell": "Spell_Apparition",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
+    {
+      "student": "reiss1892",
+      "spell": "Spell_Obliviate",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
+    {
+      "student": "reiss1892",
+      "spell": "Spell_Aguamenti",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
+    {
+      "student": "reiss1892",
+      "spell": "Spell_Tarantallegra",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-09T22:07:07.815Z"
+    },
     {
       "student": "reiss1892",
       "spell": "Spell_Morsmordre",
@@ -1599,69 +1653,6 @@
       "teacher": "talktome2352",
       "lesson": "Admin Menu",
       "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Alohomora_L3",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Alohomora_L2",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Alohomora",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Accio",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Crucio",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-04T22:59:04.963Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_AvadaKedavra",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-04T22:59:04.963Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Petrificus",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-04T22:59:04.963Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Wingardium",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-04T22:59:04.963Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_TransformationOverland",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-04T22:59:04.963Z"
     }
   ],
   "alts": {
