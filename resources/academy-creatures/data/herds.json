@@ -1,0 +1,14 @@
+{
+ "herds": [
+  {
+   "id": "hmxgn8zoz",
+   "species": "Hippogriff",
+   "count": 1,
+   "radius": 1500,
+   "x": 355689,
+   "y": -425818,
+   "z": -87074
+  }
+ ],
+ "catchable": false
+}

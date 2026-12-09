@@ -99,5 +99,11 @@
     "legacy": "admin",
     "updatedBy": "charroles",
     "updatedAt": "2026-12-07T10:57:55.925Z"
+  },
+  ".gingerdeadman": {
+    "roles": [],
+    "legacy": "student",
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-12-09T21:29:49.066Z"
   }
 }

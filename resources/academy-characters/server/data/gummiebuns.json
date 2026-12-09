@@ -6,14 +6,14 @@
     "faceGear": "GA_Face_004",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Outfit_006",
-      "GA_Back_017",
       "GA_Head_006",
-      "GA_Hand_001"
+      "GA_Hand_001",
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "female",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Hufflepuff",
     "name": {
       "first": "Grisellda",
       "last": "Honeybottom"
@@ -46,9 +46,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-12-09T21:12:19.275Z"
+    "house": "Hufflepuff",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-09T21:12:19.275Z",
+    "completedAt": "2026-12-09T21:29:31.364Z"
   },
   "hunger": 0,
   "createdAt": "2026-12-09T21:12:19.275Z",
@@ -57,9 +58,9 @@
   "heightRoll": 8,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 366776.25,
-    "y": -456777,
-    "z": -82197.5,
-    "yaw": 58.801139545774795
+    "x": 368756.5,
+    "y": -452439,
+    "z": -81899.25,
+    "yaw": 77.6262883701105
   }
 }

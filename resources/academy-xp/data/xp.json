@@ -1,9 +1,9 @@
 {
  "reiss1892": {
-  "xp": 1005
+  "xp": 1010
  },
  "startedcoast": {
-  "xp": 145
+  "xp": 165
  },
  "viking0355": {
   "xp": 1115
@@ -69,6 +69,9 @@
   "xp": 15
  },
  ".gingerdeadman": {
-  "xp": 30
+  "xp": 50
+ },
+ "gummiebuns": {
+  "xp": 15
  }
 }
