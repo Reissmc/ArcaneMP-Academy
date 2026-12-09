@@ -1201,7 +1201,7 @@ function introTick() {
         const entries = [];
         for (const s of all) {
             if (s.id === v.id || introDist(s, v) > INTRO_RANGE_CM) continue;
-            if (!introSeeAll.has(introKey(v.nickname)) && !introKnows(v.nickname, s.nickname)) continue;
+            if (!introProfSee(v) && !introKnows(v.nickname, s.nickname)) continue;
             const t = texts.get(s.id); if (t) entries.push({ id: s.id, text: t });
         }
         const sig = JSON.stringify(entries);
@@ -1492,3 +1492,15 @@ Events.on("chatCommand", (player, message, command, argsIn) => {
     refreshNameplateFor(player.nickname);
     player.sendChat(title.toLowerCase() === "clear" ? "Title removed - " + ch.first + " uses your F6 roles again." : ch.first + " " + ch.last + " is now titled " + title + ".");
 });
+
+// ===== PROFSEE_V1: only Professors / Deputy Headmaster / Headmaster (of the character being played) see every name =====
+var __profRolesCache = { t: 0, db: {} };
+function introProfSee(p) {
+    try {
+        const now = Date.now();
+        if (now - __profRolesCache.t > 5000) __profRolesCache = { t: now, db: introRead("/opt/arcanemp/ArcaneMP-1.15.1/server-linux/resources/academy-ui/data/roles.json", {}) || {} };
+        const e = __profRolesCache.db[introKey(p.nickname)];
+        const roles = (e && Array.isArray(e.roles)) ? e.roles : [];
+        return roles.some(r => /^(professor|deputy headmaster|headmaster)$/i.test(r) || / professor$/i.test(r));
+    } catch (_) { return false; }
+}

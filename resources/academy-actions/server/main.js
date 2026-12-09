@@ -59,7 +59,7 @@ function context(player) {
     const near = online().filter(o => o.id !== player.id && sameWorld(o, player) && dist(o, player) <= NEAR_CM)
         .map(o => {
             const c = charOf(o.nickname);
-            const known = seeAll.has(key(player.nickname)) || knows(player.nickname, o.nickname);
+            const known = profSee(player) || knows(player.nickname, o.nickname);
             return { account: key(o.nickname), name: known ? fullName(c, o.nickname) : "Stranger", known, house: house(c), metres: Math.round(dist(o, player) / 10) / 10, knowsMe: knows(o.nickname, player.nickname) };
         })
         .sort((a, b) => a.metres - b.metres);
@@ -89,7 +89,7 @@ Events.onClient("academy:actions:do", (player, raw) => {
         case "inspect": {
             if (!inReach) return notice(player, "Stand closer to them first.", false);
             const c = charOf(target.nickname);
-            const known = seeAll.has(key(player.nickname)) || knows(player.nickname, target.nickname);
+            const known = profSee(player) || knows(player.nickname, target.nickname);
             const lines = [];
             const h = house(c); if (h) lines.push("Wears " + h + " colours.");
             const hw = heightWord(target.nickname); if (hw) lines.push("They are " + hw + ".");
@@ -170,9 +170,21 @@ Events.onClient("academy:actions:target", (player, raw) => {
     let target = null;
     if (t) {
         const c = charOf(t.nickname);
-        const known = seeAll.has(key(player.nickname)) || knows(player.nickname, t.nickname);
+        const known = profSee(player) || knows(player.nickname, t.nickname);
         target = { account: key(t.nickname), name: known ? fullName(c, t.nickname) : "Stranger", known, house: house(c), knowsMe: knows(t.nickname, player.nickname) };
     }
     const nearCount = online().filter(o => o.id !== player.id && sameWorld(o, player) && dist(o, player) <= NEAR_CM).length;
     send(player, "academy:actions:list", { target, nearCount, staff: isStaff(player), seeAll: seeAll.has(key(player.nickname)), activities: ACTIVITIES });
 });
+
+// ===== PROFSEE_V1: only Professors / Deputy Headmaster / Headmaster (of the character being played) see every name =====
+var __profRolesCache = { t: 0, db: {} };
+function profSee(p) {
+    try {
+        const now = Date.now();
+        if (now - __profRolesCache.t > 5000) __profRolesCache = { t: now, db: readJson("/opt/arcanemp/ArcaneMP-1.15.1/server-linux/resources/academy-ui/data/roles.json", {}) || {} };
+        const e = __profRolesCache.db[String(p.nickname || "").trim().toLowerCase()];
+        const roles = (e && Array.isArray(e.roles)) ? e.roles : [];
+        return roles.some(r => /^(professor|deputy headmaster|headmaster)$/i.test(r) || / professor$/i.test(r));
+    } catch (_) { return false; }
+}
