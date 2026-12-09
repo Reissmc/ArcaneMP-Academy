@@ -686,6 +686,13 @@
       ],
       "discord": "anmoe25",
       "last": "2026-12-09T04:06:37.228Z"
+    },
+    "_tempeststorm": {
+      "hwids": [
+        "410510219"
+      ],
+      "discord": "_tempeststorm",
+      "last": "2026-12-09T07:25:35.582Z"
     }
   },
   "log": [
