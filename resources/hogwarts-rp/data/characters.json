@@ -55,11 +55,8 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_132",
-        "GA_Hand_023",
-        "GA_Head_035",
-        "GA_Neck_062",
-        "GA_Outfit_111"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
@@ -78,13 +75,11 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T014_M00_H009_M00"
+      }
     },
     "createdAt": "2026-11-25T02:12:35.593Z",
     "migratedFrom": "academy-characters"
