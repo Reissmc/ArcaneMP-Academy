@@ -544,7 +544,7 @@ function incRelease(nick, msg) {
 function incMax(p) { return isStaffNick(p.nickname) ? 120 : SETTINGS.prefectMaxMinutes; }
 // ---- INCBASIC_V1: a staff member's or prefect's basic left-click cast that hits a student binds them ----
 const incLastCast = new Map();
-const INC_BASIC = /DA_Stupefy(Heavy)?SpellRecord|basic/i;   // the left-click basic cast is the game's Stupefy record
+const INC_BASIC = /Arresto/i;   // INC_ARRESTO_V1: Incarcerous rides on Arresto Momentum
 let incSeen = 0;
 function incName(spell) { return typeof spell === "string" ? spell : [spell && spell.id, spell && spell.name, spell && spell.path].filter(Boolean).join(" "); }
 function incLog(kind, name) { if (incSeen < 10) { incSeen++; console.log("[academy-detention] " + kind + " spell: " + name); } }
