@@ -41,7 +41,7 @@
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T028_M01_H002_M01"
+      "wandStyle": "T000_M00_H000_M00"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
@@ -157,7 +157,7 @@
       "gear": [
         "GA_Back_096",
         "GA_Face_009",
-        "GA_Head_Hidden",
+        "GA_Head_009",
         "GA_Neck_Hidden",
         "GA_Outfit_081"
       ],
