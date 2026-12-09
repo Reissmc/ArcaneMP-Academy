@@ -11,7 +11,7 @@ const ALL_STANDARD_SPELLS = [
   "Spell_Expelliarmus", "Spell_Expulso", "Spell_Flipendo", "Spell_Glacius", "Spell_Imperius", "Spell_Incendio",
   "Spell_Levioso", "Spell_Lumos", "Spell_Oppugno", "Spell_Petrificus", "Spell_Protego",
   "Spell_Reparo", "Spell_Revelio", "Spell_Stupefy", "Spell_Transformation",
-  "Spell_TransformationOverland", "Spell_Vanishment", "Spell_FiendFyre", "Spell_Wingardium", /* MODSPELLS_V1 */ "Spell_Tarantallegra", "Spell_Aguamenti", "Spell_Obliviate", "Spell_Apparition", "Spell_ProtegoDiabolica", "Spell_ProtegoMaxima", "Spell_Avis", "Spell_CallTheDeath", "Spell_Morsmordre"
+  "Spell_TransformationOverland", "Spell_Vanishment", "Spell_FiendFyre", "Spell_Wingardium"
 ];
 const files = {
   characters: path.join(DATA, "characters.json"), teaching: path.join(DATA, "teaching.json"),

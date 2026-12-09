@@ -55,16 +55,7 @@ const spells = [
     ["Spell_Protego","Protego"],["Spell_Reparo","Reparo"],
     ["Spell_Revelio","Revelio"],["Spell_Stupefy","Stupefy"],
     ["Spell_TransformationOverland","Transformation (Overland)"],
-    ["Spell_Wingardium","Wingardium Leviosa"],   // MODSPELLS_V1: Spells & Talents mod
-    ["Spell_Tarantallegra","Tarantallegra"],
-    ["Spell_Aguamenti","Aguamenti"],
-    ["Spell_Obliviate","Obliviate"],
-    ["Spell_Apparition","Apparition"],
-    ["Spell_ProtegoDiabolica","Protego Diabolica"],
-    ["Spell_ProtegoMaxima","Protego Maxima"],
-    ["Spell_Avis","Avis"],
-    ["Spell_CallTheDeath","Call the Death"],
-    ["Spell_Morsmordre","Morsmordre"]
+    ["Spell_Wingardium","Wingardium Leviosa"]
 ].map(x => ({ id: x[0], name: x[1] }));
 
 const key = value => String(value || "").trim().toLowerCase();
@@ -435,16 +426,7 @@ const STANDARD_SPELLS = [
     "Spell_Revelio",
     "Spell_Stupefy",
     "Spell_TransformationOverland",
-    "Spell_Wingardium",   // MODSPELLS_V1
-    "Spell_Tarantallegra",
-    "Spell_Aguamenti",
-    "Spell_Obliviate",
-    "Spell_Apparition",
-    "Spell_ProtegoDiabolica",
-    "Spell_ProtegoMaxima",
-    "Spell_Avis",
-    "Spell_CallTheDeath",
-    "Spell_Morsmordre"
+    "Spell_Wingardium"
 ];
 
 function applySpells(target) {
