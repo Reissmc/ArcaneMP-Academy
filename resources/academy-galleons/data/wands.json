@@ -87,18 +87,6 @@
   "flex": "Unyielding",
   "length": "14"
  },
- "reiss1892#slot2": {
-  "style": "T003_M00_H001_M01",
-  "bought": "2026-11-26T21:46:30.933Z",
-  "wood": 3,
-  "woodFinish": 0,
-  "handle": 1,
-  "handleFinish": 1,
-  "loreWood": "Fir",
-  "core": "Unicorn Hair",
-  "flex": "Unyielding",
-  "length": "14"
- },
  "talktome2352#slot2": {
   "style": "T004_M00_H002_M00",
   "wood": 4,
@@ -153,7 +141,7 @@
   "flex": "Slightly Yielding",
   "length": "12"
  },
- "mortica_": {
+ "mortica_#slot1": {
   "style": "T006_M02_H003_M02",
   "wood": 6,
   "woodFinish": 2,
@@ -166,5 +154,17 @@
   "maker": "startedcoast",
   "name": "",
   "bought": "2026-12-08T23:31:27.391Z"
+ },
+ "reiss1892#slot2": {
+  "style": "T003_M00_H001_M01",
+  "bought": "2026-11-26T21:46:30.933Z",
+  "wood": 3,
+  "woodFinish": 0,
+  "handle": 1,
+  "handleFinish": 1,
+  "loreWood": "Fir",
+  "core": "Unicorn Hair",
+  "flex": "Unyielding",
+  "length": "14"
  }
 }

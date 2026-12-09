@@ -8,8 +8,8 @@
       "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "reiss1892",
-    "updatedAt": "2026-12-09T22:07:14.193Z"
+    "updatedBy": "charroles",
+    "updatedAt": "2026-12-09T22:33:51.284Z"
   },
   "talktome2352": {
     "roles": [
@@ -45,15 +45,11 @@
   },
   "mortica_": {
     "roles": [
-      "Admin",
-      "Professor",
-      "History of Magic Professor",
-      "Head of Gryffindor",
-      "Graduate"
+      "Admin"
     ],
     "legacy": "admin",
-    "updatedBy": "charroles",
-    "updatedAt": "2026-12-09T22:21:58.259Z"
+    "updatedBy": "talktome2352",
+    "updatedAt": "2026-12-09T22:34:58.291Z"
   },
   "flamingdelta": {
     "roles": [
