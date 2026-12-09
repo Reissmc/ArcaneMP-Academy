@@ -1,0 +1,61 @@
+{
+  "first": "Isaac",
+  "last": "Matthews",
+  "age": 12,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_022",
+      "GA_Outfit_005"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Isaac",
+      "last": "Matthews"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale033",
+      "browShape": "EyebrowMale001",
+      "eyeColour": "EyeColorMale009",
+      "faceShape": "CasperHead",
+      "hairColour": "HairColorMale009",
+      "hairStyle": "LeonHair",
+      "marking0": "MarkingMale000m",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale007"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-09T03:14:26.235Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-09T03:14:26.235Z",
+  "occupation": "Student",
+  "backstory": "",
+  "heightRoll": 7,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 400202.75,
+    "y": -488208.5,
+    "z": -85051,
+    "yaw": -74.89911677792946
+  }
+}
