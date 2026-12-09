@@ -1,1 +1,61 @@
-{"first":"Isaac","last":"Matthews","age":12,"look":{"format":"arcanemp-look","gear":["GA_Back_022","GA_Outfit_005"],"gender":"male","hood":false,"house":"Unaffiliated","name":{"first":"Isaac","last":"Matthews"},"presets":{"browColour":"EyebrowColorMale033","browShape":"EyebrowMale001","eyeColour":"EyeColorMale009","faceShape":"CasperHead","hairColour":"HairColorMale009","hairStyle":"LeonHair","marking0":"MarkingMale000m","marking1":"MarkingMale001a","marking2":"MarkingMale002a","marking3":"MarkingMale003a","skin":"SkinColorMale007"},"pronoun":"wizard","version":7,"voice":{"pitch":0,"tone":0}},"sorting":{"personality":{"courage":0,"ambition":0,"loyalty":0,"curiosity":0},"house":null,"ceremonyCompleted":false,"assignedAt":"2026-12-09T03:14:26.235Z"},"hunger":15,"createdAt":"2026-12-09T03:14:26.235Z","occupation":"Student","backstory":"","heightRoll":7,"lastLocation":{"areaId":"Overland","x":398862,"y":-519154,"z":-82152.5,"yaw":-5.8689728061354485}}
+{
+  "first": "Isaac",
+  "last": "Matthews",
+  "age": 12,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_022",
+      "GA_Outfit_005"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Isaac",
+      "last": "Matthews"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale033",
+      "browShape": "EyebrowMale001",
+      "eyeColour": "EyeColorMale009",
+      "faceShape": "CasperHead",
+      "hairColour": "HairColorMale009",
+      "hairStyle": "LeonHair",
+      "marking0": "MarkingMale000m",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale007"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-09T03:14:26.235Z"
+  },
+  "hunger": 10,
+  "createdAt": "2026-12-09T03:14:26.235Z",
+  "occupation": "Student",
+  "backstory": "",
+  "heightRoll": 7,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 389666,
+    "y": -515242.25,
+    "z": -83180.25,
+    "yaw": 137.41904843996608
+  }
+}
