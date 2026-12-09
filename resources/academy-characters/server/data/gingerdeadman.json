@@ -1,0 +1,62 @@
+{
+  "first": "Christian",
+  "last": "Darian",
+  "age": 11,
+  "look": {
+    "faceGear": "GA_Face_008",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_001"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Christian",
+      "last": "Darian"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale016",
+      "browShape": "EyebrowMale016",
+      "eyeColour": "PevieECMale06",
+      "faceShape": "FaceMale001",
+      "hairColour": "HairColorMale016",
+      "hairStyle": "HairMale044",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale021"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-09T20:16:41.389Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-09T20:16:41.389Z",
+  "occupation": "Student",
+  "backstory": "",
+  "heightRoll": 4,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 4339,
+    "y": 7007.25,
+    "z": 184.5,
+    "yaw": 50.56576531253156
+  }
+}
