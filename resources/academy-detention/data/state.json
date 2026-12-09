@@ -14,28 +14,15 @@
   "flamingdelta",
   "reissm_ssc"
  ],
- "active": {
-  "startedcoast": {
-   "nick": "startedcoast",
-   "name": "Johnson Row",
-   "reason": "Out of bounds after curfew",
-   "minutes": 5,
-   "by": "reiss1892",
-   "byName": "Daemon Hawthorn",
-   "startedAt": 1796774255599,
-   "endsAt": 1796774555599,
-   "returnTo": {
-    "x": 387641,
-    "y": -511702.5,
-    "z": -83401,
-    "yaw": 90.71961757505237,
-    "areaId": "Overland"
-   },
-   "lastPull": 1796774257364,
-   "warned": true
-  }
- },
+ "active": {},
  "log": [
+  {
+   "at": "2026-12-09T00:02:37.510Z",
+   "type": "served",
+   "target": "Johnson Row",
+   "targetNick": "startedcoast",
+   "by": null
+  },
   {
    "at": "2026-12-08T23:57:35.599Z",
    "type": "detention",
