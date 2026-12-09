@@ -104,6 +104,12 @@
  ],
  "sales": [
   {
+   "at": "2026-12-09T20:37:40.896Z",
+   "buyer": "Christian Darian",
+   "price": 500,
+   "wand": "8\" Ebony, Unicorn Hair"
+  },
+  {
    "at": "2026-12-09T20:20:56.774Z",
    "buyer": "Daemon Hawthorn",
    "price": 350,
@@ -170,5 +176,5 @@
    "wand": "14½\" Ebony, Dragon Heartstring"
   }
  ],
- "seq": 18
+ "seq": 19
 }

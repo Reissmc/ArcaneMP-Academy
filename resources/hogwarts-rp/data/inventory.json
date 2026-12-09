@@ -1849,6 +1849,26 @@
         "upgrades": 0,
         "traits": []
       }
+    },
+    {
+      "itemId": "Outfit_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "7dee9a3ad2f549268fa00822b10ad02e",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
     }
   ],
   "mightysatsuma48": [],

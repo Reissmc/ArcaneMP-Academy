@@ -140,5 +140,19 @@
   "maker": "startedcoast",
   "name": "",
   "bought": "2026-12-08T23:31:27.391Z"
+ },
+ ".gingerdeadman": {
+  "style": "T001_M00_H002_M00",
+  "wood": 1,
+  "woodFinish": 0,
+  "handle": 2,
+  "handleFinish": 0,
+  "loreWood": "Ebony",
+  "core": "Unicorn Hair",
+  "flex": "Whippy",
+  "length": "8",
+  "maker": "startedcoast",
+  "name": "",
+  "bought": "2026-12-09T20:37:40.895Z"
  }
 }

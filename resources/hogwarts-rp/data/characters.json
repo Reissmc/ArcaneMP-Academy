@@ -182,6 +182,7 @@
         "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
@@ -820,7 +821,8 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T001_M00_H002_M00"
     },
     "createdAt": "2026-12-09T20:16:41.389Z",
     "migratedFrom": "academy-characters"
