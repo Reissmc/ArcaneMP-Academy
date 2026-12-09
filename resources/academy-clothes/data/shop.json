@@ -13,7 +13,20 @@
   "Hand": 10,
   "Face": 10
  },
- "restricted": {},
+ "restricted": {
+  "Back_099": [
+   "Head of Gryffindor"
+  ],
+  "Back_100": [
+   "Head of Hufflepuff"
+  ],
+  "Back_101": [
+   "Head of Ravenclaw"
+  ],
+  "Back_102": [
+   "Head of Slytherin"
+  ]
+ },
  "hidden": [
   "AurorCoat_Belt",
   "AurorCoat_Belt_M",

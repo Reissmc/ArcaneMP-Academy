@@ -50,7 +50,7 @@
     "formerStudent": true,
     "completedAt": "2026-12-06T16:11:58.420Z"
   },
-  "hunger": 66,
+  "hunger": 62,
   "createdAt": "2026-11-29T00:04:01.319Z",
   "occupation": "Professor",
   "backstory": "Headmaster of Hogwarts",
@@ -60,6 +60,6 @@
     "x": 392008.75,
     "y": -519254.5,
     "z": -82051,
-    "yaw": 169.548135352301
+    "yaw": 169.67098313471286
   }
 }

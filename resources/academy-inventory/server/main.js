@@ -129,6 +129,15 @@ function wandInfo(nick) {
 }
 function galleons(nick) { const p = (readJson(path.join(GAL_DATA, "purses.json"), {}) || {})[key(nick)]; return p ? p.g : null; }
 
+// INVPICS_V2: body type and house, so clothes show the same picture as in Gladrags
+function invMe(player) {
+    const HOUSES = ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin"];
+    const c = readJson(path.join(RES, "academy-characters", "server", "data", key(player.nickname).replace(/[^a-z0-9_-]/g, "") + ".json"), {}) || {};
+    const look = c.look || {}, preset = String((look.presets && look.presets.preset) || "");
+    let h = ""; try { h = player.house || ""; } catch (_) {}
+    if (!HOUSES.includes(h)) h = (c.sorting && c.sorting.house) || look.house || "";
+    return { g: /female/i.test(preset) ? "F" : "M", h: HOUSES.includes(h) ? h : "" };
+}
 function sendData(player, note) {
     let rows = []; try { rows = player.inventory.list() || []; } catch (_) {}
     const items = rows.filter(r => !/_Hidden$/i.test(String(r.itemId || ""))).map((r, i) => {
@@ -145,12 +154,12 @@ function sendData(player, note) {
     try {
         const pk = (readJson(path.join(RES, "academy-shops", "data", "pockets.json"), {}) || {})[key(player.nickname)] || {};
         let n = items.length;
-        for (const [id, c] of Object.entries(pk)) if (c > 0) items.push({ idx: n++, itemId: "shop:" + id, name: prettyName(id), count: c, cat: "potions",
+        for (const [id, c] of Object.entries(pk)) if (c > 0) items.push({ idx: n++, itemId: "shop:" + id, name: prettyName(id), count: c, cat: "food",
             holder: "Pockets", variation: "", equipped: false, slot: null, rarity: "", stats: null, usable: true, tool: false });
     } catch (_) {}
     const near = online().filter(o => o.id !== player.id && dist(o, player) <= GIVE_RANGE_CM).map(o => o.nickname);
     try {
-        player.emit("academy:inv:data", JSON.stringify({ items, wand: wandInfo(player.nickname), galleons: galleons(player.nickname), near, note: note || "" }));
+        player.emit("academy:inv:data", JSON.stringify({ me: invMe(player), items, wand: wandInfo(player.nickname), galleons: galleons(player.nickname), near, note: note || "" }));
     } catch (_) {}
 }
 function dist(a, b) { try { const p = a.position, q = b.position; return Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z); } catch (_) { return Infinity; } }

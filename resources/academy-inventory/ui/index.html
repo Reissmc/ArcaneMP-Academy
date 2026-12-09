@@ -13,7 +13,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);display:grid;place-items:center;padding:14px}
 body.on{background:rgba(0,0,0,.45)}
-.gi,.t,.big{color:var(--accent)}.gi svg,.t svg,.big svg{width:1em;height:1em;display:block;margin:0 auto}.t .q{color:var(--text)}
+.gi,.t,.big{color:var(--accent)}.gi svg,.t svg,.big svg{width:1em;height:1em;display:block;margin:0 auto}.t .q{color:var(--text)}.t svg.pic{width:84%;height:auto}.t img.pic{width:90%;height:90%;object-fit:contain}.big img.pic{width:72px;height:72px;object-fit:contain}.gi img.pic{width:38px;height:38px;object-fit:contain;display:block;margin:0 auto}.big svg.pic{width:68px;height:68px}.gi svg.pic{width:34px;height:34px}
 #app{width:100%;max-width:1040px;background:var(--panel);background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 28px)}
 header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
 h1{font-size:16px;letter-spacing:.14em;margin:0;flex:1}
@@ -67,12 +67,13 @@ button.b:disabled{opacity:.4;cursor:default}
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<script src="shopicons.js"></script><script src="pics.js"></script><script src="clothpics.js"></script><!-- INVPICS_V2 --><!-- INVPICS_V1 -->
 <script>
 var PREVIEW=false;
 var $=function(i){return document.getElementById(i)};
 var SLOTS=[['Head','🎩'],['Face','👓'],['Neck','🧣'],['Back','🧥'],['Hands','🧤'],['Outfit','👘']];
-var CATS=[['all','All'],['gear','Gear'],['potions','Potions'],['plants','Plants'],['tools','Tools'],['ingredients','Ingredients'],['quest','Quest']];
-var CIC={gear:'🧥',potions:'🧪',plants:'🌿',tools:'🧹',ingredients:'🍄',quest:'📜'};
+var CATS=[['all','All'],['gear','Gear'],['potions','Potions'],['food','Food'],['plants','Plants'],['tools','Tools'],['ingredients','Ingredients'],['quest','Quest']];
+var CIC={gear:'🧥',potions:'🧪',food:'🍬',plants:'🌿',tools:'🧹',ingredients:'🍄',quest:'📜'};
 var LINE={
 Head:'<path d="M12 3l5 11H7z"/><path d="M3.5 15.5c2.5 2 14.5 2 17 0-1.5-1.6-15.5-1.6-17 0z"/>',
 Face:'<path d="M3 11h18"/><path d="M5.5 11c0 2.6 1.5 4 3.2 4s3-1.4 3.3-4M12 11c.3 2.6 1.6 4 3.3 4s3.2-1.4 3.2-4"/>',
@@ -88,7 +89,8 @@ function parse(r){if(r&&typeof r==='object')return r;try{return JSON.parse(r)}ca
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function key(it){return it.itemId+'|'+(it.variation||'')}
 function rc(it){return it.rarity?'var(--'+it.rarity.toLowerCase()+')':'var(--line)'}
-function icon(it){return it.cat==='gear'&&it.slot?SIC[it.slot]:(CIC[it.cat]||'📦')}
+function realPic(it){var P=window.CLOTH_PICS;if(!P)return null;var b=String(it.itemId).replace(/_(Basic|Common|Uncommon|Superb|Rare|Extraordinary|Epic|Legendary)$/i,''),have=P[b];if(!have)return null;var me=data.me||{},g=me.g||'M',o=g==='M'?'F':'M',h=me.h||'',tries=h?[g+'_'+h,g,o+'_'+h,o]:[g,o],k=null;for(var i=0;i<tries.length;i++)if(have.indexOf(tries[i])>-1){k=tries[i];break}return '<img class="pic" src="fw://resources/academy-clothes/ui/icons/'+b+(k?'_'+k:'')+'.webp" data-s="'+esc(it.slot)+'" data-i="'+esc(it.itemId)+'" onerror="this.outerHTML=(window.clothPic&&clothPic(this.dataset.s,this.dataset.i))||\'\'">'}
+function icon(it){var p=null;try{if(it.cat==='gear'&&it.slot&&window.clothPic)p=realPic(it)||clothPic(it.slot,it.itemId);else if(String(it.itemId).indexOf('shop:')===0&&window.foodPic)p=foodPic(String(it.itemId).slice(5));}catch(e){}return p||(it.cat==='gear'&&it.slot?SIC[it.slot]:(CIC[it.cat]||'📦'))}
 function hint(msg,kind){var t=$('toast');t.textContent=msg;t.className='toast show'+(kind==='bad'?' bad':'');clearTimeout(hint.t);hint.t=setTimeout(function(){t.className='toast'},1800)}
 
 /* ---- bridge: talks to the game ---- */
@@ -103,7 +105,7 @@ function render(){
   $('gal').textContent=data.galleons==null?'':'🪙 '+Number(data.galleons).toLocaleString();
   $('gl').innerHTML=SLOTS.map(function(s){
     var it=data.items.filter(function(i){return i.cat==='gear'&&i.equipped&&i.slot===s[0]})[0];
-    return '<div class="gs'+(it?' on':'')+(it&&key(it)===selKey?' sel':'')+'"'+(it?' data-k="'+esc(key(it))+'" style="border-color:'+rc(it)+'"':'')+'><span class="gi'+(it?'':' g')+'">'+SIC[s[0]]+'</span><span class="gn">'+s[0]+'</span>'+(it?'<span class="gnm">'+esc(it.name)+'</span>':'')+'</div>';
+    return '<div class="gs'+(it?' on':'')+(it&&key(it)===selKey?' sel':'')+'"'+(it?' data-k="'+esc(key(it))+'" style="border-color:'+rc(it)+'"':'')+'><span class="gi'+(it?'':' g')+'">'+(it?icon(it):SIC[s[0]])+'</span><span class="gn">'+s[0]+'</span>'+(it?'<span class="gnm">'+esc(it.name)+'</span>':'')+'</div>';
   }).join('');
   var w=data.wand;
   $('wand').innerHTML=w?'<div class="wand"><h3>WAND</h3>'+[['Wood',w.wood],['Core',w.core],['Length',w.length],['Flex',w.flex],['Style',w.style]].filter(function(r){return r[1]}).map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'}).join('')+'</div>':'';

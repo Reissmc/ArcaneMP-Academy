@@ -74,6 +74,26 @@
       "stats": null
     },
     {
+      "itemId": "Hand_007_Basic",
+      "holder": "ActorBackpack",
+      "variation": "d7ebe121a3584675bddeb4935a501c84",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Outfit_072_Legendary",
       "holder": "CostumeStorage",
       "variation": "c59a46f6246046e59b4ae859bb25b4a2",
