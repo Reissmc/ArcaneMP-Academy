@@ -88,18 +88,18 @@
   "length": "14"
  },
  "talktome2352": {
-  "style": "T028_M00_H004_M00",
-  "wood": 28,
+  "style": "T004_M00_H002_M00",
+  "wood": 4,
   "woodFinish": 0,
-  "handle": 4,
+  "handle": 2,
   "handleFinish": 0,
-  "loreWood": "Willow",
-  "core": "Phoenix Feather",
-  "flex": "Whippy",
+  "loreWood": "Black Walnut",
+  "core": "Dittany Stalk",
+  "flex": "Unyielding",
   "length": "15",
   "maker": "startedcoast",
   "name": "",
-  "bought": "2026-12-08T23:35:54.985Z"
+  "bought": "2026-12-06T22:45:10.318Z"
  },
  ".gingerdeadman": {
   "style": "T001_M00_H002_M00",
@@ -153,18 +153,18 @@
   "flex": "Unyielding",
   "length": "14"
  },
- "talktome2352#slot2": {
-  "style": "T004_M00_H002_M00",
-  "wood": 4,
+ "talktome2352#slot1": {
+  "style": "T028_M00_H004_M00",
+  "wood": 28,
   "woodFinish": 0,
-  "handle": 2,
+  "handle": 4,
   "handleFinish": 0,
-  "loreWood": "Black Walnut",
-  "core": "Dittany Stalk",
-  "flex": "Unyielding",
+  "loreWood": "Willow",
+  "core": "Phoenix Feather",
+  "flex": "Whippy",
   "length": "15",
   "maker": "startedcoast",
   "name": "",
-  "bought": "2026-12-06T22:45:10.318Z"
+  "bought": "2026-12-08T23:35:54.985Z"
  }
 }
