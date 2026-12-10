@@ -130,7 +130,9 @@
  ".maleficarum": [
   "FT_HW_Boathouse",
   "FT_HW_GreatHall",
-  "FT_HW_Grandstaircase"
+  "FT_HW_Grandstaircase",
+  "FT_HW_GrandStaircase",
+  "FT_HW_ViaductCourtyard"
  ],
  "startedcoast#slot2": [
   "FT_HW_Boathouse",

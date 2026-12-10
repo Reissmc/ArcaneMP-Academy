@@ -872,5 +872,48 @@
     },
     "createdAt": "2026-12-09T21:12:19.275Z",
     "migratedFrom": "academy-characters"
+  },
+  "_tempeststorm": {
+    "first": "Victor",
+    "last": "Sloane",
+    "age": 11,
+    "house": null,
+    "sortingProfile": 0.5317440356307185,
+    "hunger": 0,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Victor",
+        "last": "Sloane"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale014",
+        "browShape": "EyebrowMale001",
+        "eyeColour": "PevieECMale02",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale014",
+        "hairStyle": "HairMale011",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002l",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale001"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-12-10T00:19:09.809Z",
+    "migratedFrom": "academy-characters"
   }
 }
