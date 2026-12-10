@@ -2823,6 +2823,26 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "d4fe701ce0dd439cabfa58c063531b35",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
       "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",

@@ -977,7 +977,7 @@
       "faceGear": "GA_Face_004",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_122",
+        "GA_Back_Hidden",
         "GA_Outfit_091"
       ],
       "gender": "female",
