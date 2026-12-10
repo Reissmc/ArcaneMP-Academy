@@ -884,7 +884,7 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_003",
+        "GA_Back_Hidden",
         "GA_Outfit_036"
       ],
       "gender": "male",
@@ -1063,8 +1063,12 @@
       "faceGear": "GA_Face_004",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_002",
+        "GA_Face_027",
+        "GA_Hand_012",
+        "GA_Head_011",
+        "GA_Neck_001",
+        "GA_Outfit_079"
       ],
       "gender": "female",
       "hood": false,
@@ -1086,7 +1090,6 @@
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,
