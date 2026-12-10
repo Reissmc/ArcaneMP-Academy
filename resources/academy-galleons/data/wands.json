@@ -166,5 +166,17 @@
   "maker": "startedcoast",
   "name": "",
   "bought": "2026-12-06T22:45:10.318Z"
+ },
+ "_tempeststorm": {
+  "style": "T027_M02_H001_M02",
+  "bought": "2026-12-10T00:34:53.569Z",
+  "wood": 27,
+  "woodFinish": 2,
+  "handle": 1,
+  "handleFinish": 2,
+  "loreWood": "Redwood",
+  "core": "Dragon Heartstring",
+  "flex": "Unyielding",
+  "length": "9½"
  }
 }

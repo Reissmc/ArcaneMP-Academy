@@ -907,13 +907,59 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
+      "scale": 0.8500000238418579,
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      },
+      "wandStyle": "T027_M02_H001_M02"
+    },
+    "createdAt": "2026-12-10T00:19:09.809Z",
+    "migratedFrom": "academy-characters"
+  },
+  "swainswanson_0001": {
+    "first": "Shane",
+    "last": "Thorne",
+    "age": 11,
+    "house": null,
+    "sortingProfile": 0.7356188853256932,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_004",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Shane",
+        "last": "Thorne"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale012",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale001"
+      },
+      "pronoun": "wizard",
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
       }
     },
-    "createdAt": "2026-12-10T00:19:09.809Z",
+    "createdAt": "2026-12-10T00:34:52.396Z",
     "migratedFrom": "academy-characters"
   }
 }
