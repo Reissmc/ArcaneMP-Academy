@@ -17,6 +17,22 @@
  "active": {},
  "log": [
   {
+   "at": "2026-12-10T01:04:00.576Z",
+   "type": "released",
+   "target": "Victor Sloane",
+   "targetNick": "_tempeststorm",
+   "by": "Shane Thorne"
+  },
+  {
+   "at": "2026-12-10T01:03:52.016Z",
+   "type": "detention",
+   "target": "Victor Sloane",
+   "targetNick": "_tempeststorm",
+   "by": "Shane Thorne",
+   "minutes": 5,
+   "reason": "Out of bounds after curfew"
+  },
+  {
    "at": "2026-12-09T03:50:33.227Z",
    "type": "released",
    "target": "Isaac Matthews",

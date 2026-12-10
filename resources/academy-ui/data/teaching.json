@@ -152,7 +152,39 @@
       "Spell_AvadaKedavra",
       "Spell_Crucio"
     ],
-    "mortica_": [],
+    "mortica_": [
+      "Spell_Accio",
+      "Spell_Alohomora",
+      "Spell_Alohomora_L2",
+      "Spell_Alohomora_L3",
+      "Spell_Transformation",
+      "Spell_Oppugno",
+      "Spell_ArrestoMomentum",
+      "Spell_AvadaKedavra",
+      "Spell_Expulso",
+      "Spell_Confringo",
+      "Spell_Crucio",
+      "Spell_Conjuration",
+      "Spell_Depulso",
+      "Spell_Descendo",
+      "Spell_Diffindo",
+      "Spell_Disillusionment",
+      "Spell_Vanishment",
+      "Spell_Expelliarmus",
+      "Spell_FiendFyre",
+      "Spell_Flipendo",
+      "Spell_Glacius",
+      "Spell_Imperius",
+      "Spell_Incendio",
+      "Spell_Levioso",
+      "Spell_Lumos",
+      "Spell_Petrificus",
+      "Spell_Protego",
+      "Spell_Reparo",
+      "Spell_Revelio",
+      "Spell_TransformationOverland",
+      "Spell_Wingardium"
+    ],
     "thorleif_odinson": [
       "Spell_Accio",
       "Spell_Alohomora",
@@ -251,10 +283,25 @@
       "Spell_Revelio",
       "Spell_TransformationOverland",
       "Spell_Wingardium"
-    ]
+    ],
+    "swainswanson_0001": []
   },
   "history": [
     {
+      "student": "swainswanson_0001",
+      "spell": "Spell_ArrestoMomentum",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-10T01:04:21.641Z"
+    },
+    {
+      "student": "swainswanson_0001",
+      "spell": "Spell_ArrestoMomentum",
+      "teacher": "reiss1892",
+      "lesson": "Admin Menu",
+      "time": "2026-12-10T01:02:31.605Z"
+    },
+    {
       "student": "reiss1892",
       "spell": "Spell_Morsmordre",
       "teacher": "reiss1892",
@@ -1636,20 +1683,6 @@
     {
       "student": "mortica_",
       "spell": "Spell_ArrestoMomentum",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Oppugno",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Transformation",
       "teacher": "talktome2352",
       "lesson": "Admin Menu",
       "time": "2026-12-04T23:00:01.702Z"
@@ -1698,39 +1731,7 @@
       "2": []
     },
     "mortica_": {
-      "1": [
-        "Spell_Accio",
-        "Spell_Alohomora",
-        "Spell_Alohomora_L2",
-        "Spell_Alohomora_L3",
-        "Spell_Transformation",
-        "Spell_Oppugno",
-        "Spell_ArrestoMomentum",
-        "Spell_AvadaKedavra",
-        "Spell_Expulso",
-        "Spell_Confringo",
-        "Spell_Crucio",
-        "Spell_Conjuration",
-        "Spell_Depulso",
-        "Spell_Descendo",
-        "Spell_Diffindo",
-        "Spell_Disillusionment",
-        "Spell_Vanishment",
-        "Spell_Expelliarmus",
-        "Spell_FiendFyre",
-        "Spell_Flipendo",
-        "Spell_Glacius",
-        "Spell_Imperius",
-        "Spell_Incendio",
-        "Spell_Levioso",
-        "Spell_Lumos",
-        "Spell_Petrificus",
-        "Spell_Protego",
-        "Spell_Reparo",
-        "Spell_Revelio",
-        "Spell_TransformationOverland",
-        "Spell_Wingardium"
-      ]
+      "2": []
     },
     "thorleif_odinson": {
       "2": []

@@ -45,11 +45,15 @@
   },
   "mortica_": {
     "roles": [
-      "Admin"
+      "Admin",
+      "Professor",
+      "History of Magic Professor",
+      "Head of Gryffindor",
+      "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "talktome2352",
-    "updatedAt": "2026-12-09T22:34:58.291Z"
+    "updatedBy": "charroles",
+    "updatedAt": "2026-12-10T01:03:07.750Z"
   },
   "flamingdelta": {
     "roles": [
@@ -107,5 +111,11 @@
     "legacy": "student",
     "updatedBy": "reiss1892",
     "updatedAt": "2026-12-09T21:29:49.066Z"
+  },
+  "swainswanson_0001": {
+    "roles": [],
+    "legacy": "student",
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-12-10T01:04:21.641Z"
   }
 }
