@@ -32,7 +32,8 @@
   "FT_Hogsmeade_South",
   "FT_HW_TransfigurationCourtyard",
   "FT_HW_CentralTower",
-  "FT_HW_DADATower"
+  "FT_HW_DADATower",
+  "FT_HW_BellTowerCourtyard"
  ],
  "startedcoast": [
   "FT_HW_GreatHall",
@@ -269,7 +270,8 @@
   "FT_HW_FigClass",
   "FT_HW_CharmsClass",
   "FT_HW_AstronomyTower",
-  "FT_HW_DadaClass"
+  "FT_HW_DadaClass",
+  "FT_HW_FlyingClass"
  ],
  "swainswanson_0001": [
   "FT_HW_Boathouse",
