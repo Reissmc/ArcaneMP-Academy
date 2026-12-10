@@ -53,6 +53,15 @@
    "x": 362363,
    "y": -508224,
    "z": -85023
+  },
+  {
+   "id": "hmxgyfxsv",
+   "species": "Unicorn",
+   "count": 1,
+   "radius": 300,
+   "x": 405468,
+   "y": -387827,
+   "z": -85912
   }
  ],
  "catchable": false
