@@ -387,3 +387,26 @@ function mgmtLearned(player) {
   } catch (_) { return []; }
 }
 console.log("[hogwarts-rp] SPELL_SYNC_V1 ready");
+
+// ===== WIPEINV_V1: /wipeinv <account> [all] [yes] - admins empty a player's satchel from in game =====
+Events.on("chatCommand", (player, message, command) => {
+  if (key(command) !== "wipeinv") return;
+  const say = (t) => { try { player.sendChat("[Inventory] " + t); } catch (_) {} };
+  if (!isAdmin(player)) return say("Only admins can wipe inventories.");
+  const a = String(message || "").trim().split(/\s+/).slice(1);
+  const who = key(a[0]), all = a.some(x => key(x) === "all"), yes = a.some(x => key(x) === "yes");
+  if (!who) return say("Use /wipeinv <account> to empty their current character's satchel, or /wipeinv <account> all for every character.");
+  const live = PlayerManager.getAll().find(p => account(p) === who || key(p.getNametagText && p.getNametagText()) === who);
+  const acc = live ? account(live) : who;
+  const keys = Object.keys(state.inventory).filter(k => k === acc || (all && k.startsWith(acc + "#slot")));
+  if (!live && !keys.length) return say("No saved inventory for '" + acc + "'. Use their account name (e.g. mortica_).");
+  const count = keys.reduce((n, k) => n + (Array.isArray(state.inventory[k]) ? state.inventory[k].length : 0), 0);
+  const what = all ? "every character of " + acc : acc + "'s current character";
+  if (!yes) return say("This empties the satchel of " + what + " (" + count + " item stacks). Type /wipeinv " + acc + (all ? " all" : "") + " yes to do it.");
+  for (const k of keys) { if (k === acc) state.inventory[k] = []; else delete state.inventory[k]; }
+  if (live) state.inventory[acc] = [];
+  save("inventory");
+  if (live) { try { live.inventory.replace([], e => { if (e) say("The game refused to clear the live bag: " + e.code); }); } catch (e) { say("Couldn't clear the live bag: " + e.message); } }
+  console.log("[hogwarts-rp] " + player.nickname + " wiped the inventory of " + what + " (" + count + " stacks)");
+  say("Done: emptied the satchel of " + what + ".");
+});
