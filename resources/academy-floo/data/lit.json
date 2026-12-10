@@ -190,7 +190,8 @@
  ],
  "harley5001": [
   "FT_HW_GreatHall",
-  "FT_Hogsmeade_North"
+  "FT_Hogsmeade_North",
+  "FT_HW_Boathouse"
  ],
  ".gingerdeadman": [
   "FT_HW_Boathouse",
@@ -258,6 +259,7 @@
   "FT_HW_Boathouse"
  ],
  "swainswanson_0001": [
-  "FT_HW_Boathouse"
+  "FT_HW_Boathouse",
+  "FT_Hogsmeade_North"
  ]
 }

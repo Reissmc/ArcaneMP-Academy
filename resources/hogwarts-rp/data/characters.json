@@ -10,7 +10,7 @@
       "facialHair": "M_Facial_zBase_FullBeard",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_110",
+        "GA_Back_132",
         "GA_Hand_007",
         "GA_Outfit_072"
       ],
@@ -711,7 +711,7 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Gryffindor",
       "name": {
         "first": "Isaac",
         "last": "Matthews"
@@ -730,13 +730,11 @@
         "skin": "SkinColorMale007"
       },
       "pronoun": "wizard",
-      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T012_M00_H007_M02"
+      }
     },
     "createdAt": "2026-12-09T03:14:26.235Z",
     "migratedFrom": "academy-characters"
@@ -932,6 +930,7 @@
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_123",
+        "GA_Hand_036",
         "GA_Outfit_002"
       ],
       "gender": "male",

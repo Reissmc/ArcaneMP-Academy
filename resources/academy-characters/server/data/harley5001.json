@@ -5,12 +5,12 @@
   "look": {
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_022",
-      "GA_Outfit_005"
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Gryffindor",
     "name": {
       "first": "Isaac",
       "last": "Matthews"
@@ -43,9 +43,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-12-09T03:14:26.235Z"
+    "house": "Gryffindor",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-09T03:14:26.235Z",
+    "completedAt": "2026-12-10T00:49:52.437Z"
   },
   "hunger": 0,
   "createdAt": "2026-12-09T03:14:26.235Z",
@@ -54,9 +55,9 @@
   "heightRoll": 7,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 4768,
-    "y": 6380,
-    "z": 187.75,
-    "yaw": -106.1241598517215
+    "x": 369079.5,
+    "y": -449272.25,
+    "z": -81836,
+    "yaw": -89.00343009324912
   }
 }

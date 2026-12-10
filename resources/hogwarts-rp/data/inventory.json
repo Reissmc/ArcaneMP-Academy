@@ -28,6 +28,26 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_132_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "889a39998c7c408694089500146f85af",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
       "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
@@ -4052,7 +4072,7 @@
       "kind": "gear",
       "unique": true,
       "identified": true,
-      "equipped": false,
+      "equipped": true,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
@@ -4064,5 +4084,6 @@
         "traits": []
       }
     }
-  ]
+  ],
+  "neardarko": []
 }
