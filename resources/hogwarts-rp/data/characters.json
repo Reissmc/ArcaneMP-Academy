@@ -1068,7 +1068,7 @@
       ],
       "gender": "female",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Gryffindor",
       "name": {
         "first": "Isimle",
         "last": "Green"
@@ -1086,6 +1086,7 @@
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
+      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,

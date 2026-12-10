@@ -63,17 +63,7 @@
  },
  "denzarie": {
   "charStamp": "2026-12-10T03:31:33.497Z",
-  "answers": [
-   0,
-   3,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   "name": "denzarie",
-  "pending": "Gryffindor"
+  "sorted": "Gryffindor"
  }
 }
