@@ -194,6 +194,16 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-06T21:54:58.916Z"
+        },
+        {
+          "id": "lmxi58sb7itzi",
+          "name": "history of magic",
+          "x": 345589,
+          "y": -463849.75,
+          "z": -85601.75,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-10T22:43:46.387Z"
         }
       ],
       "updatedBy": "mortica_",
