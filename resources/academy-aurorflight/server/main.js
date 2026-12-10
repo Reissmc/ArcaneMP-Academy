@@ -66,9 +66,13 @@ function pos(player) {
     try { const p = player.position; if (p && Number.isFinite(p.x)) return { x: p.x, y: p.y, z: p.z }; } catch (_) {}
     return null;
 }
+// SMOKECOLOR_V1: paint the smoke. The game's smoke effects take a colour through a "User." colour setting; we try the usual names.
+const SMOKE_COLOR = { r: 1.6, g: 1.6, b: 1.6, a: 1 };   // white (above 1 = brighter); black would be 0,0,0
+function paint(fx) { if (!fx || typeof fx.setColor !== "function") return; for (const n of ["User.Color", "User.SmokeColor", "User.Tint", "User.BaseColor"]) { try { fx.setColor(n, SMOKE_COLOR); } catch (_) {} } }
+
 function placeFx(key, fxPath, at, opts, player) {
     try {
-        const fx = Fx.create(key, fxPath, Object.assign({ x: at.x, y: at.y, z: at.z }, opts));
+        const fx = Fx.create(key, fxPath, Object.assign({ x: at.x, y: at.y, z: at.z }, opts)); paint(fx);
         if (fx) { const w = where(player); try { fx.setVirtualWorld(w.vw, w.map); } catch (_) {} }
         return fx;
     } catch (error) { console.error("[academy-aurorflight] FX failed:", error.message || error); return null; }
@@ -93,6 +97,7 @@ function startCore(player, s) {
         try {
             const fx = Fx.create("aurorsmoke:core:" + player.id + ":" + i, L.fx, { scale: Number(L.scale) || 1, drawDistance: 0 });
             if (!fx) return;
+            paint(fx);
             const w = where(player); try { fx.setVirtualWorld(w.vw, w.map); } catch (_) {}
             fx.attachTo(player, { x: Number(L.x) || 0, y: Number(L.y) || 0, z: Number(L.z) || 0 });
             s.core.push({ fx, key: "aurorsmoke:core:" + player.id + ":" + i });

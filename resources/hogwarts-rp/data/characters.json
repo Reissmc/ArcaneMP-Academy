@@ -982,7 +982,7 @@
       ],
       "gender": "female",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Ravenclaw",
       "name": {
         "first": "Colletta",
         "last": "LaGoon"
@@ -1001,7 +1001,6 @@
         "skin": "SkinColorFemale003"
       },
       "pronoun": "wizard",
-      "scale": 1.2000000476837158,
       "version": 7,
       "voice": {
         "pitch": 0,

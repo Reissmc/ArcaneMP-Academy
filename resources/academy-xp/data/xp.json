@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 1135
+  "xp": 1160
  },
  "startedcoast": {
   "xp": 165
@@ -69,7 +69,7 @@
   "xp": 255
  },
  "_tempeststorm": {
-  "xp": 190
+  "xp": 215
  },
  "swainswanson_0001": {
   "xp": 140
@@ -82,5 +82,8 @@
  },
  "neardarko": {
   "xp": 5
+ },
+ "c0113tta": {
+  "xp": 20
  }
 }

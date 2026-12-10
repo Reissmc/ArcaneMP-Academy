@@ -7,12 +7,12 @@
     "format": "arcanemp-look",
     "gear": [
       "GA_Hand_001",
-      "GA_Outfit_002",
-      "GA_Back_002"
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "female",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Ravenclaw",
     "name": {
       "first": "Colletta",
       "last": "LaGoon"
@@ -44,9 +44,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-12-10T01:37:24.704Z"
+    "house": "Ravenclaw",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-10T01:37:24.704Z",
+    "completedAt": "2026-12-10T01:46:26.314Z"
   },
   "hunger": 0,
   "createdAt": "2026-12-10T01:37:24.704Z",
@@ -55,9 +56,9 @@
   "heightRoll": 10,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 374707.75,
-    "y": -469698,
-    "z": -89592.25,
-    "yaw": 80.02913525974265
+    "x": 369079.5,
+    "y": -449272.25,
+    "z": -81825.5,
+    "yaw": -89.00343009324912
   }
 }
