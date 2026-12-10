@@ -852,6 +852,13 @@
   },
   "log": [
     {
+      "at": "2026-12-10T04:00:49.665Z",
+      "action": "kick",
+      "target": "c0113tta",
+      "by": "reiss1892",
+      "reason": ""
+    },
+    {
       "at": "2026-12-09T20:29:06.867Z",
       "action": "kick",
       "target": ".gingerdeadman",
