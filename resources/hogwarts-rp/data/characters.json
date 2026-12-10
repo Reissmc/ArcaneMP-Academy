@@ -107,9 +107,10 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_099",
+        "GA_Back_Hidden",
         "GA_Face_007",
-        "GA_Head_031",
+        "GA_Head_Hidden",
+        "GA_Neck_Hidden",
         "GA_Outfit_084"
       ],
       "gender": "female",
@@ -125,7 +126,7 @@
         "eyeColour": "PevieECFemale05",
         "faceShape": "Eluvia",
         "hairColour": "PevieHCFemale05",
-        "hairStyle": "LongHair_Curly",
+        "hairStyle": "Victorian_Romantic2",
         "marking0": "MarkingFemale000a",
         "marking1": "MarkingFemale001a",
         "marking2": "MarkingFemale002a",
@@ -133,7 +134,6 @@
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
-      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,
