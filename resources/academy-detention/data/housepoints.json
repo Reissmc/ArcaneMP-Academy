@@ -7,6 +7,26 @@
  },
  "log": [
   {
+   "at": "2026-12-10T02:42:39.133Z",
+   "house": "Ravenclaw",
+   "amount": -5,
+   "target": "Colletta LaGoon",
+   "targetNick": "c0113tta",
+   "by": "Daemon Hawthorn",
+   "byNick": "reiss1892",
+   "reason": "Test"
+  },
+  {
+   "at": "2026-12-10T02:42:05.261Z",
+   "house": "Ravenclaw",
+   "amount": 5,
+   "target": "Colletta LaGoon",
+   "targetNick": "c0113tta",
+   "by": "Daemon Hawthorn",
+   "byNick": "reiss1892",
+   "reason": "Great Work in COMC"
+  },
+  {
    "at": "2026-11-28T19:08:34.291Z",
    "house": "Gryffindor",
    "amount": -50,

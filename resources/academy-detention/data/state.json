@@ -17,6 +17,24 @@
  "active": {},
  "log": [
   {
+   "at": "2026-12-10T02:42:39.133Z",
+   "type": "points",
+   "target": "Colletta LaGoon",
+   "by": "Daemon Hawthorn",
+   "amount": -5,
+   "house": "Ravenclaw",
+   "reason": "Test"
+  },
+  {
+   "at": "2026-12-10T02:42:05.261Z",
+   "type": "points",
+   "target": "Colletta LaGoon",
+   "by": "Daemon Hawthorn",
+   "amount": 5,
+   "house": "Ravenclaw",
+   "reason": "Great Work in COMC"
+  },
+  {
    "at": "2026-12-10T01:04:00.576Z",
    "type": "released",
    "target": "Victor Sloane",
