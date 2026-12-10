@@ -27,13 +27,28 @@ try { SPECIES = (Beast.catalog() || []).map(s => s.id); } catch (e) { console.er
 const findSpecies = (s) => SPECIES.find(x => key(x) === key(s)) || SPECIES.find(x => key(x).startsWith(key(s))) || null;
 
 // live state: herd id -> [{ beast, lostAt }]
+// CREATURES_V2: a herd only lives while a player is nearby (their game runs it); it comes back whenever someone returns,
+// and a creature that vanishes (its player left, it was caught) is replaced after a minute.
 const live = new Map();
-const alive = (b) => { if (!b) return false; try { if (typeof BeastManager !== "undefined" && BeastManager.getAll) return BeastManager.getAll().some(x => x.id === b.id); } catch (_) {} try { return !!b.position; } catch (_) { return false; } };
+const NEAR = 20000, FAR = 26000;          // spawn within 200 m of a player, put away beyond 260 m
+function alive(b) {
+    if (!b) return false;
+    try { if (b.life === "dead") return false; } catch (_) {}
+    try { if (typeof BeastManager !== "undefined" && BeastManager.getAll) { const all = BeastManager.getAll(); if (Array.isArray(all) && all.length) return all.some(x => x === b || x.id === b.id); } } catch (_) {}
+    try { const p = b.position; return !!(p && Number.isFinite(p.x)); } catch (_) { return false; }
+}
 const rnd = (h, r) => { const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * r; return { x: h.x + Math.cos(a) * d, y: h.y + Math.sin(a) * d, z: h.z }; };
-function spawnOne(h) {
+function nearest(h) {
+    let best = null, bd = Infinity;
+    for (const p of online()) { try { const q = p.position; const d = Math.hypot(q.x - h.x, q.y - h.y); if (d < bd) { bd = d; best = p; } } catch (_) {} }
+    return { player: best, dist: bd };
+}
+function spawnOne(h, owner) {
     const p = rnd(h, Math.min(h.radius, 300));
+    const opts = { x: p.x, y: p.y, z: p.z + 30, yaw: Math.random() * 360 };
+    if (owner) opts.preferredOwnerId = owner.id;
     try {
-        const b = Beast.create(h.species, { x: p.x, y: p.y, z: p.z + 30, yaw: Math.random() * 360 });
+        const b = Beast.create(h.species, opts);
         try { b.capturable = !!cfg.catchable; } catch (_) {}
         try { b.stop("wander"); } catch (_) {}
         return b;
@@ -41,22 +56,31 @@ function spawnOne(h) {
 }
 function roam(h, b) {
     if (!alive(b)) return;
-    try { if (b.rider || (b.beastSeat && b.beastSeat())) return; } catch (_) {}
+    try { if (b.beastSeat && b.beastSeat()) return; } catch (_) {}
     const p = rnd(h, h.radius);
     try { b.moveTo(p.x, p.y, p.z, { gait: "walk", then: "wander" }); } catch (_) { try { b.moveTo(p.x, p.y, p.z); } catch (_) {} }
 }
 function tick() {
-    if (!online().length) return;               // creatures need a player's game to run them
     const now = Date.now();
     for (const h of cfg.herds) {
-        let slots = live.get(h.id); if (!slots) { slots = []; live.set(h.id, slots); }
+        const n = nearest(h);
+        let slots = live.get(h.id);
+        if (!n.player || n.dist > FAR) { if (slots && slots.some(s => s.beast)) { despawnHerd(h.id); } continue; }
+        if (!slots) { if (n.dist > NEAR) continue; slots = []; live.set(h.id, slots); }
         while (slots.length < h.count) slots.push({ beast: null, lostAt: 0, next: 0 });
         while (slots.length > h.count) { const s = slots.pop(); try { s.beast && s.beast.destroy(); } catch (_) {} }
+        let made = 0;
         for (const s of slots) {
             if (s.beast && !alive(s.beast)) { s.beast = null; s.lostAt = now; }
-            if (!s.beast) { if (!s.lostAt || now - s.lostAt > 5 * 60 * 1000 || s.first !== false) { s.beast = spawnOne(h); s.first = false; s.lostAt = s.beast ? 0 : now; s.next = now + 20000 + Math.random() * 40000; } continue; }
+            if (!s.beast) {
+                if (s.lostAt && now - s.lostAt < 60000) continue;
+                s.beast = spawnOne(h, n.player); s.lostAt = s.beast ? 0 : now; s.next = now + 20000 + Math.random() * 40000;
+                if (s.beast) made++;
+                continue;
+            }
             if (now > s.next) { s.next = now + 45000 + Math.random() * 75000; roam(h, s.beast); }
         }
+        if (made) console.log("[academy-creatures] " + made + " " + h.species + " appeared near " + (n.player.nickname || "a player"));
     }
 }
 setInterval(tick, 5000);
@@ -74,7 +98,7 @@ Events.on("chatCommand", (player, message, command) => {
         const count = Math.max(1, Math.min(8, parseInt(a[2] || "3", 10) || 3)), radius = Math.max(3, Math.min(60, parseInt(a[3] || "15", 10) || 15)) * 100;
         if (!pos) { say(player, "Couldn't read your position."); return; }
         const h = { id: "h" + Date.now().toString(36), species: sp, count, radius, x: Math.round(pos.x), y: Math.round(pos.y), z: Math.round(pos.z) };
-        cfg.herds.push(h); save(); tick();
+        cfg.herds.push(h); save(); live.delete(h.id); tick();
         say(player, "A herd of " + count + " " + sp + " now lives here, roaming " + radius / 100 + " m. /creature remove takes it away.");
         console.log("[academy-creatures] " + player.nickname + " added " + count + " " + sp + " at " + h.x + "," + h.y + "," + h.z);
         return;

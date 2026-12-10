@@ -261,7 +261,8 @@
   "FT_HW_PotionsClass",
   "FT_HW_BellTowerCourtyard",
   "FT_HW_SlytherinCommonRoom",
-  "FT_HW_TransfigurationCourtyard"
+  "FT_HW_TransfigurationCourtyard",
+  "FT_HW_MagicalCreatures"
  ],
  "swainswanson_0001": [
   "FT_HW_Boathouse",
