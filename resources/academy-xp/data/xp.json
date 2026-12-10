@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 1025
+  "xp": 1045
  },
  "startedcoast": {
   "xp": 165
@@ -42,7 +42,7 @@
   "xp": 30
  },
  ".maleficarum": {
-  "xp": 175
+  "xp": 190
  },
  "startedcoast#slot2": {
   "xp": 220
@@ -73,5 +73,11 @@
  },
  "talktome2352#slot2": {
   "xp": 255
+ },
+ "_tempeststorm": {
+  "xp": 20
+ },
+ "swainswanson_0001": {
+  "xp": 15
  }
 }

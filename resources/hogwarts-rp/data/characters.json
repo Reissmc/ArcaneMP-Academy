@@ -730,11 +730,13 @@
         "skin": "SkinColorMale007"
       },
       "pronoun": "wizard",
+      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T012_M00_H007_M02"
     },
     "createdAt": "2026-12-09T03:14:26.235Z",
     "migratedFrom": "academy-characters"
@@ -929,12 +931,12 @@
       "faceGear": "GA_Face_004",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
+        "GA_Back_123",
         "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Slytherin",
       "name": {
         "first": "Shane",
         "last": "Thorne"
@@ -953,7 +955,6 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 0.949999988079071,
       "version": 7,
       "voice": {
         "pitch": 0,

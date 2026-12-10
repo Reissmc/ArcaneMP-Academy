@@ -44,7 +44,9 @@
   "sorted": "Slytherin"
  },
  "harley5001": {
-  "charStamp": "2026-12-09T03:14:26.235Z"
+  "charStamp": "2026-12-09T03:14:26.235Z",
+  "world": 70003,
+  "wand": "2026-12-10T00:44:18.736Z"
  },
  "zarpzy": {
   "charStamp": "2026-12-09T03:31:19.617Z",
@@ -67,7 +69,7 @@
  },
  "swainswanson_0001": {
   "charStamp": "2026-12-10T00:34:52.396Z",
-  "world": 70002,
-  "wand": "2026-12-10T00:37:47.770Z"
+  "wand": "2026-12-10T00:37:47.770Z",
+  "sorted": "Slytherin"
  }
 }

@@ -6,13 +6,13 @@
     "faceGear": "GA_Face_004",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_014",
       "GA_Head_001",
+      "GA_Back_014",
       "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Slytherin",
     "name": {
       "first": "Shane",
       "last": "Thorne"
@@ -44,9 +44,10 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-12-10T00:34:52.396Z"
+    "house": "Slytherin",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-10T00:34:52.396Z",
+    "completedAt": "2026-12-10T00:43:05.336Z"
   },
   "hunger": 0,
   "createdAt": "2026-12-10T00:34:52.396Z",
@@ -55,9 +56,9 @@
   "heightRoll": 4,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 370646,
-    "y": -463268.25,
-    "z": -85914,
-    "yaw": 14.30750888180659
+    "x": 392013.5,
+    "y": -519154,
+    "z": -82064.75,
+    "yaw": -158.4980640677576
   }
 }

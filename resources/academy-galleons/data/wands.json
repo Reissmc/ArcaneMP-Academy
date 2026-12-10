@@ -178,5 +178,17 @@
   "core": "Dragon Heartstring",
   "flex": "Unyielding",
   "length": "9½"
+ },
+ "harley5001": {
+  "style": "T012_M00_H007_M02",
+  "bought": "2026-12-10T00:44:29.074Z",
+  "wood": 12,
+  "woodFinish": 0,
+  "handle": 7,
+  "handleFinish": 2,
+  "loreWood": "Apple",
+  "core": "Unicorn Hair",
+  "flex": "Unyielding",
+  "length": "11½"
  }
 }

@@ -33,7 +33,8 @@
     "voice": {
       "pitch": 0,
       "tone": 0
-    }
+    },
+    "wandStyle": "T012_M00_H007_M02"
   },
   "sorting": {
     "personality": {
@@ -46,16 +47,16 @@
     "ceremonyCompleted": false,
     "assignedAt": "2026-12-09T03:14:26.235Z"
   },
-  "hunger": 3,
+  "hunger": 0,
   "createdAt": "2026-12-09T03:14:26.235Z",
   "occupation": "Student",
   "backstory": "",
   "heightRoll": 7,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 394984.5,
-    "y": -521997.5,
-    "z": -81792,
-    "yaw": 127.40556764499885
+    "x": 4768,
+    "y": 6380,
+    "z": 187.75,
+    "yaw": -106.1241598517215
   }
 }

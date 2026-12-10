@@ -4022,5 +4022,47 @@
         "traits": []
       }
     }
+  ],
+  "swainswanson_0001": [
+    {
+      "itemId": "Back_123_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "436e672d78be454b9d25a2def8db751c",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Hand_036_Rare",
+      "holder": "ActorBackpack",
+      "variation": "b453f6bc8ff441409d6bb3c56365c3b6",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    }
   ]
 }
