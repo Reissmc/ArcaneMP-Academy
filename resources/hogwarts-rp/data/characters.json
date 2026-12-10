@@ -1052,5 +1052,51 @@
     },
     "createdAt": "2026-12-10T01:39:29.955Z",
     "migratedFrom": "academy-characters"
+  },
+  "denzarie": {
+    "first": "Isimle",
+    "last": "Green",
+    "age": 12,
+    "house": null,
+    "sortingProfile": 0.7937095341117966,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_004",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_020",
+        "GA_Head_014",
+        "GA_Neck_010",
+        "GA_Outfit_040",
+        "GA_Hand_004"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Isimle",
+        "last": "Green"
+      },
+      "presets": {
+        "browColour": "PevieEYCFemale01",
+        "browShape": "EyebrowFemale009",
+        "eyeColour": "PevieECFemale06",
+        "faceShape": "FaceFemale006",
+        "hairColour": "PevieHCFemale01",
+        "hairStyle": "HairFemale032",
+        "marking0": "MarkingFemale000a",
+        "marking1": "MarkingFemale001a",
+        "marking2": "MarkingFemale002a",
+        "skin": "AlbinoFemale"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-12-10T03:31:33.497Z",
+    "migratedFrom": "academy-characters"
   }
 }
