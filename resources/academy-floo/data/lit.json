@@ -256,7 +256,10 @@
   "FT_HW_GrandStaircaseTower"
  ],
  "_tempeststorm": [
-  "FT_HW_Boathouse"
+  "FT_HW_Boathouse",
+  "FT_HW_GreatHall",
+  "FT_HW_Grandstaircase",
+  "FT_HW_ViaductCourtyard"
  ],
  "swainswanson_0001": [
   "FT_HW_Boathouse",

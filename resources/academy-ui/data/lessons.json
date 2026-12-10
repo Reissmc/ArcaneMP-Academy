@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "subject": "Charms - 101",
+    "room": "Charms Classroom",
+    "startMinute": 720,
+    "duration": 30,
+    "days": [
+      1
+    ],
+    "description": "Accio",
+    "id": "lesson-1796864402359-7871",
+    "professor": "Daemon Hawthorn",
+    "professorAccount": "reiss1892",
+    "owner": "reiss1892",
+    "students": []
+  }
+]
