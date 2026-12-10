@@ -47,18 +47,18 @@
     "house": "Slytherin",
     "ceremonyCompleted": true,
     "assignedAt": "2026-12-10T01:39:29.955Z",
-    "completedAt": "2026-12-10T01:51:10.906Z"
+    "completedAt": "2026-12-10T01:52:09.144Z"
   },
-  "hunger": 8,
+  "hunger": 3,
   "createdAt": "2026-12-10T01:39:29.955Z",
   "occupation": "Student",
   "backstory": "My parents were very respected Potions masters in Canada, but after an accident the both were blown up and lost there minds, so i was sent to the UK for school and to live with my uncle Garrick",
   "heightRoll": 5,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369079.5,
-    "y": -449272.25,
-    "z": -81843.25,
-    "yaw": -89.00343009324912
+    "x": 361156.25,
+    "y": -450409,
+    "z": -81410,
+    "yaw": 96.20013404431393
   }
 }
