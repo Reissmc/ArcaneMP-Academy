@@ -31,7 +31,8 @@
   "FT_Hogsmeade_West",
   "FT_Hogsmeade_South",
   "FT_HW_TransfigurationCourtyard",
-  "FT_HW_CentralTower"
+  "FT_HW_CentralTower",
+  "FT_HW_DADATower"
  ],
  "startedcoast": [
   "FT_HW_GreatHall",
@@ -264,7 +265,11 @@
   "FT_HW_Greenhouses",
   "FT_HW_TransfigurationClass",
   "FT_HW_DADATower",
-  "FT_HW_DivinationClass"
+  "FT_HW_DivinationClass",
+  "FT_HW_FigClass",
+  "FT_HW_CharmsClass",
+  "FT_HW_AstronomyTower",
+  "FT_HW_DadaClass"
  ],
  "swainswanson_0001": [
   "FT_HW_Boathouse",
@@ -286,7 +291,12 @@
   "FT_HW_PotionsClass",
   "FT_HW_TransfigurationCourtyard",
   "FT_HW_TransfigurationClass",
-  "FT_HW_DadaClass"
+  "FT_HW_DadaClass",
+  "FT_HW_CharmsClass",
+  "FT_HW_AstronomyTower",
+  "FT_HW_FigClass",
+  "FT_HW_DADATower",
+  "FT_HW_RavenclawCommonRoom"
  ],
  "neardarko": [
   "FT_HW_Boathouse",
