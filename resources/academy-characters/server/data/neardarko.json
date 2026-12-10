@@ -1,0 +1,63 @@
+{
+  "first": "Robin",
+  "last": "Barry",
+  "age": 12,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Outfit_006",
+      "GA_Back_020",
+      "GA_Neck_065",
+      "GA_Hand_001"
+    ],
+    "gender": "male",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Robin",
+      "last": "Barry"
+    },
+    "presets": {
+      "browColour": "EyebrowColorMale006",
+      "browShape": "EyebrowMale017",
+      "eyeColour": "EyeColorMale008",
+      "faceShape": "FaceMale002",
+      "hairColour": "HairColorMale006",
+      "hairStyle": "TimotheeHair",
+      "marking0": "MarkingMale000a",
+      "marking1": "MarkingMale001a",
+      "marking2": "MarkingMale002a",
+      "marking3": "MarkingMale003a",
+      "skin": "SkinColorMale001"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-10T01:39:29.955Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-10T01:39:29.955Z",
+  "occupation": "Student",
+  "backstory": "My parents were very respected Potions masters in Canada, but after an accident the both were blown up and lost there minds, so i was sent to the UK for school and to live with my uncle Garrick",
+  "heightRoll": 5,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 4480,
+    "y": 5974.25,
+    "z": 205.25,
+    "yaw": 37.32221292698443
+  }
+}

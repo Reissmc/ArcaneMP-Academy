@@ -1,0 +1,63 @@
+{
+  "first": "Colletta",
+  "last": "LaGoon",
+  "age": 11,
+  "look": {
+    "faceGear": "GA_Face_004",
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Hand_001",
+      "GA_Outfit_002",
+      "GA_Back_002"
+    ],
+    "gender": "female",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Colletta",
+      "last": "LaGoon"
+    },
+    "presets": {
+      "browColour": "EyebrowColorFemale001",
+      "browShape": "EyebrowFemale001",
+      "eyeColour": "EyeColorFemale018",
+      "faceShape": "EluviaSTIFF",
+      "hairColour": "Blonde_A",
+      "hairStyle": "Victorian_Romantic3",
+      "marking0": "MarkingFemale000c",
+      "marking1": "MarkingFemale001g",
+      "marking2": "MarkingFemale002a",
+      "marking3": "MArkingFemale003a",
+      "skin": "SkinColorFemale003"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-10T01:37:24.704Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-10T01:37:24.704Z",
+  "occupation": "Student",
+  "backstory": "",
+  "heightRoll": 10,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 374707.75,
+    "y": -469698,
+    "z": -89592.25,
+    "yaw": 80.02913525974265
+  }
+}

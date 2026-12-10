@@ -8,31 +8,32 @@
     "hunger": 0,
     "look": {
       "facialHair": "M_Facial_zBase_FullBeard",
+      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_096",
         "GA_Hand_007",
-        "GA_Outfit_072"
+        "GA_Outfit_118"
       ],
       "gender": "male",
       "hood": false,
       "house": "Slytherin",
       "name": {
-        "first": "Daemon",
-        "last": "Hawthorn"
+        "first": "Cornelius",
+        "last": "Blackthorne"
       },
       "presets": {
-        "browColour": "PevieEYCMale05",
-        "browShape": "EyebrowMale007",
-        "eyeColour": "PevieECMale06",
-        "faceShape": "FaceMale012",
-        "hairColour": "HairColorMale001",
-        "hairStyle": "HairMale040",
-        "marking0": "MarkingMale000a",
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale006",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale008",
+        "hairStyle": "SunghoonShaved",
+        "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
         "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale022"
+        "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
       "version": 7,
@@ -40,7 +41,7 @@
         "pitch": 0,
         "tone": 0
       },
-      "wandStyle": "T000_M00_H000_M00"
+      "wandStyle": "T003_M00_H001_M01"
     },
     "createdAt": "2026-11-25T01:14:25.429Z",
     "migratedFrom": "academy-characters"
@@ -963,6 +964,94 @@
       }
     },
     "createdAt": "2026-12-10T00:34:52.396Z",
+    "migratedFrom": "academy-characters"
+  },
+  "c0113tta": {
+    "first": "Colletta",
+    "last": "LaGoon",
+    "age": 11,
+    "house": null,
+    "sortingProfile": 0.9828125069710691,
+    "hunger": 0,
+    "look": {
+      "faceGear": "GA_Face_004",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Colletta",
+        "last": "LaGoon"
+      },
+      "presets": {
+        "browColour": "EyebrowColorFemale001",
+        "browShape": "EyebrowFemale001",
+        "eyeColour": "EyeColorFemale018",
+        "faceShape": "EluviaSTIFF",
+        "hairColour": "Blonde_A",
+        "hairStyle": "Victorian_Romantic3",
+        "marking0": "MarkingFemale000c",
+        "marking1": "MarkingFemale001g",
+        "marking2": "MarkingFemale002a",
+        "marking3": "MArkingFemale003a",
+        "skin": "SkinColorFemale003"
+      },
+      "pronoun": "wizard",
+      "scale": 1.2000000476837158,
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-12-10T01:37:24.704Z",
+    "migratedFrom": "academy-characters"
+  },
+  "neardarko": {
+    "first": "Robin",
+    "last": "Barry",
+    "age": 12,
+    "house": null,
+    "sortingProfile": 0.9712565525792398,
+    "hunger": 0,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Robin",
+        "last": "Barry"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale006",
+        "browShape": "EyebrowMale017",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale002",
+        "hairColour": "HairColorMale006",
+        "hairStyle": "TimotheeHair",
+        "marking0": "MarkingMale000a",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale001"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-12-10T01:39:29.955Z",
     "migratedFrom": "academy-characters"
   }
 }

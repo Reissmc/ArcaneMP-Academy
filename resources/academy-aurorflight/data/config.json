@@ -1,3 +1,50 @@
 {
-  "key": "k"
+  "key": "k",
+  "speed": 2200,
+  "boost": 2.2,
+  "accel": 3.5,
+  "brake": 5.5,
+  "fallProtectSeconds": 4,
+  "hideBody": true,
+  "hideNametag": true,
+  "debug": true,
+  "layers": [
+    {
+      "fx": "/Game/VFX/Niagara/AmbientFX/VFX_NS_IncenseSmokeHeavy_Potion_RisingPIM.VFX_NS_IncenseSmokeHeavy_Potion_RisingPIM",
+      "scale": 1,
+      "x": 0,
+      "y": 0,
+      "z": 90
+    },
+    {
+      "fx": "/Game/VFX/Niagara/AmbientFX/VFX_NS_BreathMist_Single_Heavy.VFX_NS_BreathMist_Single_Heavy",
+      "scale": 1.5,
+      "x": 0,
+      "y": 0,
+      "z": 80
+    },
+    {
+      "fx": "/Game/VFX/Mechanics/Broom/AccentVFX/VFX_NS_WindWisp.VFX_NS_WindWisp",
+      "scale": 1.2,
+      "x": 0,
+      "y": 0,
+      "z": 70
+    }
+  ],
+  "trail": {
+    "enabled": true,
+    "fx": "/Game/VFX/Kits/Hogsmeade/VFX_NS_DistantSmoke_Black_XLG_Slow.VFX_NS_DistantSmoke_Black_XLG_Slow",
+    "scale": 0.14,
+    "ttl": 3,
+    "everyMs": 150,
+    "minMove": 100,
+    "max": 20,
+    "z": 90
+  },
+  "burstOn": "/Game/VFX/Particles/Magic/Apparition/P_Disapparate.P_Disapparate",
+  "burstOff": "/Game/VFX/Particles/Magic/Apparition/P_Apparition_In.P_Apparition_In",
+  "soundOn": "spell_apparate_out",
+  "soundOff": "spell_apparate_in",
+  "soundRange": 3000,
+  "vanishDelayMs": 350
 }

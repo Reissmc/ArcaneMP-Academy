@@ -36,18 +36,16 @@
   "length": "14"
  },
  "reiss1892": {
-  "style": "T000_M00_H000_M00",
-  "wood": 0,
+  "style": "T003_M00_H001_M01",
+  "bought": "2026-11-26T21:46:30.933Z",
+  "wood": 3,
   "woodFinish": 0,
-  "handle": 0,
-  "handleFinish": 0,
-  "loreWood": "Holly",
-  "core": "Phoenix Feather",
-  "flex": "Supple",
-  "length": "11",
-  "maker": "startedcoast",
-  "name": "",
-  "bought": "2026-12-09T20:41:53.516Z"
+  "handle": 1,
+  "handleFinish": 1,
+  "loreWood": "Fir",
+  "core": "Unicorn Hair",
+  "flex": "Unyielding",
+  "length": "14"
  },
  "viking0355": {
   "style": "T014_M00_H009_M00",
@@ -179,16 +177,18 @@
   "name": "",
   "bought": "2026-12-08T23:31:27.391Z"
  },
- "reiss1892#slot2": {
-  "style": "T003_M00_H001_M01",
-  "bought": "2026-11-26T21:46:30.933Z",
-  "wood": 3,
+ "reiss1892#slot1": {
+  "style": "T000_M00_H000_M00",
+  "wood": 0,
   "woodFinish": 0,
-  "handle": 1,
-  "handleFinish": 1,
-  "loreWood": "Fir",
-  "core": "Unicorn Hair",
-  "flex": "Unyielding",
-  "length": "14"
+  "handle": 0,
+  "handleFinish": 0,
+  "loreWood": "Holly",
+  "core": "Phoenix Feather",
+  "flex": "Supple",
+  "length": "11",
+  "maker": "startedcoast",
+  "name": "",
+  "bought": "2026-12-09T20:41:53.516Z"
  }
 }

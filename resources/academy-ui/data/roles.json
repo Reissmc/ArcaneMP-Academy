@@ -1,15 +1,13 @@
 {
   "reiss1892": {
     "roles": [
-      "Headmaster",
       "Admin",
-      "Professor",
-      "Care of Magical Creatures Professor",
+      "Auror",
       "Graduate"
     ],
     "legacy": "admin",
     "updatedBy": "charroles",
-    "updatedAt": "2026-12-10T01:36:15.938Z"
+    "updatedAt": "2026-12-10T01:38:08.010Z"
   },
   "talktome2352": {
     "roles": [

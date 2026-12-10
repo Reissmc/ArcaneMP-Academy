@@ -1,34 +1,15 @@
 {
  "reiss1892": [
   "FT_HW_GreatHall",
-  "FT_HW_Grandstaircase",
-  "FT_HW_HufflepuffCommonRoom",
-  "FT_HW_GryffindorCommonRoom",
-  "FT_HW_GrandStaircase",
-  "FT_HW_SlytherinCommonRoom",
-  "FT_HW_RavenclawCommonRoom",
-  "FT_HW_CharmsClass",
-  "FT_HW_DadaClass",
-  "FT_HW_DivinationClass",
-  "FT_HW_PotionsClass",
-  "FT_HW_TransfigurationClass",
-  "FT_HW_FlyingClass",
-  "FT_HW_FigClass",
-  "FT_HW_Greenhouses",
-  "FT_HW_Library",
-  "FT_HW_HospitalWing",
-  "FT_HW_AstronomyTower",
-  "FT_HW_Boathouse",
-  "FT_HW_RoomOfRequirement",
-  "FT_HW_RavenclawTower",
   "FT_HW_QuadCourtyard",
-  "FT_HW_MagicalCreatures",
-  "FT_HW_NorthTower",
-  "FT_HW_FacultyTower",
-  "FT_HW_TrophyRoom",
-  "FT_HW_ViaductCourtyard",
+  "FT_HW_FlyingClass",
+  "FT_HW_HospitalWing",
+  "FT_HW_Library",
+  "FT_HW_GryffindorCommonRoom",
   "FT_Hogsmeade_North",
-  "FT_Hogsmeade_West"
+  "FT_HW_PotionsClass",
+  "FT_HW_RoomOfRequirement",
+  "FT_Hogsmeade_South"
  ],
  "startedcoast": [
   "FT_HW_GreatHall",
@@ -263,16 +244,38 @@
  "mortica_#slot2": [
   "FT_HW_GreatHall"
  ],
- "reiss1892#slot2": [
+ "reiss1892#slot1": [
   "FT_HW_GreatHall",
-  "FT_HW_QuadCourtyard",
-  "FT_HW_FlyingClass",
-  "FT_HW_HospitalWing",
-  "FT_HW_Library",
+  "FT_HW_Grandstaircase",
+  "FT_HW_HufflepuffCommonRoom",
   "FT_HW_GryffindorCommonRoom",
-  "FT_Hogsmeade_North",
+  "FT_HW_GrandStaircase",
+  "FT_HW_SlytherinCommonRoom",
+  "FT_HW_RavenclawCommonRoom",
+  "FT_HW_CharmsClass",
+  "FT_HW_DadaClass",
+  "FT_HW_DivinationClass",
   "FT_HW_PotionsClass",
+  "FT_HW_TransfigurationClass",
+  "FT_HW_FlyingClass",
+  "FT_HW_FigClass",
+  "FT_HW_Greenhouses",
+  "FT_HW_Library",
+  "FT_HW_HospitalWing",
+  "FT_HW_AstronomyTower",
+  "FT_HW_Boathouse",
   "FT_HW_RoomOfRequirement",
-  "FT_Hogsmeade_South"
+  "FT_HW_RavenclawTower",
+  "FT_HW_QuadCourtyard",
+  "FT_HW_MagicalCreatures",
+  "FT_HW_NorthTower",
+  "FT_HW_FacultyTower",
+  "FT_HW_TrophyRoom",
+  "FT_HW_ViaductCourtyard",
+  "FT_Hogsmeade_North",
+  "FT_Hogsmeade_West"
+ ],
+ "c0113tta": [
+  "FT_HW_Boathouse"
  ]
 }
