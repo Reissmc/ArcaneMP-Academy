@@ -1,13 +1,15 @@
 {
   "reiss1892": {
     "roles": [
+      "Headmaster",
       "Admin",
-      "Auror",
+      "Professor",
+      "Care of Magical Creatures Professor",
       "Graduate"
     ],
     "legacy": "admin",
     "updatedBy": "charroles",
-    "updatedAt": "2026-12-10T01:38:08.010Z"
+    "updatedAt": "2026-12-10T01:49:06.762Z"
   },
   "talktome2352": {
     "roles": [
@@ -115,5 +117,13 @@
     "legacy": "student",
     "updatedBy": "reiss1892",
     "updatedAt": "2026-12-10T01:04:21.641Z"
+  },
+  "c0113tta": {
+    "roles": [
+      "Admin"
+    ],
+    "legacy": "admin",
+    "updatedBy": "reiss1892",
+    "updatedAt": "2026-12-10T01:49:36.606Z"
   }
 }

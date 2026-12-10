@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 1160
+  "xp": 1190
  },
  "startedcoast": {
   "xp": 165
@@ -69,7 +69,7 @@
   "xp": 255
  },
  "_tempeststorm": {
-  "xp": 215
+  "xp": 230
  },
  "swainswanson_0001": {
   "xp": 140
@@ -77,13 +77,13 @@
  "mortica_#slot2": {
   "xp": 150
  },
- "reiss1892#slot1": {
-  "xp": 1190
- },
  "neardarko": {
-  "xp": 5
+  "xp": 20
  },
  "c0113tta": {
   "xp": 20
+ },
+ "reiss1892#slot2": {
+  "xp": 1160
  }
 }

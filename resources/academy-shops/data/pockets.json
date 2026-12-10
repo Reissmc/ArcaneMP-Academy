@@ -1,5 +1,8 @@
 {
- "reiss1892": {},
+ "reiss1892": {
+  "ChocolateFrog": 0,
+  "CauldronCake": 6
+ },
  "startedcoast": {},
  "reissm_ssc": {
   "ChocolateFrog": 0,
@@ -21,8 +24,5 @@
   "HiccoughSweet": 0,
   "StinkPellet": 0
  },
- "reiss1892#slot1": {
-  "ChocolateFrog": 0,
-  "CauldronCake": 6
- }
+ "reiss1892#slot2": {}
 }

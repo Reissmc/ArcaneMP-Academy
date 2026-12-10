@@ -5,14 +5,14 @@
   "look": {
     "format": "arcanemp-look",
     "gear": [
-      "GA_Outfit_006",
-      "GA_Back_020",
       "GA_Neck_065",
-      "GA_Hand_001"
+      "GA_Hand_001",
+      "GA_Back_014",
+      "GA_Outfit_002"
     ],
     "gender": "male",
     "hood": false,
-    "house": "Unaffiliated",
+    "house": "Slytherin",
     "name": {
       "first": "Robin",
       "last": "Barry"
@@ -44,20 +44,21 @@
       "loyalty": 0,
       "curiosity": 0
     },
-    "house": null,
-    "ceremonyCompleted": false,
-    "assignedAt": "2026-12-10T01:39:29.955Z"
+    "house": "Slytherin",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-10T01:39:29.955Z",
+    "completedAt": "2026-12-10T01:51:10.906Z"
   },
-  "hunger": 0,
+  "hunger": 8,
   "createdAt": "2026-12-10T01:39:29.955Z",
   "occupation": "Student",
   "backstory": "My parents were very respected Potions masters in Canada, but after an accident the both were blown up and lost there minds, so i was sent to the UK for school and to live with my uncle Garrick",
   "heightRoll": 5,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 4284,
-    "y": 6930,
-    "z": 188.75,
-    "yaw": 138.77514151853708
+    "x": 369079.5,
+    "y": -449272.25,
+    "z": -81843.25,
+    "yaw": -89.00343009324912
   }
 }

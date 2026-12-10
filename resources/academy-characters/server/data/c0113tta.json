@@ -53,12 +53,12 @@
   "createdAt": "2026-12-10T01:37:24.704Z",
   "occupation": "Student",
   "backstory": "",
-  "heightRoll": 10,
+  "heightRoll": 4,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369079.5,
-    "y": -449272.25,
-    "z": -81825.5,
-    "yaw": -89.00343009324912
+    "x": 365637,
+    "y": -451236.25,
+    "z": -82100.25,
+    "yaw": 98.80973759031153
   }
 }
