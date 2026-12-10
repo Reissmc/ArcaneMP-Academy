@@ -8,8 +8,31 @@ let icons = [], iconsAt = 0;
 const parse = (v) => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch (_) { return null; } };
 function notify(text) { try { Events.sendChat("[Floo] " + text); } catch (_) {} }
 
-try { view = Web.createView(FLOO_URL, { visible: false, focus: false, zIndex: 6100 }); }
-catch (error) { console.log("[academy-floo] Could not create view: " + error); }
+// FLOO_CURSOR_V1: after a trip the loading screen could leave the window holding the mouse, so the cursor stayed on screen.
+// Now the window is thrown away after every trip (a fresh one is made for the next) and the mouse is handed back a few times.
+function makeView() {
+    try { view = Web.createView(FLOO_URL, { visible: false, focus: false, zIndex: 6100 }); }
+    catch (error) { view = null; console.log("[academy-floo] Could not create view: " + error); return; }
+    const v = view;
+    Web.on(v, "floo:close", () => closeFloo());
+    Web.on(v, "floo:travel", (raw) => {
+        const d = parse(raw) || {};
+        if (!d.to) return;
+        try { Events.emitServer("academy:floo:travel", { from: here, to: String(d.to) }); } catch (_) {}
+    });
+}
+function releaseMouse() {
+    if (open) return;
+    try { if (view) { Web.focusView(view, false); Web.hideView(view); } } catch (_) {}
+}
+function afterTrip() {
+    closeFloo();
+    const old = view; view = null;
+    try { if (old) { Web.focusView(old, false); Web.destroyView(old); } } catch (_) {}
+    makeView();
+    for (const t of [500, 1500, 3000, 6000, 10000]) setTimeout(releaseMouse, t);
+}
+makeView();
 
 function flames() {
     const now = Date.now();
@@ -60,20 +83,12 @@ Key.bind("f", () => {
     if (flame) openFloo(flame);
 });
 
-if (view) {
-    Web.on(view, "floo:close", () => closeFloo());
-    Web.on(view, "floo:travel", (raw) => {
-        const d = parse(raw) || {};
-        if (!d.to) return;
-        try { Events.emitServer("academy:floo:travel", { from: here, to: String(d.to) }); } catch (_) {}
-    });
-    Events.on("academy:floo:list", (raw) => { if (open) Web.emit(view, "floo:list", parse(raw)); });
-    Events.on("academy:floo:result", (raw) => {
-        const d = parse(raw) || {};
-        if (d.ok) setTimeout(closeFloo, 900);
-        else { if (open) Web.emit(view, "floo:error", d); notify(d.message || "The Floo Network couldn't take you there."); }
-    });
-}
+Events.on("academy:floo:list", (raw) => { if (open && view) Web.emit(view, "floo:list", parse(raw)); });
+Events.on("academy:floo:result", (raw) => {
+    const d = parse(raw) || {};
+    if (d.ok) setTimeout(afterTrip, 900);
+    else { if (open && view) Web.emit(view, "floo:error", d); notify(d.message || "The Floo Network couldn't take you there."); }
+});
 
 setInterval(() => {
     if (open) return;
