@@ -1,6 +1,41 @@
 {
  "exams": [
   {
+   "id": "mxhxfw9yt3t9",
+   "by": "mortica_",
+   "byName": "Evangeline West",
+   "created": "2026-12-10T19:05:21.190Z",
+   "open": false,
+   "course": "History of Magic",
+   "title": "History of Magic 101- Magical Beginnings",
+   "year": 1,
+   "questions": [
+    {
+     "q": "Where was it, that magic was believed to have originated?",
+     "type": "mc",
+     "options": [
+      "South America",
+      "Australia",
+      "Africa"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Who was the first recorded Animagus",
+     "type": "mc",
+     "options": [
+      "Falco Aesalon",
+      "Morgana Le Fey",
+      "Grimbald Weft"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "What should one consider, when presented with multiple historical sources to analyse?"
+    }
+   ]
+  },
+  {
    "id": "mx0z6s81oa8a",
    "by": "flamingdelta",
    "byName": "Robert Thorsby",
