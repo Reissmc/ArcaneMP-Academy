@@ -259,12 +259,14 @@
   "FT_HW_ViaductCourtyard",
   "FT_HW_CentralTower",
   "FT_HW_PotionsClass",
-  "FT_HW_BellTowerCourtyard"
+  "FT_HW_BellTowerCourtyard",
+  "FT_HW_SlytherinCommonRoom"
  ],
  "swainswanson_0001": [
   "FT_HW_Boathouse",
   "FT_Hogsmeade_North",
-  "FT_HW_GreatHall"
+  "FT_HW_GreatHall",
+  "FT_HW_SlytherinCommonRoom"
  ],
  "mortica_#slot2": [
   "FT_HW_GreatHall"
