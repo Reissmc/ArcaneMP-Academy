@@ -107,9 +107,10 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_Hidden",
+        "GA_Back_099",
         "GA_Face_007",
-        "GA_Outfit_062"
+        "GA_Head_031",
+        "GA_Outfit_084"
       ],
       "gender": "female",
       "hood": false,
