@@ -252,7 +252,8 @@
   "FT_HW_TransfigurationCourtyard",
   "FT_HW_MagicalCreatures",
   "FT_HW_SouthExitHogwarts",
-  "FT_HW_GrandStaircase"
+  "FT_HW_GrandStaircase",
+  "FT_HW_QuadCourtyard"
  ],
  "swainswanson_0001": [
   "FT_HW_Boathouse",
@@ -269,7 +270,13 @@
  ],
  "neardarko": [
   "FT_HW_Boathouse",
-  "FT_HW_Grandstaircase"
+  "FT_HW_Grandstaircase",
+  "FT_HW_ClockTowerCourtyard",
+  "FT_HW_DadaClass",
+  "FT_HW_TransfigurationCourtyard",
+  "FT_HW_TransfigurationClass",
+  "FT_HW_Greenhouses",
+  "FT_HW_GreatHall"
  ],
  "reiss1892#slot2": [
   "FT_HW_GreatHall",

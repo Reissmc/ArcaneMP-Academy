@@ -2813,5 +2813,47 @@
         "traits": []
       }
     }
+  ],
+  "c0113tta": [
+    {
+      "itemId": "Back_122_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "cf0b8a40dd594fe89954778aa411a379",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_091_Rare",
+      "holder": "ActorBackpack",
+      "variation": "b7dd352be70642629b3c0319fc4f26e3",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    }
   ]
 }

@@ -977,8 +977,8 @@
       "faceGear": "GA_Face_004",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Back_122",
+        "GA_Outfit_091"
       ],
       "gender": "female",
       "hood": false,
@@ -1001,7 +1001,7 @@
         "skin": "SkinColorFemale003"
       },
       "pronoun": "wizard",
-      "scale": 1.2000000476837158,
+      "scale": 0.949999988079071,
       "version": 7,
       "voice": {
         "pitch": 0,
