@@ -110,6 +110,26 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-10T01:18:14.878Z"
+        },
+        {
+          "id": "lmxho4yei42ma",
+          "name": "DADA Class",
+          "x": 350286.25,
+          "y": -456185.75,
+          "z": -84194.5,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-10T14:44:54.186Z"
+        },
+        {
+          "id": "lmxho5jjz6gdd",
+          "name": "Magic Theory Class",
+          "x": 350420.5,
+          "y": -458044,
+          "z": -82795.5,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-10T14:45:21.599Z"
         }
       ],
       "updatedBy": "reissm_ssc",

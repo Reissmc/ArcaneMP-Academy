@@ -210,41 +210,15 @@ function formatTime(total) {
         String(total % 60).padStart(2, "0");
 }
 
-const weekdays = [   // SCHEDULE_V4_30MIN: every block 30 min, meal (food) times unchanged
-    [0,390,"Lights Out"],
-    [390,420,"Wake Up"],
-    [420,480,"Breakfast"],
-    [480,510,"Period 1"],
-    [510,540,"Period 2"],
-    [540,570,"Period 3"],
-    [570,600,"Period 4"],
-    [600,630,"Morning Break"],
-    [630,660,"Period 5"],
-    [660,690,"Period 6"],
-    [690,720,"Period 7"],
-    [720,750,"Period 8"],
-    [750,780,"Lunch"],
-    [780,810,"Free Period"],
-    [810,840,"Period 9"],
-    [840,870,"Period 10"],
-    [870,900,"Period 11"],
-    [900,930,"Period 12"],
-    [930,960,"Period 13"],
-    [960,990,"Period 14"],
-    [990,1020,"Clubs"],
-    [1020,1050,"Free Time"],
-    [1050,1080,"Study Hall"],
-    [1080,1140,"Dinner"],
-    [1140,1170,"Evening Activities 1"],
-    [1170,1200,"Evening Activities 2"],
-    [1200,1230,"Evening Activities 3"],
-    [1230,1260,"Evening Activities 4"],
-    [1260,1290,"Common Room 1"],
-    [1290,1320,"Common Room 2"],
-    [1320,1350,"Common Room 3"],
-    [1350,1380,"Common Room 4"],
-    [1380,1410,"Curfew"],
-    [1410,1440,"Lights Out"]
+const weekdays = [   // SCHEDULE_6X_V1: 8 periods of 3 in-game hours, each 30 real minutes
+    [0,180,"Lights Out"],
+    [180,360,"Lights Out"],
+    [360,540,"Breakfast"],
+    [540,720,"Morning Lessons"],
+    [720,900,"Lunch"],
+    [900,1080,"Afternoon Lessons"],
+    [1080,1260,"Dinner"],
+    [1260,1440,"Evening"]
 ];
 
 const weekends = weekdays;
@@ -281,10 +255,10 @@ function sendSchedule(player) {
         day: names[day],
         time: formatTime(now),
         period: active ? active.subject : (block ? block[2] : "Free Time"),
-        curfew: formatTime((routine.find(x => x[2] === "Curfew") || [1380])[0]),
+        curfew: formatTime((routine.find(x => x[2] === "Curfew") || [1320])[0]),   // SCHEDULE_6X_V1: curfew 22:00
         ends: periodEnd != null ? formatTime(periodEnd) : null,
         leftMin: periodEnd != null ? Math.max(0, periodEnd - now) : null,
-        speed: (() => { const m = now, b = (m >= 1410 || m < 390) ? 420 : ((routine.find(x => m >= x[0] && m < x[1]) || [0, 30])[1] - (routine.find(x => m >= x[0] && m < x[1]) || [0, 30])[0]); return b / 30; })(),   // FLEXCLOCK_V1: in-game min per real min
+        speed: 6,   // SCHEDULE_6X_V1: 6 in-game minutes per real minute
         current: active ? active.subject : (block ? block[2] : "Free Time"),
         detail: active ? active.professor + " · " + active.room :
             (block ? block[2] : "No scheduled activity"),

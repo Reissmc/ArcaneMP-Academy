@@ -262,8 +262,8 @@ function houseCupData() {
 }
 
 // ===== TIMETABLE_V1: the ESC timetable grid; staff book lessons into its squares =====
-const TT_ROWS = [[390,420,"Wake Up"],[420,480,"Breakfast"],[480,510,"Period 1"],[510,540,"Period 2"],[540,570,"Period 3"],[570,600,"Period 4"],[600,630,"Morning Break"],[630,660,"Period 5"],[660,690,"Period 6"],[690,720,"Period 7"],[720,750,"Period 8"],[750,780,"Lunch"],[780,810,"Free Period"],[810,840,"Period 9"],[840,870,"Period 10"],[870,900,"Period 11"],[900,930,"Period 12"],[930,960,"Period 13"],[960,990,"Period 14"],[990,1020,"Clubs"],[1020,1050,"Free Time"],[1050,1080,"Study Hall"],[1080,1140,"Dinner"],[1140,1170,"Evening Activities 1"],[1170,1200,"Evening Activities 2"],[1200,1230,"Evening Activities 3"],[1230,1260,"Evening Activities 4"],[1260,1290,"Common Room 1"],[1290,1320,"Common Room 2"],[1320,1350,"Common Room 3"],[1350,1380,"Common Room 4"],[1380,1410,"Curfew"],[1410,1440,"Lights Out"],[0,390,"Lights Out"]]; // TT_ROWS_V3_30MIN
-const TT_BOOKABLE = (r) => !!r && /^Period \d+$/.test(r[2]);  // only Periods 1-14 can hold a lesson
+const TT_ROWS = [[0,180,"Lights Out"],[180,360,"Lights Out"],[360,540,"Breakfast"],[540,720,"Morning Lessons"],[720,900,"Lunch"],[900,1080,"Afternoon Lessons"],[1080,1260,"Dinner"],[1260,1440,"Evening"]]; // SCHEDULE_6X_V1
+const TT_BOOKABLE = (r) => !!r && /^(Morning|Afternoon) Lessons$/.test(r[2]);  // SCHEDULE_6X_V1
 const ttHm30 = (m) => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 function ttIsStaff(player) {
     const acc = account(player);
@@ -331,7 +331,7 @@ Events.onClient("academy:timetable:save", (p, raw) => {
     const d = ttParse(raw), row = TT_ROWS.find(r => r[0] === Number(d.start)), day = Number(d.day), subject = ttClean(d.subject, 60);
     if (!row || !(day >= 0 && day <= 6) || !subject) return;
     // DOUBLE_PERIOD_V1: single = 30 min, double = two back-to-back periods; never into meals, breaks, curfew or lights out
-    if (!TT_BOOKABLE(row)) { notify(p, row[2] + " can't be booked. Lessons go in Periods 1-14 only."); ttSend(p); return; }
+    if (!TT_BOOKABLE(row)) { notify(p, row[2] + " can't be booked. Lessons go in Morning or Afternoon Lessons."); ttSend(p); return; }
     const dbl = d.double === true || d.double === "true" || Number(d.periods) === 2;
     if (dbl) {
         const nx = TT_ROWS.find(r => r[0] === row[1]);
@@ -342,7 +342,7 @@ Events.onClient("academy:timetable:save", (p, raw) => {
     const cls = ttClassFor(p, d.classId, subject);
     if (d.classId && !cls) { notify(p, "That curriculum class is not available for this subject."); return; }
     list.push({ id: "tt" + Date.now().toString(36), subject, ...(cls ? { title: cls.title, material: ttSnapshot(cls) } : {}), room: ttClean(d.room, 60), professor: p.nickname, description: ttClean(d.description || (cls ? cls.description : ""), 200),
-        startMinute: row[0], duration: dbl ? 60 : 30, days: [day], createdBy: p.nickname, createdAt: new Date().toISOString() });
+        startMinute: row[0], duration: (dbl ? 2 : 1) * (row[1] - row[0]), days: [day], createdBy: p.nickname, createdAt: new Date().toISOString() });
     writeJson(ttFile(), list);
     try { Events.emit("academy:lessons:changed"); } catch (_) {}
     console.log("[academy-menu] " + p.nickname + " booked " + subject + " on day " + day + " at " + row[0]);

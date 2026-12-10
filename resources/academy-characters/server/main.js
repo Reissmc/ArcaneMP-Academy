@@ -751,7 +751,7 @@ const HUNGER_DRAIN_PER_MIN = 1;
 const HUNGER_DRAIN_MS = 60000;
 const hungerOnline = new Map();
 // MEALS_V3: the same times as the timetable - Breakfast 07:00, Lunch 12:30, Dinner 18:00 (dessert for the last quarter hour)
-const MEAL_WEEKDAY = [[420, 480, "breakfast"], [750, 780, "lunch"], [1080, 1125, "dinner"], [1125, 1140, "dessert"]];
+const MEAL_WEEKDAY = [[360, 540, "breakfast"], [720, 900, "lunch"], [1080, 1215, "dinner"], [1215, 1260, "dessert"]];   // MEALS_6X_V1: food out for the whole meal period
 const MEAL_WEEKEND = MEAL_WEEKDAY;
 
 Events.on("playerConnect", (player) => { hungerOnline.set(player.id, player); });

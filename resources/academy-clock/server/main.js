@@ -1,88 +1,77 @@
-// academy-clock: keeps the world clock (and so the HUD schedule, curfew, meals and sky) on real time.
-//
-// MODE = "real"  -> follow real time in TIME_ZONE
-// MODE = number  -> in-game minutes per real second (1 = 24-minute days, 0.5 = 48-minute days, ...)
-const MODE = "flex";   // FLEXCLOCK_V1: every timetable block lasts 30 real minutes (the whole night, 23:30-06:30, is one block)
-const TIME_ZONE = "Europe/London";
+// academy-clock: the school clock. CLOCK6X_V1
+// The in-game clock runs 6x faster than real time: every timetable period is 3 in-game hours and lasts exactly 30 real minutes,
+// and a whole in-game day takes 4 real hours.
+// The clock is pinned to real time (an "anchor"), so it never drifts, every player sees the same time, and after a restart
+// or downtime it carries on exactly where the timetable says it should be.
+// Staff: /clock shows the time; /clock set 06:00 moves the clock (the timetable follows from there).
+"use strict";
+const fs = require("fs"), path = require("path");
+const RATE = 0.1;                          // in-game minutes per real second (6x real time)
+const FILE = path.join(__dirname, "..", "data", "clock.json");
+const RES = path.join(__dirname, "..", "..");
+const readJson = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (_) { return fb; } };
+const pad = (n) => String(n).padStart(2, "0");
 
-function realNow() {
-    const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-    }).formatToParts(new Date());
-    const get = (type) => Number((parts.find(p => p.type === type) || {}).value) || 0;
-    return { hour: get("hour") % 24, minute: get("minute"), second: get("second") };
+function addDays(base, n) {
+    const d = new Date(0); d.setUTCFullYear(Number(base.year) || 0, (Number(base.month) || 1) - 1, (Number(base.day) || 1) + n);
+    return { day: d.getUTCDate(), month: d.getUTCMonth() + 1, year: d.getUTCFullYear() };
+}
+let anchor = null;   // { ms, total (in-game minutes since base date 00:00), base: {day,month,year} }
+function saveAnchor() {
+    try { fs.mkdirSync(path.dirname(FILE), { recursive: true }); fs.writeFileSync(FILE + ".tmp", JSON.stringify({ anchor, savedAt: new Date().toISOString() })); fs.renameSync(FILE + ".tmp", FILE); }
+    catch (e) { console.error("[academy-clock] Could not save clock:", e.message); }
+}
+function target() {
+    const total = anchor.total + (Date.now() - anchor.ms) / 1000 * RATE;
+    const days = Math.floor(total / 1440), m = total - days * 1440;
+    return Object.assign({ minutes: m, hour: Math.floor(m / 60), minute: Math.floor(m % 60), second: Math.floor((m * 60) % 60) }, addDays(anchor.base, days));
+}
+function apply(force) {
+    const t = target();
+    const now = (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0) + (Number(World.second) || 0) / 60;
+    let drift = Math.abs(now - t.minutes); drift = Math.min(drift, 1440 - drift);
+    try { if (force || Number(World.day) !== t.day || Number(World.month) !== t.month) World.setDate(t.day, t.month, t.year); } catch (_) {}
+    if (force || drift > 0.5) { try { World.setTime(t.hour, t.minute, t.second); } catch (e) { console.error("[academy-clock] setTime:", e.message); } }
 }
 
-function syncToRealTime() {
-    const t = realNow();
-    World.setTime(t.hour, t.minute, t.second);
-}
-
-if (MODE === "real") {
-    // Run at real speed (1/60 in-game minute per second); if fractions aren't accepted, freeze and step instead.
-    const smooth = World.setTimeScale(1 / 60) !== false && Math.abs(Number(World.timeScale) - 1 / 60) < 0.001;
-    if (!smooth) World.setTimeScale(0);
-    syncToRealTime();
-    setInterval(syncToRealTime, smooth ? 60000 : 15000);
-    const t = realNow();
-    console.log("[academy-clock] World clock locked to " + TIME_ZONE + " time (" +
-        String(t.hour).padStart(2, "0") + ":" + String(t.minute).padStart(2, "0") + ", " + (smooth ? "smooth" : "stepped") + ").");
-} else if (MODE === "flex") {
-    // FLEXCLOCK_V1: block starts (in-game minutes) - keep in step with the timetable (academy-menu TT_ROWS / academy-management weekdays)
-    const STARTS = [390,420,480,510,540,570,600,630,660,690,720,750,780,810,840,870,900,930,960,990,1020,1050,1080,1140,1170,1200,1230,1260,1290,1320,1350,1380,1410];
-    const REAL_MIN = 30;
-    const blockAt = (m) => {
-        if (m >= 1410) return [1410, 1440 + 390];
-        if (m < 390) return [-30, 390];
-        let i = 0; while (i + 1 < STARTS.length && STARTS[i + 1] <= m) i++;
-        return [STARTS[i], STARTS[i + 1]];
-    };
-    let rate = null;
-    const tick = () => {
-        const m = (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0) + (Number(World.second) || 0) / 60;
-        const b = blockAt(m), r = (b[1] - b[0]) / (REAL_MIN * 60);   // in-game minutes per real second
-        if (rate === null || Math.abs(r - rate) > 1e-9) { rate = r; try { World.setTimeScale(r); } catch (e) { console.error("[academy-clock] setTimeScale:", e.message); } }
-    };
-    setTimeout(tick, 1500); setInterval(tick, 2000);
-    console.log("[academy-clock] Flexible clock: every period lasts " + REAL_MIN + " real minutes.");
-} else {
-    World.setTimeScale(Number(MODE));
-    console.log("[academy-clock] World time scale set to " + MODE + " in-game minutes per second.");
-}
-
-// ===== SAVE THE CLOCK ACROSS RESTARTS =====
-// The game always boots at 11:00 on 12 June, so we save the time and date every 10s and put them back on start.
-if (MODE !== "real") {
-    const fs = require("fs");
-    const path = require("path");
-    const CLOCK_FILE = typeof __dirname === "string"
-        ? path.join(__dirname, "..", "data", "clock.json")
-        : "/opt/arcanemp/ArcaneMP-1.15.1/server-linux/resources/academy-clock/data/clock.json";
-
-    try {
-        const saved = JSON.parse(fs.readFileSync(CLOCK_FILE, "utf8"));
-        if (saved && Number.isFinite(saved.hour)) {
-            if (Number.isFinite(saved.day) && Number.isFinite(saved.month)) World.setDate(saved.day, saved.month, Number(saved.year) || 0);
-            World.setTime(saved.hour, saved.minute || 0, saved.second || 0);
-            console.log("[academy-clock] Restored clock to " + String(saved.hour).padStart(2, "0") + ":" +
-                String(saved.minute || 0).padStart(2, "0") + " on " + saved.day + "/" + saved.month + "/" + saved.year + ".");
-        }
-    } catch (error) {
-        if (error.code !== "ENOENT") console.error("[academy-clock] Could not read saved clock:", error.message);
+// start up: use the saved anchor, or turn the old saved time into one
+(function start() {
+    const saved = readJson(FILE, null);
+    if (saved && saved.anchor && Number.isFinite(saved.anchor.ms)) anchor = saved.anchor;
+    else {
+        const h = saved && Number.isFinite(saved.hour) ? saved.hour : (Number(World.hour) || 6);
+        const mi = saved && Number.isFinite(saved.minute) ? saved.minute : (Number(World.minute) || 0);
+        const base = saved && Number.isFinite(saved.day) ? { day: saved.day, month: saved.month, year: Number(saved.year) || 0 } : { day: Number(World.day) || 1, month: Number(World.month) || 9, year: Number(World.year) || 0 };
+        anchor = { ms: Date.now(), total: h * 60 + mi, base };
+        saveAnchor();
     }
+    try { World.setTimeScale(RATE); } catch (e) { console.error("[academy-clock] setTimeScale:", e.message); }
+    apply(true);
+    const t = target();
+    console.log("[academy-clock] 6x school clock: " + pad(t.hour) + ":" + pad(t.minute) + " on " + t.day + "/" + t.month + " (every period lasts 30 real minutes).");
+})();
+setInterval(() => { try { if (Math.abs(Number(World.timeScale) - RATE) > 1e-6) World.setTimeScale(RATE); } catch (_) {} apply(false); }, 15000);
 
-    setInterval(() => {
-        try {
-            const data = {
-                hour: Number(World.hour), minute: Number(World.minute), second: Number(World.second),
-                day: Number(World.day), month: Number(World.month), year: Number(World.year), savedAt: new Date().toISOString(),
-            };
-            if (!Number.isFinite(data.hour)) return;
-            fs.mkdirSync(path.dirname(CLOCK_FILE), { recursive: true });
-            fs.writeFileSync(CLOCK_FILE + ".tmp", JSON.stringify(data));
-            fs.renameSync(CLOCK_FILE + ".tmp", CLOCK_FILE);
-        } catch (error) {
-            console.error("[academy-clock] Could not save clock:", error.message);
-        }
-    }, 10000);
+// staff command
+function isStaff(player) {
+    const k = String(player.nickname || "").trim().toLowerCase();
+    for (const f of [path.join(RES, "academy-ui", "data", "permissions.json"), path.join(RES, "academy-management", "data", "permissions.json")]) if ((readJson(f, {}) || {})[k] === "admin") return true;
+    const e = (readJson(path.join(RES, "academy-ui", "data", "roles.json"), {}) || {})[k];
+    return !!(e && Array.isArray(e.roles) && e.roles.some(r => /^(Admin|Gamemaster|Headmaster|Deputy Headmaster)$/i.test(r)));
 }
+Events.on("chatCommand", (player, message, command) => {
+    if (String(command || "").toLowerCase() !== "clock") return;
+    const say = (t) => { try { player.sendChat("[Clock] " + t); } catch (_) {} };
+    const a = String(message || "").trim().split(/\s+/).slice(1);
+    const t = target();
+    if (String(a[0] || "").toLowerCase() === "set") {
+        if (!isStaff(player)) return say("Only staff can move the clock.");
+        const m = /^(\d{1,2}):(\d{2})$/.exec(a[1] || "");
+        if (!m || +m[1] > 23 || +m[2] > 59) return say("Use /clock set 06:00");
+        anchor = { ms: Date.now(), total: +m[1] * 60 + +m[2], base: { day: t.day, month: t.month, year: t.year } };
+        saveAnchor(); apply(true);
+        console.log("[academy-clock] " + player.nickname + " set the clock to " + a[1]);
+        return say("Clock set to " + a[1] + ". Every period lasts 30 real minutes from here.");
+    }
+    say("It's " + pad(t.hour) + ":" + pad(t.minute) + " on " + t.day + "/" + t.month + ". The clock runs 6x real time: each period lasts 30 real minutes.");
+});
