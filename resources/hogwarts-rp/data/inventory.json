@@ -2878,6 +2878,46 @@
   ],
   "_tempeststorm": [
     {
+      "itemId": "Back_003_Basic",
+      "holder": "ActorBackpack",
+      "variation": "652eeb10a1ab4396ab3d1f2b75624a64",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Back_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "8503e530c0ab4f79ad56044f644d89ff",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
       "itemId": "Outfit_036_Common",
       "holder": "ActorBackpack",
       "variation": "73fdcb53c1c7488ab59801028888bce0",
@@ -2886,6 +2926,26 @@
       "unique": true,
       "identified": true,
       "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_Hidden",
+      "holder": "ActorBackpack",
+      "variation": "53c34df3311745d3b3f9168bea5c0446",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
       "hoodUp": false,
       "appearanceOverride": "",
       "stats": {
