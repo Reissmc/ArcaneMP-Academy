@@ -886,7 +886,7 @@
       "format": "arcanemp-look",
       "gear": [
         "GA_Back_014",
-        "GA_Outfit_002"
+        "GA_Outfit_036"
       ],
       "gender": "male",
       "hood": false,
@@ -914,8 +914,7 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T027_M02_H001_M02"
+      }
     },
     "createdAt": "2026-12-10T00:19:09.809Z",
     "migratedFrom": "academy-characters"

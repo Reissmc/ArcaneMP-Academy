@@ -49,16 +49,16 @@
     "assignedAt": "2026-12-10T01:39:29.955Z",
     "completedAt": "2026-12-10T01:52:09.144Z"
   },
-  "hunger": 52,
+  "hunger": 51,
   "createdAt": "2026-12-10T01:39:29.955Z",
   "occupation": "Student",
   "backstory": "My parents were very respected Potions masters in Canada, but after an accident the both were blown up and lost there minds, so i was sent to the UK for school and to live with my uncle Garrick",
   "heightRoll": 5,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 368152.75,
-    "y": -452113.5,
+    "x": 368798.5,
+    "y": -451344.25,
     "z": -81909.75,
-    "yaw": -116.20478140622996
+    "yaw": 80.14824009848932
   }
 }

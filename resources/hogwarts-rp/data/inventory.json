@@ -2855,5 +2855,27 @@
         "traits": []
       }
     }
+  ],
+  "_tempeststorm": [
+    {
+      "itemId": "Outfit_036_Common",
+      "holder": "ActorBackpack",
+      "variation": "73fdcb53c1c7488ab59801028888bce0",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    }
   ]
 }
