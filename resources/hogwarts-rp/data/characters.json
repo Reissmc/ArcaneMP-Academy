@@ -884,7 +884,7 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_Hidden",
+        "GA_Back_003",
         "GA_Outfit_036"
       ],
       "gender": "male",

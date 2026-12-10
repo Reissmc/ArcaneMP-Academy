@@ -1,6 +1,6 @@
 {
  "reiss1892": {
-  "xp": 1585
+  "xp": 1610
  },
  "startedcoast": {
   "xp": 165
@@ -69,7 +69,7 @@
   "xp": 255
  },
  "_tempeststorm": {
-  "xp": 435
+  "xp": 455
  },
  "swainswanson_0001": {
   "xp": 140
@@ -85,5 +85,8 @@
  },
  "reiss1892#slot2": {
   "xp": 1160
+ },
+ "denzarie": {
+  "xp": 5
  }
 }
