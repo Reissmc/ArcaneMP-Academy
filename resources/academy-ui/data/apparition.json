@@ -100,6 +100,16 @@
           "vw": 0,
           "map": "Overland",
           "savedAt": "2026-12-07T10:56:12.306Z"
+        },
+        {
+          "id": "lmxgvbl9a1x93",
+          "name": "COMC Class",
+          "x": 339318.5,
+          "y": -455622.5,
+          "z": -85375.75,
+          "vw": 0,
+          "map": "Overland",
+          "savedAt": "2026-12-10T01:18:14.878Z"
         }
       ],
       "updatedBy": "reissm_ssc",
