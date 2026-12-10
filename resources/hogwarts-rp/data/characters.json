@@ -914,7 +914,8 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      }
+      },
+      "wandStyle": "T027_M02_H001_M02"
     },
     "createdAt": "2026-12-10T00:19:09.809Z",
     "migratedFrom": "academy-characters"
