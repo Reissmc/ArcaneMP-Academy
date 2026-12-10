@@ -109,7 +109,6 @@
       "gear": [
         "GA_Back_Hidden",
         "GA_Face_007",
-        "GA_Hand_Hidden",
         "GA_Outfit_062"
       ],
       "gender": "female",
@@ -133,6 +132,7 @@
         "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
+      "scale": 1.0800000429153442,
       "version": 7,
       "voice": {
         "pitch": 0,
