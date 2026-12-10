@@ -232,18 +232,6 @@
   "FT_HW_GreatHall",
   "FT_HW_ViaductCourtyard"
  ],
- "reiss1892#slot2": [
-  "FT_HW_GreatHall",
-  "FT_HW_QuadCourtyard",
-  "FT_HW_FlyingClass",
-  "FT_HW_HospitalWing",
-  "FT_HW_Library",
-  "FT_HW_GryffindorCommonRoom",
-  "FT_Hogsmeade_North",
-  "FT_HW_PotionsClass",
-  "FT_HW_RoomOfRequirement",
-  "FT_Hogsmeade_South"
- ],
  "talktome2352#slot2": [
   "FT_Hogsmeade_North",
   "FT_HW_GreatHall",
@@ -274,5 +262,17 @@
  ],
  "mortica_#slot2": [
   "FT_HW_GreatHall"
+ ],
+ "reiss1892#slot2": [
+  "FT_HW_GreatHall",
+  "FT_HW_QuadCourtyard",
+  "FT_HW_FlyingClass",
+  "FT_HW_HospitalWing",
+  "FT_HW_Library",
+  "FT_HW_GryffindorCommonRoom",
+  "FT_Hogsmeade_North",
+  "FT_HW_PotionsClass",
+  "FT_HW_RoomOfRequirement",
+  "FT_Hogsmeade_South"
  ]
 }

@@ -10,7 +10,7 @@
       "facialHair": "M_Facial_zBase_FullBeard",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_132",
+        "GA_Back_096",
         "GA_Hand_007",
         "GA_Outfit_072"
       ],
@@ -35,7 +35,6 @@
         "skin": "SkinColorMale022"
       },
       "pronoun": "wizard",
-      "scale": 1.159999966621399,
       "version": 7,
       "voice": {
         "pitch": 0,

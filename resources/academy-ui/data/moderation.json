@@ -770,7 +770,7 @@
       ],
       "steamId": "76561198275194507",
       "discord": "neardarko",
-      "last": "2026-12-10T00:48:15.009Z"
+      "last": "2026-12-10T01:33:58.183Z"
     },
     "swainswanson_0001": {
       "hwids": [
@@ -787,6 +787,13 @@
       "steamId": "76561198094494521",
       "discord": "c0113tta",
       "last": "2026-12-10T01:23:09.564Z"
+    },
+    "astroadept": {
+      "hwids": [
+        "106750830"
+      ],
+      "discord": "astroadept",
+      "last": "2026-12-10T01:36:47.664Z"
     }
   },
   "log": [
