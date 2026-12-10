@@ -133,7 +133,8 @@
   "FT_HW_Grandstaircase",
   "FT_HW_GrandStaircase",
   "FT_HW_ViaductCourtyard",
-  "FT_HW_HospitalWing"
+  "FT_HW_HospitalWing",
+  "FT_HW_ClockTowerCourtyard"
  ],
  "startedcoast#slot2": [
   "FT_HW_Boathouse",
@@ -251,5 +252,11 @@
   "FT_HW_QuadCourtyard",
   "FT_HW_BellTowerCourtyard",
   "FT_HW_GrandStaircaseTower"
+ ],
+ "_tempeststorm": [
+  "FT_HW_Boathouse"
+ ],
+ "swainswanson_0001": [
+  "FT_HW_Boathouse"
  ]
 }
