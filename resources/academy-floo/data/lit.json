@@ -28,7 +28,9 @@
   "FT_HW_TrophyRoom",
   "FT_HW_ViaductCourtyard",
   "FT_Hogsmeade_North",
-  "FT_Hogsmeade_West"
+  "FT_Hogsmeade_West",
+  "FT_Hogsmeade_South",
+  "FT_HW_TransfigurationCourtyard"
  ],
  "startedcoast": [
   "FT_HW_GreatHall",
@@ -256,7 +258,10 @@
   "FT_HW_QuadCourtyard",
   "FT_HW_NorthExitHogwarts",
   "FT_OL_Forbidden_Forest_Entrance_HN_AV",
-  "FT_Hogsmeade_North"
+  "FT_Hogsmeade_North",
+  "FT_HW_Library",
+  "FT_HW_Greenhouses",
+  "FT_HW_TransfigurationClass"
  ],
  "swainswanson_0001": [
   "FT_HW_Boathouse",
@@ -269,7 +274,12 @@
  ],
  "c0113tta": [
   "FT_HW_Boathouse",
-  "FT_HW_GreatHall"
+  "FT_HW_GreatHall",
+  "FT_HW_Grandstaircase",
+  "FT_HW_ViaductCourtyard",
+  "FT_HW_CentralTower",
+  "FT_HW_Greenhouses",
+  "FT_HW_BellTowerCourtyard"
  ],
  "neardarko": [
   "FT_HW_Boathouse",
