@@ -49,16 +49,16 @@
     "assignedAt": "2026-12-09T20:16:41.389Z",
     "completedAt": "2026-12-09T20:28:30.219Z"
   },
-  "hunger": 72,
+  "hunger": 67,
   "createdAt": "2026-12-09T20:16:41.389Z",
   "occupation": "Student",
   "backstory": "",
   "heightRoll": 4,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 356491,
-    "y": -450574,
-    "z": -82951.75,
-    "yaw": -66.71136603867416
+    "x": 369641.75,
+    "y": -449832.25,
+    "z": -81914.25,
+    "yaw": -21.292047520456936
   }
 }
