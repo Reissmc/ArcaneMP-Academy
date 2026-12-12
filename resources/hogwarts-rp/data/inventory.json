@@ -2280,7 +2280,48 @@
   ],
   "ale_c99": [],
   "theyswipe": [],
-  ".maleficarum": [],
+  ".maleficarum": [
+    {
+      "itemId": "Back_001_Basic",
+      "holder": "ActorBackpack",
+      "variation": "e31c3aa4027642fdaa7fde651260bec4",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_001_Common",
+      "holder": "ActorBackpack",
+      "variation": "86b0a628047748e79f1aab12bf1a239b",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    }
+  ],
   "reissm_ssc": [
     {
       "itemId": "Back_096_Rare",
