@@ -618,7 +618,7 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_014",
+        "GA_Back_001",
         "GA_Outfit_002"
       ],
       "gender": "female",

@@ -49,16 +49,16 @@
     "formerStudent": true,
     "completedAt": "2026-12-12T18:46:53.749Z"
   },
-  "hunger": 63,
+  "hunger": 58,
   "createdAt": "2026-12-12T18:46:53.745Z",
   "occupation": "Professor",
   "backstory": "A Divination Professor looking for a new place to call home. Hogwarts has taken her on as a new professor, her journey begins.",
   "heightRoll": 8,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369489.75,
-    "y": -450271,
+    "x": 369709,
+    "y": -449850.75,
     "z": -81899.25,
-    "yaw": 25.320293309897234
+    "yaw": -109.92758484198895
   }
 }
