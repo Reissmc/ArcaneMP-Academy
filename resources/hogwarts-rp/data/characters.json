@@ -154,29 +154,29 @@
     "hunger": 0,
     "look": {
       "faceGear": "GA_Face_006",
-      "facialHair": "M_Facial_zBase_WizardSquare",
-      "facialHairColor": "#3b2a1e",
+      "facialHair": "M_Facial_PhineasBlack",
+      "facialHairColor": "#1c1410",
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_096",
+        "GA_Back_001",
         "GA_Face_009",
         "GA_Head_Hidden",
         "GA_Neck_Hidden",
-        "GA_Outfit_081"
+        "GA_Outfit_014"
       ],
       "gender": "male",
       "hood": false,
       "house": "Slytherin",
       "name": {
-        "first": "AT",
-        "last": "AT"
+        "first": "Micheal",
+        "last": "Row"
       },
       "presets": {
         "browColour": "EyebrowColorMale020",
         "browShape": "EyebrowMale004",
         "eyeColour": "EyeColorMale023",
         "faceShape": "FaceMale006",
-        "hairColour": "HairColorMale014",
+        "hairColour": "HairColorMale001",
         "hairStyle": "ZayneM",
         "marking0": "MarkingMale000c",
         "marking1": "MarkingMale001f",
@@ -185,7 +185,6 @@
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 1.0399999618530273,
       "version": 7,
       "voice": {
         "pitch": 0,

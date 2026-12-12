@@ -1,29 +1,32 @@
 {
-  "first": "AT",
-  "last": "AT",
-  "age": 11,
+  "first": "Micheal",
+  "last": "Row",
+  "age": 12,
   "look": {
     "faceGear": "GA_Face_006",
-    "facialHair": "M_Facial_zBase_WizardSquare",
-    "facialHairColor": "#3b2a1e",
+    "facialHair": "M_Facial_PhineasBlack",
+    "facialHairColor": "#1c1410",
     "format": "arcanemp-look",
     "gear": [
-      "GA_Back_014",
-      "GA_Outfit_002"
+      "GA_Back_096",
+      "GA_Face_009",
+      "GA_Head_Hidden",
+      "GA_Neck_Hidden",
+      "GA_Outfit_081"
     ],
     "gender": "male",
     "hood": false,
     "house": "Slytherin",
     "name": {
-      "first": "AT",
-      "last": "AT"
+      "first": "Micheal",
+      "last": "Row"
     },
     "presets": {
       "browColour": "EyebrowColorMale020",
       "browShape": "EyebrowMale004",
       "eyeColour": "EyeColorMale023",
       "faceShape": "FaceMale006",
-      "hairColour": "HairColorMale014",
+      "hairColour": "HairColorMale001",
       "hairStyle": "ZayneM",
       "marking0": "MarkingMale000c",
       "marking1": "MarkingMale001f",
@@ -54,12 +57,12 @@
   "createdAt": "2026-12-06T21:51:03.018Z",
   "occupation": "Student",
   "backstory": "",
-  "heightRoll": 6,
+  "heightRoll": 1,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 370433.75,
-    "y": -449869.75,
-    "z": -81904.75,
-    "yaw": -13.370131158793102
+    "x": 368369.5,
+    "y": -453881.25,
+    "z": -81908.25,
+    "yaw": 153.69988349658033
   }
 }
