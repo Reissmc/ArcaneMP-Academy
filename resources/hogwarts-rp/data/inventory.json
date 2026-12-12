@@ -2992,7 +2992,48 @@
       "stats": null
     }
   ],
-  "c0113tta": [],
+  "c0113tta": [
+    {
+      "itemId": "Back_101_Legendary",
+      "holder": "CostumeStorage",
+      "variation": "8eba3e05d27040228dc635adc353e640",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    },
+    {
+      "itemId": "Outfit_078_Rare",
+      "holder": "ActorBackpack",
+      "variation": "b11f0e287da8414ab4f9a671bc517bcc",
+      "count": 1,
+      "kind": "gear",
+      "unique": true,
+      "identified": true,
+      "equipped": true,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": {
+        "level": 1,
+        "offense": 0,
+        "defense": 0,
+        "cooldown": 0,
+        "upgrades": 0,
+        "traits": []
+      }
+    }
+  ],
   "_tempeststorm": [
     {
       "itemId": "Back_003_Basic",

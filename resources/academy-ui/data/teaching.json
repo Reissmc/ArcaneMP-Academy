@@ -226,10 +226,8 @@
       "Spell_Transformation",
       "Spell_Oppugno",
       "Spell_ArrestoMomentum",
-      "Spell_AvadaKedavra",
       "Spell_Expulso",
       "Spell_Confringo",
-      "Spell_Crucio",
       "Spell_Conjuration",
       "Spell_Depulso",
       "Spell_Descendo",
@@ -240,7 +238,6 @@
       "Spell_FiendFyre",
       "Spell_Flipendo",
       "Spell_Glacius",
-      "Spell_Imperius",
       "Spell_Incendio",
       "Spell_Levioso",
       "Spell_Lumos",
@@ -320,6 +317,27 @@
     ]
   },
   "history": [
+    {
+      "student": "startedcoast",
+      "spell": "Spell_Imperius",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-12T19:11:34.443Z"
+    },
+    {
+      "student": "startedcoast",
+      "spell": "Spell_Crucio",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-12T19:11:34.443Z"
+    },
+    {
+      "student": "startedcoast",
+      "spell": "Spell_AvadaKedavra",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu (revoked)",
+      "time": "2026-12-12T19:11:34.443Z"
+    },
     {
       "student": "c0113tta",
       "spell": "Spell_Wingardium",
@@ -1695,27 +1713,6 @@
     {
       "student": "reissm_ssc",
       "spell": "Spell_Confringo",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_Expulso",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_AvadaKedavra",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_ArrestoMomentum",
       "teacher": "reissm_ssc",
       "lesson": "Admin Menu (revoked)",
       "time": "2026-12-07T10:29:38.502Z"
