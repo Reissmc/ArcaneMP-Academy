@@ -844,6 +844,16 @@
   ],
   "history": [
    {
+    "at": 1797107227262,
+    "text": "Stage complete: Completion",
+    "by": "Aurellian Vance"
+   },
+   {
+    "at": 1797107227262,
+    "text": "Staff set the animal to Falcon",
+    "by": "Aurellian Vance"
+   },
+   {
     "at": 1796589923613,
     "text": "Stage complete: Completion",
     "by": "Aurellian Vance"
@@ -980,13 +990,13 @@
    }
   ],
   "animal": {
-   "name": "Stag",
-   "at": 1796589923613,
+   "name": "Falcon",
+   "at": 1797107227262,
    "how": "staff"
   },
   "quiz": null,
   "completed": true,
-  "last": 1796589923613
+  "last": 1797107227262
  },
  "reissm_ssc": {
   "name": "reiss1892",
