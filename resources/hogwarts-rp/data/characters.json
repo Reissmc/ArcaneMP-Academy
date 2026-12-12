@@ -623,7 +623,7 @@
       ],
       "gender": "female",
       "hood": false,
-      "house": "Ravenclaw",
+      "house": "Unaffiliated",
       "name": {
         "first": "Yuna",
         "last": "Kim"
@@ -641,7 +641,6 @@
         "skin": "SkinColorFemale004"
       },
       "pronoun": "wizard",
-      "scale": 1.0399999618530273,
       "version": 7,
       "voice": {
         "pitch": 0,
