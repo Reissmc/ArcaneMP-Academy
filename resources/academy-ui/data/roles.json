@@ -122,10 +122,11 @@
     "roles": [
       "Admin",
       "Divination Professor",
+      "Head of Ravenclaw",
       "Graduate"
     ],
     "legacy": "admin",
     "updatedBy": "talktome2352",
-    "updatedAt": "2026-12-12T18:47:33.981Z"
+    "updatedAt": "2026-12-12T19:06:12.210Z"
   }
 }

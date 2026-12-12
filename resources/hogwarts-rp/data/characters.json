@@ -107,7 +107,7 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_Hidden",
+        "GA_Back_099",
         "GA_Face_007",
         "GA_Head_Hidden",
         "GA_Neck_Hidden",
@@ -159,7 +159,7 @@
       "gear": [
         "GA_Back_096",
         "GA_Face_009",
-        "GA_Head_009",
+        "GA_Head_Hidden",
         "GA_Neck_Hidden",
         "GA_Outfit_081"
       ],
