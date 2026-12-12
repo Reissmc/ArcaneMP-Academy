@@ -782,6 +782,21 @@ function mealWeekday() {
     return new Date(Date.UTC(year, month - 1, day)).getUTCDay();
 }
 
+// FEAST_V1: staff feast/food override, written by academy-menu (/feast, /food)
+const FEASTV1_FILE = "/opt/arcanemp/ArcaneMP-1.15.1/server-linux/resources/academy-menu/feast-state.json";
+const FEASTV1_MEALS = ["breakfast", "lunch", "dinner", "dessert", "prep", "none"];
+let feastV1Fs = null;
+import("fs").then(m => { feastV1Fs = m.default || m; }).catch(e => console.error("[academy-characters] FEAST FS ERROR:", e));
+function feastOverrideMeal() {
+    if (!feastV1Fs) return null;
+    try {
+        if (!feastV1Fs.existsSync(FEASTV1_FILE)) return null;
+        const st = JSON.parse(feastV1Fs.readFileSync(FEASTV1_FILE, "utf8"));
+        if (!st || !(Date.now() < Number(st.until)) || !FEASTV1_MEALS.includes(st.meal)) return null;
+        return st.meal;
+    } catch (_) { return null; }
+}
+
 function scheduledMeal() {
     const now = (Number(World.hour) || 0) * 60 + (Number(World.minute) || 0);
     const d = mealWeekday();
@@ -793,7 +808,7 @@ function scheduledMeal() {
 
 setInterval(() => {
     try {
-        const want = scheduledMeal();
+        const want = feastOverrideMeal() || scheduledMeal();   // FEAST_V1
         if (World.meal !== want) {
             World.setMeal(want);
             console.log("[academy-characters] Great Hall tables: " + want);

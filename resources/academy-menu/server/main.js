@@ -365,3 +365,93 @@ Events.onClient("academy:timetable:remove", (p, raw) => {
     console.log("[academy-menu] " + p.nickname + " removed " + d.subject + " on day " + day + " at " + row[0]);
     ttAll();
 });
+
+// ===== FEAST_V1: Start-of-Term Feast stages + staff food control =====
+// /feast start | next | back | stage <n> | status | end
+// /food <breakfast|lunch|dinner|dessert> [minutes] | /food clear [minutes] | /food auto
+const FEAST_FILE = "/opt/arcanemp/ArcaneMP-1.15.1/server-linux/resources/academy-menu/feast-state.json";
+const FEAST_STAGES = [
+    { name: "Arrival", meal: "prep", say: "The Start-of-Term Feast is about to begin! First years, wait in the Entrance Hall. Everyone else, make your way to the Great Hall." },
+    { name: "Doors open", meal: "prep", say: "The Great Hall doors are open. Please take your seats at your house tables." },
+    { name: "Sorting Ceremony", meal: "prep", say: "Silence, please! The Sorting Ceremony will now begin." },
+    { name: "Headmaster's welcome", meal: "prep", say: "Welcome, welcome to a new year at Hogwarts! Before we begin our banquet, a few start-of-term notices..." },
+    { name: "Feast", meal: "dinner", say: "Let the feast begin!" },
+    { name: "Dessert", meal: "dessert", say: "The plates clear themselves... and the puddings appear!" },
+    { name: "To the common rooms", meal: "none", say: "The feast is over. Prefects, please lead your houses to their common rooms." },
+];
+const FEAST_HOLD_MS = 4 * 60 * 60 * 1000;   // a running feast holds the tables for up to 4 hours
+const FEAST_END_MS = 5 * 60 * 1000;         // the last stage hands back to the timetable after 5 minutes
+const FOOD_MEALS = ["breakfast", "lunch", "dinner", "dessert"];
+let feastState = null;
+try { feastState = JSON.parse(fs.readFileSync(FEAST_FILE, "utf8")); } catch (_) { feastState = null; }
+function feastSave(state) {
+    feastState = state;
+    try {
+        if (state) fs.writeFileSync(FEAST_FILE, JSON.stringify(state));
+        else if (fs.existsSync(FEAST_FILE)) fs.unlinkSync(FEAST_FILE);
+    } catch (e) { console.error("[academy-menu] FEAST SAVE ERROR:", e); }
+}
+function feastActive() { return feastState && Date.now() < Number(feastState.until) ? feastState : null; }
+function feastAnnounce(text) { try { Chat.sendToAll(text, { author: "Hogwarts", color: 0xead49bff }); } catch (_) {} }
+function feastGo(player, stage) {
+    const st = FEAST_STAGES[stage];
+    const last = stage === FEAST_STAGES.length - 1;
+    feastSave({ mode: "feast", stage, meal: st.meal, until: Date.now() + (last ? FEAST_END_MS : FEAST_HOLD_MS), by: player.nickname });
+    feastAnnounce(st.say);
+    notify(player, "Feast stage " + (stage + 1) + "/" + FEAST_STAGES.length + ": " + st.name + " (tables: " + st.meal + ")." +
+        (last ? " The timetable takes over again in 5 minutes." : " Type /feast next to continue."));
+    console.log("[academy-menu] Feast stage " + (stage + 1) + " (" + st.name + ") by " + player.nickname);
+}
+Events.on("chatCommand", (player, message, command, args) => {
+    const cmd = String(command).toLowerCase();
+    if (cmd !== "feast" && cmd !== "food") return;
+    if (!staffAccounts().has(account(player))) return notify(player, "Only staff can run the feast or serve food.");
+    const sub = String((args && args[0]) || "").toLowerCase();
+    const active = feastActive();
+
+    if (cmd === "food") {
+        if (sub === "auto" || sub === "schedule") {
+            feastSave(null);
+            notify(player, "Great Hall tables are back on the timetable.");
+            return console.log("[academy-menu] Food back to schedule by " + player.nickname);
+        }
+        const meal = sub === "clear" ? "none" : sub;
+        if (!FOOD_MEALS.includes(meal) && meal !== "none")
+            return notify(player, "Usage: /food <breakfast|lunch|dinner|dessert> [minutes]  |  /food clear [minutes]  |  /food auto");
+        const mins = Math.min(240, Math.max(1, Number(args[1]) || 30));
+        if (active && active.mode === "feast") { active.meal = meal; feastSave(active); notify(player, "Tables set to " + meal + " for this feast stage."); }
+        else { feastSave({ mode: "food", meal, until: Date.now() + mins * 60000, by: player.nickname }); notify(player, "Tables set to " + meal + " for " + mins + " min, then back to the timetable."); }
+        return console.log("[academy-menu] Food set to " + meal + " by " + player.nickname);
+    }
+
+    const feasting = active && active.mode === "feast";
+    if (sub === "start") return feastGo(player, 0);
+    if (sub === "next") {
+        if (!feasting) return notify(player, "No feast is running. Type /feast start");
+        if (active.stage >= FEAST_STAGES.length - 1) return notify(player, "This is the last stage. Type /feast end to finish now.");
+        return feastGo(player, active.stage + 1);
+    }
+    if (sub === "back") {
+        if (!feasting) return notify(player, "No feast is running. Type /feast start");
+        return feastGo(player, Math.max(0, active.stage - 1));
+    }
+    if (sub === "stage") {
+        const n = Number(args[1]);
+        if (!(n >= 1 && n <= FEAST_STAGES.length)) return notify(player, "Usage: /feast stage <1-" + FEAST_STAGES.length + ">");
+        return feastGo(player, n - 1);
+    }
+    if (sub === "end") {
+        feastSave(null);
+        notify(player, "Feast ended. Great Hall tables are back on the timetable.");
+        return console.log("[academy-menu] Feast ended by " + player.nickname);
+    }
+    if (sub === "status") {
+        if (!active) return notify(player, "No feast or food override. Tables follow the timetable.");
+        const left = Math.round((Number(active.until) - Date.now()) / 60000);
+        return notify(player, (feasting ? "Feast stage " + (active.stage + 1) + "/" + FEAST_STAGES.length + ": " + FEAST_STAGES[active.stage].name : "Food override") +
+            " | tables: " + active.meal + " | " + left + " min left | started by " + active.by);
+    }
+    notify(player, "Feast commands: /feast start, /feast next, /feast back, /feast stage <n>, /feast status, /feast end");
+    notify(player, "Stages: " + FEAST_STAGES.map((s, i) => (i + 1) + ". " + s.name).join("  "));
+});
+console.log("[academy-menu] FEAST_V1 loaded: /feast and /food.");
