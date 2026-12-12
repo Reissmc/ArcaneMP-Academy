@@ -430,3 +430,44 @@ nudge = function (dIn, dUp) {
         debugLog("TUNED " + s.table.key + " side " + s.side + " along " + Math.round(s.along) + " distFromCentre " + Math.round(dist) + " up " + SEAT_UP);
     }
 };
+
+/* ---------- CHAIRS_V4: chairs face their table; you sit on the chair, not where you stood ---------- */
+const CHAIRV4_TABLE_RE = /(table|desk)/i;
+const CHAIRV4_IGNORE_RE = /(shadow|volume|spline|light|decal|cloth|runner)/i;
+const CHAIRV4_MAX = 150;   // a chair belongs to a table whose edge is within 1.5 m
+let CHAIRV4_FWD = 8;       // sit point: cm from the chair's centre towards the table
+function chairV4Aim(o, c) {
+    const t = o.position, h = boundsHalf(o.bounds);
+    if (!h) return { x: t.x, y: t.y };
+    const a = { x: Math.max(t.x - h.x, Math.min(t.x + h.x, c.x)), y: Math.max(t.y - h.y, Math.min(t.y + h.y, c.y)) };
+    return Math.hypot(a.x - c.x, a.y - c.y) < 15 ? { x: t.x, y: t.y } : a;   // chair inside a round table's box: aim at the centre
+}
+function chairV4Table(c) {
+    let objs = [];
+    try { objs = LevelObjects.near({ radius: 450 }) || []; } catch (_) { return null; }
+    let best = null, bestD = CHAIRV4_MAX;
+    for (const o of objs) {
+        if (!o || !o.position || o.hidden) continue;
+        const name = String(o.actor || "") + " " + String(o.mesh || "");
+        if (!CHAIRV4_TABLE_RE.test(name) || CHAIRV4_IGNORE_RE.test(name)) continue;
+        const a = chairV4Aim(o, c), d = Math.hypot(a.x - c.x, a.y - c.y);
+        if (d > 1 && d < bestD) { best = { o, a, name }; bestD = d; }
+    }
+    return best;
+}
+const chairSeatBeforeV4 = chairSeat;
+chairSeat = function (obj, p) {
+    const s = chairSeatBeforeV4(obj, p);
+    try {
+        const c = obj.position, t = chairV4Table(c);
+        if (!t) { try { debugLog("CHAIRV4 no table near " + obj.key + " - old facing"); } catch (_) {} return s; }
+        const dx = t.a.x - c.x, dy = t.a.y - c.y, d = Math.hypot(dx, dy) || 1;
+        const yaw = Math.atan2(dy, dx) * 180 / Math.PI;
+        s.position = { x: c.x + dx / d * CHAIRV4_FWD, y: c.y + dy / d * CHAIRV4_FWD, z: s.position.z };
+        s.yaw = yaw;
+        s.exit = { x: c.x - dx / d * 90, y: c.y - dy / d * 90, z: c.z, yaw: yaw + 180 };   // stand up behind the chair
+        try { debugLog("CHAIRV4 " + obj.key + " faces " + t.name + " yaw " + Math.round(yaw)); } catch (_) {}
+    } catch (e) { try { debugLog("CHAIRV4 error " + e); } catch (_) {} }
+    return s;
+};
+console.log("[academy-emotes] CHAIRS_V4: chairs face their table.");

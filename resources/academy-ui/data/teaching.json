@@ -285,9 +285,258 @@
       "Spell_Wingardium"
     ],
     "swainswanson_0001": [],
-    "c0113tta": []
+    "c0113tta": [
+      "Spell_Accio",
+      "Spell_Alohomora",
+      "Spell_Alohomora_L2",
+      "Spell_Alohomora_L3",
+      "Spell_Transformation",
+      "Spell_Oppugno",
+      "Spell_ArrestoMomentum",
+      "Spell_AvadaKedavra",
+      "Spell_Expulso",
+      "Spell_Confringo",
+      "Spell_Crucio",
+      "Spell_Conjuration",
+      "Spell_Depulso",
+      "Spell_Descendo",
+      "Spell_Diffindo",
+      "Spell_Disillusionment",
+      "Spell_Vanishment",
+      "Spell_Expelliarmus",
+      "Spell_FiendFyre",
+      "Spell_Flipendo",
+      "Spell_Glacius",
+      "Spell_Imperius",
+      "Spell_Incendio",
+      "Spell_Levioso",
+      "Spell_Lumos",
+      "Spell_Petrificus",
+      "Spell_Protego",
+      "Spell_Reparo",
+      "Spell_Revelio",
+      "Spell_TransformationOverland",
+      "Spell_Wingardium"
+    ]
   },
   "history": [
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Wingardium",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_TransformationOverland",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Revelio",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Reparo",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Protego",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Petrificus",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Lumos",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Levioso",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Incendio",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Imperius",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Glacius",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Flipendo",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_FiendFyre",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Expelliarmus",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Vanishment",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Disillusionment",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Diffindo",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Descendo",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Depulso",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Conjuration",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Crucio",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Confringo",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Expulso",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_AvadaKedavra",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_ArrestoMomentum",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Oppugno",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Transformation",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Alohomora_L3",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Alohomora_L2",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Alohomora",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
+    {
+      "student": "c0113tta",
+      "spell": "Spell_Accio",
+      "teacher": "talktome2352",
+      "lesson": "Admin Menu",
+      "time": "2026-12-12T18:47:33.981Z"
+    },
     {
       "student": "swainswanson_0001",
       "spell": "Spell_ArrestoMomentum",
@@ -1470,223 +1719,6 @@
       "teacher": "reissm_ssc",
       "lesson": "Admin Menu (revoked)",
       "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_Oppugno",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_Transformation",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_Alohomora_L3",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_Alohomora_L2",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_Alohomora",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "reissm_ssc",
-      "spell": "Spell_Accio",
-      "teacher": "reissm_ssc",
-      "lesson": "Admin Menu (revoked)",
-      "time": "2026-12-07T10:29:38.502Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Wingardium",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_TransformationOverland",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Revelio",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Reparo",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Protego",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Petrificus",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Lumos",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Levioso",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Incendio",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Imperius",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Glacius",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Flipendo",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_FiendFyre",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Expelliarmus",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Vanishment",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Disillusionment",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Diffindo",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Descendo",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Depulso",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Conjuration",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Crucio",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Confringo",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_Expulso",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_AvadaKedavra",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
-    },
-    {
-      "student": "mortica_",
-      "spell": "Spell_ArrestoMomentum",
-      "teacher": "talktome2352",
-      "lesson": "Admin Menu",
-      "time": "2026-12-04T23:00:01.702Z"
     }
   ],
   "alts": {

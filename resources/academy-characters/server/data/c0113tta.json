@@ -1,0 +1,64 @@
+{
+  "first": "Colletta",
+  "last": "DeBolte",
+  "age": 36,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_Hidden",
+      "GA_Outfit_100",
+      "GA_Head_001"
+    ],
+    "gender": "female",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Colletta",
+      "last": "DeBolte"
+    },
+    "presets": {
+      "browColour": "EyebrowColorFemale001",
+      "browShape": "EyebrowFemale006",
+      "eyeColour": "PevieECFemale06",
+      "faceShape": "EluviaSTIFF",
+      "hairColour": "PevieHCFemale04",
+      "hairStyle": "LongHair_Curly",
+      "marking0": "MarkingFemale000c",
+      "marking1": "MarkingFemale001i",
+      "marking2": "MarkingFemale002a",
+      "marking3": "MArkingFemale003a",
+      "skin": "SkinColorFemale022"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": "Ravenclaw",
+    "ceremonyCompleted": true,
+    "assignedAt": "2026-12-12T18:46:53.745Z",
+    "formerStudent": true,
+    "completedAt": "2026-12-12T18:46:53.749Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-12T18:46:53.745Z",
+  "occupation": "Professor",
+  "backstory": "A Divination Professor looking for a new place to call home. Hogwarts has taken her on as a new professor, her journey begins.",
+  "heightRoll": 2,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 369096.25,
+    "y": -448927,
+    "z": -81865.25,
+    "yaw": -11.020836367348442
+  }
+}

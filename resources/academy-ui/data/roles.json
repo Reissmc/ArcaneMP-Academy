@@ -120,10 +120,12 @@
   },
   "c0113tta": {
     "roles": [
-      "Admin"
+      "Admin",
+      "Divination Professor",
+      "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "reiss1892",
-    "updatedAt": "2026-12-10T01:49:36.606Z"
+    "updatedBy": "talktome2352",
+    "updatedAt": "2026-12-12T18:47:33.981Z"
   }
 }
