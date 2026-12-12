@@ -46,16 +46,16 @@
     "assignedAt": "2026-12-06T19:32:21.209Z",
     "completedAt": "2026-12-06T19:45:10.780Z"
   },
-  "hunger": 41,
+  "hunger": 38,
   "createdAt": "2026-12-06T19:32:21.209Z",
   "occupation": "Student",
   "backstory": "Yuna Kim was born in Seoul, South Korea; as she grew up there till the age of seven years old before her father got transferred to work in the United Kingdom through Britain's Ministry of Magic, as an Auror. Her mother is a healer, as she transferred to St. Mungo's. \n\nWhen Yuna got her acceptance letter at the mere age of eleven, she was pretty happy.",
   "heightRoll": 6,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 357588.25,
-    "y": -456419,
-    "z": -79406,
-    "yaw": 140.06858810204074
+    "x": 356920.5,
+    "y": -456808.5,
+    "z": -78488.5,
+    "yaw": 104.8791256490549
   }
 }
