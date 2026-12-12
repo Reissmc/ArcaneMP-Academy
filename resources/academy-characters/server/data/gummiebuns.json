@@ -51,16 +51,16 @@
     "assignedAt": "2026-12-09T21:12:19.275Z",
     "completedAt": "2026-12-09T21:29:31.364Z"
   },
-  "hunger": 100,
+  "hunger": 99,
   "createdAt": "2026-12-09T21:12:19.275Z",
   "occupation": "Student",
   "backstory": "clumsy half blood who gets lost often",
   "heightRoll": 5,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 369534.75,
-    "y": -450128,
-    "z": -81911.75,
-    "yaw": -0.0017485017470968188
+    "x": 369415,
+    "y": -450568.5,
+    "z": -81909.75,
+    "yaw": -98.04578776183477
   }
 }
