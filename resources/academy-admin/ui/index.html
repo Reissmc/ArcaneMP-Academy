@@ -157,10 +157,10 @@ function renderEditor() {
   $("wlBtn").classList.toggle("go", !!wl.pending.length);
   if (view === "bans") { renderBans(); return; }
   if (view === "whitelist") { renderWhitelist(); return; }
-  if (tab === "mod") renderMod(); else if (tab === "app") renderApparition(); else if (tab === "tp") renderTeleport(); else if (tab === "econ") renderEconomy(); else renderRoles();
+  if (tab === "mod") renderMod(); else if (tab === "app") renderApparition(); else if (tab === "tp") renderTeleport(); else if (tab === "econ") renderEconomy(); else if (tab === "height") renderHeight(); else renderRoles();
   const p = player(selected); if (!p) return;
   const bar = document.createElement("div"); bar.className = "tabs";
-  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")], ["app", "APPARITION"], ["tp", "TELEPORT"], ["econ", "ECONOMY"]].forEach(([id, label]) => {
+  [["roles", "ROLES & SPELLS"], ["mod", "MODERATION" + ((p.warnings || []).length ? " (" + p.warnings.length + " ⚠)" : "")], ["app", "APPARITION"], ["tp", "TELEPORT"], ["econ", "ECONOMY"], ["height", "HEIGHT"]].forEach(([id, label]) => {
     const b = document.createElement("button"); b.className = "tab" + (tab === id ? " on" : ""); b.textContent = label;
     b.onclick = () => { tab = id; if (id === "app") send("academy:admin:apparition:list"); renderEditor(); }; bar.appendChild(b);
   });
@@ -833,6 +833,53 @@ window.addEventListener("academy:admin:econ:state", function (e) {
 });
 </script>
 <!-- /ECONOMY_V1 -->
+
+<!-- HEIGHT_V1: Admin Menu HEIGHT tab -->
+<script>
+var heightState = null, heightDraft = null;
+var HEIGHT_WORDS = ["", "Very short", "Very short", "Short", "Short", "Average", "Average", "Tall", "Tall", "Very tall", "Very tall"];
+function heightSend(o) { send("academy:admin:height", o); }
+function heightEl(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function heightBtn(label, fn) { if (typeof btn === "function") return btn(label, fn); var b = heightEl("button", "btn", label); b.onclick = fn; return b; }
+function heightLabel(n) {
+  var s = heightState && heightState.scales && heightState.scales[n];
+  return n + " of 10" + (s ? "  ·  " + Number(s).toFixed(2) + "×" : "") + "  ·  " + HEIGHT_WORDS[n];
+}
+function renderHeight() {
+  var ed = $("editor"); ed.innerHTML = "";
+  var p = player(selected);
+  var t = heightEl("h3", "", "HEIGHT" + (p ? " — " + (p.name || p.account) : "")); t.id = "ht-title"; ed.appendChild(t);
+  if (!selected) { ed.appendChild(heightEl("div", "sub", "Pick a player on the left.")); return; }
+  if (!heightState || heightState.account !== selected) {
+    ed.appendChild(heightEl("div", "sub", "Loading..."));
+    heightSend({ action: "get", account: selected }); return;
+  }
+  if (heightState.roll == null) { ed.appendChild(heightEl("div", "sub", heightState.error || "No height saved yet.")); return; }
+  var cur = Number(heightState.roll);
+  var start = (heightDraft && heightDraft.account === selected) ? heightDraft.value : cur;
+  ed.appendChild(heightEl("div", "sub", "Current: " + heightLabel(cur) + (heightState.online ? "" : "  ·  offline - applies when they next join")));
+  var wrap = heightEl("div", ""); wrap.style.cssText = "margin:18px 0;padding:18px;border:1px solid rgba(208,166,86,.4);border-radius:8px;background:rgba(0,0,0,.18)";
+  var val = heightEl("div", "", heightLabel(start)); val.style.cssText = "font-size:20px;color:#f3d796;margin-bottom:12px;font-weight:700";
+  var sl = document.createElement("input"); sl.type = "range"; sl.min = "1"; sl.max = "10"; sl.step = "1"; sl.value = String(start);
+  sl.style.cssText = "width:100%;accent-color:#e0b45e;cursor:pointer";
+  var ends = heightEl("div", ""); ends.style.cssText = "display:flex;justify-content:space-between;color:#9d8a68;font-size:12px;margin-top:6px";
+  ends.append(heightEl("span", "", "1 · shortest"), heightEl("span", "", "5 · average"), heightEl("span", "", "10 · tallest"));
+  var apply = heightBtn("APPLY HEIGHT", function () { heightDraft = null; heightSend({ action: "set", account: selected, roll: Number(sl.value) }); setStatus("Setting height...", ""); });
+  apply.disabled = Number(sl.value) === cur;
+  sl.oninput = function () { heightDraft = { account: selected, value: Number(sl.value) }; val.textContent = heightLabel(Number(sl.value)); apply.disabled = Number(sl.value) === cur; };
+  wrap.append(val, sl, ends); ed.appendChild(wrap);
+  var row = heightEl("div", ""); row.style.cssText = "display:flex;gap:10px";
+  row.append(apply, heightBtn("RE-ROLL RANDOM", function () { heightDraft = null; heightSend({ action: "reroll", account: selected }); setStatus("Re-rolling height...", ""); }));
+  ed.appendChild(row);
+}
+window.addEventListener("academy:admin:height:state", function (e) {
+  var d = e.detail || {}; if (typeof d === "string") { try { d = JSON.parse(d); } catch (_) { return; } }
+  if (d.account) heightState = d;
+  if (d.error) setStatus(d.error, "bad"); else if (d.msg) setStatus(d.msg, "ok");
+  if (tab === "height" && view === "player") renderEditor();
+});
+</script>
+<!-- /HEIGHT_V1 -->
 
 </body>
 </html>

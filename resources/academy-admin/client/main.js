@@ -192,3 +192,11 @@ try {
         Events.on("academy:econ:admin:state", (raw) => { try { Web.emit(adminView, "academy:admin:econ:state", adminParse(raw)); } catch (_) {} });
     }
 } catch (error) { console.log("[academy-admin] Economy link error: " + error); }
+
+// ===== HEIGHT_V1: Admin Menu HEIGHT tab -> academy-height (the server checks admin / head professor) =====
+try {
+    if (adminView) {
+        Web.on(adminView, "academy:admin:height", (raw) => { try { Events.emitServer("academy:height:admin", adminParse(raw)); } catch (_) {} });
+        Events.on("academy:height:admin:state", (raw) => { try { Web.emit(adminView, "academy:admin:height:state", adminParse(raw)); } catch (_) {} });
+    }
+} catch (error) { console.log("[academy-admin] Height link error: " + error); }

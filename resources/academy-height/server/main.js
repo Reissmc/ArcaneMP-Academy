@@ -114,3 +114,39 @@ Events.on("chatCommand", (player, message, command) => {
 });
 
 console.log("[academy-height] Loaded. Heights " + HEIGHT_SCALES[1] + "x to " + HEIGHT_SCALES[10] + "x, mode '" + SCALE_MODE + "'.");
+
+// ===== HEIGHT_V1: Admin Menu HEIGHT tab (same permission as /height: admin or headprofessor) =====
+function heightRoleOf(p) { return String((readJson(PERMISSIONS_FILE, {}) || {})[acctKey(p.nickname)] || "student"); }
+function heightReply(p, d) { try { p.emit("academy:height:admin:state", JSON.stringify(d)); } catch (_) {} }
+Events.onClient("academy:height:admin", (p, raw) => {
+    let d = raw; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { d = {}; } d = d || {};
+    if (!["admin", "headprofessor"].includes(heightRoleOf(p))) { heightReply(p, { error: "Only admins and Head Professors can change heights." }); return; }
+    const acct = acctKey(d.account);
+    if (!acct) return;
+    const target = findOnline(acct);
+    const nick = target ? target.nickname : acct;
+    const act = String(d.action || "get");
+    let msg = "";
+    try {
+        if (act === "set") {
+            const n = Number(d.roll);
+            if (!validRoll(n)) { heightReply(p, { account: acct, error: "Height must be a whole number from 1 to 10." }); return; }
+            if (!saveRoll(nick, n)) { heightReply(p, { account: acct, error: "No saved character found for " + acct + "." }); return; }
+            if (target) applyHeight(target);
+            msg = acct + " set to height " + n + " (x" + HEIGHT_SCALES[n] + ")" + (target ? "." : " - applies when they next join.");
+            console.log("[academy-height] " + p.nickname + " set " + acct + " to " + n + " from the Admin Menu");
+        } else if (act === "reroll") {
+            if (target) applyHeight(target, { forceNew: true }); else getRoll(nick, { forceNew: true });
+            const r = getRoll(nick);
+            msg = acct + " re-rolled to height " + r + " (x" + HEIGHT_SCALES[r] + ").";
+            console.log("[academy-height] " + p.nickname + " re-rolled " + acct + " to " + r + " from the Admin Menu");
+        }
+        const roll = getRoll(nick);
+        if (roll === null) { heightReply(p, { account: acct, roll: null, scales: HEIGHT_SCALES, online: !!target, error: acct + " hasn't finished making a character yet." }); return; }
+        heightReply(p, { account: acct, roll, scales: HEIGHT_SCALES, online: !!target, msg });
+    } catch (e) {
+        console.error("[academy-height] Admin Menu error:", e);
+        heightReply(p, { account: acct, error: "Height change failed - check the server log." });
+    }
+});
+console.log("[academy-height] HEIGHT_V1: Admin Menu height slider ready.");

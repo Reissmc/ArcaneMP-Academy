@@ -113,21 +113,25 @@
         "GA_Neck_Hidden",
         "GA_Outfit_084"
       ],
-      "gender": "male",
+      "gender": "female",
       "hood": false,
-      "house": "Unaffiliated",
+      "house": "Gryffindor",
+      "name": {
+        "first": "Evangeline",
+        "last": "West"
+      },
       "presets": {
-        "browColour": "EyebrowColorMale007",
-        "browShape": "EyebrowMale004",
-        "eyeColour": "EyeColorMale008",
-        "faceShape": "FaceMale001",
-        "hairColour": "HairColorMale007",
-        "hairStyle": "HairMale001",
-        "marking0": "MarkingMale000d",
-        "marking1": "MarkingMale001a",
-        "marking2": "MarkingMale002a",
+        "browColour": "EyebrowColorFemale027",
+        "browShape": "EyebrowFemale008",
+        "eyeColour": "PevieECFemale05",
+        "faceShape": "Eluvia",
+        "hairColour": "PevieHCFemale05",
+        "hairStyle": "Victorian_Romantic2",
+        "marking0": "MarkingFemale000a",
+        "marking1": "MarkingFemale001a",
+        "marking2": "MarkingFemale002a",
         "marking3": "MarkingMale003a",
-        "skin": "SkinColorMale001"
+        "skin": "AlbinoFemale"
       },
       "pronoun": "wizard",
       "scale": 1.0800000429153442,
@@ -843,7 +847,7 @@
       ],
       "gender": "female",
       "hood": false,
-      "house": "Hufflepuff",
+      "house": "Unaffiliated",
       "name": {
         "first": "Grisellda",
         "last": "Honeybottom"
@@ -862,13 +866,11 @@
         "skin": "SkinColorFemale005"
       },
       "pronoun": "wizard",
-      "scale": 1.1200000047683716,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T014_M01_H002_M02"
+      }
     },
     "createdAt": "2026-12-09T21:12:19.275Z",
     "migratedFrom": "academy-characters"
@@ -883,37 +885,31 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_Hidden",
-        "GA_Outfit_036"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
       "gender": "male",
       "hood": false,
-      "house": "Slytherin",
-      "name": {
-        "first": "Victor",
-        "last": "Sloane"
-      },
+      "house": "Unaffiliated",
       "presets": {
-        "browColour": "EyebrowColorMale014",
-        "browShape": "EyebrowMale001",
-        "eyeColour": "PevieECMale02",
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
         "faceShape": "FaceMale001",
-        "hairColour": "HairColorMale014",
-        "hairStyle": "HairMale011",
-        "marking0": "MarkingMale000a",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
+        "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
-        "marking2": "MarkingMale002l",
+        "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
         "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
-      "scale": 0.949999988079071,
       "version": 7,
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T027_M02_H001_M02"
+      }
     },
     "createdAt": "2026-12-10T00:19:09.809Z",
     "migratedFrom": "academy-characters"
@@ -974,28 +970,24 @@
     "look": {
       "format": "arcanemp-look",
       "gear": [
-        "GA_Back_Hidden",
-        "GA_Outfit_091"
+        "GA_Back_014",
+        "GA_Outfit_002"
       ],
-      "gender": "female",
+      "gender": "male",
       "hood": false,
-      "house": "Ravenclaw",
-      "name": {
-        "first": "Colletta",
-        "last": "DeBolte"
-      },
+      "house": "Unaffiliated",
       "presets": {
-        "browColour": "EyebrowColorFemale001",
-        "browShape": "EyebrowFemale006",
-        "eyeColour": "PevieECFemale06",
-        "faceShape": "EluviaSTIFF",
-        "hairColour": "PevieHCFemale04",
-        "hairStyle": "LongHair_Curly",
-        "marking0": "MarkingFemale000c",
-        "marking1": "MarkingFemale001i",
-        "marking2": "MarkingFemale002a",
-        "marking3": "MArkingFemale003a",
-        "skin": "SkinColorFemale022"
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
+        "faceShape": "FaceMale001",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
+        "marking0": "MarkingMale000d",
+        "marking1": "MarkingMale001a",
+        "marking2": "MarkingMale002a",
+        "marking3": "MarkingMale003a",
+        "skin": "SkinColorMale001"
       },
       "pronoun": "wizard",
       "version": 7,
