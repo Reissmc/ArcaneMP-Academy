@@ -285,24 +285,7 @@
  "mortica_#slot2": [
   "FT_HW_GreatHall"
  ],
- "c0113tta": [
-  "FT_HW_Boathouse",
-  "FT_HW_GreatHall",
-  "FT_HW_Grandstaircase",
-  "FT_HW_ViaductCourtyard",
-  "FT_HW_CentralTower",
-  "FT_HW_Greenhouses",
-  "FT_HW_BellTowerCourtyard",
-  "FT_HW_PotionsClass",
-  "FT_HW_TransfigurationCourtyard",
-  "FT_HW_TransfigurationClass",
-  "FT_HW_DadaClass",
-  "FT_HW_CharmsClass",
-  "FT_HW_AstronomyTower",
-  "FT_HW_FigClass",
-  "FT_HW_DADATower",
-  "FT_HW_RavenclawCommonRoom"
- ],
+ "c0113tta": [],
  "neardarko": [
   "FT_HW_Boathouse",
   "FT_HW_Grandstaircase",
@@ -328,5 +311,23 @@
  "denzarie": [
   "FT_HW_Boathouse",
   "FT_HW_GreatHall"
+ ],
+ "c0113tta#slot1": [
+  "FT_HW_Boathouse",
+  "FT_HW_GreatHall",
+  "FT_HW_Grandstaircase",
+  "FT_HW_ViaductCourtyard",
+  "FT_HW_CentralTower",
+  "FT_HW_Greenhouses",
+  "FT_HW_BellTowerCourtyard",
+  "FT_HW_PotionsClass",
+  "FT_HW_TransfigurationCourtyard",
+  "FT_HW_TransfigurationClass",
+  "FT_HW_DadaClass",
+  "FT_HW_CharmsClass",
+  "FT_HW_AstronomyTower",
+  "FT_HW_FigClass",
+  "FT_HW_DADATower",
+  "FT_HW_RavenclawCommonRoom"
  ]
 }

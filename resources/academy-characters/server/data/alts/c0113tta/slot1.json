@@ -1,0 +1,68 @@
+{
+  "character": {
+    "first": "Colletta",
+    "last": "LaGoon",
+    "age": 11,
+    "look": {
+      "faceGear": "GA_Face_004",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Hand_001",
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Ravenclaw",
+      "name": {
+        "first": "Colletta",
+        "last": "LaGoon"
+      },
+      "presets": {
+        "browColour": "EyebrowColorFemale001",
+        "browShape": "EyebrowFemale001",
+        "eyeColour": "EyeColorFemale018",
+        "faceShape": "EluviaSTIFF",
+        "hairColour": "Blonde_A",
+        "hairStyle": "Victorian_Romantic3",
+        "marking0": "MarkingFemale000c",
+        "marking1": "MarkingFemale001g",
+        "marking2": "MarkingFemale002a",
+        "marking3": "MArkingFemale003a",
+        "skin": "SkinColorFemale003"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "sorting": {
+      "personality": {
+        "courage": 0,
+        "ambition": 0,
+        "loyalty": 0,
+        "curiosity": 0
+      },
+      "house": "Ravenclaw",
+      "ceremonyCompleted": true,
+      "assignedAt": "2026-12-10T01:37:24.704Z",
+      "completedAt": "2026-12-10T01:46:26.314Z"
+    },
+    "hunger": 0,
+    "createdAt": "2026-12-10T01:37:24.704Z",
+    "occupation": "Student",
+    "backstory": "",
+    "heightRoll": 4,
+    "lastLocation": {
+      "areaId": "Overland",
+      "x": 363280.25,
+      "y": -459132,
+      "z": -83317.25,
+      "yaw": 70.28300172926805
+    }
+  },
+  "year": 1,
+  "occupation": "Student"
+}
