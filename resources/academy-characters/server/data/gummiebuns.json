@@ -55,12 +55,12 @@
   "createdAt": "2026-12-09T21:12:19.275Z",
   "occupation": "Student",
   "backstory": "clumsy half blood who gets lost often",
-  "heightRoll": 2,
+  "heightRoll": 1,
   "lastLocation": {
     "areaId": "Overland",
-    "x": 368023.5,
-    "y": -453908.5,
-    "z": -81921.5,
-    "yaw": -69.25362391945542
+    "x": 368790.5,
+    "y": -453464,
+    "z": -81925.75,
+    "yaw": -161.44243567554506
   }
 }
