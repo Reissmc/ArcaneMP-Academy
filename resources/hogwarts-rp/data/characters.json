@@ -890,21 +890,17 @@
       ],
       "gender": "male",
       "hood": false,
-      "house": "Slytherin",
-      "name": {
-        "first": "Victor",
-        "last": "Sloane"
-      },
+      "house": "Unaffiliated",
       "presets": {
-        "browColour": "EyebrowColorMale014",
-        "browShape": "EyebrowMale001",
-        "eyeColour": "PevieECMale02",
+        "browColour": "EyebrowColorMale007",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale008",
         "faceShape": "FaceMale001",
-        "hairColour": "HairColorMale014",
-        "hairStyle": "HairMale011",
-        "marking0": "MarkingMale000a",
+        "hairColour": "HairColorMale007",
+        "hairStyle": "HairMale001",
+        "marking0": "MarkingMale000d",
         "marking1": "MarkingMale001a",
-        "marking2": "MarkingMale002l",
+        "marking2": "MarkingMale002a",
         "marking3": "MarkingMale003a",
         "skin": "SkinColorMale001"
       },
@@ -914,8 +910,7 @@
       "voice": {
         "pitch": 0,
         "tone": 0
-      },
-      "wandStyle": "T027_M02_H001_M02"
+      }
     },
     "createdAt": "2026-12-10T00:19:09.809Z",
     "migratedFrom": "academy-characters"
