@@ -3,7 +3,7 @@
   "xp": 1700
  },
  "startedcoast": {
-  "xp": 590
+  "xp": 315
  },
  "viking0355": {
   "xp": 1115
@@ -36,13 +36,13 @@
   "xp": 20
  },
  "talktome2352": {
-  "xp": 380
+  "xp": 2475
  },
  "ale_c99": {
   "xp": 30
  },
  ".maleficarum": {
-  "xp": 375
+  "xp": 390
  },
  "reissm_ssc": {
   "xp": 895
@@ -57,13 +57,13 @@
   "xp": 15
  },
  ".gingerdeadman": {
-  "xp": 555
+  "xp": 580
  },
  "gummiebuns": {
-  "xp": 490
+  "xp": 510
  },
  "_tempeststorm": {
-  "xp": 1465
+  "xp": 1485
  },
  "swainswanson_0001": {
   "xp": 140
@@ -75,7 +75,7 @@
   "xp": 75
  },
  "c0113tta": {
-  "xp": 535
+  "xp": 560
  },
  "reiss1892#slot2": {
   "xp": 1160
@@ -86,10 +86,10 @@
  "c0113tta#slot1": {
   "xp": 320
  },
- "startedcoast#slot1": {
-  "xp": 310
+ "talktome2352#slot2": {
+  "xp": 390
  },
- "talktome2352#slot1": {
-  "xp": 2460
+ "startedcoast#slot2": {
+  "xp": 600
  }
 }

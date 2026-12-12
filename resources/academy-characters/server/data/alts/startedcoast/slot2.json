@@ -1,0 +1,72 @@
+{
+  "character": {
+    "first": "Micheal",
+    "last": "Row",
+    "age": 12,
+    "look": {
+      "faceGear": "GA_Face_006",
+      "facialHair": "M_Facial_PhineasBlack",
+      "facialHairColor": "#1c1410",
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_096",
+        "GA_Face_009",
+        "GA_Head_Hidden",
+        "GA_Neck_Hidden",
+        "GA_Outfit_081"
+      ],
+      "gender": "male",
+      "hood": false,
+      "house": "Slytherin",
+      "name": {
+        "first": "Micheal",
+        "last": "Row"
+      },
+      "presets": {
+        "browColour": "EyebrowColorMale020",
+        "browShape": "EyebrowMale004",
+        "eyeColour": "EyeColorMale023",
+        "faceShape": "FaceMale006",
+        "hairColour": "HairColorMale001",
+        "hairStyle": "ZayneM",
+        "marking0": "MarkingMale000c",
+        "marking1": "MarkingMale001f",
+        "marking2": "MarkingMale002b",
+        "marking3": "NoCards03",
+        "skin": "SkinColorMale001"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "sorting": {
+      "personality": {
+        "courage": 0,
+        "ambition": 0,
+        "loyalty": 0,
+        "curiosity": 0
+      },
+      "house": "Slytherin",
+      "ceremonyCompleted": true,
+      "assignedAt": "2026-12-06T21:51:03.018Z",
+      "completedAt": "2026-12-06T21:57:21.910Z"
+    },
+    "hunger": 43,
+    "createdAt": "2026-12-06T21:51:03.018Z",
+    "occupation": "Student",
+    "backstory": "",
+    "heightRoll": 1,
+    "lastLocation": {
+      "areaId": "Overland",
+      "x": 361334.25,
+      "y": -453792.5,
+      "z": -86022.75,
+      "yaw": 177.79487843541773
+    }
+  },
+  "year": 1,
+  "occupation": "Student"
+}
