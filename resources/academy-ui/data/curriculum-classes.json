@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "cc-1797103640376-1520",
+    "owner": "mortica_",
+    "ownerName": "Evangeline West",
+    "version": 1,
+    "createdAt": "2026-12-12T19:27:20.376Z",
+    "updatedAt": "2026-12-12T19:27:20.376Z",
+    "subject": "History of Magic",
+    "title": "History of Magic 101",
+    "years": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "description": "Introduction to History of Magic",
+    "readings": "Reading not required sources provided ",
+    "content": "1- Introduction into a History of Magic \n2- Class discussion \n3. Ancient Civilizations \n4.  Source Analysis and Discussion \n5. End of Class Examination \n\n",
+    "resources": "source hands out ",
+    "exam": {
+      "enabled": false,
+      "passMark": 60,
+      "questions": []
+    }
+  }
+]

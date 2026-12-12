@@ -3,7 +3,6 @@
   "ChocolateFrog": 0,
   "CauldronCake": 2
  },
- "startedcoast": {},
  "reissm_ssc": {
   "ChocolateFrog": 0,
   "CauldronCake": 0
@@ -25,5 +24,6 @@
   "StinkPellet": 0
  },
  "reiss1892#slot2": {},
- "denzarie": {}
+ "denzarie": {},
+ "startedcoast#slot1": {}
 }

@@ -80,13 +80,8 @@
   "started": "2026-12-06T19:32:22.712Z"
  },
  "startedcoast": {
-  "g": 13865,
+  "g": 70,
   "lastDaily": "2026-12-12",
-  "started": "2026-11-28T18:21:18.474Z"
- },
- "startedcoast#slot2": {
-  "g": 60,
-  "lastDaily": "2026-12-06",
   "started": "2026-12-06T21:51:04.520Z"
  },
  "reissm_ssc": {
@@ -163,5 +158,10 @@
   "g": 60,
   "lastDaily": "2026-12-12",
   "started": "2026-12-12T18:46:55.249Z"
+ },
+ "startedcoast#slot1": {
+  "g": 13865,
+  "lastDaily": "2026-12-12",
+  "started": "2026-11-28T18:21:18.474Z"
  }
 }
