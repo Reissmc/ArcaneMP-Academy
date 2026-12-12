@@ -20,6 +20,7 @@
         "roles": [
           "Professor",
           "History of Magic Professor",
+          "Detention Professor",
           "Head of Gryffindor",
           "Graduate"
         ]
@@ -54,6 +55,7 @@
           "Deputy Headmaster",
           "Professor",
           "Defence Against the Dark Arts Professor",
+          "Detention Professor",
           "Graduate"
         ]
       },
@@ -122,7 +124,9 @@
       "2026-12-12T18:46:53.745Z": {
         "name": "Colletta DeBolte",
         "roles": [
+          "Professor",
           "Divination Professor",
+          "Detention Professor",
           "Head of Ravenclaw",
           "Graduate"
         ]

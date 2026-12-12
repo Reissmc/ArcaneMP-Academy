@@ -17,11 +17,12 @@
       "Admin",
       "Professor",
       "Defence Against the Dark Arts Professor",
+      "Detention Professor",
       "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "charroles",
-    "updatedAt": "2026-12-09T23:10:52.932Z"
+    "updatedBy": "talktome2352",
+    "updatedAt": "2026-12-12T19:16:03.013Z"
   },
   "viking0355": {
     "roles": [
@@ -48,12 +49,13 @@
       "Admin",
       "Professor",
       "History of Magic Professor",
+      "Detention Professor",
       "Head of Gryffindor",
       "Graduate"
     ],
     "legacy": "admin",
-    "updatedBy": "charroles",
-    "updatedAt": "2026-12-10T01:06:30.116Z"
+    "updatedBy": "talktome2352",
+    "updatedAt": "2026-12-12T19:16:10.039Z"
   },
   "flamingdelta": {
     "roles": [
@@ -121,12 +123,14 @@
   "c0113tta": {
     "roles": [
       "Admin",
+      "Professor",
       "Divination Professor",
+      "Detention Professor",
       "Head of Ravenclaw",
       "Graduate"
     ],
     "legacy": "admin",
     "updatedBy": "talktome2352",
-    "updatedAt": "2026-12-12T19:06:12.210Z"
+    "updatedAt": "2026-12-12T19:16:13.854Z"
   }
 }
