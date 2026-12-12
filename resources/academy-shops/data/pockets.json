@@ -15,9 +15,6 @@
   "ChocolateFrog": 0,
   "PumpkinPasty": 0
  },
- "talktome2352": {
-  "FilibusterFireworks": 0
- },
  "mortica_": {
   "FizzingWhizbee": 0,
   "HiccoughSweet": 0,
@@ -25,5 +22,8 @@
  },
  "reiss1892#slot2": {},
  "denzarie": {},
- "startedcoast#slot1": {}
+ "startedcoast#slot1": {},
+ "talktome2352#slot1": {
+  "FilibusterFireworks": 0
+ }
 }

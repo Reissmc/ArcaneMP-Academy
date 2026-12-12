@@ -37,7 +37,8 @@
  ],
  "startedcoast": [
   "FT_HW_Boathouse",
-  "FT_HW_GreatHall"
+  "FT_HW_GreatHall",
+  "FT_HW_ClockTowerCourtyard"
  ],
  "viking0355": [
   "FT_HW_FlyingClass",
@@ -118,7 +119,8 @@
   "FT_OL_SNC_02_MooncalfDen_HN_AZ",
   "FT_HW_Boathouse",
   "FT_HW_ViaductCourtyard",
-  "FT_Hogsmeade_South"
+  "FT_Hogsmeade_South",
+  "FT_HW_ClockTowerCourtyard"
  ],
  "player": [
   "FT_Hogsmeade_South"
@@ -137,7 +139,8 @@
   "FT_HW_HospitalWing",
   "FT_HW_ClockTowerCourtyard",
   "FT_HW_LowerGrandstaircase",
-  "FT_HW_TransfigurationCourtyard"
+  "FT_HW_TransfigurationCourtyard",
+  "FT_HW_DadaClass"
  ],
  "reissm_ssc": [
   "FT_HW_GreatHall",
@@ -200,7 +203,9 @@
   "FT_HW_GreatHall",
   "FT_HW_HospitalWing",
   "FT_HW_Grandstaircase",
-  "FT_HW_PotionsClass"
+  "FT_HW_PotionsClass",
+  "FT_HW_DadaClass",
+  "FT_HW_ClockTowerCourtyard"
  ],
  "gummiebuns": [
   "FT_HW_Boathouse",
@@ -209,7 +214,9 @@
   "FT_OL_Forbidden_Forest_Entrance_HN_AV",
   "FT_HW_NorthExitHogwarts",
   "FT_HW_PotionsClass",
-  "FT_HW_TransfigurationCourtyard"
+  "FT_HW_TransfigurationCourtyard",
+  "FT_HW_DadaClass",
+  "FT_HW_ClockTowerCourtyard"
  ],
  "talktome2352#slot2": [
   "FT_Hogsmeade_North",
@@ -250,7 +257,8 @@
   "FT_OL_HamletLowerHogsfield_HN_BG",
   "FT_OL_HamletMotherwell_HN_BJ",
   "FT_HW_FacultyTower",
-  "FT_HW_RavenclawTower"
+  "FT_HW_RavenclawTower",
+  "FT_HW_ClockTowerCourtyard"
  ],
  "swainswanson_0001": [
   "FT_HW_Boathouse",
@@ -264,7 +272,9 @@
  "c0113tta": [
   "FT_HW_FacultyTower",
   "FT_HW_ViaductCourtyard",
-  "FT_HW_CentralTower"
+  "FT_HW_CentralTower",
+  "FT_HW_DadaClass",
+  "FT_HW_ClockTowerCourtyard"
  ],
  "neardarko": [
   "FT_HW_Boathouse",
