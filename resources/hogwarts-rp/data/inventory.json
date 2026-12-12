@@ -2078,6 +2078,19 @@
       }
     },
     {
+      "itemId": "BroomWildFire",
+      "holder": "ActiveBroom",
+      "variation": "",
+      "count": 1,
+      "kind": "mount",
+      "unique": false,
+      "identified": false,
+      "equipped": false,
+      "hoodUp": false,
+      "appearanceOverride": "",
+      "stats": null
+    },
+    {
       "itemId": "Outfit_109_Rare",
       "holder": "ActorBackpack",
       "variation": "89029d6240634629877abe2d3c425bcd",
