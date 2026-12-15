@@ -1102,5 +1102,47 @@
     },
     "createdAt": "2026-12-10T03:31:33.497Z",
     "migratedFrom": "academy-characters"
+  },
+  "e22wr": {
+    "first": "Elaine",
+    "last": "Reyes",
+    "age": 12,
+    "house": null,
+    "sortingProfile": 0.8671295596750324,
+    "hunger": 0,
+    "look": {
+      "format": "arcanemp-look",
+      "gear": [
+        "GA_Back_014",
+        "GA_Outfit_002"
+      ],
+      "gender": "female",
+      "hood": false,
+      "house": "Unaffiliated",
+      "name": {
+        "first": "Elaine",
+        "last": "Reyes"
+      },
+      "presets": {
+        "browColour": "PevieEYCFemale05",
+        "browShape": "EyebrowFemale017",
+        "eyeColour": "PevieECFemale05",
+        "faceShape": "Face2JawEditSTIFF",
+        "hairColour": "HairColorFemale016",
+        "hairStyle": "HairFemale031",
+        "marking0": "MarkingFemale000a",
+        "marking1": "MarkingFemale001a",
+        "marking2": "MarkingFemale002a",
+        "skin": "SkinColorFemale022"
+      },
+      "pronoun": "wizard",
+      "version": 7,
+      "voice": {
+        "pitch": 0,
+        "tone": 0
+      }
+    },
+    "createdAt": "2026-12-15T15:04:04.832Z",
+    "migratedFrom": "academy-characters"
   }
 }

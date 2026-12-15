@@ -1,0 +1,60 @@
+{
+  "first": "Elaine",
+  "last": "Reyes",
+  "age": 12,
+  "look": {
+    "format": "arcanemp-look",
+    "gear": [
+      "GA_Back_014",
+      "GA_Outfit_002"
+    ],
+    "gender": "female",
+    "hood": false,
+    "house": "Unaffiliated",
+    "name": {
+      "first": "Elaine",
+      "last": "Reyes"
+    },
+    "presets": {
+      "browColour": "PevieEYCFemale05",
+      "browShape": "EyebrowFemale017",
+      "eyeColour": "PevieECFemale05",
+      "faceShape": "Face2JawEditSTIFF",
+      "hairColour": "HairColorFemale016",
+      "hairStyle": "HairFemale031",
+      "marking0": "MarkingFemale000a",
+      "marking1": "MarkingFemale001a",
+      "marking2": "MarkingFemale002a",
+      "skin": "SkinColorFemale022"
+    },
+    "pronoun": "wizard",
+    "version": 7,
+    "voice": {
+      "pitch": 0,
+      "tone": 0
+    }
+  },
+  "sorting": {
+    "personality": {
+      "courage": 0,
+      "ambition": 0,
+      "loyalty": 0,
+      "curiosity": 0
+    },
+    "house": null,
+    "ceremonyCompleted": false,
+    "assignedAt": "2026-12-15T15:04:04.832Z"
+  },
+  "hunger": 0,
+  "createdAt": "2026-12-15T15:04:04.832Z",
+  "occupation": "Student",
+  "backstory": "",
+  "heightRoll": 1,
+  "lastLocation": {
+    "areaId": "Overland",
+    "x": 400843.25,
+    "y": -488472.5,
+    "z": -84977.5,
+    "yaw": -134.62913473006932
+  }
+}
