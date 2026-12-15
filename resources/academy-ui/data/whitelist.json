@@ -227,15 +227,17 @@
       "by": "web:reiss",
       "at": "2026-12-10T03:15:03.808Z",
       "via": "code"
+    },
+    "e22wr": {
+      "by": "web:reiss",
+      "at": "2026-12-15T14:56:22.908Z",
+      "via": "code"
+    },
+    "toxicru": {
+      "by": "web:reiss",
+      "at": "2026-12-15T14:56:23.908Z",
+      "via": "code"
     }
   },
-  "pending": {
-    "CX7LR3": {
-      "account": "toxicru",
-      "at": "2026-12-12T21:34:56.658Z",
-      "last": "2026-12-13T10:16:53.322Z",
-      "tries": 3,
-      "hwid": "2718354534"
-    }
-  }
+  "pending": {}
 }
